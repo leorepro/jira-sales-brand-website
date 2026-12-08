@@ -22,7 +22,7 @@ const productTone = (t: string) => {
 <a class:list={['mcard', lead && 'mcard--lead', `mcard--${tone}`, 'reveal']} href={articleUrl(article)}>
   <div class="mcard__img">
     {data.cover
-      ? <Image src={data.cover} alt="" widths={lead ? [640, 1280] : [400, 800]} sizes={lead ? '(max-width: 900px) 92vw, 640px' : '(max-width: 640px) 92vw, 320px'} loading={lead ? 'eager' : 'lazy'} />
+      ? <Image src={data.cover} alt="" widths={lead ? [640, 1280] : [400, 800]} sizes={lead ? '(max-width: 900px) 92vw, 640px' : '(max-width: 640px) 92vw, 320px'} loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : 'auto'} />
       : <div class="mcard__placeholder"><span>GO JIRA</span></div>}
   </div>
   <p class="mcard__meta"><span>{kinds[data.category]} in</span><b class={`ptag ptag--${productTone(topic)}`}>{topic}</b></p>
