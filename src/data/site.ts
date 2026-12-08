@@ -88,6 +88,7 @@ export const socials = [
 ] as const;
 
 export const nav = [
+  { label: '產品', path: 'products/' },
   { label: '解決方案', path: 'solutions/' },
   { label: '成功案例', path: 'cases/' },
   { label: '專題資源', path: 'resources/', dropdown: true },
@@ -193,3 +194,218 @@ export const connectors = [
   ['Jira', 'Confluence', 'Loom', 'GitHub', 'Google Drive', 'Notion', 'Figma', 'Gmail', 'Asana', 'Zendesk'],
   ['Bitbucket', 'Trello', 'GitLab', 'Google Calendar', 'Dropbox', 'Box', 'Miro', 'Airtable', 'HubSpot', 'Sentry'],
 ];
+
+// ─────────────────────────────────────────────────────────────
+// 主力產品：/products/ 產品頁、頁尾「產品」欄使用
+// icon 對應 src/assets/products/<icon>.svg；tone 決定區塊底色（blue / yellow / lime）
+export const products = [
+  {
+    key: 'jira', icon: 'jira', tone: 'blue', name: 'Jira', category: '專案與工作管理',
+    headline: '從規劃到交付，所有工作都在同一個地方',
+    description: '用工作項目、看板與時程表把團隊的工作攤開來，搭配自動化規則減少重複操作。軟體、行銷、營運等不同團隊都能用同一套工具協作。',
+    features: [
+      { title: 'Scrum 與 Kanban 看板', text: '依團隊工作方式建立看板、Backlog 與 Sprint。' },
+      { title: '時程表與相依性', text: '用 Timeline 規劃 Epic，看見跨團隊的相依與風險。' },
+      { title: '自動化規則', text: '把指派、通知、狀態更新交給規則處理。' },
+      { title: '報表與儀表板', text: '即時掌握進度、速率與瓶頸。' },
+    ],
+    link: { label: '鈦坦科技如何用 Jira 實踐敏捷', path: 'cases/titansoft-jira-agile-transformation/' },
+  },
+  {
+    key: 'confluence', icon: 'confluence', tone: 'blue', name: 'Confluence', category: '知識管理與文件協作',
+    headline: '讓知識找得到，決策有脈絡',
+    description: '會議記錄、需求文件、專案計畫與團隊知識集中在同一個工作區，並與 Jira 的工作項目互相連結，新成員也能很快跟上。',
+    features: [
+      { title: '頁面與範本', text: '用範本快速建立會議記錄、需求與決策文件。' },
+      { title: '白板與資料庫', text: '腦力激盪、整理結構化資訊都在同一處。' },
+      { title: '與 Jira 雙向連結', text: '文件裡直接看到工作項目的最新狀態。' },
+      { title: '空間權限與治理', text: '依部門與專案管理存取範圍與內容生命週期。' },
+    ],
+    link: { label: 'Confluence 空間治理實戰', path: 'blog/confluence-space-governance/' },
+  },
+  {
+    key: 'bitbucket', icon: 'bitbucket', tone: 'lime', name: 'Bitbucket', category: '程式碼託管與 CI/CD',
+    headline: '程式碼、審查與部署，和 Jira 緊密相連',
+    description: '以 Git 為基礎的程式碼託管服務，內建 Pull Request 審查與 Bitbucket Pipelines，並能把分支、提交與部署狀態帶回 Jira 的工作項目。',
+    features: [
+      { title: 'Git 儲存庫', text: '私有儲存庫、分支權限與合併檢查。' },
+      { title: 'Pull Request 審查', text: '行內留言、審查者與任務清單，讓審查有跡可循。' },
+      { title: 'Bitbucket Pipelines', text: '內建 CI/CD，從建置、測試到部署自動化。' },
+      { title: '與 Jira 連動', text: '在工作項目上直接看到分支、提交與部署。' },
+    ],
+    link: { label: 'Software Collection 組合方案', path: 'solutions/#collections' },
+  },
+  {
+    key: 'jsm', icon: 'jsm', tone: 'yellow', name: 'Jira Service Management', category: 'IT 與企業服務管理',
+    headline: '請求、事件與變更，放進同一套流程',
+    description: '提供服務入口、佇列與 SLA，把服務請求、事件、問題與變更管理串在一起。開發與維運團隊在同一個平台上協作，回應更快。',
+    features: [
+      { title: '服務入口與表單', text: '員工與客戶從單一入口提出請求，表單數位化。' },
+      { title: '佇列與 SLA', text: '依優先順序處理，並追蹤回應與解決時效。' },
+      { title: '事件、問題與變更管理', text: '從告警、處理到事後檢討都有記錄。' },
+      { title: '資產與 on-call', text: '管理資產與設定項目，安排值班與告警通知。' },
+    ],
+    link: { label: 'CoCo 都可用 JSM 提升 3 倍服務效率', path: 'cases/coco-jira-service-management/' },
+  },
+];
+
+// ─────────────────────────────────────────────────────────────
+// Jira 功能總覽：/products/#jira-features 使用
+// 內容依 Atlassian 官方功能頁（atlassian.com/software/jira/features）的架構，以繁體中文重新撰寫。
+export const jiraFeatures = {
+  id: 'jira-features', eyebrow: 'Jira features', title: 'Jira 可以做到的事',
+  intro: '從想法到上線，Jira 的專案管理功能可以分成規劃、追蹤、協作與報告四個階段。',
+  sourceLabel: 'Atlassian 官方 Jira 功能頁',
+  source: 'https://www.atlassian.com/software/jira/features',
+  groups: [
+    {
+      key: 'plan', label: '規劃', en: 'Plan', tone: 'blue',
+      summary: '先排出真正有影響力的工作，把大型專案拆成清楚的任務，讓每件事都有人負責。',
+      items: [
+        { title: '讓工作對齊目標', text: '把心力放在能帶來成果的工作上，也找得到朝同一個目標前進的跨部門夥伴。' },
+        { title: '拆解並指派工作', text: '把大方向拆成可執行的任務，並由 Rovo AI 協助指派給合適的人。' },
+        { title: '掌握完整脈絡', text: 'Rovo AI 會把 Confluence、Figma 與第三方應用中的相關資料連到工作項目上，規劃時不必四處找資料。' },
+        { title: '用範本快速開始', text: '從敏捷 Sprint 到行銷活動，都有現成且可調整的專案範本。' },
+      ],
+    },
+    {
+      key: 'track', label: '追蹤', en: 'Track', tone: 'lime',
+      summary: '從跨團隊的大型計畫到單一任務的細節，每個專案的狀態都一目了然。',
+      items: [
+        { title: '在常用工具裡更新進度', text: '在 Slack、Figma、Gmail 等工具中就能追蹤與更新工作，並有 AI 從旁協助。' },
+        { title: '用喜歡的方式看進度', text: '看板、清單、時程表、行事曆，選擇最適合團隊的檢視方式。' },
+        { title: '省去手動作業', text: '請 Rovo AI 建立自動化規則，從定期提醒到自動推進工作狀態都能交給系統。' },
+        { title: '管理相依關係', text: '把工程、產品與行銷的計畫串起來，協調跨團隊的大型發布。' },
+      ],
+    },
+    {
+      key: 'collaborate', label: '協作', en: 'Collaborate', tone: 'purple',
+      summary: 'Jira 把團隊、工具與 AI 放在一起，讓整個組織保持同步、更快交付成果。',
+      items: [
+        { title: '簡化需求提出', text: '用表單讓合作團隊輕鬆提出需求，並隨時查看處理進度。' },
+        { title: '分享關鍵資訊', text: '內容行事曆、發布公告等重要資源集中分享，大家看的是同一份資訊。' },
+        { title: '自動化工作流程', text: '可自訂的工作流程能與現有技術工具整合，流程擴大時也不必增加人工。' },
+      ],
+    },
+    {
+      key: 'report', label: '報告', en: 'Report', tone: 'yellow',
+      summary: '內建報表加上 Rovo AI，把過去的工作記錄變成可以行動的洞察，更早做出更好的決策。',
+      items: [
+        { title: '追蹤目標達成進度', text: '隨著專案推進，即時看見公司在重點目標上的進展。' },
+        { title: '即時分享現況', text: '讓利害關係人掌握最新狀態，並由 AI Agent 主動找出潛在風險。' },
+        { title: '了解團隊表現', text: '週期時間、燃盡圖、容量規劃，都有對應的報表協助工作維持在軌道上。' },
+        { title: '邊交付邊學習', text: '由 Rovo AI 找出趨勢、發現新機會，並協助排除瓶頸。' },
+      ],
+    },
+  ],
+  enterprise: {
+    title: '大小專案都適用的彈性與管控',
+    text: '在安全、隱私與工作流程上都能細緻設定，從小團隊到大型企業都能使用同一套工具。',
+    items: ['全域與專案層級的設定', '可自訂的欄位與工作流程', '完整的 API', '權限與隱私控管', '資料落地、資料安全與合規', 'SAML 與單一登入（SSO）'],
+  },
+  integrations: 'Atlassian Marketplace 上有超過 3,000 項整合，團隊常用的工具幾乎都能接上 Jira。',
+};
+
+// Confluence 功能總覽：/products/#confluence-features 使用
+// 內容依 Atlassian 官方 Confluence 產品頁（atlassian.com/software/confluence）的架構，以繁體中文重新撰寫。
+export const confluenceFeatures = {
+  id: 'confluence-features', eyebrow: 'Confluence features', title: 'Confluence 可以做到的事',
+  intro: '從脈絡出發，而不是從零開始。Confluence 把文件、討論、會議與決策變成團隊與 AI Agent 都能信任的知識。',
+  sourceLabel: 'Atlassian 官方 Confluence 產品頁',
+  source: 'https://www.atlassian.com/software/confluence',
+  groups: [
+    {
+      key: 'create', label: '建立', en: 'Create', tone: 'blue',
+      summary: '不必面對空白頁面，依工作性質選擇合適的內容類型，把想法快速變成文件。',
+      items: [
+        { title: '從提示產生草稿', text: '輸入需求，就能得到一份根據各工具既有脈絡寫成的初稿。' },
+        { title: '頁面與即時文件', text: '用 Pages 留下正式文件，用 Live docs 讓多人同時編輯、即時更新。' },
+        { title: '白板與資料庫', text: '在白板上發想與整理流程，用資料庫管理結構化的資訊。' },
+        { title: '影片與簡報', text: '用影片說明、用簡報呈現，同一個工作區就能完成溝通。' },
+      ],
+    },
+    {
+      key: 'transform', label: '轉換', en: 'Transform work', tone: 'purple',
+      summary: '同一份內容可以換成不同形式，重複的整理工作交給 AI 與 Agent。',
+      items: [
+        { title: '一鍵改變呈現方式', text: '把一段文字變成圖表，或把整頁內容轉成簡報，不需要手動重做。' },
+        { title: '把 Agent 加進工作', text: '將工作交給內建或自訂的 Agent，把時間留給只有你能做的事。' },
+        { title: '在慣用的 Agent 裡使用 Confluence', text: '透過 Rovo MCP Server 把 Confluence 接上 Claude、ChatGPT 或 IDE，Agent 隨時有正確脈絡。' },
+      ],
+    },
+    {
+      key: 'stay', label: '跟上進度', en: 'Stay up to date', tone: 'lime',
+      summary: '不必逐頁閱讀也能掌握重點，並讓知識庫的內容保持可信。',
+      items: [
+        { title: '摘要與語音簡報', text: '把頁面與留言整理成摘要或語音簡報，在任何地方都能跟上最新進展。' },
+        { title: '保持內容新鮮', text: '狀態標記與自動化會標示過期的頁面，今天的工作才能成為明天可信的脈絡。' },
+        { title: '與工作項目相連', text: '透過 Teamwork Graph 連結工具、團隊與工作，脈絡會出現在你正在做的事情旁邊。' },
+      ],
+    },
+    {
+      key: 'answers', label: '找到答案', en: 'Get answers', tone: 'yellow',
+      summary: '搭配 Rovo，在需要的地方找到、理解並運用組織的知識。',
+      items: [
+        { title: '跨工具取得答案', text: '搜尋所有已連接的知識來源，直接得到相關且準確的答案，不必在頁面與工具之間翻找。' },
+        { title: '整合常用工具', text: '團隊熟悉的工具都能與 Confluence 順暢整合，知識不再分散各處。' },
+        { title: '單一可信來源', text: '把分散的資訊集中起來，讓 Confluence 成為團隊文件的唯一依據。' },
+      ],
+    },
+  ],
+};
+
+// Jira Service Management 功能總覽：/products/#jsm-features 使用
+// 內容依 Atlassian 官方 JSM 產品頁與功能頁的架構，以繁體中文重新撰寫。
+export const jsmFeatures = {
+  id: 'jsm-features', eyebrow: 'Jira Service Management features', title: 'Jira Service Management 可以做到的事',
+  intro: '把各個服務團隊放到同一個由 AI 驅動的平台上，從請求、事件到變更都能快速回應，服務規模擴大時也跟得上。',
+  sourceLabel: 'Atlassian 官方 Jira Service Management 產品頁與功能頁',
+  source: 'https://www.atlassian.com/software/jira/service-management/features',
+  groups: [
+    {
+      key: 'itsm', label: '服務管理實務', en: 'ITSM practices', tone: 'yellow',
+      summary: '請求、事件、問題與變更四項核心流程，都在同一個平台上處理。',
+      items: [
+        { title: '請求管理', text: '跨團隊的工作集中在同一個平台，員工與客戶都能很快得到協助。' },
+        { title: '事件管理', text: '讓開發與 IT 維運團隊一起快速回應、解決事件，並持續從中學習。' },
+        { title: '問題管理', text: '把相關事件歸到同一個問題，加快根因分析並記錄暫時解法，降低事件的影響。' },
+        { title: '變更管理', text: '把開發工具中的變更脈絡帶給維運團隊，協助他們做出更好的判斷並降低風險。' },
+      ],
+    },
+    {
+      key: 'assets', label: '資產與知識', en: 'Assets & knowledge', tone: 'blue',
+      summary: '看得見支撐服務的資產與設定，也讓使用者能自己找到答案。',
+      items: [
+        { title: '資產管理', text: '集中記錄資產，有效管理庫存、追蹤擁有者與生命週期，並降低成本。' },
+        { title: '設定管理', text: '掌握支撐關鍵應用與服務的基礎架構，了解服務之間的相依關係以降低風險。' },
+        { title: '知識管理', text: '提供自助服務、減少重複的請求，並讓團隊一起維護知識文章。' },
+      ],
+    },
+    {
+      key: 'ai', label: 'AI 服務體驗', en: 'Service with AI', tone: 'purple',
+      summary: '讓 AI 處理重複的詢問與分類，服務團隊專注在真正需要人判斷的工作。',
+      items: [
+        { title: '全天候的支援', text: 'AI Agent 依據既有知識即時回答員工的問題，並持續找出知識缺口、草擬新文章。' },
+        { title: '讓 AI 成為團隊的一員', text: 'AI Agent 協助分類請求並建議處理步驟，把服務人員從瑣碎工作中解放出來。' },
+        { title: '帶著脈絡的個人化支援', text: 'Teamwork Graph 連結 Atlassian 與第三方工具中的人、工作與目標，AI 不需繁重設定就能取得正確脈絡。' },
+      ],
+    },
+    {
+      key: 'devops', label: '開發與維運協作', en: 'Dev + Ops', tone: 'lime',
+      summary: '開發與維運在同一個平台上協作，部署更快、服務中斷更少。',
+      items: [
+        { title: '加速部署、降低風險', text: '開發團隊能快速交付，維運團隊也有足夠的能見度迅速核准變更。' },
+        { title: '更快偵測、更快解決', text: '用 AI 把相關告警歸在一起並升級為事件，讓處理人員先處理最重要的問題。' },
+        { title: '提升服務韌性', text: '由 AI 產生事件摘要與事後檢討，把經驗留下來，避免同樣的事件再次發生。' },
+      ],
+    },
+  ],
+  enterprise: {
+    title: '每一種服務團隊都適用',
+    text: '不只是 IT。人資、總務等團隊也能用同一套工具建立服務入口，並搭配現成範本快速上線。',
+    items: ['IT 支援：快速建立服務台', '工程支援：分類非計畫性工作', '員工支援：自助服務與虛擬服務 Agent', 'IT 維運：自動化變更請求', '人資服務：自訂服務中心與範本', '行動 App：隨時提出、核准與處理'],
+  },
+  integrations: 'Atlassian Marketplace 上有超過 1,000 項應用與整合，也能透過 REST API 與既有工具串接。Jira Service Management 現已納入 Service Collection。',
+};
+
+export const featureOverviews = [jiraFeatures, confluenceFeatures, jsmFeatures];

@@ -2,9 +2,10 @@
 import TitansoftLogo from './TitansoftLogo.astro';
 import SocialIcon from './SocialIcon.astro';
 import { siAtlassian } from 'simple-icons';
-import { liveResources, socials, contact, site, collections } from '../data/site';
+import { liveResources, socials, contact, site, collections, products } from '../data/site';
 import { url } from '../data/util';
 const main = [
+  { label: '產品', path: 'products/' },
   { label: '解決方案', path: 'solutions/' },
   { label: '成功案例', path: 'cases/' },
   { label: '技術文章', path: 'blog/' },
@@ -20,6 +21,11 @@ const main = [
       <div class="footer__main">
         <a class="footer__logo" href={url('')} aria-label={`${site.shortName} 首頁`}><TitansoftLogo height={22} /></a>
         <ul>{main.map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>產品</h4>
+        <ul>{products.map((p) => <li><a href={url(`products/#${p.key}`)}>{p.name}</a></li>)}</ul>
+        <a class="footer__more" href={url('products/')}>查看全部產品 →</a>
       </div>
       <div>
         <h4>組合方案</h4>

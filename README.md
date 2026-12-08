@@ -100,6 +100,8 @@ draft: true               # 選填，true 時不會上架
 | 新增活動資訊 | `src/data/site.ts` 的 `events`，圖片放在 `src/assets/events/<image>.webp` |
 | 調整連接器圖示跑馬燈 | `src/data/site.ts` 的 `connectors`（名稱需為 simple-icons 有收錄的品牌） |
 | 解決方案頁的情境照片與文案 | `src/pages/solutions.astro` 最上方的 `products` |
+| 產品頁（Jira／Confluence／Bitbucket／JSM）的介紹 | `src/data/site.ts` 的 `products` |
+| 產品頁的功能總覽（規劃／追蹤…等分組） | `src/data/site.ts` 的 `jiraFeatures`、`confluenceFeatures`、`jsmFeatures`；新增一組後加進 `featureOverviews` 即可 |
 | Atlassian 產品圖示 | `src/assets/products/<icon>.svg`（取自官方 `@atlaskit/logo`），在 `collections` 的 `icon` 欄位指定檔名 |
 | 鈦坦科技標誌、合作夥伴徽章 | `src/components/TitansoftLogo.astro`、`PartnerBadge.astro`（皆為向量、透明底） |
 | 調整顏色與字體 | `src/styles/global.css` 開頭的 CSS 變數 |
