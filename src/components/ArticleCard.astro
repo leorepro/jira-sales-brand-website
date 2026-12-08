@@ -2,24 +2,21 @@
 import { Image } from 'astro:assets';
 import { categories } from '../data/site';
 import { articleUrl, formatDate, type Article } from '../data/util';
-const { article, showCategory = false } = Astro.props as { article: Article; showCategory?: boolean };
+const { article } = Astro.props as { article: Article };
 const { data } = article;
+// 依文章代稱固定分配底色，讓同一排卡片有變化但每次建置結果一致
+const tones = ['green', 'blue', 'purple'];
+const tone = tones[[...article.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % tones.length];
 ---
-<a class="card post-card reveal" href={articleUrl(article)} data-tags={data.tags.join('|')}>
-  <div class="post-card__img">
-    {data.cover ? (
-      <Image src={data.cover} alt="" widths={[400, 800]} sizes="(max-width: 640px) 100vw, 400px" loading="lazy" />
-    ) : (
-      <div class="post-card__placeholder">GO JIRA</div>
-    )}
+<a class={`acard acard--${tone} reveal`} href={articleUrl(article)} data-tags={data.tags.join('|')}>
+  <div class="acard__img">
+    {data.cover
+      ? <Image src={data.cover} alt="" widths={[400, 800]} sizes="(max-width: 640px) 90vw, 400px" loading="lazy" />
+      : <div class="acard__placeholder">GO JIRA</div>}
   </div>
-  <div class="post-card__body">
-    <div class="post-card__meta">
-      {showCategory && <span class="chip">{categories[data.category].label}</span>}
-      <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
-    </div>
+  <div class="acard__body">
+    <span class="acard__label">{categories[data.category].label}</span>
     <h3>{data.title}</h3>
-    <p>{data.description}</p>
-    <span class="arrow-link">閱讀全文</span>
+    <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
   </div>
 </a>

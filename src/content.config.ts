@@ -13,8 +13,8 @@ const articles = defineCollection({
     z.object({
       title: z.string(),
       description: z.string(),
-      // cases = 成功案例、press = 媒體報導、blog = 技術文章
-      category: z.enum(['cases', 'press', 'blog']),
+      // cases = 成功案例、press = 媒體報導、blog = 技術文章、news = 最新公告
+      category: z.enum(['cases', 'press', 'blog', 'news']),
       date: z.coerce.date(),
       cover: image().optional(),
       tags: z.array(z.string()).default([]),

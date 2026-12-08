@@ -32,7 +32,7 @@ const related = (await getArticles(data.category)).filter((a) => a.id !== articl
           </nav>
           <h1>{data.title}</h1>
           <div class="article-meta">
-            <span class="chip" style="background:#fff">{cat.label}</span>
+            <span class="chip">{cat.label}</span>
             <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
             <span>{data.author}</span>
           </div>

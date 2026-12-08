@@ -35,20 +35,7 @@ Jira Cloud 跨站搬遷的前兩篇，我一直在修 Data transfer 留下的東
 
 系列最後一篇，把那份原始值是怎麼來的講清楚。
 
-```
-目錄
-1. [Data transfer 搬完舊站還在，為什麼還要先快照？](https://medium.com/p/ded9295324c4#0d8d)
-2. [第一步：搬遷驗收要先列出哪些「不能錯」？](https://medium.com/p/ded9295324c4#a85e)
-3. [第二步：搬遷前快照要抓哪些資料？](https://medium.com/p/ded9295324c4#6754)
-4. [第三步：搬遷後怎麼比對？數量、欄位值、檔案內容三層](https://medium.com/p/ded9295324c4#7fb8)
-   4.1 [比對前要先正規化哪些值？](https://medium.com/p/ded9295324c4#305f)
-5. [第四步：用 REST API 修復資料，怎麼做才能反悔？](https://medium.com/p/ded9295324c4#7323)
-   5.1 [哪些資料搬壞了修不回來？](https://medium.com/p/ded9295324c4#2ee6)
-   5.2 [Automation 沒被搬過去，怎麼重建？](https://medium.com/p/ded9295324c4#1f72)
-6. [用 AI 寫比對腳本，哪些事還是要人決定？](https://medium.com/p/ded9295324c4#9045)
-7. [Jira Cloud 跨站搬遷完整檢查清單：搬前、搬中、搬後、舊站](https://medium.com/p/ded9295324c4#4e93)
-8. [延伸閱讀](https://medium.com/p/ded9295324c4#37ca)
-```
+<div class="toc"><p class="toc__title">目錄</p><ul><li>Data transfer 搬完舊站還在，為什麼還要先快照？</li><li>第一步：搬遷驗收要先列出哪些「不能錯」？</li><li>第二步：搬遷前快照要抓哪些資料？</li><li>第三步：搬遷後怎麼比對？數量、欄位值、檔案內容三層</li><li>4.1 比對前要先正規化哪些值？</li><li>第四步：用 REST API 修復資料，怎麼做才能反悔？</li><li>5.1 哪些資料搬壞了修不回來？</li><li>5.2 Automation 沒被搬過去，怎麼重建？</li><li>用 AI 寫比對腳本，哪些事還是要人決定？</li><li>Jira Cloud 跨站搬遷完整檢查清單：搬前、搬中、搬後、舊站</li><li>延伸閱讀</li></ul></div>
 
 ### Data transfer 搬完舊站還在，為什麼還要先快照？
 
@@ -71,14 +58,14 @@ Data transfer 是複製，不是搬，這點第一篇就講過。舊站的資料
 快照，就是把搬遷那一刻凍結下來。
 
 ![舊站一直在變，快照停在搬遷那一刻。（示意）](./image-02.webp)
-*舊站一直在變，快照停在搬遷那一刻。（示意）*
+<em>舊站一直在變，快照停在搬遷那一刻。（示意）</em>
 
 ### 第一步：搬遷驗收要先列出哪些「不能錯」？
 
 我把整個做法拆成四步：列清單、快照、比對、人工確認。
 
 ![四步裡，最重要的是第一步。](./image-03.webp)
-*四步裡，最重要的是第一步。*
+<em>四步裡，最重要的是第一步。</em>
 
 四步裡面，最重要的是第一步。
 
@@ -109,7 +96,7 @@ Data transfer 是複製，不是搬，這點第一篇就講過。舊站的資料
 
 規模大概是這樣：一個 Jira 專案 225 張單、1,299 則留言、1,632 筆歷程、599 個附件（185.6 MB）；一個 Confluence space 134 頁、1,450 個版本、692 個附件。
 
-抓完還有一件事：**拿快照回頭跟線上再對一次。**
+抓完還有一件事：<strong>拿快照回頭跟線上再對一次。</strong>
 
 快照本身漏了，後面比得再仔細也沒用。
 
@@ -124,7 +111,7 @@ Data transfer 是複製，不是搬，這點第一篇就講過。舊站的資料
 比對分三層：
 
 ![數量都對，問題全在第二層。](./image-04.webp)
-*數量都對，問題全在第二層。*
+<em>數量都對，問題全在第二層。</em>
 
 注意第一層。
 
@@ -137,7 +124,7 @@ Data transfer 是複製，不是搬，這點第一篇就講過。舊站的資料
 真正的問題，全部躲在第二層。
 
 ![實際的比對報告：一個 Confluence space，134 頁內文全部一致，差異集中在版本、附件與權限的細項。](./image-05.webp)
-*實際的比對報告：一個 Confluence space，134 頁內文全部一致，差異集中在版本、附件與權限的細項。*
+<em>實際的比對報告：一個 Confluence space，134 頁內文全部一致，差異集中在版本、附件與權限的細項。</em>
 
 #### 比對前要先正規化哪些值？
 
@@ -145,16 +132,16 @@ Data transfer 是複製，不是搬，這點第一篇就講過。舊站的資料
 
 我們踩過的：
 
-- **站台網址、頁面 ID：**內文裡的連結、Confluence 的頁面 ID，兩站本來就不一樣。
-- **時區和毫秒：**時間戳要換成同一個時區再比；毫秒會被改寫，秒以下的差異可以忽略。
-- **帳號 ID：**我們實測，內部同事的帳號 ID 搬過去不變；JSM 客戶帳號（qm: 開頭）會變成新的 ID，要用名稱或 email 對。@mention 裡的 ID 也要先正規化再比。
-- **欄位 ID：**自訂欄位在新站是另外建的欄位，或對到新站原本就有的欄位，ID 都跟舊站不同，要用欄位名稱比。如果新站已經有同名、但內容不同的欄位，官方會另外建一個，名稱加上 (migrated)（官方文件：[How data is linked between instances](https://support.atlassian.com/organization-administration/docs/how-data-is-linked-between-instances/)）。
-- **快照之後的正常更新：**來源站本來就有人在改，狀態不同時，要回來源線上確認一次，才知道是搬壞還是有人改了。
+- <strong>站台網址、頁面 ID：</strong>內文裡的連結、Confluence 的頁面 ID，兩站本來就不一樣。
+- <strong>時區和毫秒：</strong>時間戳要換成同一個時區再比；毫秒會被改寫，秒以下的差異可以忽略。
+- <strong>帳號 ID：</strong>我們實測，內部同事的帳號 ID 搬過去不變；JSM 客戶帳號（qm: 開頭）會變成新的 ID，要用名稱或 email 對。@mention 裡的 ID 也要先正規化再比。
+- <strong>欄位 ID：</strong>自訂欄位在新站是另外建的欄位，或對到新站原本就有的欄位，ID 都跟舊站不同，要用欄位名稱比。如果新站已經有同名、但內容不同的欄位，官方會另外建一個，名稱加上 (migrated)（官方文件：[How data is linked between instances](https://support.atlassian.com/organization-administration/docs/how-data-is-linked-between-instances/)）。
+- <strong>快照之後的正常更新：</strong>來源站本來就有人在改，狀態不同時，要回來源線上確認一次，才知道是搬壞還是有人改了。
 
 ![不先正規化，每一頁都會被判成有差異。（網址與 ID 為示意）](./image-06.webp)
-*不先正規化，每一頁都會被判成有差異。（網址與 ID 為示意）*
+<em>不先正規化，每一頁都會被判成有差異。（網址與 ID 為示意）</em>
 
-```
+```python
 # 比對前先正規化，把「本來就不同」的值換成同一個記號（示意）
 def normalize(text):
     for site in (OLD_SITE, NEW_SITE):
@@ -188,11 +175,11 @@ diff = [key for key in old_snapshot
 
 所以每一支修復腳本，我們都照同一個規矩跑：
 
-1. **先 dry-run。**不寫入，只輸出一份「打算改什麼」的 JSON，人看過才正式執行。
-1. **寫入前，先存修改前的值。**每一筆修改前的內容存成 applied-*.json，改錯可以照原樣寫回。
-1. **不吵到人。**Jira 寫入加 notifyUsers=false；Confluence 用小修改（minor edit）、不通知關注者，版本訊息寫明「搬遷後修正」。
+1. <strong>先 dry-run。</strong>不寫入，只輸出一份「打算改什麼」的 JSON，人看過才正式執行。
+1. <strong>寫入前，先存修改前的值。</strong>每一筆修改前的內容存成 applied-*.json，改錯可以照原樣寫回。
+1. <strong>不吵到人。</strong>Jira 寫入加 notifyUsers=false；Confluence 用小修改（minor edit）、不通知關注者，版本訊息寫明「搬遷後修正」。
 
-```
+```python
 # 修復分兩段：先 dry-run 列出計畫，確認過才加 --apply 正式寫入（示意）
 plan = [{"key": k, "before": current[k], "after": snapshot[k]}
         for k in snapshot if current.get(k) != snapshot[k]]
@@ -211,7 +198,7 @@ finally:
 ```
 
 ![先 dry-run，人看過才寫入，寫入時留一份修改前的值。（示意）](./image-07.webp)
-*先 dry-run，人看過才寫入，寫入時留一份修改前的值。（示意）*
+<em>先 dry-run，人看過才寫入，寫入時留一份修改前的值。（示意）</em>
 
 有了 applied-*.json，修錯不再是災難，只是再跑一次。
 
@@ -242,7 +229,7 @@ Automation 不會被 Data transfer 複製，要自己匯出、改 ID、再匯入
 
 匯出的 JSON 裡，狀態、工單類型、專案、link type 都是用 ID 記錄，兩站不一樣，要先建一張對照表換掉。原本的執行者如果在新站沒有產品存取權，規則會建不起來，要改成用 Automation for Jira 執行。
 
-規矩跟修資料一樣：**一律先建成停用（DISABLED）**，讀回來跟原本的規則比對一致，再和負責人確認，一條一條打開。
+規矩跟修資料一樣：<strong>一律先建成停用（DISABLED）</strong>，讀回來跟原本的規則比對一致，再和負責人確認，一條一條打開。
 
 用不到的，就讓它繼續停用。
 
@@ -271,7 +258,7 @@ Automation 不會被 Data transfer 複製，要自己匯出、改 ID、再匯入
 三篇的重點，收成一張清單。存起來，下次搬的時候用。
 
 ![三篇的重點，一張清單。](./image-08.webp)
-*三篇的重點，一張清單。*
+<em>三篇的重點，一張清單。</em>
 
 #### 搬之前
 

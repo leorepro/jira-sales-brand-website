@@ -62,6 +62,7 @@ npm run new:article -- blog my-new-post "文章標題"
 | `cases` | 成功案例 |
 | `press` | 媒體報導 |
 | `blog` | 技術文章 |
+| `news` | 首頁「最新公告」、`/news/` |
 
 文章開頭的欄位：
 
@@ -69,7 +70,7 @@ npm run new:article -- blog my-new-post "文章標題"
 ---
 title: "文章標題"
 description: "卡片與搜尋結果顯示的摘要"
-category: blog            # cases | press | blog
+category: blog            # cases | press | blog | news
 date: 2026-12-08
 cover: ./cover.webp       # 選填，封面圖（放在同一個資料夾）
 tags: ["Jira", "雲端搬遷"]
@@ -92,6 +93,13 @@ draft: true               # 選填，true 時不會上架
 | 修改社群連結 | `src/data/site.ts` 的 `socials` |
 | 修改電話或表單連結 | `src/data/site.ts` 的 `contact` |
 | 修改導覽列 | `src/data/site.ts` 的 `nav` |
+| 發布最新公告 | `npm run new:article -- news <slug>`，分類為 `news`，會出現在首頁「最新公告」與 `/news/` |
+| 調整組合方案分頁（Teamwork / Service / Strategy / Software Collection） | `src/data/site.ts` 的 `collections` |
+| 調整客戶跑馬燈 | `src/data/site.ts` 的 `customers`（目前為文字標誌，取得授權的 logo 檔後可改成圖片） |
+| 新增活動資訊 | `src/data/site.ts` 的 `events`，圖片放在 `src/assets/events/<image>.webp` |
+| 調整連接器圖示跑馬燈 | `src/data/site.ts` 的 `connectors`（名稱需為 simple-icons 有收錄的品牌） |
+| 解決方案頁的情境照片與文案 | `src/pages/solutions.astro` 最上方的 `products` |
+| 鈦坦科技標誌、合作夥伴徽章 | `src/components/TitansoftLogo.astro`、`PartnerBadge.astro`（皆為向量、透明底） |
 | 調整顏色與字體 | `src/styles/global.css` 開頭的 CSS 變數 |
 
 ## 部署

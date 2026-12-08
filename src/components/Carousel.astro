@@ -1,0 +1,38 @@
+---
+// 橫向輪播：標題列 + 左右按鈕 + 可滑動的卡片列。
+const { eyebrow, title, intro } = Astro.props as { eyebrow?: string; title: string; intro?: string };
+---
+<div data-carousel>
+  <div class="wrap">
+    <div class="section-head section-head--row reveal">
+      <div>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h2>{title}</h2>
+        {intro && <p>{intro}</p>}
+      </div>
+      <div class="carousel__nav">
+        <button class="carousel__btn" type="button" aria-label="上一組" data-prev>←</button>
+        <button class="carousel__btn" type="button" aria-label="下一組" data-next>→</button>
+      </div>
+    </div>
+  </div>
+  <div class="carousel__track" data-track tabindex="0" role="region" aria-label={title}><slot /></div>
+  <div class="wrap"><slot name="after" /></div>
+</div>
+<script>
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const step = () => (track.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? 320;
+    const update = () => {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -(step() + 24), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() + 24, behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

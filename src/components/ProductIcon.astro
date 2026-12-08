@@ -1,0 +1,16 @@
+---
+import { siJira, siConfluence, siLoom, siBitbucket } from 'simple-icons';
+// Atlassian 產品圖示：有官方圖示的用圖示，其餘顯示名稱首字。
+const paths: Record<string, string> = {
+  jira: siJira.path,
+  confluence: siConfluence.path,
+  loom: siLoom.path,
+  bitbucket: siBitbucket.path,
+  jsm: 'M13.5 1 4 13.2h6.3L9 23l10-13.4h-6.6L13.5 1Z',
+};
+const { icon, name, large = false } = Astro.props as { icon?: string; name: string; large?: boolean };
+const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+<span class:list={['picon', large && 'picon--lg', icon === 'rovo' && 'picon--rovo']} aria-hidden="true">
+  {icon && paths[icon] ? <svg viewBox="0 0 24 24"><path d={paths[icon]} /></svg> : icon === 'rovo' ? 'R' : initials}
+</span>

@@ -19,6 +19,7 @@ export const categories = {
   cases: { label: '成功案例', path: 'cases', intro: '看看各產業的團隊，如何與鈦坦科技一起用 Atlassian 產品落實敏捷。' },
   press: { label: '媒體報導', path: 'press', intro: '媒體眼中的鈦坦科技，以及我們用 Jira 工作的方式。' },
   blog: { label: '技術文章', path: 'blog', intro: '鈦坦科技 Jira 團隊分享 Atlassian 原廠第一手消息與技術新知。' },
+  news: { label: '最新公告', path: 'news', intro: '產品異動、服務調整與活動通知，重要消息都會公告在這裡。' },
 } as const;
 
 export type Category = keyof typeof categories;
@@ -93,3 +94,101 @@ export const nav = [
   { label: '技術文章', path: 'blog/' },
   { label: '媒體報導', path: 'press/' },
 ] as const;
+
+// ─────────────────────────────────────────────────────────────
+// Atlassian 組合方案（Collections）：首頁分頁區塊使用
+// icon 對應 src/components/ProductIcon.astro 內的圖示；沒有對應圖示時顯示產品名稱首字。
+export type Collection = {
+  key: string;
+  tab: string;
+  name: string;
+  headline: string;
+  description: string;
+  products: { name: string; role: string; icon?: string }[];
+  link: { label: string; href: string; external?: boolean };
+};
+
+export const collections: Collection[] = [
+  {
+    key: 'teamwork',
+    tab: 'Teamwork',
+    name: 'Teamwork Collection',
+    headline: 'AI 時代的團隊協作平台',
+    description: '把分散的工具串成一套系統：規劃與追蹤、知識管理、非同步溝通，再加上懂你組織脈絡的 AI。',
+    products: [
+      { name: 'Jira', role: '專案與任務管理', icon: 'jira' },
+      { name: 'Confluence', role: '會議記錄與知識管理', icon: 'confluence' },
+      { name: 'Loom', role: '影片訊息與非同步溝通', icon: 'loom' },
+      { name: 'Rovo', role: '企業 AI：搜尋、對話與 Agent', icon: 'rovo' },
+    ],
+    link: { label: '看鈦坦科技如何用 Jira 實踐敏捷', href: 'cases/titansoft-jira-agile-transformation/' },
+  },
+  {
+    key: 'service',
+    tab: 'Service',
+    name: 'Service Collection',
+    headline: 'AI 驅動的服務管理',
+    description: '從內部 IT 服務台到對外客戶服務，把請求、事件、資產放進同一套流程，上線後的維運不再各自為政。',
+    products: [
+      { name: 'Jira Service Management', role: '服務請求、事件與 on-call', icon: 'jsm' },
+      { name: 'Customer Service Management', role: '對外客戶服務' },
+      { name: 'Assets', role: '資產與設定管理' },
+      { name: 'Rovo', role: '服務 Agent 與智慧搜尋', icon: 'rovo' },
+    ],
+    link: { label: 'Opsgenie 遷移到 Service Collection 指南', href: 'https://jsm.solutions/', external: true },
+  },
+  {
+    key: 'strategy',
+    tab: 'Strategy',
+    name: 'Strategy Collection',
+    headline: '讓策略與執行對齊',
+    description: '把公司目標、資源配置與團隊實際在做的工作連起來，管理層看得到進度，團隊知道為何而做。',
+    products: [
+      { name: 'Focus', role: '策略與目標管理' },
+      { name: 'Talent', role: '人力與技能規劃' },
+      { name: 'Jira Align', role: '大規模敏捷與組合管理', icon: 'jira' },
+    ],
+    link: { label: '與顧問聊聊導入規劃', href: 'contact/' },
+  },
+  {
+    key: 'software',
+    tab: 'Software',
+    name: 'Software Collection',
+    headline: '為 AI 時代的開發團隊而生',
+    description: '從寫程式、審查、部署到量測開發者體驗，讓工程團隊與 AI Agent 在同一個脈絡下工作。',
+    products: [
+      { name: 'Rovo Dev', role: '開發者的 AI Agent', icon: 'rovo' },
+      { name: 'Bitbucket', role: '程式碼託管與審查', icon: 'bitbucket' },
+      { name: 'Pipelines', role: 'CI/CD 自動化', icon: 'bitbucket' },
+      { name: 'Compass', role: '軟體元件目錄' },
+      { name: 'DX', role: '開發者體驗量測' },
+    ],
+    link: { label: 'TWG CLI：專為 AI Agent 而生的工具', href: 'https://twgcli.com/', external: true },
+  },
+];
+
+// 客戶跑馬燈：目前以文字呈現。取得客戶商標授權後，可在這裡加上 logo 欄位改為圖片。
+export const customers = [
+  { name: '104 資訊科技', href: 'cases/104-jira-cloud-migration/' },
+  { name: 'CoCo 都可', href: 'cases/coco-jira-service-management/' },
+  { name: 'Appier 沛星', href: 'cases/appier-jira-global-collaboration/' },
+  { name: '域動行銷', href: 'cases/clickforce-jira-jsm/' },
+  { name: '慈濟基金會', href: 'cases/tzuchi-jira-adoption/' },
+  { name: '奧義賽博 CyCraft', href: 'cases/cycraft-rovo-ai-agent/' },
+];
+
+// 活動資訊：image 對應 src/assets/events/<image>.webp
+export const events = [
+  { title: 'Harness Context with Rovo', date: 'Jun 2026', image: 'harness-context', href: 'https://www.youtube.com/watch?v=DZj3FO5wUVU', cta: '觀看影片' },
+  { title: "Team '26 Asia Connect：人類與 AI 的全新協作模式", date: 'Jun 2026', image: 'team26', href: 'https://www.atlassiantw.com/atlassian-team-26-recap-webinar', cta: '精彩重播' },
+  { title: '探索 Teamwork Graph 的強大力量', date: 'Jun 2026', image: 'discover-the-power-of-the-teamwork-graph', href: 'https://twgcli.com', cta: '了解更多' },
+  { title: 'AI × Dev 從建設到價值', date: 'Apr 2026', image: 'build-to-value', href: 'https://medium.com/titansoft/0f792f6f0a46', cta: '閱讀報導' },
+  { title: 'Loom', date: 'Mar 2026', image: 'loom', href: 'https://loom.tw/', cta: '了解更多' },
+  { title: 'AI 代理的知識營運系統的現在進行式', date: 'Mar 2026', image: 'ai-knowledge-ops', href: undefined, cta: '' },
+];
+
+// Rovo 連接器跑馬燈：key 為 simple-icons 的圖示名稱
+export const connectors = [
+  ['Jira', 'Confluence', 'Loom', 'GitHub', 'Google Drive', 'Notion', 'Figma', 'Gmail', 'Asana', 'Zendesk'],
+  ['Bitbucket', 'Trello', 'GitLab', 'Google Calendar', 'Dropbox', 'Box', 'Miro', 'Airtable', 'HubSpot', 'Sentry'],
+];

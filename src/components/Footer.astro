@@ -1,43 +1,55 @@
 ---
-import { Image } from 'astro:assets';
-import tica from '../assets/home/tica_icon_2.png';
+import TitansoftLogo from './TitansoftLogo.astro';
 import SocialIcon from './SocialIcon.astro';
-import { nav, liveResources, socials, contact, site } from '../data/site';
+import { siAtlassian } from 'simple-icons';
+import { liveResources, socials, contact, site, collections } from '../data/site';
 import { url } from '../data/util';
+const main = [
+  { label: '解決方案', path: 'solutions/' },
+  { label: '成功案例', path: 'cases/' },
+  { label: '技術文章', path: 'blog/' },
+  { label: '媒體報導', path: 'press/' },
+  { label: '最新公告', path: 'news/' },
+  { label: '專題資源', path: 'resources/' },
+  { label: '聯絡我們', path: 'contact/' },
+];
 ---
 <footer class="footer">
-  <div class="wrap">
+  <div class="footer__panel">
     <div class="footer__grid">
-      <div>
-        <div class="footer__brand"><Image src={tica} alt="" width={44} height={44} /> GO JIRA｜{site.company}</div>
-        <p>{site.tagline}。<br />Atlassian Gold Solution Partner。</p>
-        <p>洽詢專線：<a href={contact.phoneHref}>{contact.phone}</a><br /><a href={contact.formUrl} target="_blank" rel="noopener">填寫表單，將有專人與你聯繫 ↗</a></p>
-        <div class="footer__social">
-          {socials.map((s) => (
-            <a href={s.url} target="_blank" rel="noopener" aria-label={s.label} title={s.label}><SocialIcon name={s.key} /></a>
-          ))}
-        </div>
+      <div class="footer__main">
+        <a class="footer__logo" href={url('')} aria-label={`${site.shortName} 首頁`}><TitansoftLogo height={22} /></a>
+        <ul>{main.map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}</ul>
       </div>
       <div>
-        <h4>網站導覽</h4>
+        <h4>組合方案</h4>
         <ul>
-          <li><a href={url('')}>首頁</a></li>
-          {nav.map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}
-          <li><a href={url('contact/')}>聯絡我們</a></li>
+          {collections.map((c) => <li><a href={url('solutions/#collections')}>{c.name}</a></li>)}
+          <li><a href={url('solutions/#rovo')}>Rovo</a></li>
         </ul>
+        <a class="footer__more" href={url('solutions/')}>查看全部解決方案 →</a>
       </div>
       <div>
         <h4>專題資源</h4>
-        <ul>{liveResources.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.title} ↗</a></li>)}</ul>
+        <ul>{liveResources.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.title}</a></li>)}</ul>
+        <a class="footer__more" href={url('resources/')}>查看全部資源 →</a>
       </div>
       <div>
-        <h4>延伸閱讀</h4>
-        <ul>{socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label} ↗</a></li>)}</ul>
+        <h4>追蹤我們</h4>
+        <ul class="footer__social">
+          {socials.map((s) => (
+            <li><a href={s.url} target="_blank" rel="noopener"><SocialIcon name={s.key} />{s.label}</a></li>
+          ))}
+        </ul>
       </div>
     </div>
-    <div class="footer__bottom">
-      <span>Copyright © {new Date().getFullYear()} Titansoft Pte Ltd.</span>
-      <span>Atlassian、Jira、Confluence、Rovo 為 Atlassian 的註冊商標。</span>
-    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <span>Copyright © {new Date().getFullYear()} Titansoft Pte Ltd.</span>
+    <span class="footer__legal">
+      <a href={contact.phoneHref}>洽詢專線 {contact.phone}</a>
+      <a href={contact.formUrl} target="_blank" rel="noopener">填寫表單</a>
+      <span>Atlassian Gold Solution Partner</span>
+    </span>
   </div>
 </footer>

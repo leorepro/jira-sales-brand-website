@@ -1,31 +1,40 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Collections from '../components/Collections.astro';
+import ProductIcon from '../components/ProductIcon.astro';
 import { url } from '../data/util';
 import { contact } from '../data/site';
 import logoJira from '../assets/home/logo_jira.png';
 import logoConfluence from '../assets/home/logo_confluence.png';
 import logoJsm from '../assets/home/logo_jsm.png';
+import imgJira from '../content/articles/titansoft-jira-agile-transformation/cover.webp';
+import imgConfluence from '../content/articles/104-jira-cloud-migration/image-02.webp';
+import imgJsm from '../content/articles/coco-jira-service-management/cover.webp';
+import imgRovo from '../content/articles/cycraft-rovo-ai-agent/cover.webp';
 
 const products = [
   {
-    id: 'jira', logo: logoJira, name: 'Jira', need: '專案與任務管理', tint: 'blue',
-    pain: '跨團隊溝通卡關',
-    text: '用 Epic、Backlog 與看板讓每個人隨時看見專案全貌。鈦坦科技自己的團隊透過 Jira 自動化，在人力不變的情況下讓 issue 處理量提升 100%。',
+    id: 'jira', logo: logoJira, name: 'Jira', icon: 'jira', need: '專案與任務管理', image: imgJira,
+    alt: '鈦坦科技顧問在活動現場用螢幕示範 Jira',
+    title: '讓每個人隨時看見專案全貌',
+    text: '用 Epic、Backlog 與看板把工作攤開來。鈦坦科技自己的團隊透過 Jira 自動化，在人力不變的情況下讓 issue 處理量提升 100%。',
     points: ['資訊透明：所有成員即時掌握專案狀況', '協作省時：issue 模板、clone 與篩選功能', '有效管理：Backlog、估點與團隊效能監控'],
     link: { label: '鈦坦科技如何用 Jira 實踐敏捷', path: 'cases/titansoft-jira-agile-transformation/' },
   },
   {
-    id: 'confluence', logo: logoConfluence, name: 'Confluence', need: '會議記錄與知識管理', tint: 'teal',
-    pain: '知識散落各處',
-    text: '會議記錄、需求文件與團隊知識集中在同一個地方，並與 Jira 的工作項目互相連結，讓決策脈絡找得到、接得上。',
-    points: ['會議記錄與決策留存', '與 Jira issue 雙向連結', '空間治理與容量管理'],
+    id: 'confluence', logo: logoConfluence, name: 'Confluence', icon: 'confluence', need: '會議記錄與知識管理', image: imgConfluence,
+    alt: '團隊在開放空間參加教育訓練與分享',
+    title: '決策脈絡找得到、接得上',
+    text: '會議記錄、需求文件與團隊知識集中在同一個地方，並與 Jira 的工作項目互相連結，新成員也能很快跟上。',
+    points: ['會議記錄與決策留存', '與 Jira 工作項目雙向連結', '空間治理與容量管理'],
     link: { label: 'Confluence 空間治理實戰', path: 'blog/confluence-space-governance/' },
   },
   {
-    id: 'jsm', logo: logoJsm, name: 'Jira Service Management', need: '上線後服務監控', tint: 'yellow',
-    pain: '事件管理耗時、數位轉型卡關',
-    text: '把服務請求、事件記錄、追蹤與後續檢討放進同一套流程，表單與簽核也能數位化，降低追蹤與應變成本。',
+    id: 'jsm', logo: logoJsm, name: 'Jira Service Management', icon: 'jsm', need: '上線後服務監控', image: imgJsm,
+    alt: 'CoCo 都可門市團隊合照',
+    title: '請求、事件與表單，放進同一套流程',
+    text: '把服務請求、事件記錄、追蹤與後續檢討串起來，表單與簽核也能數位化，降低追蹤與應變成本。',
     points: ['服務請求入口與表單數位化', '事件記錄、追蹤與檢討', '告警與 on-call 管理'],
     link: { label: 'CoCo 都可用 JSM 提升 3 倍服務效率', path: 'cases/coco-jira-service-management/' },
   },
@@ -48,47 +57,66 @@ const services = [
   </section>
 
   <section class="section">
-    <div class="wrap grid" style="gap:2rem">
-      {products.map((p) => (
-        <div class={`card card--tint tint-${p.tint} reveal`} id={p.id} style="scroll-margin-top:90px">
-          <div class="grid grid--2" style="align-items:center">
-            <div>
-              <span class={`chip chip--${p.tint}`}>{p.need}</span>
-              <div class="product__logo" style="margin-top:1rem"><Image src={p.logo} alt={`Atlassian ${p.name}`} height={48} /></div>
-              <p><strong>解決的問題：</strong>{p.pain}</p>
-              <p>{p.text}</p>
-              <a class="arrow-link" href={url(p.link.path)}>{p.link.label}</a>
-            </div>
-            <ul style="margin:0;padding:1.5rem 1.5rem 1.5rem 2.5rem;background:#fff;border-radius:12px;display:grid;gap:.6rem">
-              {p.points.map((pt) => <li>{pt}</li>)}
-            </ul>
+    <div class="wrap">
+      {products.map((p, i) => (
+        <div class={`feature ${i % 2 ? 'feature--flip' : ''} reveal`} id={p.id}>
+          <div class="feature__media">
+            <Image src={p.image} alt={p.alt} widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 580px" />
+            <span class="feature__badge"><ProductIcon icon={p.icon} name={p.name} />{p.need}</span>
+          </div>
+          <div>
+            <div class="feature__logo"><Image src={p.logo} alt={`Atlassian ${p.name}`} height={40} /></div>
+            <h2>{p.title}</h2>
+            <p>{p.text}</p>
+            <ul>{p.points.map((pt) => <li>{pt}</li>)}</ul>
+            <a class="arrow-link" href={url(p.link.path)}>{p.link.label}</a>
           </div>
         </div>
       ))}
-      <div class="card card--tint tint-purple reveal" id="rovo" style="scroll-margin-top:90px">
-        <span class="chip chip--purple" style="align-self:flex-start">企業 AI</span>
-        <h2 style="margin-top:1rem">Jira + Rovo = 更聰明的工作方式！</h2>
-        <p>Atlassian Rovo 整合 Jira、Confluence 與第三方應用的企業知識，透過搜尋、對話與 Agent 讓團隊更快找到答案、把重複工作自動化。</p>
-        <p style="display:flex;gap:1.5rem;flex-wrap:wrap;margin:0">
-          <a class="arrow-link" href="https://gotica.io/rovo" target="_blank" rel="noopener">了解 Rovo</a>
-          <a class="arrow-link" href={url('cases/cycraft-rovo-ai-agent/')}>奧義賽博的 AI Agent 落地實踐</a>
-        </p>
+      <div class="feature feature--flip reveal" id="rovo">
+        <div class="feature__media">
+          <Image src={imgRovo} alt="奧義賽博與鈦坦科技團隊在活動現場合照" widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 580px" />
+          <span class="feature__badge"><ProductIcon icon="rovo" name="Rovo" />企業 AI</span>
+        </div>
+        <div>
+          <span class="eyebrow">Atlassian Rovo</span>
+          <h2>Jira + Rovo = 更聰明的工作方式！</h2>
+          <p>Rovo 整合 Jira、Confluence 與第三方應用的企業知識，透過搜尋、對話與 Agent 讓團隊更快找到答案，把重複的工作交給 AI。</p>
+          <ul>
+            <li>跨工具搜尋，帶著組織脈絡回答問題</li>
+            <li>Rovo Agent 協助處理重複性工作</li>
+            <li>企業級的資料權限與治理</li>
+          </ul>
+          <p style="display:flex;gap:1.75rem;flex-wrap:wrap;margin:0">
+            <a class="arrow-link" href="https://gotica.io/rovo" target="_blank" rel="noopener">了解 Rovo</a>
+            <a class="arrow-link" href={url('cases/cycraft-rovo-ai-agent/')}>奧義賽博的 AI Agent 落地實踐</a>
+          </p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="collections" style="border-top:1px solid var(--line); scroll-margin-top: 80px;">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Collections</span>
+        <h2>依團隊需求挑選組合方案</h2>
+        <p>Atlassian 把產品整理成幾組 Collection，比單買更容易串成一套完整的工作方式。</p>
+      </div>
+      <Collections />
     </div>
   </section>
 
   <section class="section section--sunken">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">一站式服務</span>
+        <span class="eyebrow">Services</span>
         <h2>不只賣授權，更陪你把工具用起來</h2>
       </div>
-      <div class="grid grid--3">
-        {services.map((s, i) => (
-          <div class="card reveal"><span class="chip" style="align-self:flex-start;margin-bottom:.9rem">0{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></div>
-        ))}
-        <a class="card card--tint tint-blue reveal" href={contact.formUrl} target="_blank" rel="noopener">
-          <h3>不確定從哪裡開始？</h3><p>告訴我們團隊現況，將有專人與你聯繫。</p><span class="arrow-link" style="margin-top:auto">填寫表單</span>
+      <div class="grid grid--3 steps" style="gap: 2.5rem;">
+        {services.map((s) => <div class="step reveal"><h3>{s.title}</h3><p>{s.text}</p></div>)}
+        <a class="card reveal" href={contact.formUrl} target="_blank" rel="noopener" style="background:var(--ink);border-color:var(--ink);color:#c9cbd1">
+          <h3 style="color:#fff">不確定從哪裡開始？</h3><p>告訴我們團隊現況，將有專人與你聯繫。</p><span class="arrow-link" style="margin-top:auto;color:#c9a7e3">填寫表單</span>
         </a>
       </div>
     </div>

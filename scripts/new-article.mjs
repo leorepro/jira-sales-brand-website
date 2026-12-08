@@ -1,9 +1,9 @@
-// 建立新文章骨架：npm run new:article -- <cases|press|blog> <slug> "文章標題"
+// 建立新文章骨架：npm run new:article -- <cases|press|blog|news> <slug> "文章標題"
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 
 const [category, slug, title = '請填寫標題'] = process.argv.slice(2);
-if (!['cases', 'press', 'blog'].includes(category) || !/^[a-z0-9-]+$/.test(slug ?? '')) {
-  console.error('用法：npm run new:article -- <cases|press|blog> <slug（小寫英數與連字號）> "文章標題"');
+if (!['cases', 'press', 'blog', 'news'].includes(category) || !/^[a-z0-9-]+$/.test(slug ?? '')) {
+  console.error('用法：npm run new:article -- <cases|press|blog|news> <slug（小寫英數與連字號）> "文章標題"');
   process.exit(1);
 }
 const dir = `src/content/articles/${slug}`;

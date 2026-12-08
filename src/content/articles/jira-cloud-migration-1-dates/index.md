@@ -15,35 +15,23 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/jira-cloud-data-tr
 
 2026 年九月中，主管 L 丟了一個任務過來。
 
-> *L：「這幾個站台資料，整併成一個吧。我們先抓一個月。」*
+> <em>L：「這幾個站台資料，整併成一個吧。我們先抓一個月。」</em>
 
-> *我說好。*
+> <em>我說好。</em>
 
-> *心裡想的是：一個月？*
+> <em>心裡想的是：一個月？</em>
 
-> *Atlassian 原生的搬遷工具，選一選、按下去，等它跑完就好了。*
+> <em>Atlassian 原生的搬遷工具，選一選、按下去，等它跑完就好了。</em>
 
-> *（一個下午，頂多。）*
+> <em>（一個下午，頂多。）</em>
 
-> *……*
+> <em>……</em>
 
 後來我才知道，按下去只要幾分鐘。
 
 真正的好戲，是在按下去之後。
 
-```
-目錄
-1. [為什麼要做 Jira Cloud 跨站整併](https://medium.com/p/c063aabc75ef#3501)
-2. [Data transfer 是什麼：功能是複製，不是搬](https://medium.com/p/c063aabc75ef#0d6e)
-3. [Data transfer 開跑前要準備的三件事](https://medium.com/p/c063aabc75ef#5fdb)
-   3.1 [確認兩邊的權限](https://medium.com/p/c063aabc75ef#3b58)
-   3.2 [盤點：不是每樣東西都要搬](https://medium.com/p/c063aabc75ef#b654)
-   3.3 [看懂驗證結果](https://medium.com/p/c063aabc75ef#157f)
-4. [Data transfer 說成功的那天](https://medium.com/p/c063aabc75ef#ebcc)
-5. [Data transfer 後日期為什麼全變 1 月？](https://medium.com/p/c063aabc75ef#cb60)
-6. [日期變 1 月怎麼修：先改設定，再用 REST API 寫回](https://medium.com/p/c063aabc75ef#b315)
-7. [延伸閱讀](https://medium.com/p/c063aabc75ef#3b1a)
-```
+<div class="toc"><p class="toc__title">目錄</p><ul><li>為什麼要做 Jira Cloud 跨站整併</li><li>Data transfer 是什麼：功能是複製，不是搬</li><li>Data transfer 開跑前要準備的三件事</li><li>3.1 確認兩邊的權限</li><li>3.2 盤點：不是每樣東西都要搬</li><li>3.3 看懂驗證結果</li><li>Data transfer 說成功的那天</li><li>Data transfer 後日期為什麼全變 1 月？</li><li>日期變 1 月怎麼修：先改設定，再用 REST API 寫回</li><li>延伸閱讀</li></ul></div>
 
 ### 為什麼要做 Jira Cloud 跨站整併
 
@@ -71,32 +59,32 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/jira-cloud-data-tr
 
 Atlassian 原生就有 Data transfer，可以在不同 organization 的 Cloud 站台之間複製 Jira 專案、JSM 服務台和 Confluence space（官方文件：[Transfer Jira data](https://support.atlassian.com/organization-administration/docs/copy-jira-data/)、[Transfer Confluence data](https://support.atlassian.com/organization-administration/docs/copy-confluence-data/)）。
 
-路徑是 *Atlassian Administration → Data management → Data transfer → Create copy plan*，精靈一步一步帶你選來源和目的站、選專案、選要帶的資料，驗證過後按下複製。這份設定官方叫 copy plan，下面簡稱 plan。
+路徑是 <em>Atlassian Administration → Data management → Data transfer → Create copy plan</em>，精靈一步一步帶你選來源和目的站、選專案、選要帶的資料，驗證過後按下複製。這份設定官方叫 copy plan，下面簡稱 plan。
 
 ![Atlassian Administration 的 Data transfer 頁面，從 Create copy plan 開始建立。](./image-02.webp)
-*Atlassian Administration 的 Data transfer 頁面，從 Create copy plan 開始建立。*
+<em>Atlassian Administration 的 Data transfer 頁面，從 Create copy plan 開始建立。</em>
 
 觀念要先講清楚：
 
-> *它是「複製」，不是「搬」。*
+> <em>它是「複製」，不是「搬」。</em>
 
-> *舊站的資料會留著，新站多一份。*
+> <em>舊站的資料會留著，新站多一份。</em>
 
-> *這一點之後還會再說到，先記著。*
+> <em>這一點之後還會再說到，先記著。</em>
 
 ### Data transfer 開跑前要準備的三件事
 
-#### **第一件，確認兩邊的權限。**
+#### <strong>第一件，確認兩邊的權限。</strong>
 
 照官方〈[Before you start](https://support.atlassian.com/organization-administration/docs/before-you-start-copying-product-data/)〉的說法，操作的人在舊站和新站都必須是 organization admin，同時也是要搬的那幾個 app 的 app admin 和使用者。少一邊，精靈的下拉選單裡根本不會出現那個站台。這件事最好在排時程之前就確認，不要等到要按的那天才發現要跑簽核。
 
-#### **第二件，盤點：不是每樣東西都要搬。**
+#### <strong>第二件，盤點：不是每樣東西都要搬。</strong>
 
 我把舊站的專案和 space 一個一個打開看。大部分的 space 各只有幾頁測試內容，沒有附件、沒有人在用，直接決定不搬。反倒是幾個個人 space 裡，有幾頁對照表大家天天在查。我只要那幾頁，就手動複製過去。
 
 搬得越少，要驗的就越少。
 
-#### **第三件，看懂驗證結果。**
+#### <strong>第三件，看懂驗證結果。</strong>
 
 精靈的 Validate 步驟會把 plan 標成 Fix（必須先修）、Check（可以搬，但有警告）或 Ready。Check 不是沒事，警告要一條一條看。
 
@@ -110,15 +98,15 @@ Atlassian 原生就有 Data transfer，可以在不同 organization 的 Cloud �
 
 Data transfer 跑完，畫面顯示成功。
 
-> *我鬆了一口氣，心想：收工。*
+> <em>我鬆了一口氣，心想：收工。</em>
 
-> *隨手打開一張單（Jira Ticket)，顯示日期的月份是 1 月。*
+> <em>隨手打開一張單（Jira Ticket)，顯示日期的月份是 1 月。</em>
 
-> *再看另一張，仍停留在 1 月。*
+> <em>再看另一張，仍停留在 1 月。</em>
 
-> *再一張，還是 1 月。*
+> <em>再一張，還是 1 月。</em>
 
-> *全是 1 月！！！*
+> <em>全是 1 月！！！</em>
 
 （現在明明是九月，中間那幾個月呢？？一瞬間，我還以為整個團隊放了 7 個月的假。）
 
@@ -149,7 +137,7 @@ Jira 的 Advanced settings 裡有一個 jira.date.picker.java.format，用來決
 CSV 匯入時，如果日期格式把 MM 填成小寫 mm，也會出現一樣的症狀，官方 KB〈[CSV import in Jira cloud shows all dates as January](https://support.atlassian.com/jira/kb/csv-import-in-jira-cloud-shows-all-dates-as-january/)〉寫的就是這個情況。
 
 ![小寫 mm 是分鐘，大寫 MM 才是月份。](./image-03.webp)
-*小寫 mm 是分鐘，大寫 MM 才是月份。*
+<em>小寫 mm 是分鐘，大寫 MM 才是月份。</em>
 
 這種錯不會跳任何警告。數量都對，單都在，只是每一張的日期都錯了。到期日篩選、duedate < 3d 這類 JQL、靠日期觸發的提醒規則，全部跟著失準。
 
@@ -157,13 +145,13 @@ CSV 匯入時，如果日期格式把 MM 填成小寫 mm，也會出現一樣的
 
 所以這一課是：
 
-> *搬完不能只看數量，日期這種值要一筆一筆跟原始資料比。*
+> <em>搬完不能只看數量，日期這種值要一筆一筆跟原始資料比。</em>
 
 最快的檢查是這個 JQL：project = XX AND duedate is not EMPTY ORDER BY duedate，看是不是一整排都是 1 月。但真正的驗收，還是要逐張跟原始值比。
 
 ### 日期變 1 月怎麼修：先改設定，再用 REST API 寫回
 
-**先改設定，再修資料。**
+<strong>先改設定，再修資料。</strong>
 
 我把新站的 jira.date.picker.java.format 改成跟舊站一樣的 d/MMM/yy，同頁的 jira.date.picker.javascript.format 對應設成 %e/%b/%y。這兩個值要互相對應，官方 KB〈[Fix Jira Cloud due date field showing wrong value after transition](https://support.atlassian.com/jira/kb/fix-jira-due-date-field-wrong-value-transition/)〉有一張對照表（d↔%e、MMM↔%b、yy↔%y），兩邊對不上時，日期會存錯。
 
@@ -174,9 +162,9 @@ CSV 匯入時，如果日期格式把 MM 填成小寫 mm，也會出現一樣的
 因為後面還有別的專案要搬進來。設定不改，API 寫回去的值雖然是對的，但下一批外來資料一進來，又會壞一次。修資料修得再乾淨，源頭沒關，水還是會一直漏。
 
 ![先改設定，再用原始值把日期寫回去。（數值為示意）](./image-04.webp)
-*先改設定，再用原始值把日期寫回去。（數值為示意）*
+<em>先改設定，再用原始值把日期寫回去。（數值為示意）</em>
 
-```
+```python
 # 用搬遷前的原始值把日期寫回新站
 # session 已帶好 API token 驗證；上千筆請求要記得處理 429 rate limit
 for key, due in original_due_dates.items():   # {"ABC-123": "2026-03-18", ...}
@@ -210,7 +198,7 @@ notifyUsers=false 也有條件：要有 Administer Jira 全域權限，或該專
 
 下一個坑在 JSM（全名 Jira Service Management，現名為 Service Collection）。[官方文件](https://support.atlassian.com/organization-administration/docs/what-product-data-is-copied/)明明寫著會複製的東西，我打開一看……
 
-> *是空的*
+> <em>是空的</em>
 
 欲知詳情，我們下週見。
 

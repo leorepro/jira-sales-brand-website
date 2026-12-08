@@ -1,34 +1,34 @@
 ---
 import { Image } from 'astro:assets';
+import * as si from 'simple-icons';
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { contact, resources } from '../data/site';
-import { url, getArticles } from '../data/util';
+import Collections from '../components/Collections.astro';
+import TeamworkGraph from '../components/TeamworkGraph.astro';
+import Carousel from '../components/Carousel.astro';
+import { contact, resources, customers, events, connectors } from '../data/site';
+import { url, getArticles, articleUrl, formatDate } from '../data/util';
 import heroImg from '../assets/home/jira_header.webp';
-import partnerLogo from '../assets/home/logo_gold_solution_partner.png';
+import PartnerBadge from '../components/PartnerBadge.astro';
 import iconTeam from '../assets/home/icon_team.png';
 import iconTime from '../assets/home/icon_time.png';
 import iconStuck from '../assets/home/icon_stuck.png';
-import logoJira from '../assets/home/logo_jira.png';
-import logoConfluence from '../assets/home/logo_confluence.png';
-import logoJsm from '../assets/home/logo_jsm.png';
 
 const byHomeOrder = (a: any, b: any) => (a.data.homeOrder ?? 99) - (b.data.homeOrder ?? 99);
-const cases = (await getArticles('cases')).sort(byHomeOrder).slice(0, 6);
-const press = (await getArticles('press')).filter((a) => a.data.homeOrder).sort(byHomeOrder).slice(0, 2);
-const posts = (await getArticles('blog')).slice(0, 3);
+const cases = (await getArticles('cases')).sort(byHomeOrder);
+const press = await getArticles('press');
+const posts = (await getArticles('blog')).slice(0, 8);
+const news = (await getArticles('news')).slice(0, 4);
+const eventImages = import.meta.glob<{ default: ImageMetadata }>('../assets/events/*.webp', { eager: true });
+const eventImg = (name: string) => eventImages[`../assets/events/${name}.webp`].default;
+const icon = (name: string) => (si as any)['si' + name.replace(/\s+/g, '').replace(/^./, (c) => c.toUpperCase()).replace(/(?<=.)[A-Z]/g, (c) => c.toLowerCase())];
 
 const pains = [
-  { icon: iconTeam, tint: 'blue', title: '跨團隊溝通卡關', text: '面對跨團隊與非同步協作時，溝通與任務確認流程不夠順暢，影響開發進度。' },
-  { icon: iconTime, tint: 'yellow', title: '事件管理耗時', text: '軟體運行中發生事件時，需要記錄、追蹤與後續檢討，但系統整合困難，增加追蹤與應變成本。' },
-  { icon: iconStuck, tint: 'purple', title: '數位轉型卡關', text: '表單數位化後仍依賴紙本簽核，流程繁瑣且易出錯，隨表單數量增加，時間成本持續攀升。' },
-];
-const products = [
-  { logo: logoJira, name: 'Jira', need: '專案與任務管理', anchor: 'jira' },
-  { logo: logoConfluence, name: 'Confluence', need: '會議記錄與知識管理', anchor: 'confluence' },
-  { logo: logoJsm, name: 'Jira Service Management', need: '上線後服務監控', anchor: 'jsm' },
+  { icon: iconTeam, title: '跨團隊溝通卡關', text: '面對跨團隊與非同步協作時，溝通與任務確認流程不夠順暢，影響開發進度。' },
+  { icon: iconTime, title: '事件管理耗時', text: '軟體運行中發生事件時，需要記錄、追蹤與後續檢討，但系統整合困難，增加追蹤與應變成本。' },
+  { icon: iconStuck, title: '數位轉型卡關', text: '表單數位化後仍依賴紙本簽核，流程繁瑣且易出錯，隨表單數量增加，時間成本持續攀升。' },
 ];
 const quotes = [
   { text: '透過 Jira 的自動化功能，我們的團隊在人力不變的情況下，issue 的處理量提升 100%，有效大量提高團隊效能！', who: '鈦坦科技', role: '技術團隊經理' },
@@ -40,7 +40,7 @@ const quotes = [
   <section class="hero">
     <div class="wrap hero__grid">
       <div>
-        <div class="hero__partner"><Image src={partnerLogo} alt="Atlassian Gold Solution Partner" height={44} /></div>
+        <div class="hero__partner"><PartnerBadge /></div>
         <h1>GO <em>JIRA</em></h1>
         <p class="hero__tagline">台灣唯一專注 Atlassian 代理<br />推動企業以 Jira 實現敏捷轉型</p>
         <p class="hero__lead">新加坡商鈦坦科技從 2014 年導入敏捷，積極運用 Jira 專案管理工具，有效專注於更有價值的任務，並於 2020 年成為台灣首家唯一專注 Atlassian 的代理服務團隊。</p>
@@ -50,10 +50,20 @@ const quotes = [
         </div>
       </div>
       <div class="hero__media">
-        <Image src={heroImg} alt="鈦坦科技辦公室窗邊的哥吉拉公仔與便利貼拼成的 Jira 標誌" widths={[640, 1200]} sizes="(max-width: 860px) 100vw, 580px" loading="eager" />
+        <Image src={heroImg} alt="鈦坦科技辦公室窗邊的哥吉拉公仔與便利貼拼成的 Jira 標誌" widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 600px" loading="eager" />
+        <span class="cursor-tag cursor-tag--a" aria-hidden="true">鈦坦顧問</span>
+        <span class="cursor-tag cursor-tag--b" aria-hidden="true">你的團隊</span>
+        <div class="float float--board" aria-hidden="true">
+          <span class="tag">GO JIRA BOARD</span>
+          <ul>
+            <li>導入敏捷 <code>2014</code></li>
+            <li>成為 Atlassian 代理 <code>2020</code></li>
+            <li class="todo">你的敏捷轉型 <code>NEXT</code></li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="wrap" style="padding-bottom: 3rem;">
+    <div class="wrap" style="padding-bottom: clamp(2.5rem, 5vw, 4rem);">
       <div class="stats">
         <div class="stat"><b>2014</b><span>開始導入敏捷</span></div>
         <div class="stat"><b>2020</b><span>成為 Atlassian 台灣代理</span></div>
@@ -63,17 +73,45 @@ const quotes = [
     </div>
   </section>
 
+  <section class="section--tight" aria-label="合作客戶">
+    <p class="marquee-label">他們都和鈦坦科技一起導入 Atlassian</p>
+    <div class="marquee" style="--gap: 4.5rem; --speed: 38s;">
+      <div class="marquee__track">
+        {[0, 1].map((dup) => customers.map((c) => (
+          <a class="wordmark" href={url(c.href)} aria-hidden={dup ? 'true' : undefined} tabindex={dup ? -1 : undefined}>{c.name}</a>
+        )))}
+      </div>
+    </div>
+  </section>
+
+  {news.length > 0 && (
+    <section class="section" style="padding-bottom: 0;">
+      <div class="wrap">
+        <div class="section-head section-head--row reveal">
+          <div><span class="eyebrow">Announcements</span><h2>最新公告</h2></div>
+          <a class="arrow-link" href={url('news/')}>查看全部公告</a>
+        </div>
+        <div class="news reveal">
+          {news.map((n) => (
+            <a href={articleUrl(n)}><time datetime={n.data.date.toISOString()}>{formatDate(n.data.date)}</time><b>{n.data.title}</b><span aria-hidden="true">→</span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">常見挑戰</span>
+        <span class="eyebrow">Challenges</span>
         <h2>敏捷轉型的路上，你是否和鈦坦一樣碰到以下困難？</h2>
         <p>憑藉豐富實戰經驗與成功轉型歷程，期待成為你的 Jira 敏捷轉型夥伴，助攻全方位落實敏捷思維與實踐！</p>
       </div>
-      <div class="grid grid--3">
-        {pains.map((p) => (
-          <div class={`card card--tint tint-${p.tint} reveal`}>
-            <div class="icon-badge"><Image src={p.icon} alt="" width={34} height={34} /></div>
+      <div class="grid grid--3" style="gap: 2.5rem;">
+        {pains.map((p, i) => (
+          <div class="pain reveal">
+            <span class="pain__num">0{i + 1}</span>
+            <div class="pain__icon"><Image src={p.icon} alt="" width={64} height={64} /></div>
             <h3>{p.title}</h3>
             <p>{p.text}</p>
           </div>
@@ -82,56 +120,97 @@ const quotes = [
     </div>
   </section>
 
-  <section class="section section--sunken">
+  <section class="section section--sunken" id="collections" style="background:#fff;border-top:1px solid var(--line)">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">解決方案</span>
-        <h2>從規劃、協作到上線後維運，一套工具串起來</h2>
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Solutions</span>
+        <h2>依團隊需求挑選組合方案</h2>
+        <p>Atlassian 把產品整理成幾組 Collection。告訴我們你想解決的問題，鈦坦科技協助你選對組合、導入到位。</p>
       </div>
-      <div class="grid grid--3">
-        {products.map((p) => (
-          <a class="card product reveal" href={url(`solutions/#${p.anchor}`)}>
-            <small>{p.need}</small>
-            <div class="product__logo"><Image src={p.logo} alt={`Atlassian ${p.name}`} height={44} /></div>
-            <span class="arrow-link">了解 {p.name}</span>
-          </a>
-        ))}
-      </div>
+      <Collections />
     </div>
   </section>
 
-  <section class="section section--blue">
+  <section class="section section--dark">
+    <div class="wrap"><TeamworkGraph /></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <h2>你的脈絡，隨處可用</h2>
+        <p>從 Jira、Confluence 到其他常用工具，把工作脈絡安全地帶到需要的地方，讓團隊與 Agent 都能交出更好的成果。</p>
+      </div>
+      <div class="bigstats reveal">
+        <div class="bigstat"><b>42%</b><span>更好的回答品質</span></div>
+        <div class="bigstats__plus" aria-hidden="true">+</div>
+        <div class="bigstat"><b>46%</b><span>更少的 TOKEN 消耗</span></div>
+      </div>
+      <p class="footnote">資料來源：Atlassian Engineering Productivity Study, 2026。Atlassian 內部研究最高達到 44% 的回答品質提升與 48% 的 Token 節省，實際成效因情況而異。</p>
+    </div>
+    <div style="margin-top: clamp(3rem, 6vw, 5rem);">
+      <p class="marquee-label">透過連接器，把常用工具的資料帶進 Rovo 搜尋</p>
+      {connectors.map((row, r) => (
+        <div class={`marquee ${r % 2 ? 'marquee--reverse' : ''}`} style={`--gap: 2.5rem; --speed: ${46 + r * 8}s; margin-bottom: 1.5rem;`}>
+          <div class="marquee__track">
+            {[0, 1, 2, 3].map((dup) => row.map((name) => {
+              const ic = icon(name);
+              return ic && <span class="app-tile" title={name} aria-hidden={dup ? 'true' : undefined}><svg viewBox="0 0 24 24" role={dup ? undefined : 'img'} aria-label={dup ? undefined : name}><path d={ic.path} fill={`#${ic.hex === 'FFFFFF' || ic.hex === '000000' ? '101214' : ic.hex}`} /></svg></span>;
+            }))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--sunken">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">實戰回饋</span>
+        <span class="eyebrow">Voices</span>
         <h2>來自企業與專家的實戰回饋</h2>
       </div>
       <div class="grid grid--3">
         {quotes.map((q) => (
-          <blockquote class="quote reveal" style="margin:0">
-            <p>{q.text}</p>
-            <footer><b>{q.who}</b>{q.role}</footer>
-          </blockquote>
+          <blockquote class="quote reveal"><p>{q.text}</p><footer><b>{q.who}</b>{q.role}</footer></blockquote>
         ))}
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">成功案例</span>
-        <h2>他們都和鈦坦科技一起導入 Atlassian</h2>
-      </div>
-      <div class="grid grid--3">{cases.map((a) => <ArticleCard article={a} />)}</div>
-      <p style="margin-top:2rem"><a class="arrow-link" href={url('cases/')}>查看全部成功案例</a></p>
-    </div>
+    <Carousel eyebrow="Customer stories" title="成功案例" intro="看看各產業的團隊，如何與鈦坦科技一起用 Atlassian 產品落實敏捷。">
+      {cases.map((a) => <ArticleCard article={a} />)}
+      <p slot="after"><a class="arrow-link" href={url('cases/')}>查看全部成功案例</a></p>
+    </Carousel>
+  </section>
+
+  <section class="section section--dark">
+    <Carousel eyebrow="Events" title="最新活動資訊" intro="鈦坦科技與 Atlassian 一起舉辦的講座、線上研討會與活動回顧。">
+      {events.map((e) => e.href ? (
+        <a class="event reveal" href={e.href} target="_blank" rel="noopener" aria-label={`${e.title}（${e.date}）`}>
+          <Image src={eventImg(e.image)} alt={e.title} widths={[400, 800]} sizes="330px" loading="lazy" />
+          <span class="event__date">{e.date}</span><span class="event__cta">{e.cta} ↗</span>
+        </a>
+      ) : (
+        <div class="event reveal">
+          <Image src={eventImg(e.image)} alt={e.title} widths={[400, 800]} sizes="330px" loading="lazy" />
+          <span class="event__date">{e.date}</span>
+        </div>
+      ))}
+    </Carousel>
+  </section>
+
+  <section class="section">
+    <Carousel eyebrow="Blog" title="最新消息與技術文章" intro="鈦坦科技 Jira 團隊分享 Atlassian 原廠第一手消息與技術新知。">
+      {posts.map((a) => <ArticleCard article={a} />)}
+      <p slot="after"><a class="arrow-link" href={url('blog/')}>查看全部技術文章</a></p>
+    </Carousel>
   </section>
 
   <section class="section section--sunken">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">專題資源</span>
+        <span class="eyebrow">Resources</span>
         <h2>想深入了解特定議題？從這裡開始</h2>
         <p>Rovo 企業 AI、實戰課程、Opsgenie 遷移與開發者工具，我們把客戶最常詢問的主題整理成專題網站。</p>
       </div>
@@ -140,32 +219,12 @@ const quotes = [
   </section>
 
   <section class="section">
-    <div class="wrap">
+    <Carousel eyebrow="Press" title="媒體報導" intro="媒體眼中的鈦坦科技，以及我們用 Jira 工作的方式。">
+      {press.map((a) => <ArticleCard article={a} />)}
+    </Carousel>
+    <div class="wrap" style="margin-top: clamp(3rem, 7vw, 5rem);">
       <div class="section-head reveal">
-        <span class="eyebrow">技術文章</span>
-        <h2>最新消息與技術文章</h2>
-        <p>鈦坦科技 Jira 團隊分享 Atlassian 原廠第一手消息與技術新知。</p>
-      </div>
-      <div class="grid grid--3">{posts.map((a) => <ArticleCard article={a} />)}</div>
-      <p style="margin-top:2rem"><a class="arrow-link" href={url('blog/')}>查看全部技術文章</a></p>
-    </div>
-  </section>
-
-  <section class="section section--sunken">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">媒體報導</span>
-        <h2>媒體眼中的鈦坦科技</h2>
-      </div>
-      <div class="grid grid--2">{press.map((a) => <ArticleCard article={a} />)}</div>
-      <p style="margin-top:2rem"><a class="arrow-link" href={url('press/')}>查看全部媒體報導</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">延伸閱讀</span>
+        <span class="eyebrow">Follow us</span>
         <h2>追蹤鈦坦科技 Jira 團隊</h2>
         <p>活動消息、產品示範影片與技術文章，都會在這些頻道持續更新。</p>
       </div>

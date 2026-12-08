@@ -18,11 +18,11 @@ lead: "11 個步驟完整示範如何以 Jira Software 實踐 Scrum"
 
 ### 👉 示範如何以 Jira Software 實踐 Scrum
 
-**📌 Step.1 建立一個 Scurm 專案**
+<strong>📌 Step.1 建立一個 Scurm 專案</strong>
 
 ![](./image-02.webp)
 
-**📌 Step.2 設定 Roadmap 與 Epic，在裡面加入 User**
+<strong>📌 Step.2 設定 Roadmap 與 Epic，在裡面加入 User</strong>
 
 Story（使用者故事）或 Task（任務），同時在 Product Backlog 顯示被加上的 User story 和 Task，並依價值高低做排序
 
@@ -30,11 +30,11 @@ Story（使用者故事）或 Task（任務），同時在 Product Backlog 顯�
 
 ![](./image-04.webp)
 
-**📌 Step.3 建立第一個 Sprint（衝刺），在 Jira 上會出現 Sprint backlog（衝刺待辦清單）**
+<strong>📌 Step.3 建立第一個 Sprint（衝刺），在 Jira 上會出現 Sprint backlog（衝刺待辦清單）</strong>
 
 ![](./image-05.webp)
 
-**📌 Step.4 召開 Sprint planning 會議**
+<strong>📌 Step.4 召開 Sprint planning 會議</strong>
 
 a. 參與者：開發人員、Scrum Master、Product Owner（產品負責人）
 
@@ -58,11 +58,11 @@ f. 開發人員依價值高低為優先，認領各個初始工作項目，但�
 
 ![](./image-10.webp)
 
-**📌 Step.5 在 Jira 中設定這個 Sprint 的持續時間以及開始和結束日期，開始這個 Sprint**
+<strong>📌 Step.5 在 Jira 中設定這個 Sprint 的持續時間以及開始和結束日期，開始這個 Sprint</strong>
 
 ![](./image-11.webp)
 
-**📌 Step.6 舉行 Daily Scrum**
+<strong>📌 Step.6 舉行 Daily Scrum</strong>
 
 a. 打開 Jira 的 Scrum board，以便每位成員可以看到他們進行的項目
 
@@ -76,11 +76,11 @@ e. 內容：我昨天做了什麼來達成 Sprint goal？我今天要做什麼�
 
 ![](./image-12.webp)
 
-**📌 Step.7 檢視 Jira 的 Burndown chart（燃盡圖），它顯示在這個 Sprint 中實際與預估被逐漸完成的工作量，且即時更新**
+<strong>📌 Step.7 檢視 Jira 的 Burndown chart（燃盡圖），它顯示在這個 Sprint 中實際與預估被逐漸完成的工作量，且即時更新</strong>
 
 ![](./image-13.webp)
 
-**📌 Step.8 召開 Sprint review 會議**
+<strong>📌 Step.8 召開 Sprint review 會議</strong>
 
 a. 打開 Jira 的 Scrum board，以便每位成員可以看到他們進行的項目
 
@@ -92,7 +92,7 @@ d. 目的：確認是否完成這個 Sprint 的目標，並調整 Product backlo
 
 ![](./image-14.webp)
 
-**📌 Step.9 舉行 Sprint retrospective（ Sprint 回顧會議）**
+<strong>📌 Step.9 舉行 Sprint retrospective（ Sprint 回顧會議）</strong>
 
 a. 可用 Miro 或 Confluence 軟體輔助
 
@@ -106,21 +106,21 @@ d. 目的：回顧這個 Sprint 的過程，以改善流程、工具和團隊互
 
 ![](./image-16.webp)
 
-**📌 Step.10 在 Jira 中把這個 Sprint 設定為 Complete sprint（完成）**
+<strong>📌 Step.10 在 Jira 中把這個 Sprint 設定為 Complete sprint（完成）</strong>
 
 ![](./image-17.webp)
 
-**📌 Step.11 當第一個 Sprint 結束後，就從第二步驟開始重複往下執行，開始第二個 Sprint……以此類推**
+<strong>📌 Step.11 當第一個 Sprint 結束後，就從第二步驟開始重複往下執行，開始第二個 Sprint……以此類推</strong>
 
 ![](./image-18.webp)
 
 看完上述介紹以及教學後，學會如何用 Jira 建立一個 Scrum 專案了嗎？為什麼推薦你用 Jira 來跑敏捷呢？三個原因：
 
-1. **協助企業敏捷實踐最佳化 ‧專為敏捷實踐打造的各項功能，例如：Sprint、Backlog、Story points……等。**
+1. <strong>協助企業敏捷實踐最佳化 ‧專為敏捷實踐打造的各項功能，例如：Sprint、Backlog、Story points……等。</strong>
 
 ‧透過代理商鈦坦科技的實務經驗，後續可協助企業快速上手軟體投入應用。
 
-**2. 規劃、追蹤各待辦事項與軟體版本發布，並與產品發展價值緊密連結**
+<strong>2. 規劃、追蹤各待辦事項與軟體版本發布，並與產品發展價值緊密連結</strong>
 
 ‧建立User story及Task，規劃Sprint並跨團隊協作。
 
@@ -128,7 +128,7 @@ d. 目的：回顧這個 Sprint 的過程，以改善流程、工具和團隊互
 
 ‧確保軟體版本資訊為最新狀態，能以高度信心進行發布。
 
-**3. 自動化與第三方工具整合提高工作效率**
+<strong>3. 自動化與第三方工具整合提高工作效率</strong>
 
 ‧內建許多現成的自動化規則模版，並能以圖形化介面進行輕鬆編輯。
 

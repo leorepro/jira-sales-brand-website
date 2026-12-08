@@ -31,30 +31,20 @@ Customer organizations，也會複製。
 
 搬完，打開一張工單，看右邊的 Organizations 欄位。
 
-**None…**
+<strong>None…</strong>
 
 再開一張。
 
-**None！**
+<strong>None！</strong>
 
 303 張工單，Organizations 欄位全部是空的。原本有掛組織的 157 張，一張都沒留下來。
 
 上週說的「是空的」，就是這個。
 
 ![搬過來是 None，靠快照一張一張補回去。](./image-02.webp)
-*搬過來是 None，靠快照一張一張補回去。*
+<em>搬過來是 None，靠快照一張一張補回去。</em>
 
-```
-目錄
-1. [JSM 跟 Jira 不一樣：錯了，客人會比你先發現](https://medium.com/p/1018743a835d#f437)
-2. [Data transfer 會複製 JSM 的哪些資料？](https://medium.com/p/1018743a835d#7726)
-3. [第一件：搬完 Organizations 欄位變空，怎麼用 REST API 補回？](https://medium.com/p/1018743a835d#31e4)
-4. [第二件：同名群組會合併嗎？](https://medium.com/p/1018743a835d#b094)
-   4.1 [Customer organizations 也要先比名單](https://medium.com/p/1018743a835d#9131)
-5. [第三件：對外驗收，request type 限制和 Email 設定沒跟過去](https://medium.com/p/1018743a835d#1055)
-6. [JSM Data transfer 檢查清單](https://medium.com/p/1018743a835d#4c33)
-7. [延伸閱讀](https://medium.com/p/1018743a835d#2fdc)
-```
+<div class="toc"><p class="toc__title">目錄</p><ul><li>JSM 跟 Jira 不一樣：錯了，客人會比你先發現</li><li>Data transfer 會複製 JSM 的哪些資料？</li><li>第一件：搬完 Organizations 欄位變空，怎麼用 REST API 補回？</li><li>第二件：同名群組會合併嗎？</li><li>4.1 Customer organizations 也要先比名單</li><li>第三件：對外驗收，request type 限制和 Email 設定沒跟過去</li><li>JSM Data transfer 檢查清單</li><li>延伸閱讀</li></ul></div>
 
 ### JSM 跟 Jira 不一樣：錯了，客人會比你先發現
 
@@ -79,7 +69,7 @@ JSM 搬壞了，最先發現的可能是客人。
 我把官方清單整理成一張表，免得以為「Data transfer 全包」。以下整理自〈[What product data is copied](https://support.atlassian.com/organization-administration/docs/what-product-data-is-copied/)〉，搬之前請以官方最新版本為準。
 
 ![Data transfer 會複製與不會複製的 JSM 資料。](./image-03.webp)
-*Data transfer 會複製與不會複製的 JSM 資料。*
+<em>Data transfer 會複製與不會複製的 JSM 資料。</em>
 
 看起來會複製的很多。
 
@@ -89,12 +79,12 @@ JSM 搬壞了，最先發現的可能是客人。
 
 我的 157 張，就是掉在這個縫裡。
 
-> *數量都對，客人都在，組織也在。*
+> <em>數量都對，客人都在，組織也在。</em>
 
-> *只有「這張單是誰的」那條線，斷了。*
+> <em>只有「這張單是誰的」那條線，斷了。</em>
 
 ![工單在、組織在，中間那條線斷了。（示意）](./image-04.webp)
-*工單在、組織在，中間那條線斷了。（示意）*
+<em>工單在、組織在，中間那條線斷了。（示意）</em>
 
 ### 第一件：搬完 Organizations 欄位變空，怎麼用 REST API 補回？
 
@@ -103,11 +93,11 @@ JSM 搬壞了，最先發現的可能是客人。
 寫回去之前，有兩個 ID 要先對起來。
 
 ![兩站的 ID 都不一樣，中間要靠名稱對起來。（數值為示意）](./image-05.webp)
-*兩站的 ID 都不一樣，中間要靠名稱對起來。（數值為示意）*
+<em>兩站的 ID 都不一樣，中間要靠名稱對起來。（數值為示意）</em>
 
 欄位 ID 用 GET /rest/api/3/field 查；組織用 GET /rest/servicedeskapi/organization 列出來，再用名稱對。
 
-```
+```python
 # 用搬遷前快照，把每張單的組織寫回新站（數值為示意）
 # org_id_map：用組織名稱對出來的 {舊站組織 ID: 新站組織 ID}
 for key, old_org_ids in snapshot_orgs.items():   # {"ABC-12": [3, 7], ...}
@@ -149,19 +139,19 @@ Data transfer 精靈在 Group memberships 這一步給你兩個選項：
 
 我一開始以為選 separately 就能避免同名群組合併。
 
-**不是！**
+<strong>不是！</strong>
 
-> *群組照樣合併，差別只在「人會不會被加進去」。*
+> <em>群組照樣合併，差別只在「人會不會被加進去」。</em>
 
 我選了 separately，避免舊站的人透過同名群組拿到新站的管理權限。
 
 結果是：使用者搬過去，不會因為群組自動拿到產品存取權，要自己一個一個加回對的群組。
 
 ![兩個選項，群組都會合併；差別只在人會不會被加進去。（示意）](./image-06.webp)
-*兩個選項，群組都會合併；差別只在人會不會被加進去。（示意）*
+<em>兩個選項，群組都會合併；差別只在人會不會被加進去。（示意）</em>
 
 ![畫面寫得很直白：同名群組會合併，有些人可能拿到不該有的權限。](./image-07.webp)
-*畫面寫得很直白：同名群組會合併，有些人可能拿到不該有的權限。*
+<em>畫面寫得很直白：同名群組會合併，有些人可能拿到不該有的權限。</em>
 
 #### Customer organizations 也要先比名單。
 
@@ -188,7 +178,7 @@ Data transfer 精靈在 Group memberships 這一步給你兩個選項：
 要設回去，最可靠的就是搬之前在設定畫面截的圖，或是舊站還在。
 
 ![RESTRICTED 進去，OPEN 出來。（示意）](./image-08.webp)
-*RESTRICTED 進去，OPEN 出來。（示意）*
+<em>RESTRICTED 進去，OPEN 出來。（示意）</em>
 
 除了付費通道，前台還有幾個要對：
 
@@ -226,7 +216,7 @@ Data transfer 精靈在 Group memberships 這一步給你兩個選項：
 
 上一篇說過，Data transfer 是複製，不是搬，舊站的資料會留著。
 
-> *但「留著」跟「拿得到」，是兩回事。*
+> <em>但「留著」跟「拿得到」，是兩回事。</em>
 
 付費通道的限制名單，API 拿不到；舊站還開著，就隨時有人在改；觀察期一過，舊站也總有收掉的一天。
 

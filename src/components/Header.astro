@@ -1,14 +1,15 @@
 ---
 import { nav, liveResources, contact, site } from '../data/site';
 import { url } from '../data/util';
+import TitansoftLogo from './TitansoftLogo.astro';
 const current = Astro.url.pathname;
 const isCurrent = (path: string) => current.startsWith(url(path));
 ---
 <header class="header" data-header>
   <div class="wrap header__inner">
     <a class="brand" href={url('')} aria-label={`${site.shortName} 首頁`}>
-      <span class="brand__mark" aria-hidden="true">GO</span>
-      <span>GO JIRA<small>新加坡商鈦坦科技</small></span>
+      <TitansoftLogo height={20} />
+      <span class="brand__name">GO JIRA</span>
     </a>
     <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" data-menu-btn><span></span></button>
     <nav class="nav" aria-label="主選單">

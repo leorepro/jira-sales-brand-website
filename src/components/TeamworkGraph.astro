@@ -1,0 +1,60 @@
+---
+import { siJira, siConfluence, siLoom, siBitbucket, siGithub, siFigma, siNotion, siGoogledrive } from 'simple-icons';
+import { url } from '../data/util';
+// 示意圖：以節點與虛線呈現 Teamwork Graph 把工具、人與工作項目連起來的概念。
+type Node = { id: string; x: number; y: number; kind: 'app' | 'ghost' | 'label' | 'person'; color?: string; path?: string; text?: string };
+const nodes: Node[] = [
+  { id: 'notion', x: 150, y: 70, kind: 'ghost', path: siNotion.path },
+  { id: 'project', x: 330, y: 110, kind: 'label', text: 'Project' },
+  { id: 'github', x: 500, y: 40, kind: 'ghost', path: siGithub.path },
+  { id: 'bitbucket', x: 650, y: 150, kind: 'app', color: '#82b536', path: siBitbucket.path },
+  { id: 'drive', x: 690, y: 290, kind: 'ghost', path: siGoogledrive.path },
+  { id: 'jira', x: 220, y: 220, kind: 'app', color: '#1868db', path: siJira.path },
+  { id: 'p1', x: 540, y: 190, kind: 'person', color: '#fca700', text: 'PO' },
+  { id: 'rovo', x: 70, y: 300, kind: 'app', color: '#803fa5', text: 'R' },
+  { id: 'p2', x: 320, y: 320, kind: 'person', color: '#1d9aaa', text: 'SM' },
+  { id: 'work', x: 470, y: 320, kind: 'label', text: 'Work item' },
+  { id: 'confluence', x: 620, y: 380, kind: 'app', color: '#1868db', path: siConfluence.path },
+  { id: 'figma', x: 230, y: 410, kind: 'ghost', path: siFigma.path },
+  { id: 'loom', x: 380, y: 450, kind: 'app', color: '#1868db', path: siLoom.path },
+  { id: 'focus', x: 130, y: 490, kind: 'label', text: 'Focus area' },
+  { id: 'p3', x: 540, y: 490, kind: 'person', color: '#e06c00', text: 'Dev' },
+  { id: 'roadmap', x: 670, y: 480, kind: 'label', text: 'Roadmap' },
+];
+const edges = [
+  ['notion', 'project'], ['project', 'github'], ['project', 'p1'], ['notion', 'jira'], ['jira', 'rovo'], ['jira', 'p2'],
+  ['jira', 'project'], ['p2', 'work'], ['work', 'confluence'], ['work', 'p1'], ['p1', 'bitbucket'], ['bitbucket', 'drive'],
+  ['drive', 'confluence'], ['p2', 'loom'], ['p2', 'figma'], ['loom', 'work'], ['rovo', 'focus'], ['focus', 'loom'],
+  ['work', 'roadmap'], ['roadmap', 'p3'], ['p3', 'loom'], ['confluence', 'roadmap'],
+];
+const at = (id: string) => nodes.find((n) => n.id === id)!;
+---
+<div class="twg">
+  <div>
+    <span class="eyebrow">Teamwork Graph</span>
+    <h2>串起工作背後的工作</h2>
+    <p class="lede">Teamwork Graph 把知識、人、決策與彼此的關係連在一起，讓 AI Agent 帶著你的組織累積的脈絡行動。</p>
+    <ul>
+      <li><b>連結資料</b>除了 Jira 與 Confluence，也能透過連接器安全地帶入 GitHub、Google Drive 等常用工具的內容。</li>
+      <li><b>優化搜尋</b>Rovo 依據工作項目、文件與人之間的關係，跨工具找到對的答案，而不只是關鍵字相符的結果。</li>
+      <li><b>更省的 AI</b>Agent 開工前就拿到完整脈絡，減少來回查詢，回答更準、Token 用得更少。</li>
+    </ul>
+    <div class="twg__actions">
+      <a class="btn btn--outline-light" href="https://twgcli.com/" target="_blank" rel="noopener">探索 TWG CLI →</a>
+      <a class="arrow-link" href={url('blog/rovo-teamwork-graph-knowledge-management/')}>Rovo 如何重建企業知識管理</a>
+    </div>
+  </div>
+  <svg viewBox="0 0 760 540" role="img" aria-label="Teamwork Graph 示意圖：Jira、Confluence、Loom 等工具與人、專案、工作項目彼此相連">
+    {edges.map(([a, b]) => <line x1={at(a).x} y1={at(a).y} x2={at(b).x} y2={at(b).y} stroke="#5a5c63" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round" />)}
+    {nodes.map((n) => (
+      <g transform={`translate(${n.x} ${n.y})`}><g class="node">
+        {n.kind === 'app' && <rect x="-28" y="-28" width="56" height="56" rx="14" fill={n.color} />}
+        {n.kind === 'ghost' && <rect x="-24" y="-24" width="48" height="48" rx="12" fill="#18191a" stroke="#6b6e76" stroke-width="1.5" />}
+        {n.kind === 'person' && <circle r="28" fill={n.color} stroke="#18191a" stroke-width="4" />}
+        {n.kind === 'label' && <rect x={-(n.text!.length * 4.6 + 16)} y="-19" width={n.text!.length * 9.2 + 32} height="38" rx="9" fill="#18191a" stroke="#6b6e76" stroke-width="1.5" />}
+        {n.path && <path d={n.path} fill="#fff" transform={n.kind === 'app' ? 'translate(-14 -14) scale(1.1667)' : 'translate(-11 -11) scale(0.9167)'} />}
+        {n.text && <text text-anchor="middle" dy="0.35em" style={n.kind !== 'label' ? 'font-weight:500;fill:#fff;font-size:15px' : ''}>{n.text}</text>}
+      </g></g>
+    ))}
+  </svg>
+</div>

@@ -1,0 +1,61 @@
+---
+import ProductIcon from './ProductIcon.astro';
+import { collections } from '../data/site';
+import { url } from '../data/util';
+---
+<div data-tabs>
+  <div class="tabs">
+    <div class="tabs__list" role="tablist" aria-label="Atlassian 組合方案">
+      {collections.map((c, i) => (
+        <button class="tab" role="tab" type="button" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.tab}</button>
+      ))}
+    </div>
+  </div>
+  {collections.map((c, i) => {
+    const [first, ...rest] = c.name.split(' ');
+    return (
+      <div class="collection" role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} hidden={i !== 0}>
+        <div>
+          <div class="collection__name"><b>{first}</b> {rest.join(' ')}</div>
+          <div class="collection__icons">
+            {c.products.map((p) => <span><ProductIcon icon={p.icon} name={p.name} />{p.name}</span>)}
+          </div>
+          <h3>{c.headline}</h3>
+          <p>{c.description}</p>
+          {c.link.external
+            ? <a class="arrow-link" href={c.link.href} target="_blank" rel="noopener">{c.link.label}</a>
+            : <a class="arrow-link" href={url(c.link.href)}>{c.link.label}</a>}
+        </div>
+        <div class="collection__panel grid-bg">
+          <ul>
+            {c.products.map((p) => (
+              <li><ProductIcon icon={p.icon} name={p.name} large /><span><b>{p.name}</b><small>{p.role}</small></span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  })}
+</div>
+<script>
+  document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length], true);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+</script>
