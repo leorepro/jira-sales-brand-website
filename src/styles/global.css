@@ -375,6 +375,19 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .filter { border: 0; background: none; border-radius: 999px; padding: 0.5rem 1.1rem; font: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; color: var(--ink); }
 .filter:hover { background: #e2e3e6; }
 .filter[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.filter { display: inline-flex; align-items: center; gap: 0.45rem; }
+.filter__count { min-width: 1.5em; padding: 0.05em 0.45em; border-radius: 999px; background: rgba(16, 18, 20, 0.08); font-family: var(--mono); font-size: 0.72rem; font-weight: 600; line-height: 1.5; text-align: center; color: var(--muted); }
+.filter[aria-pressed='true'] .filter__count { background: rgba(255, 255, 255, 0.2); color: #fff; }
+/* 各大類有自己的顏色：平常是數字徽章帶色，選取時整顆變成該色 */
+.filter--ai { --fc: #8a3fb5; }
+.filter--product { --fc: #1868db; }
+.filter--admin { --fc: #4d7a16; }
+.filter--faq { --fc: #b65c02; }
+.filter--event { --fc: #c8326a; }
+.filter[class*='filter--'] .filter__count { background: color-mix(in srgb, var(--fc) 14%, transparent); color: var(--fc); }
+.filter[class*='filter--']:hover { background: color-mix(in srgb, var(--fc) 12%, transparent); }
+.filter[class*='filter--'][aria-pressed='true'] { background: var(--fc); color: #fff; }
+.filter[class*='filter--'][aria-pressed='true'] .filter__count { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
 /* 文章內頁 */
 .article-head { padding: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
