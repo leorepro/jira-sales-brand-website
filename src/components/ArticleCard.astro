@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import { categories } from '../data/site';
+import { articleUrl, formatDate, type Article } from '../data/util';
+const { article, showCategory = false } = Astro.props as { article: Article; showCategory?: boolean };
+const { data } = article;
+---
+<a class="card post-card reveal" href={articleUrl(article)} data-tags={data.tags.join('|')}>
+  <div class="post-card__img">
+    {data.cover ? (
+      <Image src={data.cover} alt="" widths={[400, 800]} sizes="(max-width: 640px) 100vw, 400px" loading="lazy" />
+    ) : (
+      <div class="post-card__placeholder">GO JIRA</div>
+    )}
+  </div>
+  <div class="post-card__body">
+    <div class="post-card__meta">
+      {showCategory && <span class="chip">{categories[data.category].label}</span>}
+      <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+    </div>
+    <h3>{data.title}</h3>
+    <p>{data.description}</p>
+    <span class="arrow-link">閱讀全文</span>
+  </div>
+</a>

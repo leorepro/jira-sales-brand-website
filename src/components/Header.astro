@@ -1,0 +1,67 @@
+---
+import { nav, liveResources, contact, site } from '../data/site';
+import { url } from '../data/util';
+const current = Astro.url.pathname;
+const isCurrent = (path: string) => current.startsWith(url(path));
+---
+<header class="header" data-header>
+  <div class="wrap header__inner">
+    <a class="brand" href={url('')} aria-label={`${site.shortName} 首頁`}>
+      <span class="brand__mark" aria-hidden="true">GO</span>
+      <span>GO JIRA<small>新加坡商鈦坦科技</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" data-menu-btn><span></span></button>
+    <nav class="nav" aria-label="主選單">
+      {nav.map((item) =>
+        'dropdown' in item ? (
+          <div class="nav__item" data-dropdown>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-haspopup="true">{item.label}</button>
+            <div class="dropdown">
+              {liveResources.map((r) => (
+                <a href={r.url} target="_blank" rel="noopener">
+                  <strong class="ext">{r.title}</strong>
+                  <span class="desc">{r.description}</span>
+                </a>
+              ))}
+              <div class="dropdown__all"><a href={url(item.path)}>查看全部專題資源 →</a></div>
+            </div>
+          </div>
+        ) : (
+          <a class="nav__link" href={url(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a>
+        )
+      )}
+      <div class="header__cta">
+        <a class="header__phone" href={contact.phoneHref}>☎ {contact.phone}</a>
+        <a class="btn btn--primary btn--sm" href={contact.formUrl} target="_blank" rel="noopener">填寫表單</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<script>
+  const header = document.querySelector('[data-header]');
+  const menuBtn = document.querySelector('[data-menu-btn]');
+  menuBtn?.addEventListener('click', () => {
+    const open = header?.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', String(!!open));
+  });
+  document.querySelectorAll('[data-dropdown]').forEach((dd) => {
+    const btn = dd.querySelector('button');
+    const set = (open: boolean) => {
+      dd.classList.toggle('is-open', open);
+      btn?.setAttribute('aria-expanded', String(open));
+    };
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      set(!dd.classList.contains('is-open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!dd.contains(e.target as Node)) set(false);
+    });
+    dd.addEventListener('keydown', (e) => {
+      if ((e as KeyboardEvent).key === 'Escape') {
+        set(false);
+        btn?.focus();
+      }
+    });
+  });
+</script>

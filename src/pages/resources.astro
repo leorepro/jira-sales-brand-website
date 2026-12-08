@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { resources } from '../data/site';
+import { url } from '../data/util';
+---
+<Base title="專題資源" description="Rovo 企業 AI、Rovo 實戰課程、Opsgenie 遷移指南、TWG CLI 等專題網站，以及鈦坦科技 Jira 團隊的社群頻道。">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>專題資源</span></nav>
+      <h1>專題資源</h1>
+      <p>針對客戶最常詢問的主題，我們各自整理了一個專題網站。想深入了解哪個議題，就從那裡開始。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--3">{resources.map((r) => <ResourceCard resource={r} />)}</div>
+    </div>
+  </section>
+  <section class="section section--sunken">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">延伸閱讀</span>
+        <h2>追蹤鈦坦科技 Jira 團隊</h2>
+        <p>Atlassian 產品的官方消息、活動與教學內容，會在這些頻道持續更新。</p>
+      </div>
+      <SocialLinks />
+      <p style="margin-top:2rem;display:flex;gap:1.5rem;flex-wrap:wrap">
+        <a class="arrow-link" href={url('blog/')}>站內技術文章</a>
+        <a class="arrow-link" href={url('cases/')}>成功案例</a>
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import { siFacebook, siInstagram, siYoutube, siMedium } from 'simple-icons';
+// 品牌官方圖示來自 simple-icons；「鈦坦官網」使用通用的地球圖示。
+const icons: Record<string, string> = {
+  facebook: siFacebook.path,
+  instagram: siInstagram.path,
+  youtube: siYoutube.path,
+  medium: siMedium.path,
+  website:
+    'M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm7.93 11h-3.47a17.6 17.6 0 0 0-1.3-6.03A10.02 10.02 0 0 1 19.93 11ZM12 2.1c.9 1.1 2.2 4.03 2.44 8.9H9.56C9.8 6.13 11.1 3.2 12 2.1ZM4.07 13h3.47c.12 2.3.6 4.4 1.3 6.03A10.02 10.02 0 0 1 4.07 13Zm3.47-2H4.07a10.02 10.02 0 0 1 4.77-6.03A17.6 17.6 0 0 0 7.54 11ZM12 21.9c-.9-1.1-2.2-4.03-2.44-8.9h4.88c-.24 4.87-1.54 7.8-2.44 8.9Zm3.16-2.87c.7-1.63 1.18-3.73 1.3-6.03h3.47a10.02 10.02 0 0 1-4.77 6.03Z',
+};
+const { name } = Astro.props as { name: string };
+---
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={icons[name]} /></svg>

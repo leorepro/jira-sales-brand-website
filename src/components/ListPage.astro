@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from './ArticleCard.astro';
+import { categories, type Category } from '../data/site';
+import { url, getArticles } from '../data/util';
+const { category } = Astro.props as { category: Category };
+const meta = categories[category];
+const articles = await getArticles(category);
+const counts = new Map<string, number>();
+articles.forEach((a) => a.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+// 只把出現兩次以上的標籤拿來當篩選條件，避免選項過多
+const tags = [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+---
+<Base title={meta.label} description={meta.intro}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>{meta.label}</span></nav>
+      <h1>{meta.label}</h1>
+      <p>{meta.intro}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {tags.length > 1 && (
+        <div class="filters" role="group" aria-label="依主題篩選">
+          <button class="filter" type="button" aria-pressed="true" data-filter="">全部</button>
+          {tags.map((t) => <button class="filter" type="button" aria-pressed="false" data-filter={t}>{t}</button>)}
+        </div>
+      )}
+      <div class="grid grid--3" data-list>{articles.map((a) => <ArticleCard article={a} />)}</div>
+      <p data-empty hidden>目前沒有符合這個主題的文章。</p>
+    </div>
+  </section>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-list] [data-tags]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.filter ?? '';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = !tag || (card.dataset.tags ?? '').split('|').includes(tag);
+        card.hidden = !match;
+        if (match) { shown++; card.classList.add('is-in'); }
+      });
+      if (empty) empty.hidden = shown > 0;
+    })
+  );
+</script>

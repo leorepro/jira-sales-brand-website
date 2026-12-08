@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/util';
+---
+<Base title="找不到頁面">
+  <section class="page-hero" style="text-align:center">
+    <div class="wrap">
+      <h1>404</h1>
+      <p style="margin:0 auto 1.5rem">找不到你要的頁面，可能已經搬家或網址有誤。</p>
+      <a class="btn btn--primary" href={url('')}>回到首頁</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+{
+  "name": "jira-sales-brand-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "new:article": "node scripts/new-article.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "simple-icons": "^16.40.0"
+  }
+}

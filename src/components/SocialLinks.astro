@@ -1,0 +1,12 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { socials } from '../data/site';
+---
+<div class="social-grid">
+  {socials.map((s) => (
+    <a class="card social-card reveal" href={s.url} target="_blank" rel="noopener">
+      <SocialIcon name={s.key} />
+      <span><b>{s.label}</b><small>{s.blurb}</small></span>
+    </a>
+  ))}
+</div>
