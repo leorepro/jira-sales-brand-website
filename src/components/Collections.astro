@@ -14,7 +14,7 @@ import { url } from '../data/util';
   {collections.map((c, i) => {
     const [first, ...rest] = c.name.split(' ');
     return (
-      <div class="collection" role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} hidden={i !== 0}>
+      <div class={`collection tone-${c.key}`} role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} hidden={i !== 0}>
         <div>
           <div class="collection__name"><b>{first}</b> {rest.join(' ')}</div>
           <div class="collection__icons">
