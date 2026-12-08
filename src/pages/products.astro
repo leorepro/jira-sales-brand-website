@@ -4,12 +4,12 @@ import ProductIcon from '../components/ProductIcon.astro';
 import { products, contact, featureOverviews } from '../data/site';
 import { url } from '../data/util';
 ---
-<Base title="產品" description="Jira、Confluence、Loom、Bitbucket、Jira Service Management、Atlassian Guard：鈦坦科技最常協助企業導入的 Atlassian 產品介紹。">
+<Base title="產品" description="Jira、Confluence、Loom、Trello、Bitbucket、Jira Service Management、Atlassian Guard：鈦坦科技最常協助企業導入的 Atlassian 產品介紹。">
   <section class="page-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>產品</span></nav>
       <h1>產品</h1>
-      <p>Jira、Confluence、Loom、Bitbucket、Jira Service Management 與 Atlassian Guard，是鈦坦科技最常協助企業導入的 Atlassian 產品。可以單獨採用，也可以搭配組合方案一起規劃。</p>
+      <p>Jira、Confluence、Loom、Trello、Bitbucket、Jira Service Management 與 Atlassian Guard，是鈦坦科技最常協助企業導入的 Atlassian 產品。可以單獨採用，也可以搭配組合方案一起規劃。</p>
       <nav class="product-nav" aria-label="產品快速連結">
         {products.map((p) => <a href={`#${p.key}`}><ProductIcon icon={p.icon} name={p.name} />{p.name}</a>)}
       </nav>

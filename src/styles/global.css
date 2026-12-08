@@ -488,3 +488,25 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .twg__pulse { transform-box: fill-box; transform-origin: center; animation: twg-pulse 3.2s ease-out infinite; }
 @keyframes twg-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.75); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .twg__pulse { animation: none; opacity: 0; } }
+
+/* 雜誌式文章列表（一大四小） */
+.mag { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+.mag__side { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(1.5rem, 3vw, 2.5rem); }
+.mcard { --chip: var(--blue); display: flex; flex-direction: column; color: var(--ink); }
+.mcard:hover { text-decoration: none; }
+.mcard--purple { --chip: #af59e1; } .mcard--lime { --chip: #6a9a23; } .mcard--orange { --chip: #e06c00; }
+.mcard__img { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--pill); }
+.mcard--lead .mcard__img { aspect-ratio: 16 / 10; border-radius: 18px; }
+.mcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.mcard:hover .mcard__img img { transform: scale(1.04); }
+.mcard__placeholder { width: 100%; height: 100%; display: grid; place-items: center; background: var(--blue); background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px); background-size: 18px 18px; }
+.mcard__placeholder span { font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; color: #fff; }
+.mcard__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0.7rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.mcard__meta b { font-weight: 500; border: 2px solid var(--chip); border-radius: 999px; padding: 0.08rem 0.7rem; }
+.mcard h3 { font-size: 1.18rem; line-height: 1.45; letter-spacing: -0.01em; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.15s; }
+.mcard:hover h3 { color: var(--blue); }
+.mcard--lead h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.3; letter-spacing: -0.02em; -webkit-line-clamp: 4; }
+.mcard__desc { margin: 0.9rem 0 0; font-size: 1.05rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mcard time { margin-top: 0.8rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+@media (max-width: 900px) { .mag { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .mag__side { grid-template-columns: 1fr; } }

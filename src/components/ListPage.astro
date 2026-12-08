@@ -1,13 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticleCard from './ArticleCard.astro';
+import MagCard from './MagCard.astro';
 import { categories, type Category } from '../data/site';
 import { url, getArticles } from '../data/util';
 const { category } = Astro.props as { category: Category };
 const meta = categories[category];
 const articles = await getArticles(category);
+// 最新的文章用「一大四小」的雜誌式版面呈現，其餘放在下方可篩選的清單
+const featured = articles.length >= 3 ? articles.slice(0, 5) : [];
+const rest = articles.slice(featured.length);
 const counts = new Map<string, number>();
-articles.forEach((a) => a.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+rest.forEach((a) => a.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
 // 只把出現兩次以上的標籤拿來當篩選條件，避免選項過多
 const tags = [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([t]) => t);
 ---
@@ -19,18 +23,29 @@ const tags = [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] 
       <p>{meta.intro}</p>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap">
-      {tags.length > 1 && (
-        <div class="filters" role="group" aria-label="依主題篩選">
-          <button class="filter" type="button" aria-pressed="true" data-filter="">全部</button>
-          {tags.map((t) => <button class="filter" type="button" aria-pressed="false" data-filter={t}>{t}</button>)}
-        </div>
-      )}
-      <div class="grid grid--3" data-list>{articles.map((a) => <ArticleCard article={a} />)}</div>
-      <p data-empty hidden>目前沒有符合這個主題的文章。</p>
-    </div>
-  </section>
+  {featured.length > 0 && (
+    <section class="section" style={rest.length ? 'padding-bottom:0' : ''}>
+      <div class="wrap mag">
+        <MagCard article={featured[0]} lead />
+        <div class="mag__side">{featured.slice(1).map((a) => <MagCard article={a} />)}</div>
+      </div>
+    </section>
+  )}
+  {rest.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        {featured.length > 0 && <div class="section-head reveal"><h2>更多{meta.label}</h2></div>}
+        {tags.length > 1 && (
+          <div class="filters" role="group" aria-label="依主題篩選">
+            <button class="filter" type="button" aria-pressed="true" data-filter="">全部</button>
+            {tags.map((t) => <button class="filter" type="button" aria-pressed="false" data-filter={t}>{t}</button>)}
+          </div>
+        )}
+        <div class="grid grid--3" data-list>{rest.map((a) => <ArticleCard article={a} />)}</div>
+        <p data-empty hidden>目前沒有符合這個主題的文章。</p>
+      </div>
+    </section>
+  )}
 </Base>
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');

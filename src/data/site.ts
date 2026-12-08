@@ -244,6 +244,18 @@ export const products = [
     link: { label: 'Teamwork Collection 組合方案', path: 'solutions/#collections' },
   },
   {
+    key: 'trello', icon: 'trello', tone: 'teamwork', name: 'Trello', category: '個人與小團隊的任務管理',
+    headline: '隨時隨地收集、整理並完成待辦事項',
+    description: 'Trello 用看板、清單與卡片把工作視覺化，上手快、彈性高。不論是個人待辦、行銷活動還是小型專案，建立看板就能開始。',
+    features: [
+      { title: 'Inbox 收件匣', text: '把 Email、Slack 等來源的待辦集中收進 Trello。' },
+      { title: '看板', text: '從「待處理」到「已完成」，進度一目了然。' },
+      { title: 'Planner 行事曆', text: '把重要任務拖進行事曆，替它們排出專注時段。' },
+      { title: '自動化與 Power-Ups', text: '用規則省去重複操作，並串接團隊常用的工具。' },
+    ],
+    link: { label: '填寫表單，了解 Trello 方案', href: 'https://gotica.io/jira_contact' },
+  },
+  {
     key: 'bitbucket', icon: 'bitbucket', tone: 'software', name: 'Bitbucket', category: '程式碼託管與 CI/CD',
     headline: '程式碼、審查與部署，和 Jira 緊密相連',
     description: '以 Git 為基礎的程式碼託管服務，內建 Pull Request 審查與 Bitbucket Pipelines，並能把分支、提交與部署狀態帶回 Jira 的工作項目。',
@@ -603,4 +615,55 @@ export const loomFeatures = {
   ],
 };
 
-export const featureOverviews = [jiraFeatures, confluenceFeatures, loomFeatures, bitbucketFeatures, jsmFeatures, guardFeatures];
+// Trello 功能總覽：/products/#trello-features 使用
+// 內容依 Trello 官方網站（trello.com）的架構，以繁體中文重新撰寫。
+export const trelloFeatures = {
+  tone: 'teamwork',
+  id: 'trello-features', eyebrow: 'Trello features', title: 'Trello 可以做到的事',
+  intro: '擺脫雜亂，把生產力找回來。不論專案、流程或團隊類型，Trello 都能協助你把事情整理好：註冊、建立看板，就可以開始。',
+  sourceLabel: 'Trello 官方網站',
+  source: 'https://trello.com/home',
+  groups: [
+    {
+      key: 'capture', label: '收集與整理', en: 'Capture & organize',
+      summary: '想到什麼就先收進來，再安排到看板與行事曆上。',
+      items: [
+        { title: 'Inbox 收件匣', text: '隨時隨地記下待辦事項，Email、Slack 等來源的重要細節都能直接收進 Trello。' },
+        { title: '看板', text: '待辦清單再長也管得住，從「要處理的事」到「任務完成」都看得見。' },
+        { title: 'Planner 行事曆', text: '同步行事曆，把最重要的任務拖放進去，替真正重要的事留出專注時段。' },
+        { title: '把信件與訊息變成待辦', text: '把 Email 轉寄到 Trello Inbox，AI 會整理成帶有連結的待辦；Slack 或 Google Chat 的訊息也能直接送進來。' },
+      ],
+    },
+    {
+      key: 'automate', label: '自動化與整合', en: 'Automate & integrate',
+      summary: '把重複的操作交給 Trello，並接上團隊已經在用的工具。',
+      items: [
+        { title: '自動化', text: '用規則自動處理任務與工作流程。' },
+        { title: 'Power-Ups', text: '透過外掛把團隊常用的工具連到看板上。' },
+        { title: '整合', text: '找到團隊已經在用的應用程式，或發現在 Trello 完成工作的新方法。' },
+        { title: '範本', text: '採用業界領導者與 Trello 社群提供的範本，替團隊準備好成功的藍圖。' },
+        { title: 'MCP Server', text: '把 Trello 連接到任何 AI 工具。' },
+      ],
+    },
+    {
+      key: 'teams', label: '各種團隊都適用', en: 'For every team',
+      summary: '現成的做法可以直接套用，不同類型的團隊都能很快上手。',
+      items: [
+        { title: '行銷團隊', text: '新品上市、行銷活動或內容製作，都能用看板管理。' },
+        { title: '產品管理', text: '用管理看板與路線圖功能，簡化複雜的專案與流程。' },
+        { title: '工程團隊', text: '更快交付程式碼，讓開發者有更敏捷的工作空間。' },
+        { title: '設計團隊', text: '整理創意需求，讓跨團隊協作更順暢。' },
+        { title: '新創與小型企業', text: '從達成營收目標到管理工作流程，都能用 Trello 支撐。' },
+        { title: '遠距團隊', text: '不論成員身在何處，都能保持連結與動力。' },
+      ],
+    },
+  ],
+  enterprise: {
+    title: '從個人到企業都有合適的方案',
+    text: '不論團隊是 2 人還是 2,000 人，Trello 的彈性計價讓你只為需要的功能付費。常見用途包含任務管理、資源中心與專案管理。',
+    items: ['Free：個人或小團隊整理工作', 'Standard：需要管理更多工作並擴大協作的團隊', 'Premium：百人以內、需追蹤多個專案並以多種方式檢視工作', 'Enterprise：企業團隊與管理員所需的完整管理功能'],
+  },
+  integrations: '想知道哪個方案適合你的團隊，歡迎與鈦坦科技聯繫。',
+};
+
+export const featureOverviews = [jiraFeatures, confluenceFeatures, loomFeatures, trelloFeatures, bitbucketFeatures, jsmFeatures, guardFeatures];
