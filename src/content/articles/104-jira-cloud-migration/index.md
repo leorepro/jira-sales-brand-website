@@ -69,9 +69,7 @@ Atlassian 旗下的專案管理產品 Jira，原廠自 2024 年 2 月起停止�
 
 <div class="toc"><p class="toc__title">Jira 管理員（admin）教育訓練</p><ol><li>Atlassian organization introduction</li><li>JMWE Design Guideline</li><li>Migration sharing</li></ol></div>
 
-```python
-Jira 系統搬遷維護手冊1. 104 x 鈦坦聯繫與協作方式2. 原廠資訊提供3. 客製化內容4. Backup & Restore5. Jira Admin 教育訓練6. Automation for Jira
-```
+<div class="toc"><p class="toc__title">Jira 系統搬遷維護手冊</p><ol><li>104 x 鈦坦聯繫與協作方式</li><li>原廠資訊提供</li><li>客製化內容</li><li>Backup &amp; Restore</li><li>Jira Admin 教育訓練</li><li>Automation for Jira</li></ol></div>
 
 鄭敬恒經理對其他正在考慮轉移到雲端的企業提出建議，他表示，企業在經歷雲端服務移轉共識溝通、思維改變和操作適應等階段後，會發現雲端服務帶來的便利性，且雲端服務不斷優化功能，即時更新至安全版本，資安漏洞能夠即時修復，維運成本降低，釋放了公司內部維運人員的資源；此外，豐富的雲端服務 API 也能有效優化公司專案管理，提升公司流程的客製化彈性。
 
