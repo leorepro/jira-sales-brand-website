@@ -8,7 +8,7 @@ import SocialLinks from '../components/SocialLinks.astro';
 import Collections from '../components/Collections.astro';
 import TeamworkGraph from '../components/TeamworkGraph.astro';
 import Carousel from '../components/Carousel.astro';
-import { contact, resources, customers, events, connectors } from '../data/site';
+import { contact, resources, customers, events, connectors, site, socials } from '../data/site';
 import { url, getArticles, articleUrl, formatDate } from '../data/util';
 import heroImg from '../assets/home/jira_header.webp';
 import PartnerBadge from '../components/PartnerBadge.astro';
@@ -49,8 +49,37 @@ const quotes = [
   { text: '鈦坦科技以完整服務方案、專業態度和在地化能力，獲得 104 資訊科技肯定。其迅速回應與順暢溝通，滿足管理與使用需求，最終促成合作。', who: '104 資訊科技', role: '資訊安全處技術經理' },
   { text: '導入 Jira 並不在於使用多種功能或複雜流程，而是將其靈活應用於不同團隊與專案中，充分釋放團隊的敏捷能力，提升協作效能與成果。', who: 'Atlassian 認證', role: '最高等級專家' },
 ];
+// 結構化資料：告訴搜尋引擎這個網站與公司是誰
+const home = new URL(url(''), Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${home}#organization`,
+    name: site.company,
+    alternateName: ['鈦坦科技', 'Titansoft', site.shortName],
+    url: home,
+    logo: new URL(url('favicon.svg'), Astro.site).href,
+    description: site.description,
+    telephone: '+886-2-7723-6686',
+    areaServed: 'TW',
+    knowsAbout: ['Jira', 'Confluence', 'Jira Service Management', 'Atlassian Rovo', 'Atlassian Guard', '敏捷開發', 'Scrum'],
+    sameAs: socials.map((s) => s.url),
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+886-2-7723-6686', areaServed: 'TW', availableLanguage: ['zh-TW'] },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${home}#website`,
+    name: site.name,
+    alternateName: site.shortName,
+    url: home,
+    inLanguage: 'zh-Hant-TW',
+    publisher: { '@id': `${home}#organization` },
+  },
+];
 ---
-<Base>
+<Base schema={schema}>
   <section class="hero">
     <div class="wrap hero__grid">
       <div>

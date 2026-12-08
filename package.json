@@ -10,10 +10,12 @@
     "new:article": "node scripts/new-article.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/lexend": "^5.3.1",
     "@fontsource/dm-mono": "^5.3.1",
     "astro": "^7.4.14",
+    "satteri": "^0.11.7",
     "simple-icons": "^16.40.0"
   }
 }

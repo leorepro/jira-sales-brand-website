@@ -15,7 +15,7 @@ rest.forEach((a) => a.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0
 // 只把出現兩次以上的標籤拿來當篩選條件，避免選項過多
 const tags = [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([t]) => t);
 ---
-<Base title={meta.label} description={meta.intro}>
+<Base title={meta.seoTitle} description={meta.seoDescription}>
   <section class="page-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>{meta.label}</span></nav>
@@ -25,6 +25,7 @@ const tags = [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] 
   </section>
   {featured.length > 0 && (
     <section class="section" style={rest.length ? 'padding-bottom:0' : ''}>
+      <h2 class="sr-only">精選{meta.label}</h2>
       <div class="wrap mag">
         <MagCard article={featured[0]} lead />
         <div class="mag__side">{featured.slice(1).map((a) => <MagCard article={a} />)}</div>
@@ -34,7 +35,7 @@ const tags = [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] 
   {rest.length > 0 && (
     <section class="section">
       <div class="wrap">
-        {featured.length > 0 && <div class="section-head reveal"><h2>更多{meta.label}</h2></div>}
+        {featured.length > 0 ? <div class="section-head reveal"><h2>更多{meta.label}</h2></div> : <h2 class="sr-only">所有{meta.label}</h2>}
         {tags.length > 1 && (
           <div class="filters" role="group" aria-label="依主題篩選">
             <button class="filter" type="button" aria-pressed="true" data-filter="">全部</button>

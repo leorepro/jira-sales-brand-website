@@ -1,6 +1,6 @@
 ---
 title: "掌握專案進度從一整天變半小時！域動行銷導入 Jira × JSM，鈦坦科技顧問協助打造高效團隊"
-description: "域動行銷擅長結合數據洞察與行銷策略，為客戶量身打造全方位 MarTech…"
+description: "域動行銷導入 Jira 與 Jira Service Management，結合敏捷開發流程重新設計專案管理：每週要花主管一整天整理的週報，縮短為半小時。看鈦坦科技顧問如何協助跨團隊整合資訊。"
 category: cases
 date: 2025-08-14
 cover: ./cover.webp

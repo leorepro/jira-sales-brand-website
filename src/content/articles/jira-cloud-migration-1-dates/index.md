@@ -1,6 +1,6 @@
 ---
 title: "[技術傳教士]-Jira Cloud 跨站搬遷實戰：我搬的不是資料，是時光機｜每張單的日期都回到 1 月"
-description: "2026 年九月中，主管 L 丟了一個任務過來。"
+description: "Jira Cloud 跨站整併後，Due date、Start date 全部變成 1 月？原因是新站的日期格式設定把 MM（月）誤寫成 mm（分鐘）。本文分享 Data transfer 搬遷後的排查過程與修正方式。"
 category: blog
 date: 2026-10-29
 cover: ./image-01.webp

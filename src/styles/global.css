@@ -363,6 +363,10 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .prose h2 { font-size: 1.8rem; margin: 2.4em 0 0.7em; }
 .prose h3 { font-size: 1.45rem; margin: 2.2em 0 0.7em; }
 .prose h4 { font-size: 1.15rem; margin: 1.8em 0 0.6em; letter-spacing: -0.01em; }
+/* 標題標籤在建置時會改成連續層級（見 astro.config.mjs），外觀依原本的層級 hx-* 決定 */
+.prose .hx-2 { font-size: 1.8rem; margin: 2.4em 0 0.7em; letter-spacing: normal; }
+.prose .hx-3 { font-size: 1.45rem; margin: 2.2em 0 0.7em; letter-spacing: normal; }
+.prose .hx-4, .prose .hx-5, .prose .hx-6 { font-size: 1.15rem; margin: 1.8em 0 0.6em; letter-spacing: -0.01em; }
 .prose p { margin-bottom: 1.4em; }
 .prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .prose img { border-radius: 14px; margin: 2.2em auto 0.7em; border: 1px solid var(--line); }

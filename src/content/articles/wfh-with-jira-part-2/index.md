@@ -1,6 +1,6 @@
 ---
 title: "敏捷團隊 Work From Home 用 Jira 將將好！（下）"
-description: "11 個步驟完整示範如何以 Jira Software 實踐 Scrum"
+description: "遠距工作的敏捷團隊如何用 Jira 跑 Scrum？從建立專案、設定 Roadmap 與 Epic、規劃 Sprint 到回顧，11 個步驟完整示範如何以 Jira Software 實踐 Scrum。"
 category: press
 date: 2025-04-21
 cover: ./image-01.webp

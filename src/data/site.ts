@@ -16,13 +16,15 @@ export const contact = {
 };
 
 export const categories = {
-  cases: { label: '成功案例', path: 'cases', intro: '看看各產業的團隊，如何與鈦坦科技一起用 Atlassian 產品落實敏捷。' },
-  press: { label: '媒體報導', path: 'press', intro: '媒體眼中的鈦坦科技，以及我們用 Jira 工作的方式。' },
-  blog: { label: '技術文章', path: 'blog', intro: '鈦坦科技 Jira 團隊分享 Atlassian 原廠第一手消息與技術新知。' },
-  news: { label: '最新公告', path: 'news', intro: '產品異動、服務調整與活動通知，重要消息都會公告在這裡。' },
+  cases: { label: '成功案例', path: 'cases', intro: '看看各產業的團隊，如何與鈦坦科技一起用 Atlassian 產品落實敏捷。', seoTitle: 'Jira 導入成功案例', seoDescription: '104 資訊科技、Appier、CoCo 都可、慈濟基金會、奧義賽博等企業，如何與鈦坦科技一起導入 Jira、Jira Service Management 與 Rovo，落實敏捷並提升協作效率。' },
+  press: { label: '媒體報導', path: 'press', intro: '媒體眼中的鈦坦科技，以及我們用 Jira 工作的方式。', seoTitle: '媒體報導：鈦坦科技與 Jira 敏捷實踐', seoDescription: '媒體眼中的新加坡商鈦坦科技：遠距工作如何用 Jira 實踐 Scrum、敏捷團隊的日常，以及我們協助企業導入 Atlassian 的方式。' },
+  blog: { label: '技術文章', path: 'blog', intro: '鈦坦科技 Jira 團隊分享 Atlassian 原廠第一手消息與技術新知。', seoTitle: 'Jira、Confluence、Rovo 技術文章', seoDescription: '鈦坦科技 Jira 團隊的技術文章：Jira Cloud 搬遷實戰、Confluence 空間治理、Rovo 與 Teamwork Graph、AI 導入前的安全檢查，以及 Atlassian 原廠第一手消息。' },
+  news: { label: '最新公告', path: 'news', intro: '產品異動、服務調整與活動通知，重要消息都會公告在這裡。', seoTitle: 'Atlassian 產品異動與最新公告', seoDescription: 'Atlassian 產品異動、終止支援時程、鈦坦科技服務調整與活動通知，重要消息都會公告在這裡。' },
 } as const;
 
 export type Category = keyof typeof categories;
+
+// 上面的 seoTitle / seoDescription 是搜尋結果顯示的標題與描述；label / intro 是頁面上看到的文字。
 
 // 專題資源：客戶想深入了解特定議題時提供的專題網站。
 // 新增一筆就會同時出現在導覽列下拉選單、首頁與「專題資源」頁面。

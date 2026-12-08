@@ -8,7 +8,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { products } from '../../data/products';
-import { contact } from '../../data/site';
+import { contact, site } from '../../data/site';
 import { url, getArticles } from '../../data/util';
 
 export function getStaticPaths() {
@@ -25,6 +25,28 @@ const isVideo = (file?: string) => !!file && file.endsWith('.mp4');
 const hero = img(p.media.hero);
 const stage = p.media.framed ? 'pp-stage pp-stage--bare' : 'pp-stage';
 const bare: string[] = (p.media as { bare?: string[] }).bare ?? [];
+// 結構化資料：產品所在位置（麵包屑）與鈦坦科技提供的服務
+const abs = (path: string) => new URL(path, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+      { '@type': 'ListItem', position: 2, name: '產品', item: abs(url('products/')) },
+      { '@type': 'ListItem', position: 3, name: p.name, item: abs(Astro.url.pathname) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `${p.name} 導入、授權與教育訓練`,
+    serviceType: p.category,
+    description: p.description,
+    areaServed: 'TW',
+    provider: { '@type': 'Organization', name: site.company, url: abs(url('')) },
+  },
+];
 const others = products.filter((o) => o.key !== p.key);
 
 // 相關案例與文章：先放產品檔指定的案例，再補上 tags 符合的文章，最多三篇
@@ -33,7 +55,7 @@ const linkedId = 'path' in p.link ? p.link.path.replace(/\/$/, '').split('/').po
 const tagged = all.filter((a) => a.data.tags.some((t: string) => p.relatedTags.some((r: string) => t.toLowerCase() === r.toLowerCase())));
 const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) => a.id !== linkedId)].slice(0, 3);
 ---
-<Base cta={false} title={p.name} description={`${p.name}：${p.headline}。${p.description}`}>
+<Base cta={false} title={`${p.name}｜${p.category}：導入、授權與教育訓練`} description={`${p.name}：${p.headline}。${p.description}`} image={hero?.src} schema={schema}>
   <section class={`pp-hero tone-${p.tone}`}>
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/')}>產品</a><span>/</span><span>{p.name}</span></nav>

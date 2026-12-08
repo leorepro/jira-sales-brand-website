@@ -1,6 +1,6 @@
 ---
 title: "[技術傳教士]-Jira Cloud 跨站搬遷實戰 3：舊站還在，為什麼還要多存一份？｜搬前快照、搬後比對、修錯也能反悔"
-description: "Jira Cloud 跨站搬遷的前兩篇，我一直在修 Data transfer 留下的東西。"
+description: "Data transfer 顯示成功、數量全對，日期和 Organizations 卻是錯的？本文分享 Jira Cloud 搬遷前用 REST API 做快照該抓哪些資料，以及搬遷後從數量、欄位值、檔案內容三層比對的方法。"
 category: blog
 date: 2026-11-20
 cover: ./image-01.webp
