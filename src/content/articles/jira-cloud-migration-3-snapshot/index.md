@@ -13,7 +13,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/jira-cloud-data-tr
 
 #### Data transfer 顯示成功、數量全對，日期和 Organizations 卻是錯的？本文分享搬遷前用 REST API 快照該抓哪些資料、搬遷後分數量／欄位值／檔案內容三層比對，以及 dry-run 加修改前備份、修錯也能反悔的修復做法，附 Jira Cloud 跨站搬遷完整檢查清單。
 
-![](./image-01.webp)
+![Jira Cloud 跨站搬遷實戰 3：舊站還在，為什麼還要多存一份？](./image-01.webp)
 
 Jira Cloud 跨站搬遷的前兩篇，我一直在修 Data transfer 留下的東西。
 

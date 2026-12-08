@@ -11,7 +11,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/jira-cloud-data-tr
 
 #### 用 Data transfer 搬完 JSM，303 張工單的 Organizations 欄位全空？官方清單寫會複製組織，卻沒寫工單跟組織的關聯。本文分享用 REST API 補回 154 張的做法，以及同名群組合併、付費 request type 被打開的驗收清單。
 
-![](./image-01.webp)
+![Jira Cloud 跨站搬遷實戰 2：官方說會複製，Organizations 卻是空的](./image-01.webp)
 
 上週在〈[我搬的不是資料，是時光機](../../blog/jira-cloud-migration-1-dates/)〉說到，日期修回來了。
 

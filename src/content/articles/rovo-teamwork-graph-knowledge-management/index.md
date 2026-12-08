@@ -11,7 +11,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/%E6%B4%BB%E5%8B%95
 
 根據 Atlassian 研究，企業員工平均有 40% 的工作時間耗費在搜尋資料上。知識散落在各 SaaS 工具中、隨員工離職消失、買了工具卻難以落地 — — 這三大問題是企業導入 AI 前必須解決的根本障礙。本文整理鈦坦科技 Leo 的 Webinar 分享，AI 代理 x 知識管理系統，人力接軌知識是過去式，AI 代理的知識管理系統是現在進行式。說明如何透過 Atlassian Rovo、Loom 與 Confluence 建立可被 AI 利用的企業知識管理系統。
 
-![](./image-01.webp)
+![AI 代理 × 知識管理系統線上研討會主視覺，講者 Leo Chiang](./image-01.webp)
 
 <div class="toc"><p class="toc__title">目錄</p><ul><li>一、知識管理的隱形危機：AI 時代企業最容易忽視的問題</li><li>二、傳統知識管理的三大問題與關鍵數據</li><li>三、Atlassian 的解答：TeamWork Graph 是什麼？為何比 RAG 更適合企業？</li><li>四、兩大實戰工具：Loom 會議自動化 × Confluence 知識應用</li><li>五、Rovo Agent：讓 AI 從搜尋工具升級為工作夥伴</li><li>六、給企業的知識管理導入建議</li><li>七、Q&amp;A 精華：兩個高頻問題的實務解法</li><li>八、結語</li></ul></div>
 
@@ -29,7 +29,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/%E6%B4%BB%E5%8B%95
 - 跨部門協作因資訊孤島（Silo）而受阻，專案延誤甚至失敗
 - 主管無法即時掌握專案進度，決策效率低落
 
-![](./image-02.webp)
+![知識散落各處的代價：全組織生產力流失、上市速度變慢、技術投資報酬率偏低](./image-02.webp)
 
 「如果你的上級問你一個專案的數字，但負責的同仁恰好在休假，你就會相當緊張。」Leo 說，這是組織在沒有有效知識管理系統時必然面臨的風險。
 
@@ -39,9 +39,9 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/%E6%B4%BB%E5%8B%95
 
 <strong>Atlassian 研究報告關鍵數據</strong>
 
-![](./image-03.webp)
+![Atlassian 研究數據表：員工搜尋資料耗費高達 40% 工作時間，溝通不良造成重工與財務損失](./image-03.webp)
 
-![](./image-04.webp)
+![Atlassian 研究四項數據：40% 時間在找資料、溝通不良每年損失 6,240 萬美元、74% 主管認為策略難以落實、56% 團隊協作困難](./image-04.webp)
 
 Leo 將這些問題歸納為三大根源：<strong>資訊分散與版本混亂</strong>、<strong>知識存在員工腦中而非組織系統</strong>、<strong>工具費用高但難以落地</strong>。這三個問題相互強化，讓企業在規模擴大後陷入「工具越買越多、知識越來越亂」的困境。
 
@@ -52,7 +52,7 @@ Leo 將這些問題歸納為三大根源：<strong>資訊分散與版本混亂</
 
 <em>▶ 影片時間點：0:18:26–0:25:53</em>
 
-![](./image-06.webp)
+![Atlassian Teamwork Graph 串連各應用程式、工作與團隊的資料關係圖](./image-06.webp)
 
 <strong>Atlassian Rovo 的核心競爭優勢不在於大語言模型本身，而在於 TeamWork Graph 這個脈絡資料層。</strong> 一般企業 AI 方案採用 RAG（Retrieval-Augmented Generation）架構，把文件切成片段放入向量資料庫。這個方法的致命弱點是：脈絡在切分過程中消失，AI 只能找到片段，無法理解「這個決策是誰在什麼情境下做的」。
 
@@ -72,7 +72,7 @@ Rovo 的實際回答能力因此不只是「這份文件說了什麼」，而是
 
 <em>▶ 影片時間點：0:27:53–0:52:20</em>
 
-![](./image-07.webp)
+![現代知識管理的兩大重點：有效率的記錄與會議、隨時保持最新的知識](./image-07.webp)
 
 #### Loom：讓會議記錄從人工負擔變為自動資產
 
@@ -80,26 +80,26 @@ Rovo 的實際回答能力因此不只是「這份文件說了什麼」，而是
 
 <strong>Loom 解決的核心問題：讓「開完會卻沒有任何追蹤」的老問題徹底消失。</strong> 它不只是錄影工具，而是預設與 Jira、Confluence、Rovo 深度整合的非同步溝通平台。
 
-![](./image-08.webp)
+![Loom AI 影片與 Jira、Confluence、Rovo 工作流程整合的示意圖](./image-08.webp)
 
 實際工作流程如下：Loom 機器人加入會議並自動錄影（需 Host 同意）→ 會議結束後自動產生逐字稿與摘要 → 內容自動寫入 Confluence 會議記錄頁面 → 會議中提到的任務自動建立為 Jira 工單並指派給對應成員。全程無需人工打字，甚至無需切換系統。
 
-![](./image-09.webp)
+![使用 Loom 的專案協作流程：會前預覽、會後任務自動化、更快的回饋循環](./image-09.webp)
 
 更重要的是：<strong>就算你不在場，也不會 miss 任何事情</strong>。當你請假或正在參加另一場會議，Loom 機器人可代你出席，並在會後告知哪些議題與你有關、有哪些任務需要跟進 — — 解決了「休假回來不知道錯過什麼」的長期痛點。
 
 其他應用場景包含：<strong>生產事故處理</strong>（用錄影取代文字描述，讓維護團隊更快理解問題）、<strong>教育訓練</strong>（預錄課程搭配學員留言互動，取代反覆舉辦的同步培訓）。
 
-![](./image-10.webp)
+![未使用 Loom 的事故處理流程：人工作業緩慢、文件不清、多次往返](./image-10.webp)
 
 ![生產事故處理圖示：左圖未使用 Loom，右圖用錄影取代文字描述，讓維護團隊更快理解問題](./image-11.webp)
 <strong><em>生產事故處理</strong>圖示：左圖未使用 Loom，右圖用錄影取代文字描述，讓維護團隊更快理解問題</em>
 
-![](./image-12.webp)
+![未使用 Loom 的教育訓練流程：準備資源耗時、同步培訓延遲、重複提問](./image-12.webp)
 
-![](./image-13.webp)
+![使用 Loom 的教育訓練：用 Loom 與 Confluence 自動產生操作指南](./image-13.webp)
 
-![](./image-14.webp)
+![使用 Loom 的教育訓練：錄製操作示範並嵌入 Confluence 頁面](./image-14.webp)
 
 ![教育訓練（預錄課程搭配學員留言互動，取代反覆舉辦的同步培訓）](./image-15.webp)
 <strong><em>教育訓練</strong>（預錄課程搭配學員留言互動，取代反覆舉辦的同步培訓）</em>
@@ -110,13 +110,13 @@ Rovo 的實際回答能力因此不只是「這份文件說了什麼」，而是
 
 <strong>Confluence 作為企業知識管理的單一事實來源，搭配 Rovo 的 AI 搜尋能力，解決了「知道快滿了卻不知道哪裡滿」的問題。</strong> 透過 Smart Link 功能，外部工具的資料可嵌入 Confluence，讓 Rovo 進行跨平台統一搜尋。
 
-![](./image-16.webp)
+![Confluence 搭配 Rovo：從發想到行動，把腦力激盪整理成頁面與 Jira 工作項目](./image-16.webp)
 
 Rovo 的企業搜尋能力可延伸至 Google Drive、Slack、Figma、GitHub 等外部 SaaS，並以自然語言查詢的方式回傳圖表與數據分析結果。例如，你可以直接問：「上個月的專案有哪些決策？當時的討論脈絡是什麼？」 — Rovo 會跨越所有連結的工具幫你找到答案。
 
-![](./image-17.webp)
+![Rovo Connectors：可連接的外部 SaaS 工具標誌一覽](./image-17.webp)
 
-![](./image-18.webp)
+![Rovo AI 企業搜尋：以自然語言跨 Atlassian 與外部系統搜尋的畫面](./image-18.webp)
 
 Leo 特別強調一個導入前必做的準備：<strong>先盤點既有文件的權限設定</strong>。「AI 開啟後，知識的流動速度會大幅加快。如果你的權限沒有設定好，AI 反而會加速資訊洩漏的風險。」
 
@@ -130,15 +130,15 @@ Leo 特別強調一個導入前必做的準備：<strong>先盤點既有文件�
 
 - <strong>Blog 內容生成 + Canva 整合</strong>（0:54:17）：Agent 讀取文章內容後，自動在 Canva 中生成符合品牌規範的封面圖並插入 Confluence，省去手動設計與貼圖的步驟。
 
-![](./image-19.webp)
+![Rovo Agent 示範：讀取文章內容進行 Blog 內容生成](./image-19.webp)
 
 - <strong>Source Code PR Review 自動化</strong>（0:55:09）：透過 MCP 連結 GitHub，Agent 協助發 PR Request 或執行 Code Review，讓工程師的 Code 管理流程更完整。
 
-![](./image-20.webp)
+![Rovo Agent 示範：在 Jira 工作項目中協助 PR Review](./image-20.webp)
 
 - <strong>Jira 工單內直接產生 Email 草稿</strong>（0:56:49）：在工單中呼叫 Email Writer Agent，基於工單內容自動生成草稿，人工 Review 後一鍵發送。
 
-![](./image-21.webp)
+![Rovo Agent 示範：在 Jira 工作項目中用 Email Writer 產生信件草稿](./image-21.webp)
 
 主管最關心的問題 —「這個工具到底有沒有人用」 — Rovo Agent 的新功能 <strong>Insight</strong>（1:07:05）提供了答案：它記錄每個 Agent 的互動次數與頻率，讓 IT 主管能以量化數據向高層說明 AI 工具的實際效益。
 
@@ -158,7 +158,7 @@ Leo 特別強調一個導入前必做的準備：<strong>先盤點既有文件�
 
 對於不確定自己目前處於哪個階段的企業，鈦坦科技提供了一份 <strong>12 題知識管理成熟度評估表</strong>（網址：loom.tw），完成後可得到對應的階段診斷與行動建議，協助組織找到最合適的下一步。
 
-![](./image-22.webp)
+![知識管理成熟度診斷 QR Code：12 題、4 個成熟度等級、6 個分析面向，約 5 分鐘](./image-22.webp)
 
 <strong>延伸資源</strong>
 

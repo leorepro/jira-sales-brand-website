@@ -11,7 +11,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/%E6%B4%BB%E5%8B%95
 
 #### 2026 年 Team ’26 Asia Connect 活動精華回顧之一。深入解析 Atlassian Rovo 的 Code Intelligence、Agent in Jira 與 Teamwork Graph MCP 三大核心功能，實測證明可降低 48% Token 消耗、提升 44% Coding 品質。了解企業如何透過知識圖譜讓 AI 從問答機器進化為協作夥伴，附完整導入治理規劃建議。
 
-![](./image-01.webp)
+![Harness Context with Rovo 講者頁：Leo Chiang，新加坡商鈦坦科技策略經理](./image-01.webp)
 
 在 2026 年 5月 28日 Atlassian 舉辦的 「Team ’26 Asia Connect 人類與 AI 的全新協作模式」分享活動中，新加坡商鈦坦科技的 Leo 以「<strong>Harness Context with Rovo</strong>」為題，深入解析 Atlassian Team ’26 大會的三大核心概念：<strong>Code Intelligence</strong>、<strong>Agent in Jira</strong>、以及 <strong>Teamwork Graph MCP</strong>。本文完整記錄 Leo 的 Live Demo 精華，揭示企業如何透過 Rovo 的知識圖譜技術，讓 AI 不再只是問答機器，而是能真正「出手」協作、降低 Token 消耗、加速開發效率的智慧夥伴。無論你是工程師、產品經理或企業決策者，這篇報導將幫助你理解 Atlassian AI 生態系的最新進化方向。
 
@@ -28,7 +28,7 @@ Team ’26 大會提出了一個發人深省的觀點：<strong>擁有大型語�
 
 Leo 用一個具體場景說明：一張 Jira 需求工單，背後可能連結著 Confluence 頁面、Zoom 錄影、設計檔案、HR 資料、行事曆與電子郵件往來。當團隊規模擴大、代碼量增加，要靠人工即時整理這些知識，幾乎是不可能的任務。這正是 <strong>Rovo</strong> 與 <strong>Teamwork Graph</strong> 存在的核心價值。
 
-![](./image-03.webp)
+![公式示意：Acceleration（加速）＝ Teamwork Graph × Intelligence（智慧）](./image-03.webp)
 
 ### Rovo 三大核心功能 Recap
 
@@ -38,15 +38,15 @@ Leo 用一個具體場景說明：一張 Jira 需求工單，背後可能連結�
 1. <strong>Chat：</strong>類似 ChatGPT 的對話介面，但具備企業 Context
 1. <strong>Agent：透過 Studio</strong>可建立自訂 Agent，結合 Automation 自動執行任務
 
-![](./image-04.webp)
+![Rovo 三大核心功能：Search、Chat、Studio](./image-04.webp)
 
 > <strong>Rovo 與 ChatGPT 最大的差異</strong>，在於 Atlassian 生態系底層的 <strong>Teamwork Graph</strong> 資料層。這個資料層記錄了組織協作的方式、知識產生的脈絡，以及每個知識節點之間的連結關係。
 
-![](./image-05.webp)
+![Atlassian Teamwork Graph 串連各應用程式、工作與團隊的資料關係圖](./image-05.webp)
 
 ### 功能一：Code Intelligence 讓商業與開發說同一種語言
 
-![](./image-06.webp)
+![發表 Code Intelligence in Rovo](./image-06.webp)
 
 #### 痛點
 
@@ -71,9 +71,9 @@ Leo 在 Demo 中輸入提示詞，要求 Rovo 整理專案中前端 UI 的最新
 
 ### 功能二：Agent in Jira — Rovo 從「回答問題」進化為「出手做事」
 
-![](./image-08.webp)
+![Agents in Jira 正式推出，可指派工作給多種 AI Agent](./image-08.webp)
 
-![](./image-09.webp)
+![Rovo Studio：以自然語言建立 Rovo Agent 的畫面](./image-09.webp)
 
 #### 重大突破
 
@@ -83,12 +83,12 @@ Leo 在 Demo 中輸入提示詞，要求 Rovo 整理專案中前端 UI 的最新
 
 - 在 <strong>Confluence</strong> 與 <strong>Jira</strong> 中直接觸發動作
 
-![](./image-10.webp)
+![Rovo Agent 的使用方式：嵌入工作流程、與 Agent 對話、獨立 Agent、自動化流程與指派工作](./image-10.webp)
 
 - 拖動 Jira 工單至指定 Column，自動啟動對應的 Agent 工作流
 - 整合外部 SaaS 平台（如 <strong>Gamma</strong>）透過 <strong>MCP 協定</strong> 完成跨工具自動化
 
-![](./image-11.webp)
+![Jira 看板上以欄位觸發 Agent 工作流的示範畫面](./image-11.webp)
 
 #### Live Demo 亮點
 
@@ -154,7 +154,7 @@ Team ’26 另一個新功能是 <strong>Rovo Memory</strong>，分為兩個層�
 1. <strong>自動偵測記憶</strong>：Teamwork Graph 持續觀察你與團隊的協作模式，自動建立連結
 1. <strong>手動注入記憶</strong>：使用者可主動插入長期偏好或限制條件（例如：Demo 時不顯示敏感資訊），也可強制移除特定記憶
 
-![](./image-21.webp)
+![Rovo Memory 的兩種記憶來源：Rovo 對你的觀察，以及你直接提供的資訊](./image-21.webp)
 
 ### Rovo 行動版：隨身攜帶的企業 AI
 
@@ -164,7 +164,7 @@ Leo 在演講尾聲揭露一個許多人尚未發現的功能：<strong>Rovo 已
 
 ### 下載資源
 
-![](./image-22.webp)
+![Teamwork Graph CLI 下載資源 QR Code：twgcli.com 與 teamworkgraph.com](./image-22.webp)
 
 🔗 <strong>鈦坦科技 TWC 中文說明頁</strong>（含範例與指令說明）：活動現場分享，請洽鈦坦科技[https://twgcli.com/](https://twgcli.com/)
 

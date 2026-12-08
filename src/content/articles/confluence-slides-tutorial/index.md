@@ -11,7 +11,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/%E6%8A%80%E8%A1%93
 
 會議紀錄寫在 Confluence，數據放在 Jira，簡報卻要在 NotebookLLM 生內容、Canva 或 PowerPoint 排版 — 這個「工具接力」的流程，多數 PM 和顧問應該不陌生。Atlassian 最新推出的 Confluence Slides，打算把整條路徑收進同一個介面，讓資料不用再跨平台搬運。這篇文章實測把一份既有的 Confluence Page 轉成 12 頁簡報，並整理出實際操作教學與使用建議。
 
-![](./image-01.webp)
+![Confluence Slides：AI 生成簡報，直接在 Confluence 完成](./image-01.webp)
 
 <div class="toc"><p class="toc__title">目錄</p><ol><li>Confluence Slides 是什麼？</li><li>實測教學：七步驟把頁面變可播放的簡報</li><li>與簡報軟體一樣可持續編輯和全頁播放</li><li>對 IT 主管與 PM 來說,價值在哪裡?</li><li>讓 Rovo 產出更好簡報的四個要素</li><li>常見問題</li><li>結語</li></ol></div>
 
@@ -35,17 +35,17 @@ Confluence Slides 是 Confluence 裡一種由 Rovo AI 驅動的原生內容類�
 <strong>步驟一：準備來源頁面</strong>  
  會議紀錄、客戶訪談、專案提案、Jira 專案資料都能當來源。內容越完整,Rovo 越容易抓出合適的簡報結構。
 
-![](./image-02.webp)
+![步驟一：準備作為簡報來源的 Confluence 頁面（全球產品銷售業績報告範例）](./image-02.webp)
 
 <strong>步驟二：開啟 Slides</strong>  
  可從 Confluence 的 Create 選單、側邊欄 +、Page 裡的 Remix,或直接透過 Rovo Chat 開啟建立介面。
 
-![](./image-03.webp)
+![步驟二：從 Confluence 的 Create 選單選擇 Slides](./image-03.webp)
 
 <strong>步驟三：貼上 Smart Link</strong>  
  把來源頁面網址貼進對話框,Rovo 會辨識並讀取頁面文字內容。也可以同時加入其他頁面、Whiteboard、Database 或外部連結作為補充資料。
 
-![](./image-04.webp)
+![步驟三：在「Let's create slides」對話框貼上來源頁面的 Smart Link](./image-04.webp)
 
 <strong>步驟四：下 prompt</strong>  
  簡單一句「幫我做成簡報的內容」就能啟動生成,但若想要更接近正式提案的成果,建議明確指定觀眾、頁數、語氣與視覺風格,例如指定「10 頁客戶簡報,對象是企業主管,語氣專業且數據導向」。
@@ -53,24 +53,24 @@ Confluence Slides 是 Confluence 裡一種由 Rovo AI 驅動的原生內容類�
 <strong>步驟五：預覽並檢查</strong>  
  Rovo 完成後會先進入 Preview,此時內容只有建立者看得到、尚未儲存。務必檢查投影片數量、敘事順序、數據正確性,再決定是否加入 Confluence,否則未儲存的內容關閉後可能消失。
 
-![](./image-05.webp)
+![Rovo 讀取頁面內容後產生簡報大綱與投影片的預覽畫面](./image-05.webp)
 
 <strong>步驟六：加入 Confluence Space</strong>  
  確認無誤後選擇 Add to Confluence,指定要儲存的 Space 與父層項目,簡報就正式成為團隊可搜尋、可協作的內容資產。
 
-![](./image-06.webp)
+![在預覽畫面按 Add to Confluence，把簡報存入 Confluence 空間](./image-06.webp)
 
 ### 與簡報軟體一樣可持續編輯和全頁播放
 
 AI 產生的第一版不是最終版。使用者可以直接點選投影片中的標題、內文、圖片或版面區塊進行手動修改；若某一頁設計不理想,也能用 Edit with Rovo 針對單頁下指令,例如「把這頁重新設計成時間軸」。若想整份調整,也可以一次要求「將語氣改得更正式」「合併重複內容」等,不必逐頁機械式修改。
 
-![](./image-07.webp)
+![在 Confluence Slides 中直接編輯投影片標題文字](./image-07.webp)
 
-![](./image-08.webp)
+![在 Confluence Slides 中編輯含長條圖的「五大區域營收分布」投影片](./image-08.webp)
 
 可比照投影片，直接在 Confluence 中全頁播放
 
-![](./image-09.webp)
+![Confluence Slides 全頁播放簡報的畫面](./image-09.webp)
 
 ### 對 IT 主管與 PM 來說,價值在哪裡?
 

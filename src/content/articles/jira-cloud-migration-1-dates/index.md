@@ -11,7 +11,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/jira-cloud-data-tr
 
 #### Jira Cloud 跨站整併後，Due date、Start date 全部變成 1 月？原因是新站的 jira.date.picker.java.format 把 MM（月）誤寫成 mm（分鐘）。本文分享 Data transfer 的前置準備、1,189 個日期的修復流程，以及用 REST API 搭配 notifyUsers=false 安全寫回資料的做法。
 
-![](./image-01.webp)
+![Jira Cloud 跨站搬遷實戰：我搬的不是資料，是時光機](./image-01.webp)
 
 2026 年九月中，主管 L 丟了一個任務過來。
 

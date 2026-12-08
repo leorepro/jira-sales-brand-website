@@ -10,7 +10,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/敏捷團隊-work-
 lead: "11 個步驟完整示範如何以 Jira Software 實踐 Scrum"
 ---
 
-![](./image-01.webp)
+![敏捷團隊 Work From Home 用 Jira 將將好！（下）](./image-01.webp)
 
 文章來源：[https://www.pm-mag.net/Article/Article_content.aspx?Tid=1108](https://www.pm-mag.net/Article/Article_content.aspx?Tid=1108)
 
@@ -20,47 +20,47 @@ lead: "11 個步驟完整示範如何以 Jira Software 實踐 Scrum"
 
 <strong>📌 Step.1 建立一個 Scurm 專案</strong>
 
-![](./image-02.webp)
+![Jira 專案模板選擇畫面：Kanban、Scrum、Bug tracking](./image-02.webp)
 
 <strong>📌 Step.2 設定 Roadmap 與 Epic，在裡面加入 User</strong>
 
 Story（使用者故事）或 Task（任務），同時在 Product Backlog 顯示被加上的 User story 和 Task，並依價值高低做排序
 
-![](./image-03.webp)
+![Jira Roadmap 畫面：以時間軸排列各個 Epic](./image-03.webp)
 
-![](./image-04.webp)
+![Jira Backlog 畫面：依價值排序的 User Story 清單](./image-04.webp)
 
 <strong>📌 Step.3 建立第一個 Sprint（衝刺），在 Jira 上會出現 Sprint backlog（衝刺待辦清單）</strong>
 
-![](./image-05.webp)
+![Jira Backlog 畫面：建立第一個 Sprint 後出現 Sprint backlog](./image-05.webp)
 
 <strong>📌 Step.4 召開 Sprint planning 會議</strong>
 
 a. 參與者：開發人員、Scrum Master、Product Owner（產品負責人）
 
-![](./image-06.webp)
+![Jira 專案設定的 People 頁面：成員與角色清單](./image-06.webp)
 
 b. PO 為這個 Sprint 宣布訂定 Sprint goal（衝刺目標）
 
 c. 團隊根據過去表現，預測這個 Sprint 可以完成的工作項目數量，並從Product backlog 中放進這個 Sprint 的 Sprint backlog
 
-![](./image-07.webp)
+![Jira Backlog 畫面：把工作項目從 Product backlog 拉進 Sprint](./image-07.webp)
 
 d. 一起為 User story 建立技術子工作項目，並依價值高低做排序
 
-![](./image-08.webp)
+![Jira Backlog 畫面：為 User Story 建立技術子工作項目](./image-08.webp)
 
 e. 一起估算各工作項目的 Story points（故事點），釐清彼此的預期
 
-![](./image-09.webp)
+![Jira Backlog 畫面：為工作項目填寫 Story points](./image-09.webp)
 
 f. 開發人員依價值高低為優先，認領各個初始工作項目，但工作不一口氣全部認領完，而是在開發過程中，開發人員實際做完上一個，再認領下一個
 
-![](./image-10.webp)
+![Jira Backlog 畫面：從下拉選單指派工作項目的負責人](./image-10.webp)
 
 <strong>📌 Step.5 在 Jira 中設定這個 Sprint 的持續時間以及開始和結束日期，開始這個 Sprint</strong>
 
-![](./image-11.webp)
+![Jira Start sprint 對話框：設定 Sprint 名稱、期間、起訖日期與目標](./image-11.webp)
 
 <strong>📌 Step.6 舉行 Daily Scrum</strong>
 
@@ -74,11 +74,11 @@ d. 目的：檢視目前 Sprint goal 的進度，並根據需要調適 Sprint ba
 
 e. 內容：我昨天做了什麼來達成 Sprint goal？我今天要做什麼達成 Sprint goal？我遇到什麼阻礙我完成 Sprint goal？
 
-![](./image-12.webp)
+![Jira Sprint 看板：工作項目分布在 To Do、In Progress、Done 三欄](./image-12.webp)
 
 <strong>📌 Step.7 檢視 Jira 的 Burndown chart（燃盡圖），它顯示在這個 Sprint 中實際與預估被逐漸完成的工作量，且即時更新</strong>
 
-![](./image-13.webp)
+![Jira Burndown Chart（燃盡圖）：Sprint 期間剩餘工作量的變化](./image-13.webp)
 
 <strong>📌 Step.8 召開 Sprint review 會議</strong>
 
@@ -90,7 +90,7 @@ c. 時間：通常在這個 Sprint 的最後一天
 
 d. 目的：確認是否完成這個 Sprint 的目標，並調整 Product backlog
 
-![](./image-14.webp)
+![Jira Sprint 看板：Sprint 後期多數工作項目已移到 Done](./image-14.webp)
 
 <strong>📌 Step.9 舉行 Sprint retrospective（ Sprint 回顧會議）</strong>
 
@@ -102,17 +102,17 @@ c. 時間：Sprint 結束時
 
 d. 目的：回顧這個 Sprint 的過程，以改善流程、工具和團隊互動等方面問題。得出的改進項目通常會加到下一個 Sprint 的 Backlog
 
-![](./image-15.webp)
+![用 Miro 進行 Sprint 回顧的 Start／Stop／Continue 白板](./image-15.webp)
 
-![](./image-16.webp)
+![用 Confluence 記錄 Sprint 回顧的頁面：Start doing、Stop doing、Keep doing 與行動項目](./image-16.webp)
 
 <strong>📌 Step.10 在 Jira 中把這個 Sprint 設定為 Complete sprint（完成）</strong>
 
-![](./image-17.webp)
+![Jira Complete sprint 對話框：選擇未完成工作項目的去向](./image-17.webp)
 
 <strong>📌 Step.11 當第一個 Sprint 結束後，就從第二步驟開始重複往下執行，開始第二個 Sprint……以此類推</strong>
 
-![](./image-18.webp)
+![Jira Backlog 畫面：第二個 Sprint 與剩餘的 Product backlog](./image-18.webp)
 
 看完上述介紹以及教學後，學會如何用 Jira 建立一個 Scrum 專案了嗎？為什麼推薦你用 Jira 來跑敏捷呢？三個原因：
 

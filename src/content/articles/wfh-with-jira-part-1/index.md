@@ -11,7 +11,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/敏捷團隊-work-
 lead: "總部位於新加坡的軟體開發公司，在快速變動的軟體產業下，全面導入敏捷開發，同時採用敏捷管理，崇尚「Low tech High touch 低科技高感觸」的面對面工作模式，然因環境快速的變動，開始打造遠距工作模式，成為 Jira 使用者並加入代理商行列，以自身實戰經驗，提供企業全方位的敏捷思維與工具，我們擁抱改變，並隨機應變！"
 ---
 
-![](./image-01.webp)
+![敏捷團隊 Work From Home 用 Jira 將將好！（上）](./image-01.webp)
 
 文章來源：[https://www.pm-mag.net/Article/Article_content.aspx?Tid=1108](https://www.pm-mag.net/Article/Article_content.aspx?Tid=1108)
 
@@ -39,7 +39,7 @@ Jira Service Management (JSM) 為多種需營運的「服務」提供申請表�
 
 JSW 與 JSM 皆包含了基礎版 Jira： JWM 的所有功能；三個版本的 Jira 皆提供客製化功能並內建無程式碼 (No-code) 自動化與大量第三方系統工具整合介面，能大幅提升跨平台流程的整合以省下時間，協助企業專注於更有價值的任務。
 
-![](./image-02.webp)
+![Jira 軟體比較表：Jira Work Management、Jira Software、Jira Service Management 的定位與功能](./image-02.webp)
 
 ### 👉<strong>現在就來和大家分享幾個Jira重要基礎功能 :</strong>
 
