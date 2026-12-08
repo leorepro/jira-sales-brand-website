@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 196" role="img" aria-label="Teamwork Graph CLI">
+  <rect width="196" height="196" rx="44" fill="#16191d"/>
+  <rect x="1" y="1" width="194" height="194" rx="43" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M58 58 138 138" stroke="#8c96a3" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="58" cy="58" r="27" fill="#4a8bf0"/>
+  <circle cx="138" cy="58" r="27" fill="#86bd3f"/>
+  <circle cx="58" cy="138" r="27" fill="#fdc30f"/>
+  <circle cx="138" cy="138" r="27" fill="#c57df5"/>
+  <g fill="#16191d"><circle cx="58" cy="58" r="10"/><circle cx="138" cy="58" r="10"/><circle cx="58" cy="138" r="10"/><circle cx="138" cy="138" r="10"/></g>
+</svg>

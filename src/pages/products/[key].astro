@@ -24,6 +24,7 @@ const img = (file?: string | null) => (file ? images[`../../assets/product-media
 const isVideo = (file?: string) => !!file && file.endsWith('.mp4');
 const hero = img(p.media.hero);
 const stage = p.media.framed ? 'pp-stage pp-stage--bare' : 'pp-stage';
+const bare: string[] = (p.media as { bare?: string[] }).bare ?? [];
 const others = products.filter((o) => o.key !== p.key);
 
 // 相關案例與文章：先放產品檔指定的案例，再補上 tags 符合的文章，最多三篇
@@ -111,10 +112,10 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
                 ))}</ul>
               </div>
               {has && (
-                <figure class={`${stage} ${i % 2 ? 'pp-stage--flip' : ''}`}>
+                <figure class={`${bare.includes(g.key) ? 'pp-stage pp-stage--bare' : stage} ${i % 2 ? 'pp-stage--flip' : ''}`}>
                   {pic
                     ? <Image src={pic} alt={`${p.name}：${g.label}`} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 600px" />
-                    : <video src={url(`product-media/${p.key}/${file}`)} autoplay muted loop playsinline preload="none" aria-label={`${p.name}：${g.label}`}></video>}
+                    : <video src={url(`product-media/${p.key}/${file}`)} poster={bare.includes(g.key) ? url(`product-media/${p.key}/${file!.replace('.mp4', '.jpg')}`) : undefined} autoplay muted loop playsinline preload="none" aria-label={`${p.name}：${g.label}`}></video>}
                 </figure>
               )}
             </article>

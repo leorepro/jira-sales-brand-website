@@ -19,7 +19,9 @@ export default {
     // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
     framed: false,
     hero: "hero.jpg",
-    groups: {"identity": "identity.mp4", "protect": "protect.mp4", "detect": "detect.mp4", "respond": "respond.mp4"} as Record<string, string>,
+    groups: {"identity": "identity.mp4", "protect": "protect-story.mp4", "detect": "detect-story.mp4", "respond": "respond-story.mp4"} as Record<string, string>,
+    // bare：影片本身已有色塊背景的 group key，版面不再加色塊底；影片同名的 .jpg 會當作載入前的預覽圖
+    bare: ["protect", "detect", "respond"],
   },
 
   // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──

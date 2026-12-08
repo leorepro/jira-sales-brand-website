@@ -1,12 +1,11 @@
 ---
 import { siGithub, siFigma, siNotion, siGoogledrive, siGitlab, siZoom } from 'simple-icons';
 import { url } from '../data/util';
-import { Image } from 'astro:assets';
 import faceY from '../assets/people/y.jpg';
 import faceG from '../assets/people/g.jpg';
 import faceP from '../assets/people/p.jpg';
 import faceB from '../assets/people/b.jpg';
-import network from '../assets/illustrations/network.png';
+import twgLogo from '../assets/illustrations/twg-cli.svg?raw';
 // 示意圖：仿 Atlassian 官方 Teamwork Graph 的風格。
 // 節點依「人」分成四群，每群一個顏色；同群的連線、外框與人像底色一致。
 // app = Atlassian 產品（官方圖示）、tool = 第三方工具、glyph = 工作物件圖示、label = 工作資料、person = 人。
@@ -64,7 +63,7 @@ const curve = (a: Node, b: Node, i: number) => {
 ---
 <div class="twg">
   <div>
-    <Image src={network} alt="" width={96} class="twg__mark" />
+    <span class="twg__mark" set:html={twgLogo} />
     <span class="eyebrow">Teamwork Graph</span>
     <h2>串起工作背後的工作</h2>
     <p class="lede">Teamwork Graph 把知識、人、決策與彼此的關係連在一起，讓 AI Agent 帶著你的組織累積的脈絡行動。</p>
