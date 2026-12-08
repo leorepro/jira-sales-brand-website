@@ -98,10 +98,11 @@ draft: true               # 選填，true 時不會上架
 | 調整組合方案分頁（Teamwork / Service / Strategy / Software Collection） | `src/data/site.ts` 的 `collections` |
 | 調整客戶跑馬燈 | `src/data/site.ts` 的 `customers`，logo 檔放在 `src/assets/customers/` |
 | 新增活動資訊 | `src/data/site.ts` 的 `events`，圖片放在 `src/assets/events/<image>.webp` |
-| 調整連接器圖示跑馬燈 | `src/data/site.ts` 的 `connectors`（名稱需為 simple-icons 有收錄的品牌） |
+| 調整連接器圖示跑馬燈 | `src/data/site.ts` 的 `connectors`（三排，每項是名稱＋檔名），圖檔放 `src/assets/connectors/` |
 | 解決方案頁的情境照片與文案 | `src/pages/solutions.astro` 最上方的 `products` |
-| 產品頁（Jira／Confluence／Loom／Trello／Bitbucket／JSM／Guard）的介紹 | `src/data/site.ts` 的 `products` |
-| 產品頁的功能總覽（規劃／追蹤…等分組） | `src/data/site.ts` 的 `jiraFeatures`、`confluenceFeatures`、`loomFeatures`、`trelloFeatures`、`bitbucketFeatures`、`jsmFeatures`、`guardFeatures`；新增一組後加進 `featureOverviews` 即可 |
+| 單一產品頁的內容（頁首、核心功能、功能介紹、使用範例、影片） | `src/data/products/<key>.ts`，每個產品一個檔案，只影響該產品頁 |
+| 產品頁的圖片／影片 | 圖片放 `src/assets/product-media/<key>/`，在該產品檔的 `media` 填檔名；Guard 的短片在 `public/product-media/guard/` |
+| 新增產品、調整產品順序 | `src/data/products/index.ts`；版型共用 `src/pages/products/[key].astro` |
 | Atlassian 產品圖示 | `src/assets/products/<icon>.svg`（取自官方 `@atlaskit/logo`），在 `collections` 的 `icon` 欄位指定檔名 |
 | 鈦坦科技標誌、合作夥伴徽章 | `src/components/TitansoftLogo.astro`、`PartnerBadge.astro`（皆為向量、透明底） |
 | 調整顏色與字體 | `src/styles/global.css` 開頭的 CSS 變數 |
