@@ -27,6 +27,15 @@ const customerLogo = (file: string) => customerLogos[`../assets/customers/${file
 const eventImg = (name: string) => eventImages[`../assets/events/${name}.webp`].default;
 const icon = (name: string) => (si as any)['si' + name.replace(/\s+/g, '').replace(/^./, (c) => c.toUpperCase()).replace(/(?<=.)[A-Z]/g, (c) => c.toLowerCase())];
 
+// 主視覺上的協作角色標籤：鈦坦、原廠與客戶端的各種角色
+const roles = [
+  { label: '鈦坦顧問', color: '#1868db', text: '#fff', pos: 'top:8%;left:-4%' },
+  { label: 'Atlassian 原廠', color: '#af59e1', text: '#fff', pos: 'top:-4%;right:16%', flip: true },
+  { label: '專案經理', color: '#fb9700', text: '#101214', pos: 'top:40%;right:-3%', flip: true },
+  { label: '工程團隊', color: '#94c748', text: '#101214', pos: 'top:50%;left:-5%', desktopOnly: true },
+  { label: 'IT 管理員', color: '#ffc716', text: '#101214', pos: 'bottom:15%;left:10%', desktopOnly: true },
+  { label: '高階主管', color: '#e774bb', text: '#101214', pos: 'top:23%;left:40%', desktopOnly: true },
+];
 const pains = [
   { icon: iconTeam, title: '跨團隊溝通卡關', text: '面對跨團隊與非同步協作時，溝通與任務確認流程不夠順暢，影響開發進度。' },
   { icon: iconTime, title: '事件管理耗時', text: '軟體運行中發生事件時，需要記錄、追蹤與後續檢討，但系統整合困難，增加追蹤與應變成本。' },
@@ -53,8 +62,9 @@ const quotes = [
       </div>
       <div class="hero__media">
         <Image src={heroImg} alt="鈦坦科技辦公室窗邊的哥吉拉公仔與便利貼拼成的 Jira 標誌" widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 600px" loading="eager" />
-        <span class="cursor-tag cursor-tag--a" aria-hidden="true">鈦坦顧問</span>
-        <span class="cursor-tag cursor-tag--b" aria-hidden="true">你的團隊</span>
+        {roles.map((r, i) => (
+          <span class={`cursor-tag ${r.flip ? 'cursor-tag--flip' : ''} ${r.desktopOnly ? 'cursor-tag--wide' : ''}`} style={`--c:${r.color};--t:${r.text};${r.pos};animation-delay:${-i * 1.1}s`} aria-hidden="true">{r.label}</span>
+        ))}
         <div class="float float--board" aria-hidden="true">
           <span class="tag">GO JIRA BOARD</span>
           <ul>
