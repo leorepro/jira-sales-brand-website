@@ -409,9 +409,13 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .prose p { margin-bottom: 1.4em; }
 .prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .prose img { border-radius: 14px; margin: 2.2em auto 0.7em; border: 1px solid var(--line); }
-.prose img + em, .prose p > em:only-child { display: block; text-align: center; font-size: 0.88rem; color: var(--muted); font-style: normal; line-height: 1.6; }
+/* 圖說：緊接在圖片後的斜體字。只認「圖片後面」的情況，避免一般段落或引言裡的斜體被當成圖說而置中縮小 */
+.prose img + em, .prose p:has(> img) + p > em:only-child { display: block; text-align: center; font-size: 0.88rem; color: var(--muted); font-style: normal; line-height: 1.6; }
 .prose blockquote { margin: 2em 0; padding: 0.25rem 0 0.25rem 1.5rem; border-left: 3px solid var(--ink); color: var(--ink); font-size: 1.15rem; }
 .prose blockquote p:last-child { margin: 0; }
+/* 連續多則引言視為同一段獨白：收緊間距，左側直線連成一條 */
+.prose blockquote + blockquote { margin-top: -2em; padding-top: 0.9rem; }
+.prose blockquote em { font-style: italic; }
 .prose ul, .prose ol { padding-left: 1.4em; margin-bottom: 1.4em; }
 .prose li { margin-bottom: 0.6em; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 3em 0; }
