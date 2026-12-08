@@ -10,6 +10,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/敏捷團隊-work-
 lead: "11 個步驟完整示範如何以 Jira Software 實踐 Scrum"
 ---
 
+![](./image-01.webp)
 
 文章來源：[https://www.pm-mag.net/Article/Article_content.aspx?Tid=1108](https://www.pm-mag.net/Article/Article_content.aspx?Tid=1108)
 

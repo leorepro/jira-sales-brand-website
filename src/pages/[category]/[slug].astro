@@ -18,6 +18,8 @@ const { article } = Astro.props as { article: Article };
 const { data } = article;
 const cat = categories[data.category];
 const { Content } = await render(article);
+// 內文若以圖片開頭（通常就是封面照），標題區就不再重複顯示封面
+const showCover = data.cover && !/^\s*!\[/.test(article.body ?? '');
 const related = (await getArticles(data.category)).filter((a) => a.id !== article.id).slice(0, 3);
 ---
 <Base title={data.title} description={data.description} image={data.cover?.src} type="article">
@@ -35,7 +37,7 @@ const related = (await getArticles(data.category)).filter((a) => a.id !== articl
             <span>{data.author}</span>
           </div>
         </div>
-        {data.cover && (
+        {showCover && data.cover && (
           <div class="article-cover">
             <Image src={data.cover} alt="" widths={[800, 1400]} sizes="(max-width: 1000px) 100vw, 1000px" loading="eager" />
           </div>
@@ -43,7 +45,7 @@ const related = (await getArticles(data.category)).filter((a) => a.id !== articl
       </div>
     </header>
     <div class="wrap">
-      <div class={`article-body ${data.cover ? '' : 'article-body--nocover'}`}>
+      <div class={`article-body ${showCover ? '' : 'article-body--nocover'}`}>
         {data.lead && <p class="lead">{data.lead}</p>}
         <div class="prose"><Content /></div>
         {data.tags.length > 0 && <div class="tags">{data.tags.map((t) => <span class="chip">{t}</span>)}</div>}

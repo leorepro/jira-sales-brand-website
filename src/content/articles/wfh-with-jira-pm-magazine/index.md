@@ -10,6 +10,8 @@ sourceUrl: "https://titansoft.com/tw/news/titansoft-JIRA"
 lead: "疫情在台灣短時間爆發，WFH成為許多科技人必經之路，也延伸出企業如何遠端協作的課題。鈦坦科技代理的線上敏捷開發管理工作 Jira，配套 Jira Software、Jira Service Management，專注於不同任務，給予推行敏捷的企業更加簡單、踏實……【專案經理雜誌8月號專訪】"
 ---
 
+![鈦坦科技辦公室工作實況。](./image-01.webp)
+*鈦坦科技辦公室工作實況。*
 
 疫情在台灣短時間爆發，在家上班成為許多科技人必經之路，也延伸出企業如何遠端協作的課題。鈦坦科技代理的線上敏捷開發管理工作 Jira，配套 Jira Software、Jira Service Management，專注於不同任務，給予推行敏捷的企業更加簡單、踏實，強大的功能可有效降低時間與成本。
 
