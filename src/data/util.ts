@@ -23,3 +23,7 @@ export function articleUrl(a: Article): string {
 export function formatDate(d: Date): string {
   return `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
 }
+
+// 卡片標籤用的簡稱：名稱太長的產品改用通用縮寫
+const shortTags: Record<string, string> = { 'Jira Service Management': 'JSM' };
+export const shortTag = (t: string) => shortTags[t] ?? t;

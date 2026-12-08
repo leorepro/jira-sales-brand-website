@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import { categories } from '../data/site';
-import { articleUrl, formatDate, type Article } from '../data/util';
+import { articleUrl, formatDate, shortTag, type Article } from '../data/util';
 const { article } = Astro.props as { article: Article };
 const { data } = article;
+// 卡片都放在同一個分類的區塊裡，分類名稱每張都一樣，所以改標第一個主題標籤
+const topic = data.tags[0];
 // 依文章代稱固定分配底色，讓同一排卡片有變化但每次建置結果一致
 const tones = ['green', 'blue', 'purple'];
 const tone = tones[[...article.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % tones.length];
@@ -15,7 +16,7 @@ const tone = tones[[...article.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 
       : <div class="acard__placeholder">GO JIRA</div>}
   </div>
   <div class="acard__body">
-    <span class="acard__label">{categories[data.category].label}</span>
+    {topic && <span class="acard__label">{shortTag(topic)}</span>}
     <h3>{data.title}</h3>
     <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
   </div>

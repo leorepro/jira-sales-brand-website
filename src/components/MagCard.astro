@@ -1,7 +1,7 @@
 ---
 // 雜誌式文章卡片：圖片在上、「分類 IN [主題]」標籤、標題在下。lead 為 true 時是放大的主打文章，會顯示摘要。
 import { Image } from 'astro:assets';
-import { articleUrl, formatDate, type Article } from '../data/util';
+import { articleUrl, formatDate, shortTag, type Article } from '../data/util';
 const { article, lead = false } = Astro.props as { article: Article; lead?: boolean };
 const { data } = article;
 const kinds: Record<string, string> = { cases: 'Case study', press: 'Press', blog: 'Article', news: 'News' };
@@ -25,7 +25,7 @@ const productTone = (t: string) => {
       ? <Image src={data.cover} alt="" widths={lead ? [640, 1280] : [400, 800]} sizes={lead ? '(max-width: 900px) 92vw, 640px' : '(max-width: 640px) 92vw, 320px'} loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : 'auto'} />
       : <div class="mcard__placeholder"><span>GO JIRA</span></div>}
   </div>
-  <p class="mcard__meta"><span>{kinds[data.category]} in</span><b class={`ptag ptag--${productTone(topic)}`}>{topic}</b></p>
+  <p class="mcard__meta"><span>{kinds[data.category]} in</span><b class={`ptag ptag--${productTone(topic)}`}>{shortTag(topic)}</b></p>
   <h3>{data.title}</h3>
   {lead && <p class="mcard__desc">{data.description}</p>}
   <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
