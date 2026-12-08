@@ -1,0 +1,58 @@
+---
+// 產品總覽：每個產品一張卡片，連到各自的產品頁（/products/<key>/）。
+import Base from '../../layouts/Base.astro';
+import ProductIcon from '../../components/ProductIcon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { products } from '../../data/products';
+import { url } from '../../data/util';
+const lockups = import.meta.glob<string>('../../assets/lockups/*.svg', { eager: true, query: '?raw', import: 'default' });
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/product-media/**/*.{png,jpg,jpeg,webp}', { eager: true });
+const hero = (p: any) => (p.media.hero ? images[`../../assets/product-media/${p.key}/${p.media.hero}`]?.default : undefined);
+---
+<Base title="產品" description="Jira、Confluence、Loom、Trello、Bitbucket、Jira Service Management、Atlassian Guard：鈦坦科技最常協助企業導入的 Atlassian 產品介紹。">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>產品</span></nav>
+      <h1>產品</h1>
+      <p>鈦坦科技最常協助企業導入的 Atlassian 產品。可以單獨採用，也可以搭配組合方案一起規劃。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="pp-index">
+        {products.map((p: any) => {
+          const h = hero(p);
+          const lk = lockups[`../../assets/lockups/${p.key}.svg`];
+          return (
+            <a class={`pp-card tone-${p.tone} reveal`} href={url(`products/${p.key}/`)}>
+              <span class="pp-card__media">
+                {h ? <Image src={h} alt="" widths={[480, 800]} sizes="(max-width: 700px) 92vw, 400px" /> : <span class="pp-card__icon"><ProductIcon icon={p.icon} name={p.name} large /></span>}
+              </span>
+              <span class="pp-card__body">
+                <span class="eyebrow">{p.category}</span>
+                {lk ? <span class="pp-card__lockup" role="img" aria-label={p.name} set:html={lk} /> : <b>{p.name}</b>}
+                <span class="pp-card__headline">{p.headline}</span>
+                <span class="arrow-link">看 {p.name} 介紹</span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken">
+    <div class="wrap" style="text-align:center">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Collections</span>
+        <h2>想一次規劃多項產品？</h2>
+        <p>Atlassian 把產品整理成 Teamwork、Service、Strategy、Software 四組 Collection，鈦坦科技協助你選對組合。</p>
+      </div>
+      <a class="btn btn--dark" href={url('solutions/#collections')}>看組合方案</a>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

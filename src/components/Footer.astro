@@ -24,7 +24,7 @@ const main = [
       </div>
       <div>
         <h4>產品</h4>
-        <ul>{products.map((p) => <li><a href={url(`products/#${p.key}`)}>{p.name}</a></li>)}</ul>
+        <ul>{products.map((p) => <li><a href={url(`products/${p.key}/`)}>{p.name}</a></li>)}</ul>
         <a class="footer__more" href={url('products/')}>查看全部產品 →</a>
       </div>
       <div>
