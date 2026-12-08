@@ -20,7 +20,7 @@ const byHomeOrder = (a: any, b: any) => (a.data.homeOrder ?? 99) - (b.data.homeO
 const cases = (await getArticles('cases')).sort(byHomeOrder);
 const press = await getArticles('press');
 const posts = (await getArticles('blog')).slice(0, 8);
-const news = (await getArticles('news')).slice(0, 4);
+const news = (await getArticles('news')).slice(0, 5) // 首頁最多顯示 5 則公告;
 const eventImages = import.meta.glob<{ default: ImageMetadata }>('../assets/events/*.webp', { eager: true });
 const customerLogos = import.meta.glob<{ default: ImageMetadata }>('../assets/customers/*.{svg,png,webp}', { eager: true });
 const customerLogo = (file: string) => customerLogos[`../assets/customers/${file}`].default;
