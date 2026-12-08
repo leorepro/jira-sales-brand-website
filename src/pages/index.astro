@@ -154,18 +154,18 @@ const quotes = [
         <p>從 Jira、Confluence 到其他常用工具，把工作脈絡安全地帶到需要的地方，讓團隊與 Agent 都能交出更好的成果。</p>
       </div>
       <div class="bigstats reveal">
-        <div class="bigstat"><b>42%</b><span>更好的回答品質</span></div>
+        <div class="bigstat"><b data-count="42" data-ms="1600">42%</b><span>更好的回答品質</span></div>
         <div class="bigstats__plus" aria-hidden="true">+</div>
-        <div class="bigstat"><b>46%</b><span>更少的 TOKEN 消耗</span></div>
+        <div class="bigstat"><b data-count="46" data-ms="2200">46%</b><span>更少的 TOKEN 消耗</span></div>
       </div>
       <p class="footnote">資料來源：Atlassian Engineering Productivity Study, 2026。Atlassian 內部研究最高達到 44% 的回答品質提升與 48% 的 Token 節省，實際成效因情況而異。</p>
     </div>
     <div style="margin-top: clamp(3rem, 6vw, 5rem);">
       <p class="marquee-label">透過連接器，把常用工具的資料帶進 Rovo 搜尋</p>
       {connectors.map((row, r) => (
-        <div class={`marquee ${r % 2 ? 'marquee--reverse' : ''}`} style={`--gap: 2.5rem; --speed: ${46 + r * 8}s; margin-bottom: 1.5rem;`}>
+        <div class={`marquee marquee--apps ${r % 2 ? '' : 'marquee--reverse'}`} style={`--gap: 2rem; --speed: ${[52, 44, 73][r] ?? 52}s; --delay: ${[-7, 0, -23][r] ?? 0}s;`}>
           <div class="marquee__track">
-            {[0, 1, 2, 3].map((dup) => row.map((name) => {
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((dup) => row.map((name) => {
               const ic = icon(name);
               return ic && <span class="app-tile" title={name} aria-hidden={dup ? 'true' : undefined}><svg viewBox="0 0 24 24" role={dup ? undefined : 'img'} aria-label={dup ? undefined : name}><path d={ic.path} fill={`#${ic.hex === 'FFFFFF' || ic.hex === '000000' ? '101214' : ic.hex}`} /></svg></span>;
             }))}
@@ -244,3 +244,24 @@ const quotes = [
     </div>
   </section>
 </Base>
+
+<script>
+  // 數字從 0 跑到目標值；進入畫面才開始，兩個數字前後差約半秒停下
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (els.length && !reduce && 'IntersectionObserver' in window) {
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.count), ms = Number(el.dataset.ms ?? 1800), t0 = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / ms), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = `${Math.round(target * eased)}%`;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { io.unobserve(e.target); run(e.target as HTMLElement); }
+    }), { threshold: 0.6 });
+    els.forEach((el) => { el.textContent = '0%'; io.observe(el); });
+  }
+</script>

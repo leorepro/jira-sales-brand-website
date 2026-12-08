@@ -8,6 +8,16 @@ const kinds: Record<string, string> = { cases: 'Case study', press: 'Press', blo
 const tones = ['blue', 'purple', 'lime', 'orange'];
 const tone = tones[[...article.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % tones.length];
 const topic = data.tags[0] ?? 'Atlassian';
+// 標籤底色依產品固定（沿用 Atlassian 官方 Collection 配色）：同一個產品在全站都是同一個顏色
+const productTone = (t: string) => {
+  const k = t.toLowerCase();
+  if (/service management|jsm|opsgenie|assets|itsm/.test(k)) return 'service';
+  if (/rovo|ai|agent|teamwork graph/.test(k)) return 'rovo';
+  if (/bitbucket|compass|devops|dx/.test(k)) return 'software';
+  if (/focus|talent|align|strategy/.test(k)) return 'strategy';
+  if (/guard|資安|security/.test(k)) return 'guard';
+  return 'teamwork';
+};
 ---
 <a class:list={['mcard', lead && 'mcard--lead', `mcard--${tone}`, 'reveal']} href={articleUrl(article)}>
   <div class="mcard__img">
@@ -15,7 +25,7 @@ const topic = data.tags[0] ?? 'Atlassian';
       ? <Image src={data.cover} alt="" widths={lead ? [640, 1280] : [400, 800]} sizes={lead ? '(max-width: 900px) 92vw, 640px' : '(max-width: 640px) 92vw, 320px'} loading={lead ? 'eager' : 'lazy'} />
       : <div class="mcard__placeholder"><span>GO JIRA</span></div>}
   </div>
-  <p class="mcard__meta"><span>{kinds[data.category]} in</span><b>{topic}</b></p>
+  <p class="mcard__meta"><span>{kinds[data.category]} in</span><b class={`ptag ptag--${productTone(topic)}`}>{topic}</b></p>
   <h3>{data.title}</h3>
   {lead && <p class="mcard__desc">{data.description}</p>}
   <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>

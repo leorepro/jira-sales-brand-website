@@ -198,8 +198,9 @@ export const events = [
 
 // Rovo 連接器跑馬燈：key 為 simple-icons 的圖示名稱
 export const connectors = [
-  ['Jira', 'Confluence', 'Loom', 'GitHub', 'Google Drive', 'Notion', 'Figma', 'Gmail', 'Asana', 'Zendesk'],
-  ['Bitbucket', 'Trello', 'GitLab', 'Google Calendar', 'Dropbox', 'Box', 'Miro', 'Airtable', 'HubSpot', 'Sentry'],
+  ['Jira', 'Confluence', 'Loom', 'GitHub', 'Google Drive', 'Notion', 'Figma'],
+  ['Gmail', 'Asana', 'Zendesk', 'Bitbucket', 'Trello', 'GitLab', 'Google Calendar'],
+  ['Dropbox', 'Box', 'Miro', 'Airtable', 'HubSpot', 'Sentry'],
 ];
 
 // ─────────────────────────────────────────────────────────────
