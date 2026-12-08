@@ -131,8 +131,8 @@ export const collections: Collection[] = [
     description: '從內部 IT 服務台到對外客戶服務，把請求、事件、資產放進同一套流程，上線後的維運不再各自為政。',
     products: [
       { name: 'Jira Service Management', role: '服務請求、事件與 on-call', icon: 'jsm' },
-      { name: 'Customer Service Management', role: '對外客戶服務' },
-      { name: 'Assets', role: '資產與設定管理' },
+      { name: 'Customer Service Management', role: '對外客戶服務', icon: 'csm' },
+      { name: 'Assets', role: '資產與設定管理', icon: 'assets' },
       { name: 'Rovo', role: '服務 Agent 與智慧搜尋', icon: 'rovo' },
     ],
     link: { label: 'Opsgenie 遷移到 Service Collection 指南', href: 'https://jsm.solutions/', external: true },
@@ -144,9 +144,9 @@ export const collections: Collection[] = [
     headline: '讓策略與執行對齊',
     description: '把公司目標、資源配置與團隊實際在做的工作連起來，管理層看得到進度，團隊知道為何而做。',
     products: [
-      { name: 'Focus', role: '策略與目標管理' },
-      { name: 'Talent', role: '人力與技能規劃' },
-      { name: 'Jira Align', role: '大規模敏捷與組合管理', icon: 'jira' },
+      { name: 'Focus', role: '策略與目標管理', icon: 'focus' },
+      { name: 'Talent', role: '人力與技能規劃', icon: 'talent' },
+      { name: 'Jira Align', role: '大規模敏捷與組合管理', icon: 'align' },
     ],
     link: { label: '與顧問聊聊導入規劃', href: 'contact/' },
   },
@@ -157,24 +157,25 @@ export const collections: Collection[] = [
     headline: '為 AI 時代的開發團隊而生',
     description: '從寫程式、審查、部署到量測開發者體驗，讓工程團隊與 AI Agent 在同一個脈絡下工作。',
     products: [
-      { name: 'Rovo Dev', role: '開發者的 AI Agent', icon: 'rovo' },
+      { name: 'Rovo Dev', role: '開發者的 AI Agent', icon: 'rovo-dev' },
       { name: 'Bitbucket', role: '程式碼託管與審查', icon: 'bitbucket' },
       { name: 'Pipelines', role: 'CI/CD 自動化', icon: 'bitbucket' },
-      { name: 'Compass', role: '軟體元件目錄' },
-      { name: 'DX', role: '開發者體驗量測' },
+      { name: 'Compass', role: '軟體元件目錄', icon: 'compass' },
+      { name: 'DX', role: '開發者體驗量測', icon: 'dx' },
     ],
     link: { label: 'TWG CLI：專為 AI Agent 而生的工具', href: 'https://twgcli.com/', external: true },
   },
 ];
 
 // 客戶跑馬燈：目前以文字呈現。取得客戶商標授權後，可在這裡加上 logo 欄位改為圖片。
+// 客戶標誌：logo 對應 src/assets/customers/<logo>（取自各客戶官網）
 export const customers = [
-  { name: '104 資訊科技', href: 'cases/104-jira-cloud-migration/' },
-  { name: 'CoCo 都可', href: 'cases/coco-jira-service-management/' },
-  { name: 'Appier 沛星', href: 'cases/appier-jira-global-collaboration/' },
-  { name: '域動行銷', href: 'cases/clickforce-jira-jsm/' },
-  { name: '慈濟基金會', href: 'cases/tzuchi-jira-adoption/' },
-  { name: '奧義賽博 CyCraft', href: 'cases/cycraft-rovo-ai-agent/' },
+  { name: '104 資訊科技', logo: '104.svg', href: 'cases/104-jira-cloud-migration/' },
+  { name: 'CoCo 都可', logo: 'coco.png', href: 'cases/coco-jira-service-management/' },
+  { name: 'Appier 沛星', logo: 'appier.svg', href: 'cases/appier-jira-global-collaboration/' },
+  { name: '域動行銷', logo: 'clickforce.png', href: 'cases/clickforce-jira-jsm/' },
+  { name: '慈濟基金會', logo: 'tzuchi.svg', href: 'cases/tzuchi-jira-adoption/' },
+  { name: '奧義賽博 CyCraft', logo: 'cycraft.svg', href: 'cases/cycraft-rovo-ai-agent/' },
 ];
 
 // 活動資訊：image 對應 src/assets/events/<image>.webp

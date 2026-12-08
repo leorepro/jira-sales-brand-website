@@ -22,6 +22,8 @@ const press = await getArticles('press');
 const posts = (await getArticles('blog')).slice(0, 8);
 const news = (await getArticles('news')).slice(0, 4);
 const eventImages = import.meta.glob<{ default: ImageMetadata }>('../assets/events/*.webp', { eager: true });
+const customerLogos = import.meta.glob<{ default: ImageMetadata }>('../assets/customers/*.{svg,png,webp}', { eager: true });
+const customerLogo = (file: string) => customerLogos[`../assets/customers/${file}`].default;
 const eventImg = (name: string) => eventImages[`../assets/events/${name}.webp`].default;
 const icon = (name: string) => (si as any)['si' + name.replace(/\s+/g, '').replace(/^./, (c) => c.toUpperCase()).replace(/(?<=.)[A-Z]/g, (c) => c.toLowerCase())];
 
@@ -78,7 +80,7 @@ const quotes = [
     <div class="marquee" style="--gap: 4.5rem; --speed: 38s;">
       <div class="marquee__track">
         {[0, 1].map((dup) => customers.map((c) => (
-          <a class="wordmark" href={url(c.href)} aria-hidden={dup ? 'true' : undefined} tabindex={dup ? -1 : undefined}>{c.name}</a>
+          <a class="logo-mark" href={url(c.href)} aria-hidden={dup ? 'true' : undefined} tabindex={dup ? -1 : undefined}><img src={customerLogo(c.logo).src} alt={c.name} width={customerLogo(c.logo).width} height={customerLogo(c.logo).height} loading="lazy" /></a>
         )))}
       </div>
     </div>
@@ -109,7 +111,7 @@ const quotes = [
       </div>
       <div class="grid grid--3" style="gap: 2.5rem;">
         {pains.map((p, i) => (
-          <div class="pain reveal">
+          <div class={`pain pain--${i + 1} reveal`}>
             <span class="pain__num">0{i + 1}</span>
             <div class="pain__icon"><Image src={p.icon} alt="" width={64} height={64} /></div>
             <h3>{p.title}</h3>

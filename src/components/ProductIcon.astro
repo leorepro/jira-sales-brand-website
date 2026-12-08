@@ -1,16 +1,11 @@
 ---
-import { siJira, siConfluence, siLoom, siBitbucket } from 'simple-icons';
-// Atlassian 產品圖示：有官方圖示的用圖示，其餘顯示名稱首字。
-const paths: Record<string, string> = {
-  jira: siJira.path,
-  confluence: siConfluence.path,
-  loom: siLoom.path,
-  bitbucket: siBitbucket.path,
-  jsm: 'M13.5 1 4 13.2h6.3L9 23l10-13.4h-6.6L13.5 1Z',
-};
+// Atlassian 產品圖示：官方圖示檔放在 src/assets/products/<icon>.svg（取自 Atlassian 官方 @atlaskit/logo 套件）。
+// 找不到對應檔案時，退回顯示名稱首字。
+const svgs = import.meta.glob<string>('../assets/products/*.svg', { eager: true, query: '?raw', import: 'default' });
 const { icon, name, large = false } = Astro.props as { icon?: string; name: string; large?: boolean };
+const svg = icon ? svgs[`../assets/products/${icon}.svg`] : undefined;
 const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
-<span class:list={['picon', large && 'picon--lg', icon === 'rovo' && 'picon--rovo']} aria-hidden="true">
-  {icon && paths[icon] ? <svg viewBox="0 0 24 24"><path d={paths[icon]} /></svg> : icon === 'rovo' ? 'R' : initials}
-</span>
+{svg
+  ? <span class:list={['picon', 'picon--official', large && 'picon--lg']} aria-hidden="true" set:html={svg} />
+  : <span class:list={['picon', large && 'picon--lg']} aria-hidden="true">{initials}</span>}

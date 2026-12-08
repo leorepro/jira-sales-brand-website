@@ -168,6 +168,9 @@ p { margin: 0 0 1em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .wordmark { font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -0.04em; color: #8b8e96; white-space: nowrap; transition: color 0.15s; }
 .wordmark:hover { color: var(--ink); text-decoration: none; }
+.logo-mark { display: inline-flex; align-items: center; flex: none; opacity: 0.85; transition: opacity 0.15s, transform 0.15s; }
+.logo-mark:hover { opacity: 1; transform: translateY(-2px); }
+.logo-mark img { height: clamp(30px, 3.4vw, 42px); width: auto; max-width: none; display: block; }
 .marquee-label { text-align: center; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.75rem; }
 .app-tile { width: 68px; height: 68px; border-radius: 18px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
 .app-tile svg { width: 34px; height: 34px; }
@@ -191,10 +194,14 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .chip { display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 6px; background: var(--pill); color: var(--ink-2); }
 .chip--blue, .chip--purple, .chip--teal, .chip--lime, .chip--yellow, .chip--orange { background: #fff; }
 
-.pain { position: relative; padding-top: 1.75rem; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding-inline: 0; background: none; }
-.pain__num { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); letter-spacing: 0.1em; }
-.pain__icon { width: 64px; height: 64px; margin: 1.5rem 0 1.25rem; }
-.pain__icon img { width: 100%; height: 100%; object-fit: contain; }
+.pain { --accent: var(--blue); --tint: var(--blue-50); position: relative; padding: 2rem 2rem 2.25rem; border: 0; border-radius: 24px; background: var(--tint); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+.pain:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(16, 18, 20, 0.1); }
+.pain::after { content: ''; position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 50%; background: var(--accent); opacity: 0.14; }
+.pain--2 { --accent: #e06c00; --tint: #fff3d6; }
+.pain--3 { --accent: var(--purple); --tint: #f6edfb; }
+.pain__num { display: inline-block; font-family: var(--mono); font-size: 0.8rem; color: #fff; background: var(--accent); padding: 0.15rem 0.65rem; border-radius: 999px; letter-spacing: 0.1em; }
+.pain__icon { width: 76px; height: 76px; margin: 1.5rem 0 1.25rem; border-radius: 20px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 35%, transparent); }
+.pain__icon img { width: 44px; height: 44px; object-fit: contain; filter: brightness(0) invert(1); }
 .pain h3 { font-size: 1.5rem; }
 
 /* 組合方案分頁 */
@@ -217,7 +224,8 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .collection__panel li small { color: var(--muted); font-size: 0.88rem; }
 .picon { width: 32px; height: 32px; border-radius: 9px; background: var(--blue); display: grid; place-items: center; flex: none; color: #fff; font-weight: 700; font-size: 0.8rem; }
 .picon svg { width: 18px; height: 18px; fill: #fff; }
-.picon--rovo { background: conic-gradient(from 200deg, #1868db, #803fa5, #fca700, #82b536, #1868db); }
+.picon--official { background: none; border-radius: 0; }
+.picon.picon--official svg { width: 100%; height: 100%; fill: none; }
 .picon--lg { width: 40px; height: 40px; border-radius: 11px; } .picon--lg svg { width: 22px; height: 22px; }
 @media (max-width: 900px) { .collection { grid-template-columns: 1fr; } }
 
