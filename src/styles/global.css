@@ -536,3 +536,7 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .marquee--apps .app-tile { width: 52px; height: 52px; border-radius: 14px; }
 .marquee--apps .app-tile svg { width: 26px; height: 26px; }
 @media (max-width: 640px) { .marquee--apps { --gap: 1.4rem !important; } .marquee--apps .app-tile { width: 46px; height: 46px; } .marquee--apps .app-tile svg { width: 23px; height: 23px; } }
+
+/* 段落斷行：標題下的說明文字平均分行，避免最後一行只剩兩三個字 */
+.section-head p, .page-hero p, .lede { text-wrap: balance; }
+@media (max-width: 720px) { br.br-wide { display: none; } }
