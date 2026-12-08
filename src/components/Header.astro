@@ -1,5 +1,6 @@
 ---
-import { nav, liveResources, contact, site } from '../data/site';
+import { nav, liveResources, contact, site, products } from '../data/site';
+import ProductIcon from './ProductIcon.astro';
 import { url } from '../data/util';
 import TitansoftLogo from './TitansoftLogo.astro';
 const current = Astro.url.pathname;
@@ -27,6 +28,21 @@ const isCurrent = (path: string) => current.startsWith(url(path));
               <div class="dropdown__all"><a href={url(item.path)}>查看全部專題資源 →</a></div>
             </div>
           </div>
+        ) : item.path === 'products/' ? (
+          <div class="nav__item" data-dropdown>
+            <button class={`nav__toggle ${isCurrent(item.path) ? 'is-current' : ''}`} type="button" aria-expanded="false" aria-haspopup="true">{item.label}</button>
+            <div class="dropdown dropdown--products">
+              <div class="dropdown__grid">
+                {products.map((p) => (
+                  <a class="dropdown__product" href={url(`products/${p.key}/`)} aria-current={current.startsWith(url(`products/${p.key}/`)) ? 'page' : undefined}>
+                    <ProductIcon icon={p.icon} name={p.name} />
+                    <span><strong>{p.name}</strong><span class="desc">{p.category}</span></span>
+                  </a>
+                ))}
+              </div>
+              <div class="dropdown__all"><a href={url(item.path)}>查看全部產品 →</a></div>
+            </div>
+          </div>
         ) : (
           <a class="nav__link" href={url(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a>
         )
@@ -52,7 +68,7 @@ const isCurrent = (path: string) => current.startsWith(url(path));
       btn?.setAttribute('aria-expanded', String(open));
     };
     btn?.addEventListener('click', (e) => {
-      e.stopPropagation();
+      // 不擋事件冒泡：其他已開啟的下拉選單會靠自己的「點外面就關」收起來
       set(!dd.classList.contains('is-open'));
     });
     document.addEventListener('click', (e) => {
