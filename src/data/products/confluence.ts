@@ -16,9 +16,14 @@ export default {
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
+    // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
+    framed: true,
     hero: "hero.png",
     groups: {"create": "create.png", "transform": "transform.png", "stay": "stay.png", "answers": "answers.png"} as Record<string, string>,
   },
+
+  // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──
+  relatedTags: ["Confluence", "知識管理"],
 
   // ── 功能介紹（依原廠功能頁的架構，以繁體中文重新撰寫）──
   overview: {
@@ -74,9 +79,4 @@ export default {
     { who: "人資與行政", title: "員工手冊與新人報到", text: "把制度、流程與常見問題整理成一個空間，新人第一天就知道去哪裡找答案。" },
     { who: "全公司", title: "跨部門知識庫", text: "各團隊的文件集中在同一個地方，搭配 Rovo 搜尋，用問的就能找到散落在各空間的內容。" },
   ],
-
-  // ── 影片與示範：thumb 有填就顯示縮圖，沒填顯示純色卡片 ──
-  videos: [
-    {"title": "Confluence 產品示範", "source": "Atlassian 官方示範頁", "href": "https://www.atlassian.com/software/confluence/demo"},
-  ] as { title: string; source: string; href: string; thumb?: string }[],
 };

@@ -16,9 +16,14 @@ export default {
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
+    // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
+    framed: true,
     hero: "hero.png",
     groups: {"record": "record.png", "screenshot": "screenshot.png", "ai": "ai.png", "meeting": "meeting.png", "agents": "agents.png"} as Record<string, string>,
   },
+
+  // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──
+  relatedTags: ["Loom", "遠距工作"],
 
   // ── 功能介紹（依原廠功能頁的架構，以繁體中文重新撰寫）──
   overview: {
@@ -86,9 +91,4 @@ export default {
     { who: "業務與客戶成功", title: "給客戶的產品導覽", text: "錄一段客製的操作示範寄給客戶，省下一場會議，也看得到對方看了多少。" },
     { who: "主管與遠距團隊", title: "非同步的進度更新", text: "用幾分鐘的影片取代例行會議，Loom AI 自動產生標題、摘要與章節，沒空看完也抓得到重點。" },
   ],
-
-  // ── 影片與示範：thumb 有填就顯示縮圖，沒填顯示純色卡片 ──
-  videos: [
-    {"title": "Loom 產品介紹", "source": "Atlassian 官方產品頁", "href": "https://www.atlassian.com/software/loom"},
-  ] as { title: string; source: string; href: string; thumb?: string }[],
 };

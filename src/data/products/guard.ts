@@ -16,9 +16,14 @@ export default {
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
+    // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
+    framed: false,
     hero: "hero.jpg",
     groups: {"identity": "identity.mp4", "protect": "protect.mp4", "detect": "detect.mp4", "respond": "respond.mp4"} as Record<string, string>,
   },
+
+  // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──
+  relatedTags: ["資安", "Guard", "AI"],
 
   // ── 功能介紹（依原廠功能頁的架構，以繁體中文重新撰寫）──
   overview: {
@@ -83,9 +88,4 @@ export default {
     { who: "資安團隊", title: "偵測可疑行為並回應", text: "大量匯出、異常登入等行為會觸發告警，可以直接在告警裡調查並採取處置。" },
     { who: "法遵與稽核", title: "資料分級與稽核記錄", text: "為頁面與工作項目標上機密等級，限制分享與匯出，並保留完整的管理稽核記錄。" },
   ],
-
-  // ── 影片與示範：thumb 有填就顯示縮圖，沒填顯示純色卡片 ──
-  videos: [
-    {"title": "Safeguard mission-critical work with Atlassian Guard", "source": "Atlassian 官方 YouTube", "href": "https://www.youtube.com/watch?v=4NUYNM5H4RI", "thumb": "video.jpg"},
-  ] as { title: string; source: string; href: string; thumb?: string }[],
 };

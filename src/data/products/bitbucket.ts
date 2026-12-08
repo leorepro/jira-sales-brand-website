@@ -16,9 +16,14 @@ export default {
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
+    // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
+    framed: true,
     hero: "hero.webp",
     groups: {"platform": "platform.webp", "ai": "ai.png", "security": "security.webp"} as Record<string, string>,
   },
+
+  // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──
+  relatedTags: ["Bitbucket", "DevOps"],
 
   // ── 功能介紹（依原廠功能頁的架構，以繁體中文重新撰寫）──
   overview: {
@@ -66,9 +71,4 @@ export default {
     { who: "DevOps 團隊", title: "用 Pipelines 自動建置與部署", text: "從提交、測試到部署都寫在同一份設定，部署狀態直接顯示在 Jira 上。" },
     { who: "資安與合規", title: "把安全檢查放進流程", text: "在合併前自動掃描相依套件與機密資訊，搭配分支權限與合併檢查落實規範。" },
   ],
-
-  // ── 影片與示範：thumb 有填就顯示縮圖，沒填顯示純色卡片 ──
-  videos: [
-    {"title": "What is Bitbucket?", "source": "Atlassian 官方 YouTube", "href": "https://www.youtube.com/watch?v=BR79iEFLHsQ", "thumb": "video.jpg"},
-  ] as { title: string; source: string; href: string; thumb?: string }[],
 };

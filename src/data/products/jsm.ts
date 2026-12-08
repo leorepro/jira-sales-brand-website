@@ -16,9 +16,14 @@ export default {
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
+    // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
+    framed: true,
     hero: "hero.webp",
     groups: {"itsm": "itsm.webp", "assets": "assets.png", "ai": "ai.png", "devops": "devops.webp"} as Record<string, string>,
   },
+
+  // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──
+  relatedTags: ["Jira Service Management", "Opsgenie", "ITSM"],
 
   // ── 功能介紹（依原廠功能頁的架構，以繁體中文重新撰寫）──
   overview: {
@@ -80,9 +85,4 @@ export default {
     { who: "維運與開發", title: "事件處理與變更管理", text: "告警進來後自動建立事件、通知值班人員，事後的檢討與變更都連回同一張單。" },
     { who: "人資、總務、法務", title: "非 IT 部門的服務櫃台", text: "用表單收請假、採購、合約審閱等請求，各部門有自己的佇列與流程，員工只要記得一個入口。" },
   ],
-
-  // ── 影片與示範：thumb 有填就顯示縮圖，沒填顯示純色卡片 ──
-  videos: [
-    {"title": "Jira Service Management 產品示範", "source": "Atlassian 官方示範頁", "href": "https://www.atlassian.com/software/jira/service-management/demo"},
-  ] as { title: string; source: string; href: string; thumb?: string }[],
 };

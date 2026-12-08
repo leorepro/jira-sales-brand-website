@@ -16,9 +16,14 @@ export default {
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
+    // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
+    framed: false,
     hero: null,
     groups: {} as Record<string, string>,
   },
+
+  // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──
+  relatedTags: ["Trello"],
 
   // ── 功能介紹（依原廠功能頁的架構，以繁體中文重新撰寫）──
   overview: {
@@ -76,9 +81,4 @@ export default {
     { who: "行銷團隊", title: "內容行事曆", text: "每篇文章一張卡片，掛上負責人、截止日與素材，從發想到發佈都在同一個看板。" },
     { who: "個人", title: "收集每天的待辦", text: "把信件、Slack 訊息與臨時想到的事丟進收件匣，之後再整理到對應的看板。" },
   ],
-
-  // ── 影片與示範：thumb 有填就顯示縮圖，沒填顯示純色卡片 ──
-  videos: [
-    {"title": "Trello 產品導覽", "source": "Trello 官方導覽頁", "href": "https://trello.com/tour"},
-  ] as { title: string; source: string; href: string; thumb?: string }[],
 };

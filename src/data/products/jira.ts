@@ -16,9 +16,14 @@ export default {
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
+    // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
+    framed: false,
     hero: "hero.webp",
     groups: {"plan": "plan.webp", "track": "track.webp", "collaborate": "collaborate.webp", "report": "report.webp"} as Record<string, string>,
   },
+
+  // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──
+  relatedTags: ["Jira", "Scrum", "敏捷轉型"],
 
   // ── 功能介紹（依原廠功能頁的架構，以繁體中文重新撰寫）──
   overview: {
@@ -82,9 +87,4 @@ export default {
     { who: "行銷與營運團隊", title: "跨部門的活動上線專案", text: "把活動拆成設計、文案、投放等工作項目，用時程表對齊各部門的交期，相依的工作卡住時第一時間看得到。" },
     { who: "主管與 PMO", title: "多個專案的整體進度", text: "用儀表板與目標把分散在各團隊的專案收在同一個畫面，不必等週會才知道哪裡落後。" },
   ],
-
-  // ── 影片與示範：thumb 有填就顯示縮圖，沒填顯示純色卡片 ──
-  videos: [
-    {"title": "Jira 產品示範", "source": "Atlassian 官方示範頁", "href": "https://www.atlassian.com/software/jira/demo"},
-  ] as { title: string; source: string; href: string; thumb?: string }[],
 };
