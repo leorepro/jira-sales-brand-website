@@ -23,12 +23,12 @@ const main = [
         <ul>{main.map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}</ul>
       </div>
       <div>
-        <h4>產品</h4>
+        <h2 class="footer__h">產品</h2>
         <ul>{products.map((p) => <li><a href={url(`products/${p.key}/`)}>{p.name}</a></li>)}</ul>
         <a class="footer__more" href={url('products/')}>查看全部產品 →</a>
       </div>
       <div>
-        <h4>組合方案</h4>
+        <h2 class="footer__h">組合方案</h2>
         <ul>
           {collections.map((c) => <li><a href={url('solutions/#collections')}>{c.name}</a></li>)}
           <li><a href={url('solutions/#rovo')}>Rovo</a></li>
@@ -36,12 +36,12 @@ const main = [
         <a class="footer__more" href={url('solutions/')}>查看全部解決方案 →</a>
       </div>
       <div>
-        <h4>專題資源</h4>
+        <h2 class="footer__h">專題資源</h2>
         <ul>{liveResources.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.title}</a></li>)}</ul>
         <a class="footer__more" href={url('resources/')}>查看全部資源 →</a>
       </div>
       <div>
-        <h4>追蹤我們</h4>
+        <h2 class="footer__h">追蹤我們</h2>
         <ul class="footer__social">
           {socials.map((s) => (
             <li><a href={s.url} target="_blank" rel="noopener"><SocialIcon name={s.key} />{s.label}</a></li>

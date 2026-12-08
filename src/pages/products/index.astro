@@ -11,7 +11,7 @@ const lockups = import.meta.glob<string>('../../assets/lockups/*.svg', { eager: 
 const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/product-media/**/*.{png,jpg,jpeg,webp}', { eager: true });
 const hero = (p: any) => (p.media.hero ? images[`../../assets/product-media/${p.key}/${p.media.hero}`]?.default : undefined);
 ---
-<Base title="產品" description="Jira、Confluence、Loom、Trello、Bitbucket、Jira Service Management、Atlassian Guard：鈦坦科技最常協助企業導入的 Atlassian 產品介紹。">
+<Base cta={false} title="產品" description="Jira、Confluence、Loom、Trello、Bitbucket、Jira Service Management、Atlassian Guard：鈦坦科技最常協助企業導入的 Atlassian 產品介紹。">
   <section class="page-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>產品</span></nav>

@@ -26,7 +26,7 @@ const customerLogos = import.meta.glob<{ default: ImageMetadata }>('../assets/cu
 const customerLogo = (file: string) => customerLogos[`../assets/customers/${file}`].default;
 const eventImg = (name: string) => eventImages[`../assets/events/${name}.webp`].default;
 // 連接器圖示（src/assets/connectors/）
-const connectorFiles = import.meta.glob<string>('../assets/connectors/*', { eager: true, query: '?url', import: 'default' });
+const connectorFiles = import.meta.glob<{ src: string; width: number; height: number }>('../assets/connectors/*', { eager: true, import: 'default' });
 const connectorImg = (file: string) => connectorFiles[`../assets/connectors/${file}`];
 const icon = (name: string) => (si as any)['si' + name.replace(/\s+/g, '').replace(/^./, (c) => c.toUpperCase()).replace(/(?<=.)[A-Z]/g, (c) => c.toLowerCase())];
 
@@ -64,7 +64,7 @@ const quotes = [
         </div>
       </div>
       <div class="hero__media">
-        <Image src={heroImg} alt="鈦坦科技辦公室窗邊的哥吉拉公仔與便利貼拼成的 Jira 標誌" widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 600px" loading="eager" />
+        <Image src={heroImg} alt="鈦坦科技辦公室窗邊的哥吉拉公仔與便利貼拼成的 Jira 標誌" widths={[480, 640, 828, 1200]} sizes="(max-width: 900px) 92vw, 600px" quality={72} loading="eager" fetchpriority="high" />
         {roles.map((r, i) => (
           <span class={`cursor-tag ${r.flip ? 'cursor-tag--flip' : ''} ${r.desktopOnly ? 'cursor-tag--wide' : ''}`} style={`--c:${r.color};--t:${r.text};${r.pos};animation-delay:${-i * 1.1}s`} aria-hidden="true">{r.label}</span>
         ))}
@@ -170,7 +170,7 @@ const quotes = [
           <div class="marquee__track">
             {[0, 1, 2, 3].map((dup) => row.map((c) => {
               const img = connectorImg(c.file);
-              return img && <img class="app-logo" src={img} alt={dup ? '' : c.name} title={c.name} aria-hidden={dup ? 'true' : undefined} decoding="async" />;
+              return img && <img class="app-logo" src={img.src} width={Math.round((44 * img.width) / img.height)} height={44} alt={dup ? '' : c.name} title={c.name} aria-hidden={dup ? 'true' : undefined} decoding="async" fetchpriority="low" />;
             }))}
           </div>
         </div>
