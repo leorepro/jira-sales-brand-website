@@ -157,8 +157,12 @@ p { margin: 0 0 1em; }
 .cursor-tag::before { content: ''; position: absolute; left: -12px; bottom: -10px; border: 8px solid transparent; border-right-color: var(--c); border-top-color: var(--c); transform: rotate(8deg); }
 .cursor-tag--flip::before { left: auto; right: -12px; border-right-color: transparent; border-left-color: var(--c); transform: rotate(-8deg); }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; } .hero__media { order: -1; padding-right: 0; } .cursor-tag { font-size: 0.8rem; } .cursor-tag--wide { display: none; } .float--board { right: 6px; } }
-@media (max-width: 900px) { .hero__media .cursor-tag[style*='left:-4%'] { left: 3% !important; } .hero__media .cursor-tag[style*='right:-3%'] { right: 3% !important; } }
+@media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; } .hero__media { order: -1; padding-right: 0; } .cursor-tag { font-size: 0.8rem; } .float--board { right: 6px; } }
+@media (max-width: 900px) { .hero__media .cursor-tag[style*='left:-4%'] { left: 3% !important; } .hero__media .cursor-tag[style*='right:-3%'] { right: 3% !important; } .hero__media .cursor-tag[style*='left:-5%'] { left: 3% !important; } }
+@media (max-width: 420px) { .cursor-tag { font-size: 0.72rem; padding: 0.28rem 0.7rem; } }
+/* 手機上左下角的游標往邊角靠，避免被看板卡片蓋住；螢幕太窄時下半部被卡片佔滿，就只留上半部的四個 */
+@media (max-width: 900px) { .hero__media .cursor-tag[style*='bottom:15%'] { left: 4% !important; bottom: 7% !important; } }
+@media (max-width: 360px) { .hero__media .cursor-tag[style*='bottom:15%'], .hero__media .cursor-tag[style*='left:-5%'] { display: none; } }
 
 .stats { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
 .stat { padding: 1.75rem 1.5rem 0.5rem 0; }
