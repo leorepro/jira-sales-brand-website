@@ -46,6 +46,23 @@ p { margin: 0 0 1em; }
 .section { padding: clamp(4rem, 9vw, 7rem) 0; }
 .section--tight { padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
 .section--sunken { background: var(--sunken); }
+/* 區塊光暈：不用一條線切開，而是每個淺色區塊在左右角落各放一團柔和的品牌色光暈（藍／紫、綠／黃輪流、左右交錯），
+   光暈在區塊上下邊緣前就淡出，所以段落之間沒有硬邊。想關掉某一區塊，加上 class="section section--plain"。 */
+main > section.section:not(.section--dark):not(.section--sunken):not(.section--plain) {
+  background:
+    radial-gradient(ellipse 46% 46% at 4% 46%, rgba(24, 104, 219, 0.11), transparent 100%),
+    radial-gradient(ellipse 40% 38% at 98% 60%, rgba(150, 74, 192, 0.09), transparent 100%);
+}
+main > section.section:nth-of-type(even):not(.section--dark):not(.section--sunken):not(.section--plain) {
+  background:
+    radial-gradient(ellipse 46% 46% at 96% 44%, rgba(130, 181, 54, 0.13), transparent 100%),
+    radial-gradient(ellipse 40% 38% at 2% 62%, rgba(252, 167, 0, 0.1), transparent 100%);
+}
+/* 灰底區塊：上下邊緣淡入淡出，不再是硬切的色帶 */
+main > section.section--sunken { background: linear-gradient(180deg, transparent 0, var(--sunken) 140px, var(--sunken) calc(100% - 140px), transparent 100%); }
+@media (max-width: 700px) {
+  main > section.section:not(.section--dark):not(.section--sunken):not(.section--plain) { background-size: 180% 100%, 180% 100%; background-position: left center, right center; background-repeat: no-repeat; }
+}
 .section--dark { background: var(--dark); color: #c9cbd1; }
 .section--dark h2, .section--dark h3 { color: #fff; }
 .section-head { max-width: 820px; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
