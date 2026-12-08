@@ -408,4 +408,44 @@ export const jsmFeatures = {
   integrations: 'Atlassian Marketplace 上有超過 1,000 項應用與整合，也能透過 REST API 與既有工具串接。Jira Service Management 現已納入 Service Collection。',
 };
 
-export const featureOverviews = [jiraFeatures, confluenceFeatures, jsmFeatures];
+// Bitbucket 功能總覽：/products/#bitbucket-features 使用
+// 內容依 Atlassian 官方 Bitbucket 產品頁（bitbucket.org/product）的架構，以繁體中文重新撰寫。
+export const bitbucketFeatures = {
+  id: 'bitbucket-features', eyebrow: 'Bitbucket features', title: 'Bitbucket 可以做到的事',
+  intro: '程式碼與 CI/CD 放在同一個平台，與 Jira 緊密相連並由 AI 輔助，加快從想法、程式碼到正式環境的每一步。',
+  sourceLabel: 'Atlassian 官方 Bitbucket 產品頁',
+  source: 'https://bitbucket.org/product',
+  groups: [
+    {
+      key: 'platform', label: '一站式平台', en: 'All-in-one', tone: 'lime',
+      summary: '工作追蹤、原始碼、容器映像庫與 CI/CD 都在同一個平台，其他工具需要時再接上。',
+      items: [
+        { title: '程式碼與 CI/CD 相連', text: '程式碼、Pipeline 與 Jira 工作項目彼此連結，每一行變更都能追溯到為什麼要改。' },
+        { title: '全組織的 CI/CD 編排', text: '使用代管或自有的 Runner 執行流程，集中檢視 Pipeline 狀態、測試政策與部署環境。' },
+        { title: '不需自建基礎架構', text: 'Bitbucket Cloud 是 Atlassian 雲端平台的一部分，免維護伺服器即可使用。' },
+        { title: '整合既有工具', text: '可串接 AI 程式碼生成、資安、測試、監控等夥伴工具，也能自行開發整合。' },
+      ],
+    },
+    {
+      key: 'ai', label: '貫穿開發流程的 AI', en: 'AI across the SDLC', tone: 'purple',
+      summary: 'AI 不只產生程式碼，還協助搜尋、程式碼審查、Pipeline 問題排查，甚至更新 Jira。',
+      items: [
+        { title: 'Rovo Dev', text: '給開發者的代理式 AI：產生實作計畫、把 Jira 工作項目轉成程式碼、協助審查。' },
+        { title: '懂得脈絡的 AI', text: 'AI 了解 Bitbucket 的程式碼、Jira 的工作項目與 Confluence 的文件，在 CLI 裡也能使用。' },
+        { title: '新成員第一天就能貢獻', text: '搭配 Rovo，團隊隨時掌握討論、文件與工作項目的狀態，快速進入任何程式庫。' },
+        { title: '與其他 AI 工具整合', text: '透過 Remote MCP Server，把 Atlassian 的企業知識帶進其他 LLM 或 IDE。' },
+      ],
+    },
+    {
+      key: 'security', label: '安全與合規', en: 'Security & compliance', tone: 'blue',
+      summary: '用一致的標準、政策與合規檢查管理所有程式碼與 CI/CD，放心交付軟體。',
+      items: [
+        { title: '大規模的程式碼合規', text: '以標準化且可自訂的合併檢查，在整個組織落實程式碼品質政策與合規要求。' },
+        { title: '安全左移', text: '在寫程式、程式碼審查與 CI/CD 階段就導入安全檢查，可使用內建功能或夥伴整合。' },
+        { title: '細緻的存取權限', text: '可在工作區、專案或儲存庫層級設定權限，並細分到分支、環境與套件（含容器映像）。' },
+      ],
+    },
+  ],
+};
+
+export const featureOverviews = [jiraFeatures, confluenceFeatures, bitbucketFeatures, jsmFeatures];
