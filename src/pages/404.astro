@@ -1,13 +1,166 @@
 ---
+// 404 頁面：做成一張 Jira 工單（GOJIRA-404）。文案與連結都在這個檔案裡，可直接修改。
 import Base from '../layouts/Base.astro';
+import ProductIcon from '../components/ProductIcon.astro';
+import { contact } from '../data/site';
 import { url } from '../data/util';
+
+// 「驗收條件」＝帶訪客回到有內容的地方
+const criteria = [
+  { label: '回到首頁，重新開始這個 Sprint', href: url('') },
+  { label: '看看 Atlassian 產品介紹', href: url('products/') },
+  { label: '讀幾篇成功案例', href: url('cases/') },
+  { label: '翻翻技術文章', href: url('blog/') },
+];
+const columns = [
+  { name: '待辦', cards: ['導入 Jira', '整理工作流程'] },
+  { name: '進行中', cards: ['串接 Rovo'] },
+  { name: '完成', cards: ['敏捷轉型', '團隊上線'] },
+];
 ---
-<Base title="找不到頁面">
-  <section class="page-hero" style="text-align:center">
+<Base title="GOJIRA-404 找不到頁面" description="這個頁面不在任何一個 Sprint 裡。" cta={false}>
+  <section class="nf">
     <div class="wrap">
-      <h1>404</h1>
-      <p style="margin:0 auto 1.5rem">找不到你要的頁面，可能已經搬家或網址有誤。</p>
-      <a class="btn btn--primary" href={url('')}>回到首頁</a>
+      <nav class="nf__crumb" aria-label="麵包屑">
+        <a href={url('')}>GO JIRA</a><span>/</span><span>官網看板</span><span>/</span><b>GOJIRA-404</b>
+      </nav>
+
+      <div class="nf__issue">
+        <article class="nf__main">
+          <p class="nf__key">
+            <span class="nf__bug" aria-hidden="true"></span>
+            <span>Bug</span>
+            <span class="nf__lozenge">找不到</span>
+          </p>
+          <h1>這個頁面不在任何一個 Sprint 裡</h1>
+          <p class="nf__lead">
+            我們翻遍了 Backlog、看板和封存區，都沒有找到你要的頁面。它可能已經搬家、被合併到別張單，或者網址多打了一個字。
+          </p>
+
+          <h2>重現步驟</h2>
+          <ol class="nf__steps">
+            <li>開啟網址 <code id="nf-path">/這個頁面</code></li>
+            <li>期待看到一個頁面</li>
+            <li>實際看到這張工單</li>
+          </ol>
+
+          <h2>驗收條件</h2>
+          <ul class="nf__ac">
+            {criteria.map((c) => (
+              <li><a href={c.href}><span class="nf__box" aria-hidden="true"></span>{c.label}<i aria-hidden="true">→</i></a></li>
+            ))}
+          </ul>
+
+          <div class="nf__actions">
+            <a class="btn btn--primary" href={url('')}>將狀態轉為「回到首頁」</a>
+            <a class="btn btn--ghost" href={contact.formUrl} target="_blank" rel="noopener">回報給顧問</a>
+          </div>
+        </article>
+
+        <aside class="nf__side" aria-label="工單詳細資料">
+          <h2>詳細資料</h2>
+          <dl>
+            <div><dt>狀態</dt><dd><span class="nf__lozenge">找不到</span></dd></div>
+            <div><dt>指派對象</dt><dd><span class="nf__avatar" aria-hidden="true">你</span>你（剛剛被指派）</dd></div>
+            <div><dt>回報者</dt><dd>你的瀏覽器</dd></div>
+            <div><dt>優先級</dt><dd><span class="nf__prio" aria-hidden="true"></span>Highest</dd></div>
+            <div><dt>Story points</dt><dd><b class="nf__points">404</b></dd></div>
+            <div><dt>Sprint</dt><dd>無</dd></div>
+            <div><dt>標籤</dt><dd class="nf__labels"><span>迷路</span><span>不是你的錯</span></dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="nf__board" aria-hidden="true">
+        {columns.map((col) => (
+          <div class="nf__col">
+            <p>{col.name}<span>{col.cards.length}</span></p>
+            {col.cards.map((c) => <div class="nf__card"><ProductIcon icon="jira" name="Jira" />{c}</div>)}
+          </div>
+        ))}
+        <div class="nf__col nf__col--lost">
+          <p>消失<span>1</span></p>
+          <div class="nf__card nf__card--lost"><ProductIcon icon="jira" name="Jira" />你要找的頁面<small>GOJIRA-404</small></div>
+        </div>
+      </div>
+
+      <p class="nf__foot">真的需要這個頁面？來電 <a href={contact.phoneHref}>{contact.phone}</a>，我們幫你開一張真的單。</p>
     </div>
   </section>
 </Base>
+
+<script>
+  // 把訪客實際輸入的路徑顯示在「重現步驟」裡（用 textContent，不會執行任何內容）
+  const el = document.getElementById('nf-path');
+  if (el) {
+    const path = decodeURIComponent(location.pathname);
+    el.textContent = path.length > 60 ? `${path.slice(0, 57)}…` : path;
+  }
+</script>
+
+<style>
+  .nf { padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 7vw, 5.5rem); background: var(--sunken); }
+  .nf__crumb { display: flex; flex-wrap: wrap; gap: 0.5rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .nf__crumb a { color: var(--muted); }
+  .nf__crumb b { color: var(--ink); font-weight: 500; }
+
+  .nf__issue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 1.25rem; align-items: start; }
+  .nf__main, .nf__side { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+  .nf__main { padding: clamp(1.5rem, 4vw, 2.75rem); }
+  .nf__side { padding: 1.5rem; }
+
+  .nf__key { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .nf__bug { width: 18px; height: 18px; border-radius: 5px; background: #e2483d; position: relative; }
+  .nf__bug::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #fff; }
+  .nf__lozenge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 4px; background: #ffeceb; color: #ae2e24; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; }
+
+  .nf h1 { font-size: clamp(1.75rem, 4.6vw, 2.9rem); line-height: 1.15; margin: 0 0 1rem; color: var(--ink); text-wrap: balance; }
+  .nf__lead { font-size: 1.05rem; color: var(--text); max-width: 46ch; margin: 0 0 1.75rem; }
+  .nf h2 { font-family: var(--mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; color: var(--muted); margin: 1.75rem 0 0.75rem; }
+  .nf__side h2 { margin-top: 0; }
+
+  .nf__steps { margin: 0; padding-left: 1.25rem; color: var(--text); display: grid; gap: 0.35rem; }
+  .nf__steps code { font-family: var(--mono); font-size: 0.85em; background: var(--pill); padding: 0.1rem 0.4rem; border-radius: 4px; overflow-wrap: anywhere; }
+
+  .nf__ac { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .nf__ac a { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+  .nf__ac a:hover { border-color: var(--blue); background: var(--blue-50); }
+  .nf__ac i { margin-left: auto; font-style: normal; color: var(--blue); }
+  .nf__box { flex: none; width: 18px; height: 18px; border: 2px solid #8c8f97; border-radius: 4px; position: relative; }
+  .nf__ac a:hover .nf__box { background: var(--blue); border-color: var(--blue); }
+  .nf__ac a:hover .nf__box::after { content: ''; position: absolute; left: 4px; top: 0; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  .nf__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+  .nf__side dl { margin: 0; display: grid; gap: 0.9rem; }
+  .nf__side dl > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.5rem; align-items: center; font-size: 0.92rem; }
+  .nf__side dt { color: var(--muted); }
+  .nf__side dd { margin: 0; color: var(--ink); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .nf__avatar { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 0.7rem; font-weight: 700; }
+  .nf__prio { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid #e2483d; }
+  .nf__points { display: inline-block; min-width: 2.4rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--pill); font-family: var(--mono); font-weight: 500; text-align: center; }
+  .nf__labels span { padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--pill); font-size: 0.8rem; }
+
+  .nf__board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+  .nf__col { background: #ebecef; border-radius: var(--radius-sm); padding: 0.75rem; min-height: 9.5rem; }
+  .nf__col p { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.6rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); }
+  .nf__col p span { padding: 0 0.4rem; border-radius: 999px; background: #dcdde1; }
+  .nf__card { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 0.7rem; margin-bottom: 0.5rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(16, 18, 20, 0.14); font-size: 0.85rem; color: var(--ink); }
+  .nf__card :global(.picon) { width: 16px; height: 16px; flex: none; }
+  .nf__card small { width: 100%; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+  .nf__col--lost { background: transparent; border: 2px dashed #c1c3c9; }
+  .nf__card--lost { transform-origin: 20% 0; animation: nf-dangle 3.2s ease-in-out infinite; box-shadow: 0 10px 22px -8px rgba(16, 18, 20, 0.4); }
+  @keyframes nf-dangle { 0%, 100% { transform: rotate(-3deg) translateY(2px); } 50% { transform: rotate(5deg) translateY(10px); } }
+  @media (prefers-reduced-motion: reduce) { .nf__card--lost { animation: none; transform: rotate(3deg); } }
+
+  .nf__foot { margin: 1.5rem 0 0; font-size: 0.92rem; color: var(--muted); text-align: center; }
+
+  @media (max-width: 860px) {
+    .nf__issue { grid-template-columns: minmax(0, 1fr); }
+    .nf__board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    .nf__actions .btn { width: 100%; }
+    .nf__col { min-height: 0; }
+  }
+</style>
