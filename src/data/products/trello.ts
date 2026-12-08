@@ -17,9 +17,9 @@ export default {
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
     // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
-    framed: false,
-    hero: null,
-    groups: {} as Record<string, string>,
+    framed: true,
+    hero: "hero.webp",
+    groups: {"capture": "inbox.webp", "organize": "card.webp", "plan": "planner.webp", "automate": "automation.webp", "teams": "teams.webp"} as Record<string, string>,
   },
 
   // ── 相關文章：文章的 tags 有包含下列任一個，就會出現在本頁的「相關案例與文章」──
@@ -34,13 +34,27 @@ export default {
     source: 'https://trello.com/home',
     groups: [
       {
-        key: 'capture', label: '收集與整理', en: 'Capture & organize',
-        summary: '想到什麼就先收進來，再安排到看板與行事曆上。',
+        key: 'capture', label: '收集待辦', en: 'Capture',
+        summary: '想到什麼就先收進來，不必擔心漏掉。',
         items: [
           { title: 'Inbox 收件匣', text: '隨時隨地記下待辦事項，Email、Slack 等來源的重要細節都能直接收進 Trello。' },
-          { title: '看板', text: '待辦清單再長也管得住，從「要處理的事」到「任務完成」都看得見。' },
-          { title: 'Planner 行事曆', text: '同步行事曆，把最重要的任務拖放進去，替真正重要的事留出專注時段。' },
           { title: '把信件與訊息變成待辦', text: '把 Email 轉寄到 Trello Inbox，AI 會整理成帶有連結的待辦；Slack 或 Google Chat 的訊息也能直接送進來。' },
+        ],
+      },
+      {
+        key: 'organize', label: '看板與卡片', en: 'Boards & cards',
+        summary: '把待辦整理到看板上，每件事的細節都收在卡片裡。',
+        items: [
+          { title: '看板', text: '待辦清單再長也管得住，從「要處理的事」到「任務完成」都看得見。' },
+          { title: '卡片', text: '每張卡片都能指派成員、加上標籤與到期日，並用檢查清單追蹤完成進度。' },
+        ],
+      },
+      {
+        key: 'plan', label: '安排時間', en: 'Plan your day',
+        summary: '把待辦排進行事曆，替真正重要的事留出時間。',
+        items: [
+          { title: 'Planner 行事曆', text: '同步行事曆，在同一個畫面看到會議與待辦。' },
+          { title: '專注時段', text: '把最重要的任務拖放進行事曆，替它們排出專注時段。' },
         ],
       },
       {
