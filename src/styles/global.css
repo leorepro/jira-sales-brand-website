@@ -163,7 +163,7 @@ main > section.section--sunken { background: linear-gradient(180deg, transparent
 .hero__media { position: relative; padding: 0 1.25rem 2.5rem 0; }
 .hero__media > img { border-radius: 24px; box-shadow: var(--shadow); aspect-ratio: 5 / 4; object-fit: cover; width: 100%; }
 .float { position: absolute; background: #fff; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); font-size: 0.85rem; color: var(--ink); animation: bob 7s ease-in-out infinite; }
-.float--board { right: -6px; bottom: 0; padding: 0.9rem 1rem; width: 250px; }
+.float--board { right: -6px; bottom: 0; padding: 0.9rem 1rem; width: 300px; max-width: 86%; }
 .float--board .tag { font-family: var(--mono); font-size: 0.68rem; background: var(--blue-50); color: var(--blue); padding: 0.1rem 0.45rem; border-radius: 4px; }
 .float--board ul { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
 .float--board li { display: flex; gap: 0.5rem; align-items: center; line-height: 1.3; }
