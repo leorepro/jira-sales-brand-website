@@ -2,7 +2,7 @@
 
 新加坡商鈦坦科技 Atlassian 代理業務（GO JIRA）的官方網站。以 [Astro](https://astro.build/) 產生純靜態網站，放在 GitHub Pages，推送到 `main` 後由 GitHub Actions 自動上版。
 
-- 線上網址（GitHub Pages 啟用後）：<https://leorepro.github.io/jira-sales-brand-website/>
+- 線上網址：<https://leorepro.github.io/jira-sales-brand-website/>
 - 內容來源：<https://www.titansoft.com/tw/go_jira> 及其延伸文章（Medium）
 
 ## 網站架構
@@ -104,11 +104,9 @@ draft: true               # 選填，true 時不會上架
 
 也可以到 GitHub 的 Actions 頁面手動執行「Deploy to GitHub Pages」。
 
-### 第一次啟用 GitHub Pages
+### 關於 repo 可見度
 
-到 repo 的 Settings → Pages，把 Source 設為「GitHub Actions」，再重新執行一次部署即可。
-
-注意：私有 repo 要使用 GitHub Pages，帳號需要是 GitHub Pro、Team 或 Enterprise 方案；免費方案只有公開 repo 能使用。
+GitHub Pages 已啟用，Source 為「GitHub Actions」。這個 repo 是公開的，因為免費方案只有公開 repo 能使用 GitHub Pages；若要改回私有，帳號需要升級為 GitHub Pro、Team 或 Enterprise。
 
 ### 換成自訂網域
 
