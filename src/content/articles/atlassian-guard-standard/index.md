@@ -6,8 +6,7 @@ date: 2026-05-20
 cover: ./image-01.webp
 tags: ["Jira", "Atlassian Guard", "原廠消息", "SSO"]
 author: "鈦坦科技｜你的 Jira 神隊友"
-sourceUrl: "https://medium.com/titansoft-atlassian-consultant/%E7%94%A8-atlassian-guard-standard-%E7%AE%A1%E5%A5%BD%E5%B8%B3%E8%99%9F-%E5%BE%9E-idp-%E4%B8%B2%E6%8E%A5%E5%88%B0-jsm-customer-%E6%8E%88%E6%AC%8A%E5%95%8F%E9%A1%8C-e2288a0abec6"
-draft: true
+sourceUrl: "https://medium.com/titansoft-atlassian-consultant/用-atlassian-guard-standard-管好帳號-從-idp-串接到-jsm-customer-授權問題-e2288a0abec6"
 ---
 
 #### 搞懂 SSO、AD 整合與帳號計費，避免資安漏洞與授權失控
@@ -46,6 +45,65 @@ Atlassian Guard 本身並不是一個「帳號來源」，而是建立在 Identi
 
 SSO（通常透過 SAML）解決的是「使用者如何登入」。當使用者存取 Atlassian 產品（例如 Jira）時，會被導向 IdP 進行驗證，驗證成功後再回到系統。
 
+但這只解決了「登入流程」，並沒有處理帳號的生命週期。
+
+帳號生命週期的管理，則是透過 SCIM Provisioning 來完成。這包含了使用者的建立、更新與停用，並且應該由 IdP 自動同步到 Atlassian 組織。
+
+如果一個組織只做了 SSO，卻沒有導入 Provisioning，常見的結果是：員工離職之後，帳號仍然存在於系統中，只是沒有再被使用。這在稽核或資安角度來看，是一個相當明確的風險。
+
+因此可以用一句話總結：
+
+> <em>SSO 決定「誰可以登入」，Provisioning 決定「這個帳號是否還應該存在」。</em>
+
+![SSO 與 Provisioning 是兩件不同的事情 示意圖](./image-03.webp)
+
+### JSM Customer 與 Guard 授權：最常見的誤解
+
+在 Jira Service Management 的使用情境中，帳號類型會變得更加複雜，也更容易影響 Guard 的授權計算。
+
+首先需要區分兩種帳號。
+
+一種是 managed account，也就是屬於公司網域（例如 <code>@company.com</code>），並且已經完成網域驗證後被納入管理的帳號。這類帳號可以套用 SSO、MFA 等安全政策，同時也會被納入 Guard 的計費範圍。
+
+另一種是 Portal-only customer，這類使用者通常是外部客戶，只透過 JSM portal 提交或查看請求，並不具備完整的產品使用權限。這類帳號在預設情況下不會被納入 Guard 計費。
+
+問題通常出現在這兩者的界線被模糊時。例如，當外部使用者使用公司網域信箱，或被套用了 Guard 的安全政策時，就可能從「不計費」轉變為「需要計費的 managed account」。
+
+### Non-billable policy：控制成本的重要工具
+
+在這樣的情境下，Non-billable authentication policy 會是一個非常實用的機制。
+
+透過這個設定，可以將特定使用者（例如 JSM portal 客戶或部分外部協作人員）排除在強制 SSO 或 MFA 之外。這樣的設計有兩個效果：
+
+第一，不影響這些使用者的使用體驗，特別是在他們不具備企業 IdP 帳號的情況下。
+
+第二，避免這些帳號被納入 Guard 計費範圍，達到成本控管的目的。
+
+但需要注意的是，一旦對這些帳號套用了安全政策（例如強制 SSO），它們就會被視為 managed account，進而產生費用。
+
+### 為什麼 Trello 或 Bitbucket 使用者也會被計費？
+
+另一個常見的問題是，企業只使用 Jira 或 Confluence，卻發現 Guard 的計費人數高於預期。
+
+這通常是因為 Atlassian 帳號是跨產品共用的。例如 Trello 或 Bitbucket 的使用者，只要使用相同網域並被納入 managed account，就會一併計入 Guard 授權。
+
+因此，Guard 的計費邏輯並不是「你用了哪些產品」，而是「有哪些帳號被你納入管理」。
+
+### 實務建議：如何建立可控的帳號治理機制
+
+在實務導入中，我們通常會建議從以下幾個步驟開始。
+
+1. 盤點現有帳號結構。這包含 Atlassian 帳號總數、屬於公司網域的比例，以及哪些帳號實際需要被納入管理。
+1. 明確區分帳號類型。內部員工應該套用完整的安全政策，外部協作人員則可以採取較彈性的控管方式，而 JSM 客戶則需要特別評估是否應該被納入管理範圍。
+1. 確保 Provisioning 機制完整建立。這是避免帳號殘留與降低風險的關鍵，也是許多企業在初期最容易忽略的一環。
+1. 定期檢視 Guard 的授權來源。包含是否有不必要的帳號被納入、是否有其他產品（如 Trello、Bitbucket）使用者影響計費。
+
+### Guard 的核心，是帳號治理能力
+
+回到最根本的問題，Atlassian Guard 的價值並不只是提供安全功能，而是幫助企業建立一套可控、可稽核的帳號治理機制。
+
+當組織只導入 SSO 時，改善的其實只是登入體驗；但當進一步建立 Provisioning、政策管理與帳號分類後，才真正進入可控的資安狀態。
+
 ---
 
-[用 Atlassian Guard （Standard）管好帳號：從 IdP 串接到 JSM Customer 授權問題](https://medium.com/titansoft-atlassian-consultant/%E7%94%A8-atlassian-guard-standard-%E7%AE%A1%E5%A5%BD%E5%B8%B3%E8%99%9F-%E5%BE%9E-idp-%E4%B8%B2%E6%8E%A5%E5%88%B0-jsm-customer-%E6%8E%88%E6%AC%8A%E5%95%8F%E9%A1%8C-e2288a0abec6) 原文發表於 Medium。
+[用 Atlassian Guard （Standard）管好帳號：從 IdP 串接到 JSM Customer 授權問題](https://medium.com/titansoft-atlassian-consultant/用-atlassian-guard-standard-管好帳號-從-idp-串接到-jsm-customer-授權問題-e2288a0abec6) 原文發表於 Medium。
