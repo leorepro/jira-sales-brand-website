@@ -25,6 +25,9 @@ const eventImages = import.meta.glob<{ default: ImageMetadata }>('../assets/even
 const customerLogos = import.meta.glob<{ default: ImageMetadata }>('../assets/customers/*.{svg,png,webp}', { eager: true });
 const customerLogo = (file: string) => customerLogos[`../assets/customers/${file}`].default;
 const eventImg = (name: string) => eventImages[`../assets/events/${name}.webp`].default;
+// 連接器圖示（src/assets/connectors/）
+const connectorFiles = import.meta.glob<string>('../assets/connectors/*', { eager: true, query: '?url', import: 'default' });
+const connectorImg = (file: string) => connectorFiles[`../assets/connectors/${file}`];
 const icon = (name: string) => (si as any)['si' + name.replace(/\s+/g, '').replace(/^./, (c) => c.toUpperCase()).replace(/(?<=.)[A-Z]/g, (c) => c.toLowerCase())];
 
 // 主視覺上的協作角色標籤：鈦坦、原廠與客戶端的各種角色
@@ -163,11 +166,11 @@ const quotes = [
     <div style="margin-top: clamp(3rem, 6vw, 5rem);">
       <p class="marquee-label">透過連接器，把常用工具的資料帶進 Rovo 搜尋</p>
       {connectors.map((row, r) => (
-        <div class={`marquee marquee--apps ${r % 2 ? '' : 'marquee--reverse'}`} style={`--gap: 2rem; --speed: ${[52, 44, 73][r] ?? 52}s; --delay: ${[-7, 0, -23][r] ?? 0}s;`}>
+        <div class={`marquee marquee--apps ${r % 2 ? '' : 'marquee--reverse'}`} style={`--gap: 3rem; --speed: ${[84, 72, 118][r] ?? 84}s; --delay: ${[-7, 0, -23][r] ?? 0}s;`}>
           <div class="marquee__track">
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((dup) => row.map((name) => {
-              const ic = icon(name);
-              return ic && <span class="app-tile" title={name} aria-hidden={dup ? 'true' : undefined}><svg viewBox="0 0 24 24" role={dup ? undefined : 'img'} aria-label={dup ? undefined : name}><path d={ic.path} fill={`#${ic.hex === 'FFFFFF' || ic.hex === '000000' ? '101214' : ic.hex}`} /></svg></span>;
+            {[0, 1, 2, 3].map((dup) => row.map((c) => {
+              const img = connectorImg(c.file);
+              return img && <img class="app-logo" src={img} alt={dup ? '' : c.name} title={c.name} aria-hidden={dup ? 'true' : undefined} decoding="async" />;
             }))}
           </div>
         </div>

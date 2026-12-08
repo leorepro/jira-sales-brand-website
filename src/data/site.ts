@@ -197,10 +197,11 @@ export const events = [
 ];
 
 // Rovo 連接器跑馬燈：key 為 simple-icons 的圖示名稱
-export const connectors = [
-  ['Jira', 'Confluence', 'Loom', 'GitHub', 'Google Drive', 'Notion', 'Figma'],
-  ['Gmail', 'Asana', 'Zendesk', 'Bitbucket', 'Trello', 'GitLab', 'Google Calendar'],
-  ['Dropbox', 'Box', 'Miro', 'Airtable', 'HubSpot', 'Sentry'],
+// Rovo 連接器：名稱與圖示沿用 rovo.titansoft.com.sg（圖檔在 src/assets/connectors/），三排各自捲動
+export const connectors: { name: string; file: string }[][] = [
+  [{ name: "Adobe Sign", file: "adobe-sign.png" }, { name: "Airtable", file: "airtable.png" }, { name: "Atlassian Home", file: "atlassian-home.svg" }, { name: "Box", file: "box.png" }, { name: "Compass", file: "compass.svg" }, { name: "Docusign", file: "docusign.png" }, { name: "Figma", file: "figma.png" }, { name: "Gitlab", file: "gitlab.webp" }, { name: "Google Drive", file: "google-drive.png" }, { name: "Jira Service Management", file: "jira-service-management.svg" }, { name: "Loom", file: "loom.svg" }, { name: "Miro", file: "miro.png" }, { name: "Notion", file: "notion.png" }, { name: "PagerDuty", file: "pagerduty.png" }, { name: "Salesforce", file: "salesforce.png" }, { name: "SharePoint", file: "sharepoint.png" }, { name: "Stripe", file: "stripe.png" }, { name: "WebEx", file: "webex.png" }, { name: "Zeplin", file: "zeplin.png" }],
+  [{ name: "Adobe XD", file: "adobe-xd.png" }, { name: "Amplitude", file: "amplitude.png" }, { name: "Azure DevOps", file: "azure-devops.png" }, { name: "Canva", file: "canva.png" }, { name: "Confluence", file: "confluence.svg" }, { name: "Dovetail", file: "dovetail.png" }, { name: "Focus", file: "focus.svg" }, { name: "Gmail", file: "gmail.png" }, { name: "Hubspot", file: "hubspot.png" }, { name: "Jira", file: "jira.svg" }, { name: "Lucid", file: "lucid.png" }, { name: "Monday", file: "monday.png" }, { name: "OneDrive", file: "onedrive.png" }, { name: "Pipedrive", file: "pipedrive.png" }, { name: "Sentry", file: "sentry.png" }, { name: "Slack", file: "slack.png" }, { name: "Todoist", file: "todoist.png" }, { name: "Workday", file: "workday.png" }],
+  [{ name: "Aha", file: "aha.png" }, { name: "Asana", file: "asana.png" }, { name: "Bitbucket", file: "bitbucket.svg" }, { name: "ClickUp", file: "clickup.png" }, { name: "Custom websites", file: "custom-websites.png" }, { name: "Dropbox", file: "dropbox.png" }, { name: "GitHub", file: "github.png" }, { name: "Google Calendar", file: "google-calendar.png" }, { name: "Jira Product Discovery", file: "jira-product-discovery.svg" }, { name: "LaunchDarkly", file: "launchdarkly.webp" }, { name: "Microsoft Teams", file: "microsoft-teams.png" }, { name: "Mural", file: "mural.png" }, { name: "Outlook Calendar", file: "outlook-calendar.png" }, { name: "Power BI", file: "power-bi.png" }, { name: "ServiceNow", file: "servicenow.png" }, { name: "Smartsheet", file: "smartsheet.png" }, { name: "Trello", file: "trello.png" }, { name: "Zendesk", file: "zendesk.png" }],
 ];
 
 // ─────────────────────────────────────────────────────────────

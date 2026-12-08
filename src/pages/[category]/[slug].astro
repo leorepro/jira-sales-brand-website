@@ -62,3 +62,28 @@ const related = (await getArticles(data.category)).filter((a) => a.id !== articl
     </section>
   )}
 </Base>
+
+<script>
+  // 文章目錄：把每個項目連到對應的小標題（比對標題文字；「標題｜副標」取｜前面那段）
+  const norm = (t: string) => t.replace(/[\s\u3000,，.。:：?？!！、｜|「」『』()（）\-—]/g, '').toLowerCase();
+  const prose = document.querySelector('.prose');
+  if (prose) {
+    const heads = [...prose.querySelectorAll<HTMLElement>('h2, h3, h4, h5')].map((h) => ({ h, t: norm(h.textContent ?? '') }));
+    const used = new Set<HTMLElement>();
+    prose.querySelectorAll<HTMLElement>('.toc li').forEach((li, i) => {
+      if (li.querySelector('a')) return;
+      const full = norm(li.textContent ?? ''), main = norm((li.textContent ?? '').split(/[｜|]/)[0]);
+      const free = heads.filter((x) => !used.has(x.h));
+      const hit = free.find((x) => x.t === full) ?? free.find((x) => x.t === main)
+        ?? free.find((x) => x.t && (x.t.startsWith(main) || main.startsWith(x.t) || full.startsWith(x.t)))
+        ?? free.find((x) => main.length > 3 && x.t.includes(main));
+      if (!hit) return;
+      used.add(hit.h);
+      if (!hit.h.id) hit.h.id = `section-${i + 1}`;
+      const a = document.createElement('a');
+      a.href = `#${hit.h.id}`;
+      a.append(...li.childNodes);
+      li.append(a);
+    });
+  }
+</script>
