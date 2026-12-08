@@ -62,6 +62,7 @@ npm run new:article -- blog my-new-post "文章標題"
 | `cases` | 成功案例 |
 | `press` | 媒體報導 |
 | `blog` | 技術文章 |
+| `news` | 首頁「最新公告」與 /news/ |
 | `news` | 首頁「最新公告」、`/news/` |
 
 文章開頭的欄位：
