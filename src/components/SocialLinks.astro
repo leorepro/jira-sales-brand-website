@@ -2,6 +2,18 @@
 import SocialIcon from './SocialIcon.astro';
 import { socials } from '../data/site';
 ---
+<!-- Instagram 官方漸層，供下方圖示以 fill:url(#ig-grad) 取用 -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD600" />
+      <stop offset="0.3" stop-color="#FF7A00" />
+      <stop offset="0.55" stop-color="#FF0069" />
+      <stop offset="0.8" stop-color="#D300C5" />
+      <stop offset="1" stop-color="#7638FA" />
+    </linearGradient>
+  </defs>
+</svg>
 <div class="social-grid">
   {socials.map((s) => (
     <a class="card social-card reveal" href={s.url} target="_blank" rel="noopener">
