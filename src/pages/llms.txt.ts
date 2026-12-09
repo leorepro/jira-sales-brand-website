@@ -1,0 +1,60 @@
+// llms.txt：給 AI 助理（ChatGPT、Claude、Perplexity 等）讀的網站導覽，格式依 llmstxt.org。
+// 內容從網站資料自動產生：新增產品、Collection 或文章後不必手動維護。
+import type { APIRoute } from 'astro';
+import { site as siteInfo, collections, categories, liveResources, contact } from '../data/site';
+import { products } from '../data/products';
+import { aiLinks } from '../data/ai-pages';
+import { getArticles, articleUrl, url } from '../data/util';
+
+export const GET: APIRoute = async ({ site }) => {
+  const abs = (p: string) => new URL(p, site).href;
+  const link = (title: string, href: string, note?: string) => `- [${title}](${href})${note ? `: ${note.replace(/\s+/g, ' ')}` : ''}`;
+  const articles = await getArticles();
+  const byCat = (c: string, n: number) => articles.filter((a) => a.data.category === c).slice(0, n).map((a) => link(a.data.title, abs(articleUrl(a)), a.data.description));
+  const body = [
+    `# ${siteInfo.name}`,
+    '',
+    `> ${siteInfo.description}`,
+    '',
+    `${siteInfo.company}是 Atlassian Gold Solution Partner，在台灣提供 Jira、Confluence、Jira Service Management、Rovo 等 Atlassian 產品的授權、導入顧問、教育訓練與雲端搬遷服務。`,
+    `聯絡方式：電話 ${contact.phone}，或填寫表單 ${contact.formUrl}。本站內容為繁體中文（台灣）。`,
+    '',
+    '## 主要頁面',
+    link('首頁', abs(url(''))),
+    link('產品總覽', abs(url('products/')), '鈦坦科技代理與導入的 Atlassian 產品'),
+    link('解決方案', abs(url('solutions/')), 'Jira 導入、授權、教育訓練與雲端搬遷'),
+    link('Atlassian AI', abs(url('ai/')), 'Rovo、Teamwork Graph、AMP 與 AI 安全信任'),
+    link('Atlassian Trust Center 重點說明', abs(url('trust/')), '安全、合規、隱私與 AI 的原廠資源整理'),
+    link('聯絡我們', abs(url('contact/'))),
+    '',
+    '## 產品',
+    ...products.map((p: any) => link(p.name, abs(url(`products/${p.key}/`)), p.tagline ?? p.category)),
+    '',
+    '## 組合方案（Collections）',
+    ...collections.map((c) => link(c.name, abs(url(`collections/${c.key}/`)), `${c.headline}。包含 ${c.products.map((x) => x.name).join('、')}`)),
+    '',
+    '## AI',
+    ...aiLinks.map((a) => link(a.title, a.path ? abs(url(a.path)) : a.href!, a.tagline)),
+    '',
+    '## 專題資源',
+    ...liveResources.map((r) => link(r.title, r.path ? abs(url(r.path)) : r.url!, r.description)),
+    '',
+    `## ${categories.news.label}`,
+    ...byCat('news', 20),
+    '',
+    `## ${categories.cases.label}`,
+    ...byCat('cases', 30),
+    '',
+    `## ${categories.blog.label}`,
+    ...byCat('blog', 60),
+    '',
+    `## ${categories.press.label}`,
+    ...byCat('press', 20),
+    '',
+    '## Optional',
+    link('Sitemap', abs(url('sitemap-index.xml'))),
+    link('RSS', abs(url('rss.xml'))),
+    '',
+  ].join('\n');
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

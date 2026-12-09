@@ -26,7 +26,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const notoCss = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap';
 // 沒有指定分享圖的頁面，用 public/og-default.png
 const ogImage = new URL(image ?? url('og-default.png'), Astro.site);
-const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const schemas: Record<string, unknown>[] = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+// 每一頁都輸出：WebPage（指回網站與公司）＋ 麵包屑（頁面自己有給 BreadcrumbList 就不重複）。
+// 這讓搜尋引擎與 AI 搜尋知道每一頁屬於哪個網站、位在哪一層。
+const home = new URL(url(''), Astro.site).href;
+const segLabels: Record<string, [string, string?]> = {
+  products: ['產品'], ai: ['AI'], solutions: ['解決方案'], cases: ['成功案例'], press: ['媒體報導'], blog: ['技術文章'], news: ['最新公告'],
+  resources: ['專題資源'], contact: ['聯絡我們'], trust: ['Atlassian Trust Center'], collections: ['組合方案', 'solutions/'],
+};
+const segs = Astro.url.pathname.replace(import.meta.env.BASE_URL, '/').split('/').filter(Boolean);
+if (!noindex && segs.length) {
+  schemas.push({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonical.href}#webpage`, url: canonical.href, name: fullTitle, description, inLanguage: 'zh-Hant-TW', isPartOf: { '@type': 'WebSite', '@id': `${home}#website`, name: site.name, url: home }, publisher: { '@type': 'Organization', '@id': `${home}#organization`, name: site.company, url: home } });
+  if (!schemas.some((x) => x['@type'] === 'BreadcrumbList')) {
+    const items = [{ name: '首頁', item: home }];
+    segs.forEach((seg, i) => {
+      const last = i === segs.length - 1;
+      const [label, path] = segLabels[seg] ?? [];
+      const name = last ? (title ?? label ?? seg) : (label ?? seg);
+      items.push({ name: i === 0 && last && label ? label : name, item: new URL(url(path ?? `${segs.slice(0, i + 1).join('/')}/`), Astro.site).href });
+    });
+    schemas.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) });
+  }
+}
 ---
 <!doctype html>
 <html lang="zh-Hant-TW">
@@ -37,6 +58,9 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} 最新文章`} href={url('rss.xml')} />
+    <link rel="sitemap" type="application/xml" href={url('sitemap-index.xml')} />
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <meta property="og:type" content={type} />
@@ -129,7 +153,9 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
       //   social_click     點 Facebook / Instagram / YouTube / Medium 等社群連結
       //   outbound_click   其他站外連結（專題網站、原廠頁、文章來源）
       //   nav_click        頁首、頁尾的站內連結　　internal_click  內文與卡片的站內連結
-      //   tab_click        分頁、篩選、輪播、選單等按鈕
+      //   faq_open         展開 FAQ 題目　　pagination_click  文章列表換頁　　filter_click  文章主題篩選
+      //   menu_click       頁首下拉選單與手機選單按鈕
+      //   tab_click        其餘按鈕（Collection 分頁、輪播等）
       // 每筆事件都帶：click_text（文字）、click_url（連結）、click_area（所在區塊）、page_path（所在頁面）
       const areaOf = (el: Element) => {
         if (el.closest('.header__cta')) return 'header_cta';
@@ -141,10 +167,11 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
         // 區塊有 id 就用 id，否則用區塊的小標（eyebrow，例如 CUSTOMER STORIES）
         return sec?.id || sec?.querySelector('.eyebrow')?.textContent?.trim().toLowerCase().replace(/\s+/g, '_') || 'main';
       };
-      document.addEventListener('click', (e) => {
-        const el = (e.target as Element | null)?.closest?.('a[href], button');
+      const track = (e: Event) => {
+        // 所有可以點的東西：連結、按鈕、FAQ 摺疊標題（summary）、自訂按鈕與分頁
+        const el = (e.target as Element | null)?.closest?.('a[href], button, summary, [role="button"], [role="tab"], input[type="submit"], input[type="button"]');
         if (!el || el.closest('[data-consent], [data-consent-open]')) return;
-        const text = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        const text = (el.getAttribute('aria-label') || el.textContent || (el as HTMLInputElement).value || '').replace(/\s+/g, ' ').trim().slice(0, 80);
         const data: Record<string, string> = { click_text: text, click_area: areaOf(el), page_path: location.pathname };
         let event = 'tab_click';
         if (el instanceof HTMLAnchorElement) {
@@ -158,10 +185,20 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
           else if (/gotica\.io\/jira_titansoft_(fb|ig|yt|md)|facebook\.com|instagram\.com|youtube\.com|medium\.com|linkedin\.com/.test(href)) event = 'social_click';
           else if (u.host !== location.host) event = 'outbound_click';
           else event = el.closest('header, footer') ? 'nav_click' : 'internal_click';
-        }
+        } else if (el.tagName === 'SUMMARY') {
+          // FAQ：只在展開時記錄（click 發生時 open 還是舊狀態）
+          if ((el.parentElement as HTMLDetailsElement | null)?.open) return;
+          event = 'faq_open';
+        } else if (el.closest('[data-pager]')) event = 'pagination_click';
+        else if (el.matches('[data-filter]')) event = 'filter_click';
+        else if (el.closest('[data-menu-btn], [data-dropdown]')) event = 'menu_click';
         // 用 gtag 送出：GA4 直接收到；GTM 也會把它當成同名的自訂事件，參數在 eventModel 底下（例如 eventModel.click_url）
         w.gtag('event', event, data);
-      });
+      };
+      // 用 capture 階段接：有些按鈕（例如分頁）點了之後會被重新產生，等到冒泡階段就找不到它原本的位置了
+      document.addEventListener('click', track, true);
+      // 滑鼠中鍵（在新分頁開啟連結）不會觸發 click，另外接 auxclick
+      document.addEventListener('auxclick', (e) => { if ((e as MouseEvent).button === 1 && (e.target as Element | null)?.closest?.('a[href]')) track(e); });
     </script>
   </head>
   <body>

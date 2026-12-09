@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { readdirSync, readFileSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { defineHastPlugin } from 'satteri';
@@ -30,12 +31,34 @@ const headingOrder = () => {
   });
 };
 
+// sitemap 的 lastmod：文章用 frontmatter 的 date，其餘頁面用建置當天。
+// 另外給搜尋引擎優先順序的提示：首頁 > 產品 / 解決方案 / AI / Collection > 列表頁 > 文章。
+const articleDates = new Map();
+let newest = new Date(0);
+for (const dir of readdirSync('./src/content/articles')) {
+  try {
+    const fm = readFileSync(`./src/content/articles/${dir}/index.md`, 'utf8').split('---')[1] ?? '';
+    const cat = fm.match(/^category:\s*(\w+)/m)?.[1];
+    const date = fm.match(/^date:\s*([\d-]+)/m)?.[1];
+    if (cat && date) { const d = new Date(date); articleDates.set(`/${cat}/${dir}/`, d); if (d > newest && d <= new Date()) newest = d; }
+  } catch {}
+}
+const buildDate = new Date();
+const sitemapItem = (item) => {
+  const path = new URL(item.url).pathname;
+  const articleDate = articleDates.get(path);
+  if (articleDate) return { ...item, lastmod: (articleDate > buildDate ? buildDate : articleDate).toISOString(), changefreq: 'monthly', priority: 0.6 };
+  const depth = path.split('/').filter(Boolean).length;
+  const top = /^\/(products|solutions|ai|collections|contact|trust|resources)\//.test(path);
+  return { ...item, lastmod: buildDate.toISOString(), changefreq: depth === 0 || /^\/(blog|news|cases|press)\/$/.test(path) ? 'daily' : 'weekly', priority: depth === 0 ? 1.0 : top ? 0.9 : 0.8 };
+};
+
 export default defineConfig({
   site: 'https://jira.titansoft.com.tw',
   base: '/',
   trailingSlash: 'always',
   // 404 頁不放進 sitemap
-  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page), serialize: sitemapItem })],
   markdown: { processor: satteri({ hastPlugins: [headingOrder] }) },
   // 小圖不要內嵌成 base64（跑馬燈會重複很多次，內嵌會讓 HTML 暴增）
   vite: { build: { assetsInlineLimit: 0 } },
