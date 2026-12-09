@@ -88,6 +88,9 @@ main > section.section--sunken { background: linear-gradient(180deg, transparent
 .btn--outline-light:hover { background: #fff; color: var(--ink); }
 .btn--white { background: #fff; color: var(--ink); }
 .btn--white:hover { background: var(--pill); }
+/* 黃色按鈕：只用在藍色或深色底上（Atlassian 官網的配法），黑字以維持對比 */
+.btn--yellow { background: var(--yellow); color: var(--ink); font-weight: 700; }
+.btn--yellow:hover { background: #ffbd33; }
 .btn--sm { padding: 0.6rem 1.15rem; font-size: 0.95rem; }
 .arrow-link { font-weight: 500; color: var(--link); display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1.05rem; }
 .arrow-link::after { content: '→'; transition: transform 0.15s; }
