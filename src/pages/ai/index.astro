@@ -2,63 +2,56 @@
 // AI 專區總覽（/ai/）：對應 Atlassian 官網 AI 選單的架構，分成 AI 平台與 AI 生態系兩組。
 import Base from '../../layouts/Base.astro';
 import ProductIcon from '../../components/ProductIcon.astro';
-import LinkCard from '../../components/LinkCard.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
 import { contact } from '../../data/site';
-import { aiPages, aiExternal } from '../../data/ai-pages';
+import { aiLinks } from '../../data/ai-pages';
 import { url } from '../../data/util';
 import twgLogo from '../../assets/illustrations/twg-cli.svg?raw';
 
-const groups = [
-  { key: 'platform', eyebrow: 'AI Platform', title: 'AI 平台', intro: 'Rovo 與 Teamwork Graph 是 Atlassian AI 的核心，加上原廠在安全與信任上的做法。' },
-  { key: 'ecosystem', eyebrow: 'AI Ecosystem', title: 'AI 生態系', intro: '把其他工具的資料帶進來，也把 Atlassian 的脈絡帶到你慣用的 AI 工具。可搭配 Anthropic、Google、GitHub、OpenAI 等夥伴的工具。' },
-] as const;
 const aiTags = ['rovo', 'ai', 'ai agent', 'rovo dev cli', 'teamwork graph', 'mcp'];
 const posts = (await getCollection('articles'))
   .filter((a) => !a.data.draft && a.data.tags.some((t: string) => aiTags.includes(t.toLowerCase())))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 ---
-<Base title="Atlassian AI：Rovo、Teamwork Graph、連接器與 MCP" description="Atlassian AI 專區：Rovo 企業 AI、Teamwork Graph 脈絡層、AI 安全與信任、Teamwork Graph 連接器與 Atlassian MCP Server。鈦坦科技整理原廠重點，協助你評估與導入。">
+<Base title="Atlassian AI：Rovo、Teamwork Graph 與 AI 安全信任" description="Atlassian AI 專區：Rovo 企業 AI、Teamwork Graph 脈絡層，以及原廠在 AI 安全與信任上的做法。鈦坦科技協助你評估與導入。">
   <section class="page-hero tone-product" id="ai-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>AI</span></nav>
       <h1>Atlassian AI</h1>
-      <p>Atlassian 的 AI 不是外掛在產品旁邊的聊天機器人，而是建立在團隊工作脈絡上的一層能力：Rovo 負責搜尋、對話與 Agent，Teamwork Graph 提供脈絡，連接器與 MCP 則把資料與脈絡帶到需要的地方。</p>
+      <p>Atlassian 的 AI 不是外掛在產品旁邊的聊天機器人，而是建立在團隊工作脈絡上的一層能力：Rovo 負責搜尋、對話與 Agent，Teamwork Graph 提供脈絡，並建立在原廠的安全與信任基礎上。</p>
       <p style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem 1rem">
         <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">填寫表單，專人聯繫</a>
-        <a class="btn btn--ghost" href={url('ai/rovo/')}>從 Rovo 開始看</a>
+        <a class="btn btn--ghost" href="https://rovo.tw/" target="_blank" rel="noopener">看 Rovo 專題網站 ↗</a>
       </p>
     </div>
   </section>
 
-  {groups.map((g, i) => (
-    <section class={`section tone-product ${i % 2 ? 'section--sunken' : ''}`} id={`ai-${g.key}`}>
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">{g.eyebrow}</span>
-          <h2>{g.title}</h2>
-          <p>{g.intro}</p>
-        </div>
-        <div class="ai-cards">
-          {aiPages.filter((p) => p.group === g.key).map((p) => (
-            <a class="ai-card reveal" href={url(`ai/${p.key}/`)}>
-              <span class="ai-card__icon">
-                {p.icon ? <ProductIcon icon={p.icon} name={p.title} large /> : p.key === 'teamwork-graph' ? <span class="ai-mark" set:html={twgLogo} /> : <span class="ai-dot" />}
-              </span>
-              <h3>{p.title}</h3>
-              <p>{p.tagline}</p>
-              <span class="arrow-link">看介紹</span>
-            </a>
-          ))}
-        </div>
+  <section class="section tone-product" id="ai-platform">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">AI Platform</span>
+        <h2>AI 平台</h2>
+        <p>Rovo 與 Teamwork Graph 是 Atlassian AI 的核心，加上原廠在安全與信任上的做法。</p>
       </div>
-    </section>
-  ))}
+      <div class="ai-cards">
+        {aiLinks.map((p) => (
+          <a class="ai-card reveal" href={p.path ? url(p.path) : p.href} target={p.path ? undefined : '_blank'} rel={p.path ? undefined : 'noopener'}>
+            <span class="ai-card__icon">
+              {p.icon ? <ProductIcon icon={p.icon} name={p.title} large /> : p.key === 'teamwork-graph' ? <span class="ai-mark" set:html={twgLogo} /> : <span class="ai-dot" />}
+            </span>
+            <h3>{p.title}</h3>
+            <p>{p.tagline}</p>
+            <span class="arrow-link">{p.path ? '看重點說明' : '前往專題網站'}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
   {posts.length > 0 && (
-    <section class="section" id="ai-articles">
+    <section class="section section--sunken" id="ai-articles">
       <div class="wrap">
         <div class="section-head section-head--row reveal">
           <div><span class="eyebrow">Articles</span><h2>AI 相關文章</h2></div>
@@ -69,12 +62,4 @@ const posts = (await getCollection('articles'))
     </section>
   )}
 
-  <section class="section section--sunken" id="ai-official">
-    <div class="wrap">
-      <h2 class="linkcards-head">原廠的其他 AI 資源</h2>
-      <div class="linkcards">
-        {aiExternal.map((e) => <LinkCard title={e.title} href={e.href} label={e.label} />)}
-      </div>
-    </div>
-  </section>
 </Base>
