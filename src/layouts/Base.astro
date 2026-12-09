@@ -90,6 +90,10 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
       try { saved = localStorage.getItem(CONSENT_KEY); } catch {}
       w.gtag('consent', 'default', consentState(saved));
       w.gtag('js', new Date());
+      // GA4（鈦坦 Jira 官方網站，評估 ID G-JHRJ9TFSQY）：這行會自動送出每一頁的瀏覽紀錄。
+      // GA4 已經由這裡接好，GTM 後台不要再加同一個評估 ID 的 Google 代碼，否則瀏覽數會重複計算。
+      const GA_ID = 'G-JHRJ9TFSQY';
+      w.gtag('config', GA_ID);
 
       // 橫幅：還沒選過才顯示；頁尾的「Cookie 設定」可以重新打開
       document.addEventListener('DOMContentLoaded', () => {
@@ -102,20 +106,22 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
             try { localStorage.setItem(CONSENT_KEY, choice); } catch {}
             w.gtag('consent', 'update', consentState(choice));
             // 給 GTM 的自訂事件：需要等同意後才觸發的代碼（例如 Meta Pixel）可以用它當觸發條件
-            w.dataLayer.push({ event: 'consent_update', consent_choice: choice });
+            w.gtag('event', 'consent_update', { consent_choice: choice });
             bar.hidden = true;
           }),
         );
         document.querySelectorAll('[data-consent-open]').forEach((o) => o.addEventListener('click', () => { bar.hidden = false; bar.querySelector('button')?.focus(); }));
       });
       if (location.hostname === 'jira.titansoft.com.tw') {
-        const s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M8G6MFMT';
-        document.head.append(s);
+        for (const src of [`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`, 'https://www.googletagmanager.com/gtm.js?id=GTM-M8G6MFMT']) {
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = src;
+          document.head.append(s);
+        }
       }
 
-      // ── 點擊追蹤：全站的連結、按鈕、分頁都會送一筆事件到 dataLayer，GTM 用「自訂事件」觸發條件接收 ──
+      // ── 點擊追蹤：全站的連結、按鈕、分頁都會送一筆事件給 GA4；GTM 也能用「自訂事件」觸發條件接收 ──
       // 事件名稱：
       //   cta_form_click   點「填寫表單」等導向聯絡表單（gotica.io/jira_contact）的連結 → 潛在客戶
       //   cta_phone_click  點電話　　cta_email_click  點 Email
@@ -153,7 +159,8 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
           else if (u.host !== location.host) event = 'outbound_click';
           else event = el.closest('header, footer') ? 'nav_click' : 'internal_click';
         }
-        w.dataLayer.push({ event, ...data });
+        // 用 gtag 送出：GA4 直接收到；GTM 也會把它當成同名的自訂事件，參數在 eventModel 底下（例如 eventModel.click_url）
+        w.gtag('event', event, data);
       });
     </script>
   </head>
