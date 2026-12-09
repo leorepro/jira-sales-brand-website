@@ -31,7 +31,7 @@ const headingOrder = () => {
 };
 
 export default defineConfig({
-  site: 'https://leorepro.github.io',
+  site: 'https://jira.titansoft.com.tw',
   base: '/',
   trailingSlash: 'always',
   // 404 頁不放進 sitemap
