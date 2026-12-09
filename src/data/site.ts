@@ -68,6 +68,13 @@ export const resources: Resource[] = [
     accent: 'blue',
   },
   {
+    title: 'Atlassian Trust Center',
+    topic: '信任與合規',
+    description: 'Atlassian 原廠的信任中心：服務韌性、資安、合規認證與 AI 的安全做法，評估雲端產品時常用的官方依據。',
+    url: 'https://www.atlassian.com/trust',
+    accent: 'teal',
+  },
+  {
     title: 'Teamwork Graph CLI',
     topic: '開發者工具',
     description: '一個 CLI 串起所有 Atlassian 產品，專為 AI Agent 而生的工作資料關係連結圖層，由鈦坦科技打造。',
