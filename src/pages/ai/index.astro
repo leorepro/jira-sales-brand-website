@@ -1,6 +1,9 @@
 ---
 // AI 專區總覽（/ai/）：對應 Atlassian 官網 AI 選單的架構，分成 AI 平台與 AI 生態系兩組。
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import heroMain from '../../assets/amp/collab.webp';
+import heroSub from '../../assets/amp/governance.webp';
 import ProductIcon from '../../components/ProductIcon.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
@@ -20,14 +23,23 @@ const posts = (await getCollection('articles'))
 ---
 <Base title="Atlassian AI：Rovo、Teamwork Graph 與 AI 安全信任" description="Atlassian AI 專區：Rovo 企業 AI、Teamwork Graph 脈絡層，以及原廠在 AI 安全與信任上的做法。鈦坦科技協助你評估與導入。">
   <section class="page-hero tone-product" id="ai-hero">
-    <div class="wrap">
-      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>AI</span></nav>
-      <h1>Atlassian AI</h1>
-      <p>Atlassian 的 AI 不是外掛在產品旁邊的聊天機器人，而是建立在團隊工作脈絡上的一層能力：Rovo 負責搜尋、對話與 Agent，Teamwork Graph 提供脈絡，並建立在原廠的安全與信任基礎上。</p>
-      <p style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem 1rem">
-        <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">填寫表單，專人聯繫</a>
-        <a class="btn btn--ghost" href="https://rovo.tw/" target="_blank" rel="noopener">看 Rovo 專題網站 ↗</a>
-      </p>
+    <div class="wrap ai-hero">
+      <div class="ai-hero__text">
+        <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>AI</span></nav>
+        <h1>Atlassian AI</h1>
+        <p>Atlassian 的 AI 不是外掛在產品旁邊的聊天機器人，而是建立在團隊工作脈絡上的一層能力：Rovo 負責搜尋、對話與 Agent，Teamwork Graph 提供脈絡，並建立在原廠的安全與信任基礎上。</p>
+        <p style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem 1rem">
+          <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">填寫表單，專人聯繫</a>
+          <a class="btn btn--ghost" href="https://rovo.tw/" target="_blank" rel="noopener">看 Rovo 專題網站 ↗</a>
+        </p>
+      </div>
+      <div class="ai-hero__visual" aria-hidden="true">
+        <Image class="ai-hero__main" src={heroMain} alt="" widths={[640, 1328]} sizes="(max-width: 1000px) 90vw, 560px" loading="eager" />
+        <Image class="ai-hero__sub" src={heroSub} alt="" widths={[420, 840]} sizes="300px" loading="eager" />
+        <span class="ai-hero__chip ai-hero__chip--1"><ProductIcon icon="rovo" name="Rovo" />Rovo</span>
+        <span class="ai-hero__chip ai-hero__chip--2"><span class="ai-mark" set:html={twgLogo} />Teamwork Graph</span>
+        <span class="ai-hero__chip ai-hero__chip--3"><span class="ai-mark" set:html={ampLogo} />AMP</span>
+      </div>
     </div>
   </section>
 

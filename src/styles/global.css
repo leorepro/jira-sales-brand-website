@@ -926,3 +926,15 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
 .amp-shot { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--tint); display: block; }
 .amp-card img { width: 100%; height: auto; border-radius: 12px; background: var(--tint); margin-bottom: 1.1rem; display: block; }
 @media (max-width: 900px) { .amp-row { grid-template-columns: 1fr; gap: 1.5rem; } .amp-row--flip .amp-row__text { order: 0; } }
+
+/* ── AI 總覽頁首：左文右圖 ── */
+.ai-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+.ai-hero__visual { position: relative; padding: 0 0 3.5rem 1rem; }
+.ai-hero__main { width: 100%; height: auto; display: block; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(16, 18, 20, 0.14); background: #fff; }
+.ai-hero__sub { position: absolute; right: 0; bottom: 0; width: 54%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(16, 18, 20, 0.18); background: #fff; }
+.ai-hero__chip { position: absolute; display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.9rem 0.4rem 0.45rem; font-weight: 700; font-size: 0.9rem; color: var(--ink); box-shadow: 0 8px 22px rgba(16, 18, 20, 0.12); white-space: nowrap; }
+.ai-hero__chip .ai-mark, .ai-hero__chip img, .ai-hero__chip svg { width: 24px; height: 24px; }
+.ai-hero__chip--1 { top: -1rem; left: -0.5rem; }
+.ai-hero__chip--2 { top: 36%; right: -0.25rem; }
+.ai-hero__chip--3 { bottom: 1.25rem; left: 0.5rem; }
+@media (max-width: 1000px) { .ai-hero { grid-template-columns: 1fr; gap: 3rem; } .ai-hero__visual { max-width: 560px; padding-left: 0; } .ai-hero__sub { right: 0; } .ai-hero__chip--2 { right: 0; } .ai-hero__chip--1 { left: 0; } }
