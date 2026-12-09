@@ -46,14 +46,24 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
         "media-src 'self'",
         "font-src 'self' https://fonts.gstatic.com",
-        "connect-src 'self'",
+        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+        "frame-src https://www.googletagmanager.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self' https://gotica.io",
       ],
+      // Google Tag Manager（GTM-M8G6MFMT）與它載入的 GA4。注意：CSP 用雜湊控管行內 script，
+      // 所以 GTM 裡的「自訂 HTML」代碼會被瀏覽器擋下；GA4 這類由 Google 網域載入的代碼不受影響。
+      scriptDirective: {
+        resources: [
+          { resource: "'self'", kind: 'element' },
+          { resource: 'https://www.googletagmanager.com', kind: 'element' },
+          { resource: 'https://*.googletagmanager.com', kind: 'element' },
+        ],
+      },
       styleDirective: {
         resources: [
           { resource: "'self'", kind: 'element' },

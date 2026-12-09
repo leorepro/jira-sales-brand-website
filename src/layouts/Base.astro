@@ -68,8 +68,22 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
         document.head.append(link);
       }
     </script>
+    <script>
+      // Google Tag Manager（容器 GTM-M8G6MFMT）。GA4 等代碼都在 GTM 後台設定，這裡只負責載入容器。
+      // 只在正式網域載入，本機開發與預覽不會送出資料。
+      if (location.hostname === 'jira.titansoft.com.tw') {
+        const w = window as any;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M8G6MFMT';
+        document.head.append(s);
+      }
+    </script>
   </head>
   <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8G6MFMT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <a class="sr-only" href="#main">跳到主要內容</a>
     <Header />
     <main id="main"><slot /></main>
