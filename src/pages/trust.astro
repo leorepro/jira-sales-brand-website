@@ -1,0 +1,86 @@
+---
+// Atlassian Trust Center 說明頁：先用中文說明 Atlassian 在資安、合規、隱私與 AI 治理上的做法，再引導到原廠網站看完整內容。
+// 內容依 Atlassian 官方 Trust Center（https://www.atlassian.com/trust）的架構，以繁體中文重新撰寫。
+import Base from '../layouts/Base.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { contact } from '../data/site';
+import { url } from '../data/util';
+
+const official = 'https://www.atlassian.com/trust';
+const pillars = [
+  { accent: 'blue', topic: 'Security', title: '資安：每個環節都有防護', text: '用進階的資安措施保護你的資料、抵禦威脅。想知道資料如何被保護、存取如何被控管，可以從這裡看起。', label: '看原廠的資安說明', href: 'https://www.atlassian.com/trust/data-protection' },
+  { accent: 'lime', topic: 'Compliance', title: '合規：因應各地法規', text: '法規持續在變，Atlassian 雲端平台以符合各地區規範為目標，並提供合規相關的資源與文件，方便你對照公司或產業的要求。', label: '看原廠的合規資源', href: 'https://www.atlassian.com/trust/compliance/resources' },
+  { accent: 'purple', topic: 'Privacy', title: '隱私：資料的控制權在你手上', text: '在各種使用情境下，維持你對資料的掌控與機密性。評估個資與資料處理方式時可以參考。', label: '看原廠的隱私說明', href: 'https://www.atlassian.com/trust/data-protection?tab=privacy' },
+  { accent: 'yellow', topic: 'AI', title: 'AI：依你的條件治理', text: 'Atlassian 以「負責任技術原則」作為打造 AI 的依據，讓你在使用 Rovo 等 AI 功能時仍然保有掌控權。', label: '看原廠的 AI 信任說明', href: 'https://www.atlassian.com/trust/ai' },
+];
+const docs = [
+  { title: 'Trust Portal：廠商風險評估需要的詳細文件', label: '前往 Trust Portal', href: 'https://customertrust.atlassian.com/' },
+  { title: '雲端架構與營運做法：平台如何維持韌性與可靠', label: '看原廠說明', href: 'https://www.atlassian.com/trust/reliability/cloud-architecture-and-operational-practices#cloud-infrastructure' },
+  { title: '雲端資料保護白皮書', label: '前往下載頁', href: 'https://www.atlassian.com/whitepapers/atlassian-cloud-data-protection' },
+  { title: 'Marketplace 應用程式的信任計畫', label: '看原廠說明', href: 'https://www.atlassian.com/trust/marketplace' },
+  { title: '負責任技術原則', label: '看原廠說明', href: 'https://www.atlassian.com/trust/responsible-tech-principles' },
+  { title: 'Cloud Roadmap：資安、合規、可靠性與隱私的最新進展', label: '看路線圖', href: 'https://www.atlassian.com/roadmap/cloud' },
+];
+const moments = [
+  { title: '評估要不要上雲端', text: '資訊或資安部門想知道資料放在 Atlassian Cloud 安不安全、平台穩不穩定時，這裡有原廠的第一手說明。' },
+  { title: '採購前的廠商風險評估', text: '公司要求供應商提供資安與合規佐證時，可以從 Trust Portal 取得完成評估流程所需的詳細文件。' },
+  { title: '導入 Rovo 等 AI 功能之前', text: '想確認 AI 如何使用組織的資料、有哪些治理原則時，先看原廠的 AI 信任說明與負責任技術原則。' },
+];
+---
+<Base title="Atlassian Trust Center：資安、合規、隱私與 AI 治理說明" description="Atlassian Trust Center 是原廠說明雲端平台資安、合規、隱私與 AI 治理做法的信任中心。鈦坦科技整理四大面向與常用文件，協助你在評估 Atlassian Cloud 時快速找到依據。">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>Atlassian Trust Center</span></nav>
+      <h1>Atlassian Trust Center</h1>
+      <p>Trust Center 是 Atlassian 原廠的信任中心，集中說明雲端平台在資安、合規、隱私與 AI 治理上的做法。評估 Atlassian Cloud、準備廠商風險評估，或要向資安與法務說明時，這裡是最直接的官方依據。</p>
+      <p style="margin-top:1.5rem"><a class="btn btn--primary" href={official} target="_blank" rel="noopener">前往 Atlassian Trust Center ↗</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Four pillars</span>
+        <h2>Trust Center 涵蓋的四個面向</h2>
+        <p>每個面向在原廠網站都有完整說明，以下是重點摘要與對應的入口。</p>
+      </div>
+      <div class="grid grid--2">
+        {pillars.map((p) => (
+          <a class={`card card--tint tint-${p.accent} reveal`} href={p.href} target="_blank" rel="noopener">
+            <span class={`chip chip--${p.accent}`} style="align-self:flex-start">{p.topic}</span>
+            <h3 style="margin-top:1rem">{p.title}</h3>
+            <p>{p.text}</p>
+            <span class="arrow-link" style="margin-top:auto">{p.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">When to use</span>
+        <h2>什麼時候會用到</h2>
+      </div>
+      <div class="grid grid--3">
+        {moments.map((m) => (
+          <div class="card reveal">
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="linkcards-head">常用的原廠文件與資源</h2>
+      <div class="linkcards">
+        {docs.map((d) => <LinkCard title={d.title} href={d.href} label={d.label} />)}
+      </div>
+      <p class="reveal" style="margin-top:2rem;color:var(--muted)">以上內容整理自 <a href={official} target="_blank" rel="noopener">Atlassian Trust Center</a>，實際的認證範圍與最新資訊請以原廠網站為準。需要協助對照公司的資安或合規要求，歡迎來電 <a href={contact.phoneHref}>{contact.phone}</a> 或<a href={contact.formUrl} target="_blank" rel="noopener">填寫表單</a>。</p>
+    </div>
+  </section>
+</Base>

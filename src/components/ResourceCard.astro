@@ -1,5 +1,6 @@
 ---
 import type { Resource } from '../data/site';
+import { url } from '../data/util';
 const { resource: r } = Astro.props as { resource: Resource };
 const soon = r.status === 'coming-soon';
 ---
@@ -10,10 +11,10 @@ const soon = r.status === 'coming-soon';
     <p>{r.description}</p>
   </div>
 ) : (
-  <a class={`card card--tint resource tint-${r.accent} reveal`} href={r.url} target="_blank" rel="noopener">
+  <a class={`card card--tint resource tint-${r.accent} reveal`} href={r.path ? url(r.path) : r.url} target={r.path ? undefined : '_blank'} rel={r.path ? undefined : 'noopener'}>
     <span class={`chip chip--${r.accent}`}>{r.topic}</span>
     <h3>{r.title}</h3>
     <p>{r.description}</p>
-    <span class="arrow-link">前往專題網站</span>
+    <span class="arrow-link">{r.path ? '看重點說明' : '前往專題網站'}</span>
   </a>
 )}

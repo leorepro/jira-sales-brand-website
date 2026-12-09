@@ -37,7 +37,7 @@ const main = [
       </div>
       <div>
         <h2 class="footer__h">專題資源</h2>
-        <ul>{liveResources.map((r) => <li><a href={r.url} target="_blank" rel="noopener">{r.title}</a></li>)}</ul>
+        <ul>{liveResources.map((r) => <li><a href={r.path ? url(r.path) : r.url} target={r.path ? undefined : '_blank'} rel={r.path ? undefined : 'noopener'}>{r.title}</a></li>)}</ul>
         <a class="footer__more" href={url('resources/')}>查看全部資源 →</a>
       </div>
       <div>

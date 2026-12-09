@@ -20,7 +20,7 @@ const isCurrent = (path: string) => current.startsWith(url(path));
             <button class="nav__toggle" type="button" aria-expanded="false" aria-haspopup="true">{item.label}</button>
             <div class="dropdown">
               {liveResources.map((r) => (
-                <a href={r.url} target="_blank" rel="noopener">
+                <a href={r.path ? url(r.path) : r.url} target={r.path ? undefined : '_blank'} rel={r.path ? undefined : 'noopener'}>
                   <strong class="ext">{r.title}</strong>
                   <span class="desc">{r.description}</span>
                 </a>

@@ -34,6 +34,8 @@ export type Resource = {
   topic: string;
   description: string;
   url?: string;
+  // 站內說明頁的路徑（例如 'trust/'）。有填 path 時卡片會連到站內頁，不另開新分頁。
+  path?: string;
   accent: 'blue' | 'purple' | 'teal' | 'lime' | 'yellow' | 'orange';
   status?: 'live' | 'coming-soon';
 };
@@ -70,8 +72,8 @@ export const resources: Resource[] = [
   {
     title: 'Atlassian Trust Center',
     topic: '信任與合規',
-    description: 'Atlassian 原廠的信任中心：服務韌性、資安、合規認證與 AI 的安全做法，評估雲端產品時常用的官方依據。',
-    url: 'https://www.atlassian.com/trust',
+    description: 'Atlassian 原廠的信任中心。我們整理了資安、合規、隱私與 AI 治理四個面向的重點，以及評估雲端產品時常用的官方文件。',
+    path: 'trust/',
     accent: 'teal',
   },
   {
