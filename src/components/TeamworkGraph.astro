@@ -7,7 +7,6 @@ import faceP from '../assets/people/p.jpg';
 import faceB from '../assets/people/b.jpg';
 import twgLogo from '../assets/illustrations/twg-cli.svg?raw';
 // 示意圖：仿 Atlassian 官方 Teamwork Graph 的風格。
-// 節點依「人」分成四群，每群一個顏色；同群的連線、外框與人像底色一致。
 // app = Atlassian 產品（官方圖示）、tool = 第三方工具、glyph = 工作物件圖示、label = 工作資料、person = 人。
 const raw = import.meta.glob<string>('../assets/products/*.svg', { eager: true, query: '?raw', import: 'default' });
 const official = (name: string, size: number) =>
@@ -22,44 +21,47 @@ const glyphs: Record<string, string> = {
   idea: 'M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3zM9.5 20.5h5',
   goal: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   code: 'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12',
+  bolt: 'M13 3L5 13h6l-1 8 8-10h-6z',
   video: 'M4 7h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM16 11l5-3v8l-5-3',
 };
 type Node = { id: string; x: number; y: number; kind: 'app' | 'tool' | 'glyph' | 'label' | 'person'; tone: Tone; icon?: any; text?: string };
+// 版面仿 Atlassian 官方圖：節點散佈成一張網，全部用灰色點狀直線相連，只有產品圖示帶顏色。
 const nodes: Node[] = [
-  // 黃：服務
-  { id: 'pY', x: 300, y: 128, kind: 'person', tone: 'y' }, { id: 'confluence', x: 212, y: 48, kind: 'app', tone: 'y' }, 
-  { id: 'notion', x: 246, y: 232, kind: 'tool', tone: 'n', icon: siNotion }, { id: 'service', x: 478, y: 172, kind: 'label', tone: 'y', text: 'Service request' },
-  { id: 'jsm', x: 368, y: 268, kind: 'app', tone: 'y' }, { id: 'assets', x: 652, y: 198, kind: 'app', tone: 'y' }, 
-  { id: 'share', x: 318, y: 372, kind: 'glyph', tone: 'y' },
-  // 綠：軟體
-  { id: 'pG', x: 64, y: 348, kind: 'person', tone: 'g' }, { id: 'bitbucket', x: 132, y: 258, kind: 'app', tone: 'g' }, { id: 'work', x: 178, y: 468, kind: 'label', tone: 'g', text: 'Work item' },
-  { id: 'ticket', x: 250, y: 322, kind: 'glyph', tone: 'g' }, { id: 'github', x: 52, y: 478, kind: 'tool', tone: 'n', icon: siGithub }, 
-  
-  // 紫：策略與 AI
-  { id: 'pP', x: 548, y: 392, kind: 'person', tone: 'p' }, { id: 'idea', x: 478, y: 298, kind: 'glyph', tone: 'p' }, { id: 'roadmap', x: 672, y: 352, kind: 'label', tone: 'p', text: 'Roadmap' },
-  { id: 'goal', x: 442, y: 478, kind: 'glyph', tone: 'p' }, { id: 'figma', x: 688, y: 462, kind: 'tool', tone: 'n', icon: siFigma }, { id: 'rovo', x: 612, y: 548, kind: 'app', tone: 'p' },
-  { id: 'focus', x: 722, y: 274, kind: 'app', tone: 'p' }, 
-  // 藍：團隊協作
-  { id: 'pB', x: 612, y: 62, kind: 'person', tone: 'b' }, { id: 'jira', x: 714, y: 112, kind: 'app', tone: 'b' }, { id: 'loom', x: 420, y: 52, kind: 'app', tone: 'b' },
-  
+  // Atlassian 產品
+  { id: 'jpd', x: 120, y: 66, kind: 'app', tone: 'n' }, { id: 'jira', x: 196, y: 250, kind: 'app', tone: 'n' },
+  { id: 'confluence', x: 604, y: 306, kind: 'app', tone: 'n' }, { id: 'bitbucket', x: 690, y: 214, kind: 'app', tone: 'n' },
+  { id: 'loom', x: 336, y: 404, kind: 'app', tone: 'n' }, { id: 'jsm', x: 636, y: 556, kind: 'app', tone: 'n' },
+  { id: 'focus', x: 76, y: 382, kind: 'app', tone: 'n' }, { id: 'rovo', x: 404, y: 548, kind: 'app', tone: 'n' },
+  { id: 'compass', x: 664, y: 76, kind: 'app', tone: 'n' },
+  // 人
+  { id: 'pG', x: 574, y: 148, kind: 'person', tone: 'g' }, { id: 'pY', x: 326, y: 286, kind: 'person', tone: 'y' },
+  { id: 'pP', x: 566, y: 440, kind: 'person', tone: 'p' }, { id: 'pB', x: 46, y: 478, kind: 'person', tone: 'b' },
+  // 工作資料
+  { id: 'project', x: 330, y: 118, kind: 'label', tone: 'n', text: 'Project' }, { id: 'work', x: 468, y: 300, kind: 'label', tone: 'n', text: 'Work item' },
+  { id: 'roadmap', x: 676, y: 414, kind: 'label', tone: 'n', text: 'Roadmap' }, { id: 'focusarea', x: 186, y: 524, kind: 'label', tone: 'n', text: 'Focus area' },
+  // 工作物件
+  { id: 'code', x: 474, y: 40, kind: 'glyph', tone: 'n' }, { id: 'bolt', x: 478, y: 196, kind: 'glyph', tone: 'n' },
+  { id: 'idea', x: 474, y: 388, kind: 'glyph', tone: 'n' }, { id: 'goal', x: 492, y: 508, kind: 'glyph', tone: 'n' },
+  { id: 'video', x: 726, y: 336, kind: 'glyph', tone: 'n' }, { id: 'share', x: 206, y: 438, kind: 'glyph', tone: 'n' },
+  { id: 'ticket', x: 296, y: 490, kind: 'glyph', tone: 'n' },
+  // 第三方工具
+  { id: 'gdrive', x: 734, y: 138, kind: 'tool', tone: 'n', icon: siGoogledrive }, { id: 'figma', x: 252, y: 358, kind: 'tool', tone: 'n', icon: siFigma },
+  { id: 'github', x: 62, y: 566, kind: 'tool', tone: 'n', icon: siGithub }, { id: 'notion', x: 712, y: 504, kind: 'tool', tone: 'n', icon: siNotion },
 ];
-const edges: [string, string, Tone][] = [
-  ['confluence', 'pY', 'y'], ['pY', 'notion', 'y'], ['notion', 'ticket', 'y'], ['service', 'jsm', 'y'], ['service', 'assets', 'y'], 
-  ['jsm', 'share', 'y'], ['share', 'ticket', 'y'], ['pY', 'service', 'y'],
-  ['pG', 'bitbucket', 'g'], ['bitbucket', 'work', 'g'], ['work', 'ticket', 'g'], ['pG', 'github', 'g'], 
-  ['service', 'idea', 'p'], ['idea', 'pP', 'p'], ['pP', 'roadmap', 'p'], ['pP', 'goal', 'p'], ['pP', 'figma', 'p'], ['pP', 'rovo', 'p'], ['roadmap', 'focus', 'p'], 
-  ['pB', 'jira', 'b'], ['pB', 'loom', 'b'], ['loom', 'pY', 'b'],
-  ['jira', 'assets', 'n'], ['jira', 'focus', 'n'], ['share', 'goal', 'n'], 
+const edges: [string, string][] = [
+  ['jpd', 'project'], ['jpd', 'jira'], ['project', 'code'], ['project', 'pG'], ['project', 'pY'],
+  ['jira', 'pY'], ['jira', 'focus'], ['pY', 'work'], ['pY', 'figma'], ['pY', 'loom'],
+  ['bolt', 'pG'], ['bolt', 'work'], ['pG', 'compass'], ['pG', 'bitbucket'], ['pG', 'confluence'],
+  ['compass', 'bitbucket'], ['bitbucket', 'gdrive'], ['bitbucket', 'confluence'],
+  ['work', 'confluence'], ['work', 'idea'], ['work', 'roadmap'], ['work', 'loom'],
+  ['idea', 'pP'], ['pP', 'roadmap'], ['pP', 'goal'], ['pP', 'notion'], ['pP', 'jsm'], ['roadmap', 'video'],
+  ['loom', 'ticket'], ['share', 'ticket'], ['share', 'focusarea'], ['ticket', 'rovo'], ['focusarea', 'rovo'],
+  ['focus', 'pB'], ['focus', 'focusarea'], ['pB', 'github'],
 ];
-// 人像：Unsplash 授權照片（src/assets/people/），外圈顏色代表所屬的群
+// 人像：Unsplash 授權照片（src/assets/people/）
 const faces: Record<string, string> = { y: faceY.src, g: faceG.src, p: faceP.src, b: faceB.src };
 const at = (id: string) => nodes.find((n) => n.id === id)!;
 const iconFill = (hex: string) => (['181717', '000000'].includes(hex.toUpperCase()) ? 'FFFFFF' : hex);
-// 連線用微彎的曲線，看起來比較自然
-const curve = (a: Node, b: Node, i: number) => {
-  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, k = (i % 2 ? 1 : -1) * 0.09;
-  return `M${a.x} ${a.y} Q${(mx - dy * k).toFixed(1)} ${(my + dx * k).toFixed(1)} ${b.x} ${b.y}`;
-};
 ---
 <div class="twg">
   <div>
@@ -77,25 +79,21 @@ const curve = (a: Node, b: Node, i: number) => {
       <a class="arrow-link" href={url('blog/rovo-teamwork-graph-knowledge-management/')}>Rovo 如何重建企業知識管理</a>
     </div>
   </div>
-  <svg class="twg__graph" viewBox="0 0 760 600" role="img" aria-label="Teamwork Graph 示意圖：以人為中心，把 Jira、Confluence、Loom、Jira Service Management、Bitbucket、Rovo 等產品，與服務請求、工作項目、路線圖、目標等工作資料連在一起">
+  <svg class="twg__graph" viewBox="0 0 760 600" role="img" aria-label="Teamwork Graph 示意圖：人、Jira、Confluence、Loom、Jira Service Management、Bitbucket、Rovo 等產品，與專案、工作項目、路線圖等工作資料，彼此用線連成一張網">
     <defs>
-      <pattern id="twg-grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="#2a2b2f" stroke-width="1" /></pattern>
-      <radialGradient id="twg-fade"><stop offset="0.45" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
-      <mask id="twg-mask"><rect width="760" height="600" fill="url(#twg-fade)" /></mask>
       <filter id="twg-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000" flood-opacity="0.5" /></filter>
     </defs>
-    <rect width="760" height="600" fill="url(#twg-grid)" mask="url(#twg-mask)" />
-    {edges.map(([a, b, t], i) => <path d={curve(at(a), at(b), i)} fill="none" stroke={C[t]} stroke-opacity={t === 'n' ? 0.8 : 0.95} stroke-width={t === 'n' ? 1.4 : 1.9} stroke-linecap="round" />)}
+    {edges.map(([a, b]) => <line x1={at(a).x} y1={at(a).y} x2={at(b).x} y2={at(b).y} stroke="#8d9099" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.1 5" />)}
     {nodes.map((n) => (
       <g transform={`translate(${n.x} ${n.y})`}><g class="node">
-        {n.kind === 'app' && <g filter="url(#twg-shadow)" set:html={official(n.id, 48)} />}
-        {n.kind === 'tool' && <g><rect x="-21" y="-21" width="42" height="42" rx="11" fill="#1f2023" stroke="#6b6e76" stroke-width="1.6" /><path d={n.icon.path} fill={`#${iconFill(n.icon.hex)}`} transform="translate(-10.5 -10.5) scale(0.875)" /></g>}
-        {n.kind === 'glyph' && <g><rect x="-20" y="-20" width="40" height="40" rx="10" fill="#1a1b1d" stroke={C[n.tone]} stroke-width="1.8" /><path d={glyphs[n.id] ?? glyphs.goal} fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-11 -11) scale(0.9167)" /></g>}
-        {n.kind === 'label' && <g><rect x={-(n.text!.length * 4.5 + 15)} y="-18" width={n.text!.length * 9 + 30} height="36" rx="9" fill="#1a1b1d" stroke={C[n.tone]} stroke-width="1.8" /><text text-anchor="middle" dy="0.35em">{n.text}</text></g>}
+        {n.kind === 'app' && <g filter="url(#twg-shadow)" set:html={official(n.id, 52)} />}
+        {n.kind === 'tool' && <g><rect x="-21" y="-21" width="42" height="42" rx="11" fill="#1f2023" stroke="#7d8087" stroke-width="1.5" /><path d={n.icon.path} fill={`#${iconFill(n.icon.hex)}`} transform="translate(-10.5 -10.5) scale(0.875)" /></g>}
+        {n.kind === 'glyph' && <g><rect x="-20" y="-20" width="40" height="40" rx="10" fill="#1f2023" stroke="#7d8087" stroke-width="1.5" /><path d={glyphs[n.id] ?? glyphs.goal} fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-11 -11) scale(0.9167)" /></g>}
+        {n.kind === 'label' && <g><rect x={-(n.text!.length * 4.5 + 15)} y="-18" width={n.text!.length * 9 + 30} height="36" rx="9" fill="#1f2023" stroke="#7d8087" stroke-width="1.5" /><text text-anchor="middle" dy="0.35em">{n.text}</text></g>}
         {n.kind === 'person' && <g filter="url(#twg-shadow)">
-          <clipPath id={`clip-${n.id}`}><circle r="31" /></clipPath>
-          <circle r="35" fill={C[n.tone]} />
-          <image href={faces[n.tone]} x="-31" y="-31" width="62" height="62" clip-path={`url(#clip-${n.id})`} preserveAspectRatio="xMidYMid slice" />
+          <clipPath id={`clip-${n.id}`}><circle r="32" /></clipPath>
+          <circle r="33.5" fill="#1f2023" />
+          <image href={faces[n.tone]} x="-32" y="-32" width="64" height="64" clip-path={`url(#clip-${n.id})`} preserveAspectRatio="xMidYMid slice" />
         </g>}
       </g></g>
     ))}
