@@ -44,7 +44,8 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 ---
 <Base title="AMP（Agentic Multiplayer Protocol）：人與 AI Agent 如何一起工作" description="AMP 是 Atlassian 定義人與 Agent 協作方式的一組體驗、技術與模式：即時與非同步協作、身分與共同在場、脈絡與治理。鈦坦科技整理原廠重點。">
   <section class="page-hero tone-product" id="amp-hero">
-    <div class="wrap">
+    <div class="wrap ai-hero">
+      <div class="ai-hero__text">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('ai/')}>AI</a><span>/</span><span>AMP</span></nav>
       <span class="eyebrow">Agentic Multiplayer Protocol</span>
       <h1>AMP：人與 Agent 一起工作的方式</h1>
@@ -53,6 +54,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">填寫表單，專人聯繫</a>
         <a class="btn btn--ghost" href={official} target="_blank" rel="noopener">看 Atlassian 原廠介紹 ↗</a>
       </p>
+      </div>
+      <div class="ai-hero__visual" aria-hidden="true">
+        <Image class="ai-hero__main" src={img('identity')} alt="" widths={[640, 1328]} sizes="(max-width: 1000px) 90vw, 560px" loading="eager" />
+        <Image class="ai-hero__sub" src={img('governance')} alt="" widths={[420, 840]} sizes="300px" loading="eager" />
+      </div>
     </div>
   </section>
 

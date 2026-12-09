@@ -2,14 +2,17 @@
 import Base from '../layouts/Base.astro';
 import ArticleCard from './ArticleCard.astro';
 import MagCard from './MagCard.astro';
+import HeroPanel from './HeroPanel.astro';
 import { categories, type Category } from '../data/site';
-import { url, getArticles } from '../data/util';
+import { url, getArticles, articleUrl, formatDate } from '../data/util';
 const { category } = Astro.props as { category: Category };
 const meta = categories[category];
 const articles = await getArticles(category);
 // 最新的文章用「一大四小」的雜誌式版面呈現，其餘放在下方可篩選的清單
 const featured = articles.length >= 3 ? articles.slice(0, 5) : [];
 const rest = articles.slice(featured.length);
+// 頁首右側面板：最新的三篇
+const heroItems = articles.slice(0, 3).map((a) => ({ title: a.data.title, note: formatDate(a.data.date), href: articleUrl(a) }));
 // 技術文章的標籤很多，篩選列改用幾個大類；每個大類涵蓋下列任一標籤。
 // 想調整分類，改這裡的 label 與 tags 即可（一篇文章可以同時屬於多個大類）。
 const blogTopics = [
@@ -30,10 +33,14 @@ const filters = (category === 'blog'
 ---
 <Base title={meta.seoTitle} description={meta.seoDescription}>
   <section class="page-hero">
-    <div class="wrap">
-      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>{meta.label}</span></nav>
-      <h1>{meta.label}</h1>
-      <p>{meta.intro}</p>
+    <div class="wrap hero-split">
+      <div>
+        <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>{meta.label}</span></nav>
+        <h1>{meta.label}</h1>
+        <p>{meta.intro}</p>
+        <p class="hero-count"><b>{articles.length}</b> 篇{meta.label}</p>
+      </div>
+      {heroItems.length > 0 && <HeroPanel label={`最新${meta.label}`} items={heroItems} />}
     </div>
   </section>
   {featured.length > 0 && (

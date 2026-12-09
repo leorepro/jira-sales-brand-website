@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import ProductIcon from '../../components/ProductIcon.astro';
 import LinkCard from '../../components/LinkCard.astro';
+import HeroPanel from '../../components/HeroPanel.astro';
 import { collections, contact } from '../../data/site';
 import { collectionPages } from '../../data/collection-pages';
 import { products } from '../../data/products';
@@ -17,12 +18,15 @@ const page = collectionPages[c.key];
 const [first, ...rest] = c.name.split(' ');
 // 站內有產品頁的就連過去
 const productPath = (icon?: string) => (products.some((p: any) => p.key === icon) ? `products/${icon}/` : undefined);
+// 頁首右側面板：這組 Collection 包含的產品
+const heroItems = c.products.map((p) => ({ icon: p.icon, title: p.name, note: p.role, href: productPath(p.icon) ? url(productPath(p.icon)!) : undefined }));
 const others = collections.filter((x) => x.key !== c.key && collectionPages[x.key]);
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Base title={page.seoTitle} description={`${c.name}：${page.lede}`}>
   <section class={`page-hero tone-${c.key}`} id="collection-hero">
-    <div class="wrap">
+    <div class="wrap hero-split">
+      <div>
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('solutions/#collections')}>組合方案</a><span>/</span><span>{c.name}</span></nav>
       <h1 class="cp-hero__name"><b>{first}</b> {rest.join(' ')}</h1>
       <p style="font-size:1.35rem;color:var(--ink);font-weight:600;margin-bottom:0.5rem">{c.headline}</p>
@@ -32,6 +36,8 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">填寫表單，專人聯繫</a>
         <a class="btn btn--ghost" href={page.official} target="_blank" rel="noopener">看 Atlassian 原廠介紹 ↗</a>
       </p>
+      </div>
+      <HeroPanel label={`${c.name} 包含`} items={heroItems} />
     </div>
   </section>
 

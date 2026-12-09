@@ -47,13 +47,19 @@ const services = [
   { title: '雲端搬遷', text: '在地團隊協助地端轉雲端與跨站搬遷，減少語言與時差的溝通成本。' },
 ];
 import blocks from '../assets/illustrations/blocks.png';
+import HeroPanel from '../components/HeroPanel.astro';
+// 頁首右側面板：這一頁涵蓋的四種需求，點了捲到對應段落
+const heroItems = [...products.map((p) => ({ icon: p.icon, title: p.need, note: p.name, href: `#${p.id}` })), { icon: 'rovo', title: '企業 AI 與 Agent', note: 'Rovo', href: '#rovo' }];
 ---
 <Base title="Atlassian 解決方案：Jira 導入、授權、教育訓練與雲端搬遷" description="Jira、Confluence、Jira Service Management 與 Rovo：鈦坦科技提供產品資訊、導入建議、教育訓練、顧問諮詢與雲端搬遷的一站式服務。">
   <section class="page-hero">
-    <div class="wrap">
+    <div class="wrap hero-split">
+      <div>
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>解決方案</span></nav>
       <h1>解決方案</h1>
       <p>從專案規劃、知識管理到上線後的服務監控，鈦坦科技用自己走過的敏捷轉型經驗，協助你把 Atlassian 工具用在對的地方。</p>
+      </div>
+      <HeroPanel label="依需求找方案" items={heroItems} />
     </div>
   </section>
 

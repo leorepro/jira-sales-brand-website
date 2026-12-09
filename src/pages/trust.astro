@@ -26,14 +26,20 @@ const moments = [
   { title: '採購前的廠商風險評估', text: '公司要求供應商提供資安與合規佐證時，可以從 Trust Portal 取得完成評估流程所需的詳細文件。' },
   { title: '導入 Rovo 等 AI 功能之前', text: '想確認 AI 如何使用組織的資料、有哪些治理原則時，先看原廠的 AI 信任說明與負責任技術原則。' },
 ];
+import HeroPanel from '../components/HeroPanel.astro';
+// 頁首右側面板：Trust Center 的四大主題
+const heroItems = pillars.map((p: any) => ({ title: p.title.split('：')[0], note: p.title.split('：')[1], href: p.href, external: true }));
 ---
 <Base title="Atlassian Trust Center：資安、合規、隱私與 AI 治理說明" description="Atlassian Trust Center 是原廠說明雲端平台資安、合規、隱私與 AI 治理做法的信任中心。鈦坦科技整理四大面向與常用文件，協助你在評估 Atlassian Cloud 時快速找到依據。">
   <section class="page-hero">
-    <div class="wrap">
+    <div class="wrap hero-split">
+      <div>
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>Atlassian Trust Center</span></nav>
       <h1>Atlassian Trust Center</h1>
       <p>Trust Center 是 Atlassian 原廠的信任中心，集中說明雲端平台在資安、合規、隱私與 AI 治理上的做法。評估 Atlassian Cloud、準備廠商風險評估，或要向資安與法務說明時，這裡是最直接的官方依據。</p>
       <p style="margin-top:1.5rem"><a class="btn btn--primary" href={official} target="_blank" rel="noopener">前往 Atlassian Trust Center ↗</a></p>
+      </div>
+      <HeroPanel label="四大主題" items={heroItems} />
     </div>
   </section>
 

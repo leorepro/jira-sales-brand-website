@@ -3,13 +3,24 @@ import Base from '../layouts/Base.astro';
 import LinkCard from '../components/LinkCard.astro';
 import { contact } from '../data/site';
 import { url } from '../data/util';
+import HeroPanel from '../components/HeroPanel.astro';
+// 頁首右側面板：兩種聯絡方式與常見的洽詢主題
+const heroItems = [
+  { title: `來電 ${contact.phone}`, note: '直接與我們通話', href: contact.phoneHref },
+  { title: '填寫表單', note: '留下需求，專人與你聯繫', href: contact.formUrl, external: true },
+  { title: '授權與續約', note: 'Jira、Confluence、JSM、Rovo 等產品' },
+  { title: '導入、教育訓練與雲端搬遷', note: '依團隊現況規劃' },
+];
 ---
 <Base title="聯絡我們：Jira 與 Atlassian 產品洽詢" description={`想了解 Jira、Confluence、Jira Service Management 或 Rovo 的授權、導入與教育訓練？細節洽詢請來電 ${contact.phone} 或填寫表單，鈦坦科技將有專人與你聯繫。`} cta={false}>
   <section class="page-hero">
-    <div class="wrap">
+    <div class="wrap hero-split">
+      <div>
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>聯絡我們</span></nav>
       <h1>聯絡我們</h1>
       <p>細節洽詢請來電 <a href={contact.phoneHref}><strong>{contact.phone}</strong></a> 或 <a href={contact.formUrl} target="_blank" rel="noopener"><strong>填寫表單</strong></a>，將有專人與你聯繫。</p>
+      </div>
+      <HeroPanel label="聯絡方式" items={heroItems} />
     </div>
   </section>
   <section class="section">

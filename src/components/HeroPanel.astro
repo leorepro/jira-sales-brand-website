@@ -1,0 +1,23 @@
+---
+// 頁首右側的重點面板：把這一頁最重要的幾個入口列出來，避免頁首右半邊空著。
+// 用法：<div class="wrap hero-split"><div>…標題與說明…</div><HeroPanel label="…" items={[…]} /></div>
+// items：icon（src/assets/products/<icon>.svg）沒給就顯示序號；有 href 的整列可以點（點擊會被全站 GA 追蹤記錄）。
+import ProductIcon from './ProductIcon.astro';
+export type HeroItem = { icon?: string; title: string; note?: string; href?: string; external?: boolean };
+const { label, items } = Astro.props as { label: string; items: HeroItem[] };
+---
+<aside class="hero-panel" aria-label={label}>
+  <span class="hero-panel__label">{label}</span>
+  <ul>
+    {items.map((it, i) => {
+      const inner = (
+        <>
+          {it.icon ? <ProductIcon icon={it.icon} name={it.title} large /> : <span class="hero-panel__num">{String(i + 1).padStart(2, '0')}</span>}
+          <span class="hero-panel__text"><b>{it.title}</b>{it.note && <small>{it.note}</small>}</span>
+          {it.href && <span class="hero-panel__arrow" aria-hidden="true">{it.external ? '↗' : '→'}</span>}
+        </>
+      );
+      return <li>{it.href ? <a href={it.href} target={it.external ? '_blank' : undefined} rel={it.external ? 'noopener' : undefined}>{inner}</a> : <div>{inner}</div>}</li>;
+    })}
+  </ul>
+</aside>

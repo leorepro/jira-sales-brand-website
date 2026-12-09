@@ -5,13 +5,19 @@ import LinkCard from '../components/LinkCard.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { resources } from '../data/site';
 import { url } from '../data/util';
+import HeroPanel from '../components/HeroPanel.astro';
+// 頁首右側面板：已上線的專題
+const heroItems = resources.filter((r) => r.status !== 'coming-soon').slice(0, 5).map((r) => ({ title: r.title, note: r.topic, href: r.path ? url(r.path) : r.url, external: !r.path }));
 ---
 <Base title="專題資源：Rovo 企業 AI、Opsgenie 遷移、Teamwork Graph CLI" description="Rovo 企業 AI、Rovo 實戰課程、Opsgenie 遷移指南、Teamwork Graph CLI 等專題網站，以及鈦坦科技 Jira 團隊的社群頻道。">
   <section class="page-hero">
-    <div class="wrap">
+    <div class="wrap hero-split">
+      <div>
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>專題資源</span></nav>
       <h1>專題資源</h1>
       <p>針對客戶最常詢問的主題，我們各自整理了一個專題網站。想深入了解哪個議題，就從那裡開始。</p>
+      </div>
+      <HeroPanel label="專題一覽" items={heroItems} />
     </div>
   </section>
   <section class="section">
