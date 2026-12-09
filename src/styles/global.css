@@ -300,17 +300,27 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .quote footer b { display: block; color: var(--ink); font-weight: 600; font-size: 1rem; }
 
 /* 文章卡片：上圖、下方色塊 */
-.acard { display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; color: #fff; background: var(--tone, var(--blue-hover)); transition: transform 0.25s, box-shadow 0.25s; height: 100%; }
+.acard { display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; color: var(--fg, #fff); background: var(--tone, var(--blue-hover)); transition: transform 0.25s, box-shadow 0.25s; height: 100%; }
 .acard:hover { text-decoration: none; transform: translateY(-6px); box-shadow: var(--shadow); }
-.acard--green { --tone: #44611b; } .acard--blue { --tone: #1558bc; } .acard--purple { --tone: #803fa5; } .acard--ink { --tone: #242528; }
+/* 卡片底色：Atlassian 原廠配色，依同一排的順序九色輪替。--fg 是文字色；淺色底用深色字與深色標籤 */
+.acard:nth-child(9n + 1) { --tone: #c25100; }
+.acard:nth-child(9n + 2) { --tone: #d3f1a7; --fg: #101214; }
+.acard:nth-child(9n + 3) { --tone: #4c6b1f; }
+.acard:nth-child(9n + 4) { --tone: #fbe38e; --fg: #101214; }
+.acard:nth-child(9n + 5) { --tone: #803fa5; }
+.acard:nth-child(9n + 6) { --tone: #eed7fc; --fg: #101214; }
+.acard:nth-child(9n + 7) { --tone: #101214; }
+.acard:nth-child(9n + 8) { --tone: #1868db; }
+.acard:nth-child(9n + 9) { --tone: #cfe1fd; --fg: #101214; }
+.acard:nth-child(9n + 2), .acard:nth-child(9n + 4), .acard:nth-child(9n + 6), .acard:nth-child(9n + 9) { --label-bg: #101214; --label-fg: #fff; }
 .acard__img { aspect-ratio: 1 / 1; overflow: hidden; background: var(--dark); }
 .grid .acard__img, .acard--wide .acard__img { aspect-ratio: 4 / 3; }
 .acard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
 .acard:hover .acard__img img { transform: scale(1.05); }
 .acard__placeholder { width: 100%; height: 100%; display: grid; place-items: center; font-weight: 800; font-size: 2rem; letter-spacing: -0.04em; color: #fff; background-image: linear-gradient(#2c2d31 1px, transparent 1px), linear-gradient(90deg, #2c2d31 1px, transparent 1px); background-size: 40px 40px; }
 .acard__body { padding: 1.4rem 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 0.9rem; flex: 1; }
-.acard__label { align-self: flex-start; background: rgba(255, 255, 255, 0.92); color: var(--tone); font-family: var(--mono); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.08em; padding: 0.15rem 0.55rem; border-radius: 5px; }
-.acard h3 { color: #fff; font-size: 1.22rem; line-height: 1.45; letter-spacing: -0.02em; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.acard__label { align-self: flex-start; background: var(--label-bg, rgba(255, 255, 255, 0.92)); color: var(--label-fg, var(--tone)); font-family: var(--mono); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.08em; padding: 0.15rem 0.55rem; border-radius: 5px; }
+.acard h3 { color: var(--fg, #fff); font-size: 1.22rem; line-height: 1.45; letter-spacing: -0.02em; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .acard time { margin-top: auto; font-family: var(--mono); font-size: 0.8rem; opacity: 0.8; }
 
 /* 橫向輪播 */
