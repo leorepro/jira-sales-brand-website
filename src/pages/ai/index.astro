@@ -8,6 +8,9 @@ import { contact } from '../../data/site';
 import { aiLinks } from '../../data/ai-pages';
 import { url } from '../../data/util';
 import twgLogo from '../../assets/illustrations/twg-cli.svg?raw';
+import ampLogo from '../../assets/illustrations/amp.svg?raw';
+import trustLogo from '../../assets/illustrations/ai-trust.svg?raw';
+const marks: Record<string, string> = { 'teamwork-graph': twgLogo, amp: ampLogo, trust: trustLogo };
 
 const aiTags = ['rovo', 'ai', 'ai agent', 'rovo dev cli', 'teamwork graph', 'mcp'];
 const posts = (await getCollection('articles'))
@@ -39,7 +42,7 @@ const posts = (await getCollection('articles'))
         {aiLinks.map((p) => (
           <a class="ai-card reveal" href={p.path ? url(p.path) : p.href} target={p.path ? undefined : '_blank'} rel={p.path ? undefined : 'noopener'}>
             <span class="ai-card__icon">
-              {p.icon ? <ProductIcon icon={p.icon} name={p.title} large /> : p.key === 'teamwork-graph' ? <span class="ai-mark" set:html={twgLogo} /> : <span class="ai-dot">{p.key === 'amp' ? 'AMP' : ''}</span>}
+              {p.icon ? <ProductIcon icon={p.icon} name={p.title} large /> : <span class="ai-mark" set:html={marks[p.key]} />}
             </span>
             <h3>{p.title}</h3>
             <p>{p.tagline}</p>

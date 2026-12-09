@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 196" role="img" aria-label="AI 安全與信任">
+  <rect width="196" height="196" rx="44" fill="#16191d"/>
+  <rect x="1" y="1" width="194" height="194" rx="43" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M98 34 150 54v44c0 32-22 54-52 66-30-12-52-34-52-66V54Z" fill="#4a8bf0"/>
+  <path d="M98 34v130c-30-12-52-34-52-66V54Z" fill="#86bd3f"/>
+  <path d="m72 98 19 19 34-38" fill="none" stroke="#16191d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
