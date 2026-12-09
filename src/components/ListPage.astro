@@ -57,26 +57,64 @@ const filters = (category === 'blog'
         )}
         <div class="grid grid--3" data-list>{rest.map((a) => <ArticleCard article={a} />)}</div>
         <p data-empty hidden>目前沒有符合這個主題的文章。</p>
+        <nav class="pager" aria-label="文章分頁" data-pager hidden></nav>
       </div>
     </section>
   )}
 </Base>
 <script>
+  // 篩選 + 分頁：一頁 12 篇。篩選條件改變時回到第 1 頁。
+  const PER_PAGE = 12;
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-list] [data-tags]');
+  const list = document.querySelector<HTMLElement>('[data-list]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-list] [data-tags]')];
   const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const pager = document.querySelector<HTMLElement>('[data-pager]');
+  let tag = '';
+  let page = 1;
+
+  const render = (scroll = false) => {
+    const wanted = tag.split('|');
+    const matched = cards.filter((card) => !tag || (card.dataset.tags ?? '').split('|').some((t) => wanted.includes(t)));
+    const pages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+    page = Math.min(Math.max(1, page), pages);
+    const visible = new Set(matched.slice((page - 1) * PER_PAGE, page * PER_PAGE));
+    cards.forEach((card) => {
+      card.hidden = !visible.has(card);
+      if (!card.hidden) card.classList.add('is-in');
+    });
+    if (empty) empty.hidden = matched.length > 0;
+    if (pager) {
+      pager.hidden = pages < 2;
+      pager.replaceChildren();
+      const add = (label: string, target: number, opts: { current?: boolean; disabled?: boolean; aria?: string } = {}) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pager__btn';
+        b.textContent = label;
+        if (opts.aria) b.setAttribute('aria-label', opts.aria);
+        if (opts.current) b.setAttribute('aria-current', 'page');
+        b.disabled = !!opts.disabled;
+        b.addEventListener('click', () => { page = target; render(true); });
+        pager.append(b);
+      };
+      add('← 上一頁', page - 1, { disabled: page === 1 });
+      for (let n = 1; n <= pages; n++) add(String(n), n, { current: n === page, aria: `第 ${n} 頁` });
+      add('下一頁 →', page + 1, { disabled: page === pages });
+    }
+    if (scroll && list) {
+      const top = (document.querySelector('.filters') ?? list).getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
-      const tag = btn.dataset.filter ?? '';
-      const wanted = tag.split('|');
+      tag = btn.dataset.filter ?? '';
+      page = 1;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
-      cards.forEach((card) => {
-        const match = !tag || (card.dataset.tags ?? '').split('|').some((t) => wanted.includes(t));
-        card.hidden = !match;
-        if (match) { shown++; card.classList.add('is-in'); }
-      });
-      if (empty) empty.hidden = shown > 0;
+      render();
     })
   );
+  if (cards.length) render();
 </script>

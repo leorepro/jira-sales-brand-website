@@ -938,3 +938,12 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
 .ai-hero__chip--2 { top: 36%; right: -0.25rem; }
 .ai-hero__chip--3 { bottom: 1.25rem; left: 0.5rem; }
 @media (max-width: 1000px) { .ai-hero { grid-template-columns: 1fr; gap: 3rem; } .ai-hero__visual { max-width: 560px; padding-left: 0; } .ai-hero__sub { right: 0; } .ai-hero__chip--2 { right: 0; } .ai-hero__chip--1 { left: 0; } }
+
+/* ── 文章列表分頁 ── */
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; margin-top: 3rem; }
+.pager[hidden] { display: none; }
+.pager__btn { min-width: 44px; height: 44px; padding: 0 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--ink); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.pager__btn:hover:not(:disabled) { border-color: var(--ink); }
+.pager__btn[aria-current='page'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pager__btn:disabled { opacity: 0.4; cursor: default; }
+.pager__btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
