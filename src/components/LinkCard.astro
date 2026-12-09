@@ -1,0 +1,11 @@
+---
+// 連到其他頁面的導覽卡片：粗體標題在上、箭頭連結在下（參考 Atlassian 官網的 Learn more 卡片）。
+// 站內連結傳 path（會自動加上網站根路徑），站外連結傳 href。
+import { url } from '../data/util';
+const { title, path, href, label = '前往查看' } = Astro.props as { title: string; path?: string; href?: string; label?: string };
+const external = !!href;
+---
+<a class="linkcard reveal" href={external ? href : url(path ?? '')} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+  <h3>{title}</h3>
+  <span class="arrow-link">{label}</span>
+</a>

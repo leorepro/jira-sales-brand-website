@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ResourceCard from '../components/ResourceCard.astro';
+import LinkCard from '../components/LinkCard.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { resources } from '../data/site';
 import { url } from '../data/util';
@@ -27,10 +28,11 @@ import { url } from '../data/util';
         <p>Atlassian 產品的官方消息、活動與教學內容，會在這些頻道持續更新。</p>
       </div>
       <SocialLinks />
-      <p style="margin-top:2rem;display:flex;gap:1.5rem;flex-wrap:wrap">
-        <a class="arrow-link" href={url('blog/')}>站內技術文章</a>
-        <a class="arrow-link" href={url('cases/')}>成功案例</a>
-      </p>
+      <div class="linkcards" style="margin-top:2.5rem">
+        <LinkCard title="技術文章" path="blog/" label="閱讀文章" />
+        <LinkCard title="成功案例" path="cases/" label="看客戶怎麼做" />
+        <LinkCard title="媒體報導" path="press/" label="查看報導" />
+      </div>
     </div>
   </section>
 </Base>

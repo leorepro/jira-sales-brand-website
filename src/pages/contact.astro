@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import LinkCard from '../components/LinkCard.astro';
 import { contact } from '../data/site';
 import { url } from '../data/util';
 ---
@@ -29,6 +30,16 @@ import { url } from '../data/util';
         <p>想直接和我們聊聊團隊現況與需求，歡迎來電。</p>
         <span class="btn btn--ghost" style="align-self:flex-start;margin-top:auto">撥打電話</span>
       </a>
+    </div>
+  </section>
+  <section class="section section--sunken">
+    <div class="wrap">
+      <h2 class="linkcards-head">還想先多了解一點？</h2>
+      <div class="linkcards">
+        <LinkCard title="Atlassian 產品介紹" path="products/" label="看產品" />
+        <LinkCard title="解決方案與服務" path="solutions/" label="看方案" />
+        <LinkCard title="成功案例" path="cases/" label="看客戶怎麼做" />
+      </div>
     </div>
   </section>
 </Base>
