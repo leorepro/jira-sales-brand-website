@@ -1,0 +1,150 @@
+---
+// AMP（Agentic Multiplayer Protocol）說明頁。內容依 Atlassian 官方頁面的架構，以繁體中文重新撰寫；
+// 圖片取自原廠頁面並存放在 src/assets/amp/（不外連）。點擊追蹤沿用 Base.astro 的全站事件，區塊都有 id。
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import LinkCard from '../../components/LinkCard.astro';
+import { contact } from '../../data/site';
+import { url } from '../../data/util';
+
+const official = 'https://www.atlassian.com/platform/agentic-multiplayer-protocol';
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/amp/*.webp', { eager: true });
+const img = (name: string) => imgs[`../../assets/amp/${name}.webp`].default;
+
+const layers = [
+  { img: 'collab', title: '即時與非同步協作', text: 'Agent 配合你原本的工作地點與方式。用 Loom 影片交辦、在 Confluence 頁面 @提及，或透過 MCP，讓 Agent 在 Atlassian 與其他工具之間把工作往前推。', alt: '人與 Agent 以多游標共同編輯同一份清單' },
+  { img: 'identity', title: '身分與共同在場', text: '每個 Agent 都有清楚的身分、可見的在場狀態與歸屬。看得到哪些 Agent 正在 Jira 看板、Confluence 白板或本機工作階段上活動，以及誰在什麼時候做了什麼。', alt: 'Claude、Cursor 與 Jira Coding Agent 各自有清楚的身分卡' },
+  { img: 'governance', title: '脈絡與治理', text: 'Teamwork Graph 提供 Agent 發揮作用所需的脈絡，以及保持安全的權限範圍，並由你已經信任的機制治理：Atlassian Guard、資料政策、管理員控制與完整的稽核紀錄。', alt: '稽核紀錄列出各個 Agent 做過的動作' },
+];
+const ways = [
+  { img: 'live-editing', title: '即時共同編輯', text: '多游標編輯：人與 Agent 一起在頁面、程式碼與白板上草擬、修改並整理內容。', alt: 'Confluence 多游標編輯，人與 Rovo 一起草擬內容' },
+  { img: 'conversations', title: '對話', text: '在對話發生的地方直接找專家 Agent 幫忙，跑報表、產生簡報或發佈 Release Notes。', alt: 'Agent 在 Confluence 行內留言中回覆' },
+  { img: 'workflows', title: '工作流程', text: '把 Jira 工作項目指派給 Agent，或把 Agent 放進自動化流程，獨立處理從 IT 分流到內容發佈的多步驟任務。', alt: 'Jira 看板上的工作項目同時指派給人與 Agent' },
+  { img: 'local-sessions', title: '本機工作階段', text: '把 CLI、終端機與 IDE 的 Agent 工作階段串流到 Teamwork Graph 與 Jira 看板，在本機完成的工作整個團隊都看得到。', alt: 'Jira 看板顯示來自本機的 Agent 工作階段' },
+  { img: 'shared-context', title: '共享脈絡', text: '把 Loom 逐字稿、Confluence 頁面或 Jira 看板的豐富脈絡分享給支援的外部 Agent，就像分享給同事一樣。', alt: 'Loom 影片可以傳送給 Agent' },
+  { img: 'video-prompts', title: '影片提示', text: '用 Loom 的「Record for agent」錄下聲音與畫面，向內部或外部的 Agent 說明要做什麼。', alt: 'Loom 的 Record for agent 功能' },
+];
+const platform = [
+  { img: 'agent-identity', title: 'Agent 身分', text: '每個 Agent 都有自己的身分。Agent 執行模式讓它以某個人的權限行動，或透過專屬的 Agent 帳號行動，所有動作都能在稽核紀錄中追溯。', alt: 'Agent 執行模式的選擇畫面' },
+  { img: 'agent-registration', title: 'Agent 註冊與可見度', text: '在同一個地方管理所有 Agent。註冊一次，再決定它出現在哪裡：Jira 看板、Confluence 頁面、Rovo Chat 或外部工具；也能決定誰可以找到並使用它，並查看使用情況。', alt: 'Admin Hub 集中管理所有 Agent' },
+  { img: 'context-permissions', title: '脈絡與權限', text: 'Teamwork Graph 透過 Atlassian MCP、Teamwork Graph CLI 與 A2A，把脈絡提供給 Agent 與連接的工具。Admin Hub、Atlassian Guard、資料保護政策與稽核紀錄負責治理這些存取。', alt: 'Admin Hub 顯示 Agent 可存取的應用程式與站台' },
+];
+const eco = [
+  { title: '不寫程式建立 Agent', text: '用 Rovo Studio 以自然語言建立符合自家流程的 Agent、自動化、技能與應用程式。' },
+  { title: '在 Forge 上寫自訂程式', text: '用 Forge 在 Atlassian 平台上開發，或用 Forge Remote 建立跑在 Atlassian 以外基礎設施的 Agent。' },
+  { title: '連接外部 Agent', text: '把 Figma、Claude、Cursor 等外部應用程式與 Agent 帶進 Atlassian 平台，或透過其他 AI 用戶端與平台互動。' },
+];
+const faq = [
+  { q: 'AMP 是什麼？', a: 'AMP（Agentic Multiplayer Protocol）是一組以人為中心的體驗、技術與模式，定義人與 Agent 如何在 Atlassian 平台內外一起工作。' },
+  { q: 'AMP 由哪幾層組成？', a: '三個互相連結的層次：即時與非同步協作、身分與共同在場、脈絡與治理。重要的決定由人負責，Agent 負責讓工作持續前進。' },
+  { q: 'AMP 只支援 Atlassian 自己的 Agent 嗎？', a: '不是。AMP 是為開放、多供應商的環境打造的，支援 Atlassian 平台內外的 Agent；可以找外部 Agent 加入，也可以用 Atlassian MCP 把平台帶到你工作的地方。' },
+  { q: 'Agent 的存取如何受到控管？', a: '由 Admin Hub 的控制項、Atlassian Guard、資料保護政策與稽核紀錄治理，Agent 只能取得人與政策允許的內容，動作也都可以追溯。' },
+];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="AMP（Agentic Multiplayer Protocol）：人與 AI Agent 如何一起工作" description="AMP 是 Atlassian 定義人與 Agent 協作方式的一組體驗、技術與模式：即時與非同步協作、身分與共同在場、脈絡與治理。鈦坦科技整理原廠重點。">
+  <section class="page-hero tone-product" id="amp-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('ai/')}>AI</a><span>/</span><span>AMP</span></nav>
+      <span class="eyebrow">Agentic Multiplayer Protocol</span>
+      <h1>AMP：人與 Agent 一起工作的方式</h1>
+      <p>AMP（Agentic Multiplayer Protocol）是一組以人為中心的體驗、技術與模式，定義人與 Agent 如何在 Atlassian 平台內外一起工作。</p>
+      <p style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem 1rem">
+        <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">填寫表單，專人聯繫</a>
+        <a class="btn btn--ghost" href={official} target="_blank" rel="noopener">看 Atlassian 原廠介紹 ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section tone-product" id="amp-layers">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Three layers</span>
+        <h2>為規模而生，以人為中心</h2>
+        <p>AMP 的三個層次互相連結，讓人與 Agent 一起工作：重要的決定由人負責，Agent 讓工作持續前進。</p>
+      </div>
+      <div class="amp-rows">
+        {layers.map((l, i) => (
+          <div class={`amp-row reveal ${i % 2 ? 'amp-row--flip' : ''}`}>
+            <div class="amp-row__text"><span class="amp-num">{i + 1}</span><h3>{l.title}</h3><p>{l.text}</p></div>
+            <Image class="amp-shot" src={img(l.img)} alt={l.alt} widths={[640, 1328]} sizes="(max-width: 900px) 100vw, 620px" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken tone-product" id="amp-ways">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Ways of working</span>
+        <h2>熟悉的工作方式，多了新隊友</h2>
+        <p>AMP 讓人與 Agent 在頁面、工作項目、對話與程式碼之間一起工作，並帶著共享的脈絡去理解、協作與行動。</p>
+      </div>
+      <div class="grid grid--3">
+        {ways.map((w) => (
+          <div class="card amp-card reveal">
+            <Image src={img(w.img)} alt={w.alt} widths={[432, 864]} sizes="(max-width: 900px) 100vw, 400px" />
+            <h3>{w.title}</h3><p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tone-product" id="amp-platform">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Platform</span>
+        <h2>由平台提供支撐</h2>
+        <p>AMP 包含一套安全的技術堆疊，在 Atlassian 平台上執行受治理的 Agent 互動，並把 Agent 連到平台以外的工具。</p>
+      </div>
+      <div class="grid grid--3">
+        {platform.map((w) => (
+          <div class="card amp-card reveal">
+            <Image src={img(w.img)} alt={w.alt} widths={[432, 864]} sizes="(max-width: 900px) 100vw, 400px" />
+            <h3>{w.title}</h3><p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken tone-product" id="amp-ecosystem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Open ecosystem</span>
+        <h2>開放的生態系，各種 Agent 組合都能用</h2>
+        <p>AMP 為開放、多供應商的環境打造，支援 Atlassian 平台內外的 Agent，並帶著共享的脈絡、治理與可見度。</p>
+      </div>
+      <div class="grid grid--3">
+        {eco.map((e) => <div class="card cp-card reveal"><h3>{e.title}</h3><p>{e.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="amp-faq">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>常見問題</h2>
+      </div>
+      <div class="faq reveal">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <p class="reveal" style="max-width:860px;margin:1.5rem auto 0;color:var(--muted);font-size:0.95rem">內容與圖片整理自 <a href={official} target="_blank" rel="noopener">Atlassian 官方 AMP 頁面</a>，功能與開放時程以原廠最新公告為準。</p>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="amp-more">
+    <div class="wrap">
+      <h2 class="linkcards-head">延伸閱讀</h2>
+      <div class="linkcards">
+        <LinkCard title="Atlassian Rovo 企業 AI" label="前往專題網站" href="https://rovo.tw/" />
+        <LinkCard title="Teamwork Graph CLI：專為 AI Agent 而生的工具" label="前往專題網站" href="https://twgcli.com/" />
+        <LinkCard title="Atlassian Trust Center 重點說明" label="看重點說明" path="trust/" />
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+</Base>

@@ -39,7 +39,7 @@ const posts = (await getCollection('articles'))
         {aiLinks.map((p) => (
           <a class="ai-card reveal" href={p.path ? url(p.path) : p.href} target={p.path ? undefined : '_blank'} rel={p.path ? undefined : 'noopener'}>
             <span class="ai-card__icon">
-              {p.icon ? <ProductIcon icon={p.icon} name={p.title} large /> : p.key === 'teamwork-graph' ? <span class="ai-mark" set:html={twgLogo} /> : <span class="ai-dot" />}
+              {p.icon ? <ProductIcon icon={p.icon} name={p.title} large /> : p.key === 'teamwork-graph' ? <span class="ai-mark" set:html={twgLogo} /> : <span class="ai-dot">{p.key === 'amp' ? 'AMP' : ''}</span>}
             </span>
             <h3>{p.title}</h3>
             <p>{p.tagline}</p>

@@ -5,5 +5,6 @@ export type AiLink = { key: string; icon?: string; title: string; tagline: strin
 export const aiLinks: AiLink[] = [
   { key: 'rovo', icon: 'rovo', title: 'Rovo', tagline: '懂你公司的 AI', href: 'https://rovo.tw/' },
   { key: 'teamwork-graph', title: 'Teamwork Graph', tagline: '在哪裡工作都有脈絡', href: 'https://twgcli.com/' },
+  { key: 'amp', title: 'AMP', tagline: '人與 Agent 一起工作的方式', path: 'ai/amp/' },
   { key: 'trust', title: 'AI 安全與信任', tagline: 'Rovo 如何使用與保護資料', path: 'trust/' },
 ];
