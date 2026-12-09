@@ -76,6 +76,6 @@ lead: "多數人對收藏品都是一見鍾情，而新加坡商鈦坦科技總�
 
 > <strong><em>延伸分享</em></strong>
 
-<strong>｜</strong>[<strong>敏捷團隊 WFH 用 JIRA 將將好！疫情下最佳的敏捷載體詳細介紹</strong>](../../press/wfh-with-jira-pm-magazine/)
+<strong>｜</strong>[<strong>敏捷團隊 WFH 用 Jira 將將好！疫情下最佳的敏捷載體詳細介紹</strong>](../../press/wfh-with-jira-pm-magazine/)
 
 <strong>｜【鈦坦小知識 #03】Jira？Confluence？鈦坦是 Atlassian 的代理商？</strong>

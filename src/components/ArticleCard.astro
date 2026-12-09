@@ -13,7 +13,7 @@ const tone = tones[[...article.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 
   <div class="acard__img">
     {data.cover
       ? <Image src={data.cover} alt="" widths={[400, 800]} sizes="(max-width: 640px) 90vw, 400px" loading="lazy" />
-      : <div class="acard__placeholder">GO JIRA</div>}
+      : <div class="acard__placeholder">GO Jira</div>}
   </div>
   <div class="acard__body">
     {topic && <span class="acard__label">{shortTag(topic)}</span>}

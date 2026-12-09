@@ -1,6 +1,6 @@
-# GO JIRA｜新加坡商鈦坦科技 官方網站
+# GO Jira｜新加坡商鈦坦科技 官方網站
 
-新加坡商鈦坦科技 Atlassian 代理業務（GO JIRA）的官方網站。以 [Astro](https://astro.build/) 產生純靜態網站，放在 GitHub Pages，推送到 `main` 後由 GitHub Actions 自動上版。
+新加坡商鈦坦科技 Atlassian 代理業務（GO Jira）的官方網站。以 [Astro](https://astro.build/) 產生純靜態網站，放在 GitHub Pages，推送到 `main` 後由 GitHub Actions 自動上版。
 
 - 線上網址：<https://jira.titansoft.com.tw/>
 - 內容來源：<https://www.titansoft.com/tw/go_jira> 及其延伸文章（Medium）

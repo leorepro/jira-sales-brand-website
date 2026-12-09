@@ -98,6 +98,6 @@ CoCo 都可曾評估使用市面上知名的企業雲端平台工具來建構表
 
 [台灣唯一專注 Atlassian 代理 鈦坦科技推動企業以 Jira 實現敏捷轉型](../../cases/titansoft-jira-agile-transformation/)
 
-[敏捷團隊 WFH 用 JIRA 將將好！疫情下最佳的敏捷載體詳細介紹](../../press/wfh-with-jira-pm-magazine/)
+[敏捷團隊 WFH 用 Jira 將將好！疫情下最佳的敏捷載體詳細介紹](../../press/wfh-with-jira-pm-magazine/)
 
 [Jira + Rovo = 更聰明的工作方式！](https://rovo.tw/)

@@ -23,7 +23,7 @@ const productTone = (t: string) => {
   <div class="mcard__img">
     {data.cover
       ? <Image src={data.cover} alt="" widths={lead ? [640, 1280] : [400, 800]} sizes={lead ? '(max-width: 900px) 92vw, 640px' : '(max-width: 640px) 92vw, 320px'} loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : 'auto'} />
-      : <div class="mcard__placeholder"><span>GO JIRA</span></div>}
+      : <div class="mcard__placeholder"><span>GO Jira</span></div>}
   </div>
   <p class="mcard__meta"><span>{kinds[data.category]} in</span><b class={`ptag ptag--${productTone(topic)}`}>{shortTag(topic)}</b></p>
   <h3>{data.title}</h3>

@@ -1,8 +1,8 @@
 // 全站共用設定：導覽列、CTA、專題資源、社群連結都集中在這裡維護。
 
 export const site = {
-  name: 'GO JIRA｜新加坡商鈦坦科技',
-  shortName: 'GO JIRA',
+  name: 'GO Jira｜新加坡商鈦坦科技',
+  shortName: 'GO Jira',
   company: '新加坡商鈦坦科技',
   tagline: '台灣唯一專注 Atlassian 代理，推動企業以 Jira 實現敏捷轉型',
   description:

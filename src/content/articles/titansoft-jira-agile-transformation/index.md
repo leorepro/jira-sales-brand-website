@@ -56,6 +56,6 @@ Jira 提供了現成的 issue 模板，省去了從頭開始的繁瑣流程，�
 
 [鈦坦科技獲 Atlassian 原廠專家認證！助攻 104 資訊科技 Jira 無痛轉雲端](../../cases/104-jira-cloud-migration/)
 
-[敏捷團隊 WFH 用 JIRA 將將好！疫情下最佳的敏捷載體詳細介紹](../../press/wfh-with-jira-pm-magazine/)
+[敏捷團隊 WFH 用 Jira 將將好！疫情下最佳的敏捷載體詳細介紹](../../press/wfh-with-jira-pm-magazine/)
 
 [Jira + Rovo = 更聰明的工作方式！](https://rovo.tw/)

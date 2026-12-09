@@ -1,5 +1,5 @@
 ---
-title: "敏捷團隊 WFH 用 JIRA 將將好！疫情下最佳的敏捷載體詳細介紹 | 專案經理雜誌專訪"
+title: "敏捷團隊 WFH 用 Jira 將將好！疫情下最佳的敏捷載體詳細介紹 | 專案經理雜誌專訪"
 description: "疫情在台灣短時間爆發，WFH成為許多科技人必經之路，也延伸出企業如何遠端協作的課題。鈦坦科技代理的線上敏捷開發管理工作 Jira，配套 Jira Software、Jira Service…"
 category: press
 date: 2025-04-24

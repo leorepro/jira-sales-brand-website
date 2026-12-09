@@ -23,7 +23,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/%E6%B4%BB%E5%8B%95
 
 鈦坦科技是一家軟體開發公司和 Atlassian 黃金級合作夥伴，為什麼要舉辦哥吉拉主題活動？這背後藏著一段有趣的故事。
 
-Atlassian 最廣為人知的產品 — Jira ，最初是作為一個 bug 追蹤系統誕生的，JIRA 的創作者原本使用 Bugzilla，Bug 指的是軟體中的錯誤，Zilla 則是一個後綴，自 1990 年代 Mozilla 流行以來，這個後綴在軟體和網頁名稱中被廣泛使用。這個後綴來自 1950 年代日本科幻電影《哥吉拉》的英文名稱 Godzilla。由於這個起源，加上大家對哥吉拉電影的一致喜愛，人們在不知不覺中開始用哥吉拉原本的日文名字「Gojira」來稱呼這個產品，用來替代原本使用的 Bugzilla。隨著業務範圍和產品功能的不斷擴展，Gojira 開始涉足 bug 追蹤以外的領域，舊名稱已不再適用。因此，「Gojira」中的「Go」被去掉，最後就變成了「JIRA」。（[資料來源 1](https://www.linkedin.com/posts/arshad-mohammed-pmp-%C2%AE-87380832_careertips-learninganddevelopment-worksmarte-activity-7336998662738202624-Frse/) 和 [資料來源 2](https://www.atlassiancn.com/industry-news-detail-140.html)）
+Atlassian 最廣為人知的產品 — Jira ，最初是作為一個 bug 追蹤系統誕生的，Jira 的創作者原本使用 Bugzilla，Bug 指的是軟體中的錯誤，Zilla 則是一個後綴，自 1990 年代 Mozilla 流行以來，這個後綴在軟體和網頁名稱中被廣泛使用。這個後綴來自 1950 年代日本科幻電影《哥吉拉》的英文名稱 Godzilla。由於這個起源，加上大家對哥吉拉電影的一致喜愛，人們在不知不覺中開始用哥吉拉原本的日文名字「Gojira」來稱呼這個產品，用來替代原本使用的 Bugzilla。隨著業務範圍和產品功能的不斷擴展，Gojira 開始涉足 bug 追蹤以外的領域，舊名稱已不再適用。因此，「Gojira」中的「Go」被去掉，最後就變成了「Jira」。（[資料來源 1](https://www.linkedin.com/posts/arshad-mohammed-pmp-%C2%AE-87380832_careertips-learninganddevelopment-worksmarte-activity-7336998662738202624-Frse/) 和 [資料來源 2](https://www.atlassiancn.com/industry-news-detail-140.html)）
 
 #### 2. 鈦坦科技的哥吉拉模型收藏
 
