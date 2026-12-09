@@ -2,7 +2,7 @@
 title: "Opsgenie 將於 2027 年 4 月 5 日終止支援，請及早規劃遷移"
 description: "Opsgenie 將於 2027 年 4 月 5 日終止支援。鈦坦科技可協助你平穩轉換至 Jira Service Management（Service Collection）或 Compass。"
 category: news
-date: 2026-12-08
+date: 2026-10-05
 tags: ["Opsgenie", "Jira Service Management"]
 author: "新加坡商鈦坦科技"
 ---
