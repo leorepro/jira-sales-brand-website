@@ -115,7 +115,7 @@ export const nav = [
 ] as const;
 
 // ─────────────────────────────────────────────────────────────
-// Atlassian 組合方案（Collections）：首頁分頁區塊使用
+// Atlassian 組合方案（Collections）：首頁與解決方案頁的分頁區塊使用；每組的專屬頁內容在 src/data/collection-pages.ts
 // icon 對應 src/components/ProductIcon.astro 內的圖示；沒有對應圖示時顯示產品名稱首字。
 export type Collection = {
   key: string;
@@ -166,6 +166,7 @@ export const collections: Collection[] = [
       { name: 'Focus', role: '策略與目標管理', icon: 'focus' },
       { name: 'Talent', role: '人力與技能規劃', icon: 'talent' },
       { name: 'Jira Align', role: '大規模敏捷與組合管理', icon: 'align' },
+      { name: 'Rovo', role: '用 AI 推動策略', icon: 'rovo' },
     ],
     link: { label: '與顧問聊聊導入規劃', href: 'contact/' },
   },
@@ -179,10 +180,22 @@ export const collections: Collection[] = [
       { name: 'Rovo Dev', role: '開發者的 AI Agent', icon: 'rovo-dev' },
       { name: 'Bitbucket', role: '程式碼託管與審查', icon: 'bitbucket' },
       { name: 'Pipelines', role: 'CI/CD 自動化', icon: 'bitbucket' },
-      { name: 'Compass', role: '軟體元件目錄', icon: 'compass' },
       { name: 'DX', role: '開發者體驗量測', icon: 'dx' },
     ],
     link: { label: 'Teamwork Graph CLI：專為 AI Agent 而生的工具', href: 'https://twgcli.com/', external: true },
+  },
+  {
+    key: 'product',
+    tab: 'Product',
+    name: 'Product Collection',
+    headline: 'AI 時代更好的產品決策',
+    description: '把客戶洞察、產品優先排序與交付放進同一個地方，讓團隊有把握地打造產品。',
+    products: [
+      { name: 'Feedback', role: '大規模自動收集回饋', icon: 'feedback' },
+      { name: 'Jira Product Discovery', role: '優先排序與路線圖', icon: 'jpd' },
+      { name: 'Rovo', role: '貫穿產品流程的 AI', icon: 'rovo' },
+    ],
+    link: { label: '認識 Jira Product Discovery', href: 'products/jpd/' },
   },
 ];
 

@@ -7,7 +7,7 @@ import { url } from '../data/util';
   <div class="tabs">
     <div class="tabs__list" role="tablist" aria-label="Atlassian 組合方案">
       {collections.map((c, i) => (
-        <button class="tab" role="tab" type="button" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.tab}</button>
+        <button class={`tab tone-${c.key}`} role="tab" type="button" id={`tab-${c.key}`} data-key={c.key} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.tab}</button>
       ))}
     </div>
   </div>
@@ -22,6 +22,7 @@ import { url } from '../data/util';
           </div>
           <h3>{c.headline}</h3>
           <p>{c.description}</p>
+          <a class="btn btn--dark btn--sm collection__more" href={url(`collections/${c.key}/`)}>看 {c.name} 介紹</a>
           {c.link.external
             ? <a class="arrow-link" href={c.link.href} target="_blank" rel="noopener">{c.link.label}</a>
             : <a class="arrow-link" href={url(c.link.href)}>{c.link.label}</a>}
@@ -48,8 +49,17 @@ import { url } from '../data/util';
         const panel = document.getElementById(t.getAttribute('aria-controls')!);
         if (panel) panel.hidden = !on;
       });
+      // 選到的分頁捲進可視範圍（手機上分頁列可以左右捲動）
+      if (tab.parentElement!.scrollWidth > tab.parentElement!.clientWidth) tab.parentElement!.scrollTo({ left: tab.offsetLeft - (tab.parentElement!.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
       if (focus) tab.focus();
     };
+    // 網址帶 #product、#service 等就直接開對應的分頁（例如從其他頁面連過來）
+    const fromHash = () => {
+      const t = tabs.find((x) => x.dataset.key === location.hash.slice(1));
+      if (t) { select(t); root.scrollIntoView({ block: 'center' }); }
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(tab));
       tab.addEventListener('keydown', (e) => {

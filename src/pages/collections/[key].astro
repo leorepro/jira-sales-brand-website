@@ -1,0 +1,109 @@
+---
+// 各組 Collection 的專屬頁（/collections/<key>/）。內容在 src/data/collection-pages.ts，產品清單沿用 src/data/site.ts 的 collections。
+// 點擊追蹤由 src/layouts/Base.astro 的全站事件負責：區塊都有 id，GA4 的 click_area 會帶出是在哪一段點的。
+import Base from '../../layouts/Base.astro';
+import ProductIcon from '../../components/ProductIcon.astro';
+import LinkCard from '../../components/LinkCard.astro';
+import { collections, contact } from '../../data/site';
+import { collectionPages } from '../../data/collection-pages';
+import { products } from '../../data/products';
+import { url } from '../../data/util';
+
+export function getStaticPaths() {
+  return collections.filter((c) => collectionPages[c.key]).map((c) => ({ params: { key: c.key } }));
+}
+const c = collections.find((x) => x.key === Astro.params.key)!;
+const page = collectionPages[c.key];
+const [first, ...rest] = c.name.split(' ');
+// 站內有產品頁的就連過去
+const productPath = (icon?: string) => (products.some((p: any) => p.key === icon) ? `products/${icon}/` : undefined);
+const others = collections.filter((x) => x.key !== c.key && collectionPages[x.key]);
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title={page.seoTitle} description={`${c.name}：${page.lede}`}>
+  <section class={`page-hero tone-${c.key}`} id="collection-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('solutions/#collections')}>組合方案</a><span>/</span><span>{c.name}</span></nav>
+      <h1 class="cp-hero__name"><b>{first}</b> {rest.join(' ')}</h1>
+      <p style="font-size:1.35rem;color:var(--ink);font-weight:600;margin-bottom:0.5rem">{c.headline}</p>
+      <p>{page.lede}</p>
+      {page.note && <span class="cp-note">{page.note}</span>}
+      <p style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem 1rem">
+        <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">填寫表單，專人聯繫</a>
+        <a class="btn btn--ghost" href={page.official} target="_blank" rel="noopener">看 Atlassian 原廠介紹 ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <section class={`section tone-${c.key}`} id="collection-apps">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What's included</span>
+        <h2>{c.name} 包含的產品</h2>
+      </div>
+      <div class="cp-apps">
+        {c.products.map((p) => {
+          const path = productPath(p.icon);
+          const inner = <><ProductIcon icon={p.icon} name={p.name} large /><span><b>{p.name}</b><small>{p.role}</small></span></>;
+          return path ? <a class="cp-app reveal" href={url(path)}>{inner}</a> : <div class="cp-app reveal">{inner}</div>;
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class={`section section--sunken tone-${c.key}`} id="collection-highlights">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Highlights</span>
+        <h2>{page.highlightsTitle}</h2>
+      </div>
+      <div class={`grid grid--${page.highlights.length === 3 ? 3 : 2}`}>
+        {page.highlights.map((h) => (
+          <div class="card cp-card reveal"><h3>{h.title}</h3><p>{h.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class={`section tone-${c.key}`} id="collection-benefits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why it matters</span>
+        <h2>{page.benefitsTitle}</h2>
+      </div>
+      <div class={`grid grid--${page.benefits.length === 4 ? 2 : 3}`}>
+        {page.benefits.map((b) => (
+          <div class={`card card--tint reveal`} style="background:var(--tint)"><h3>{b.title}</h3><p>{b.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="collection-faq">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>常見問題</h2>
+      </div>
+      <div class="faq reveal">
+        {page.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="reveal" style="max-width:860px;margin:1.5rem auto 0;color:var(--muted);font-size:0.95rem">內容整理自 <a href={page.official} target="_blank" rel="noopener">Atlassian 官方 {c.name} 頁面</a>，方案內容與資格以原廠最新公告為準。</p>
+    </div>
+  </section>
+
+  <section class="section" id="collection-others">
+    <div class="wrap">
+      <h2 class="linkcards-head">其他組合方案</h2>
+      <div class="linkcards">
+        {others.map((o) => <LinkCard title={o.name} path={`collections/${o.key}/`} label={o.headline} />)}
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+</Base>
