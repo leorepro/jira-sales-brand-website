@@ -895,3 +895,22 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
 .faq details[open] summary::after { content: '−'; }
 .faq summary:hover { color: var(--link); }
 .faq p { margin: 0; padding: 0 3rem 1.5rem 0.25rem; color: var(--ink-2); line-height: 1.75; }
+
+/* ── AI 專區 ── */
+.dropdown--ai { width: 320px; left: 0; transform: none; }
+.dropdown--ai a[aria-current='page'] { background: var(--blue-50); }
+.ai-hero__mark { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
+.ai-hero__mark .eyebrow { margin: 0; }
+.ai-mark { width: 44px; height: 44px; display: block; }
+.ai-mark svg { width: 100%; height: 100%; display: block; }
+.ai-dot { width: 44px; height: 44px; border-radius: 12px; background: var(--tint); border: 2px solid var(--accent); display: block; }
+.ai-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.ai-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #b7b9be; border-radius: 20px; padding: 1.75rem; color: var(--ink); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.ai-card:hover { text-decoration: none; border-color: var(--blue); transform: translateY(-4px); box-shadow: var(--shadow); }
+.ai-card__icon { height: 48px; margin-bottom: 1.1rem; display: flex; align-items: center; }
+.ai-card h3 { font-weight: 800; margin-bottom: 0.4rem; }
+.ai-card p { color: var(--ink-2); margin-bottom: 1.5rem; }
+.ai-card .arrow-link { margin-top: auto; }
+.ai-connectors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ai-connectors li { display: inline-flex; align-items: center; gap: 0.55rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.95rem 0.45rem 0.6rem; font-size: 0.95rem; color: var(--ink); }
+.ai-connectors img { width: 22px; height: 22px; object-fit: contain; }

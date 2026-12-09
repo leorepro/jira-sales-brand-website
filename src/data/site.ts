@@ -107,6 +107,7 @@ export const socials = [
 
 export const nav = [
   { label: '產品', path: 'products/' },
+  { label: 'AI', path: 'ai/' },
   { label: '解決方案', path: 'solutions/' },
   { label: '成功案例', path: 'cases/' },
   { label: '專題資源', path: 'resources/', dropdown: true },

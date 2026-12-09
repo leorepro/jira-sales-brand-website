@@ -2,6 +2,7 @@
 import { nav, liveResources, contact, site, products } from '../data/site';
 import ProductIcon from './ProductIcon.astro';
 import { url } from '../data/util';
+import { aiPages } from '../data/ai-pages';
 import TitansoftLogo from './TitansoftLogo.astro';
 const current = Astro.url.pathname;
 const isCurrent = (path: string) => current.startsWith(url(path));
@@ -26,6 +27,19 @@ const isCurrent = (path: string) => current.startsWith(url(path));
                 </a>
               ))}
               <div class="dropdown__all"><a href={url(item.path)}>查看全部專題資源 →</a></div>
+            </div>
+          </div>
+        ) : item.path === 'ai/' ? (
+          <div class="nav__item" data-dropdown>
+            <button class={`nav__toggle ${isCurrent(item.path) ? 'is-current' : ''}`} type="button" aria-expanded="false" aria-haspopup="true">{item.label}</button>
+            <div class="dropdown dropdown--ai">
+              {aiPages.map((p) => (
+                <a href={url(`ai/${p.key}/`)} aria-current={current.startsWith(url(`ai/${p.key}/`)) ? 'page' : undefined}>
+                  <strong>{p.title}</strong>
+                  <span class="desc">{p.tagline}</span>
+                </a>
+              ))}
+              <div class="dropdown__all"><a href={url(item.path)}>AI 專區總覽 →</a></div>
             </div>
           </div>
         ) : item.path === 'products/' ? (
