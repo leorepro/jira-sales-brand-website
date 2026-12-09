@@ -2,7 +2,7 @@
 title: "鈦坦科技獲 Atlassian 原廠專家認證！助攻 104 資訊科技 Jira 無痛轉雲端"
 description: "新加坡商鈦坦科技自 2020 年起成為 Atlassian 台灣區官方代理商，作為台灣的敏捷指標企業，鈦坦科技以自身實踐敏捷的豐富經驗，運用於一站式導入與諮詢服務，成為 Atlassian 台灣區的黃金級合作夥伴，並獲得原廠授予「年度卓越進步成就」及「Expert…"
 category: cases
-date: 2025-04-21
+date: 2024-07-01
 cover: ./cover.webp
 homeOrder: 2
 tags: ["Jira", "雲端搬遷", "104 資訊科技"]

@@ -2,7 +2,7 @@
 title: "AI 獨角獸 Appier 沛星全球協作加速！ Jira X 鈦坦科技聯手助攻"
 description: "成立於 2012 年的 Appier 沛星，目前公司業務遍及亞太地區、美國與歐洲，營運版圖橫跨全球 17 座城市、擁有來自 25 國的專業人才，服務超過 1,800 家全球知名品牌及代理商，並於 2021 年在東京證券交易所上市。作為一家快速前進的跨國企業，Appier…"
 category: cases
-date: 2025-06-13
+date: 2025-06-11
 cover: ./cover.webp
 homeOrder: 4
 tags: ["Jira", "全球協作", "Appier"]

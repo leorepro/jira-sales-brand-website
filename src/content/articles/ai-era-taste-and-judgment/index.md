@@ -2,7 +2,7 @@
 title: "[活動報導]-當答案變多，選擇才真正開始：AI 時代的品味、判斷與經驗複製"
 description: "與談者來自產業中的不同角色，從 Atlassian 大中華區合作夥伴業務經理 Kylie Wu 對企業協作與知識結構的觀察，到 AWS 資深合作夥伴解決方案架構師許志榮從實務導入的角度補充，再到 Fable 寓意科技創辦…"
 category: blog
-date: 2026-06-23
+date: 2026-06-24
 cover: ./image-01.webp
 tags: ["AI", "活動報導"]
 author: "鈦坦科技｜你的 Jira 神隊友"

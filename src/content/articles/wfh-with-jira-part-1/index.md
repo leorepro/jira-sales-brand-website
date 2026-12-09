@@ -2,7 +2,7 @@
 title: "敏捷團隊 Work From Home 用 Jira 將將好！（上）"
 description: "總部位於新加坡的軟體開發公司，在快速變動的軟體產業下，全面導入敏捷開發，同時採用敏捷管理，崇尚「Low tech High touch 低科技高感觸」的面對面工作模式，然因環境快速的變動，開始打造遠距工作模式，成為 Jira…"
 category: press
-date: 2025-04-21
+date: 2024-09-02
 cover: ./cover.webp
 homeOrder: 9
 tags: ["Jira", "遠距工作", "Scrum"]

@@ -2,7 +2,7 @@
 title: "台灣唯一專注 Atlassian 代理，鈦坦科技推動企業以 Jira 實現敏捷轉型"
 description: "新加坡商鈦坦科技從不到 10 人的小型軟體公司，成長為員工超過 300 人的跨國敏捷企業。我們自 2014 年導入敏捷，積極運用 Jira 專案管理工具站穩腳步，並於 2020 年成為台灣首家唯一專注 Atlassian…"
 category: cases
-date: 2025-04-24
+date: 2025-04-02
 cover: ./cover.webp
 homeOrder: 1
 tags: ["Jira", "敏捷轉型", "鈦坦科技"]
