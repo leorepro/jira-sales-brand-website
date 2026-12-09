@@ -772,3 +772,62 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 @media (max-width: 420px) { .pp-hero__lockup svg { height: auto; max-height: 30px; } }
 
 @media (max-width: 420px) { .dropdown__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── 淡網格背景：沿用首頁 Hero 的 48px 網格，從區塊一角淡出，讓各頁有一致的底紋 ── */
+main > section.section:not(.section--sunken):not(.section--plain):nth-of-type(odd),
+main > section.section--dark,
+.pp-hero, .article-head, .nf { position: relative; isolation: isolate; }
+main > section.section:not(.section--sunken):not(.section--plain):nth-of-type(odd)::before,
+main > section.section--dark::before,
+.pp-hero::before, .article-head::before, .nf::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  --grid-line: var(--line);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px; opacity: 0.75;
+  -webkit-mask-image: radial-gradient(ellipse 48% 75% at 100% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 48% 75% at 100% 0%, #000 0%, transparent 72%);
+}
+/* 深色區塊用白色細線，並改從左下角淡出，和淺色區塊錯開 */
+main > section.section--dark::before {
+  --grid-line: rgba(255, 255, 255, 0.16); opacity: 1;
+  -webkit-mask-image: radial-gradient(ellipse 55% 85% at 0% 100%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 55% 85% at 0% 100%, #000 0%, transparent 72%);
+}
+.pp-hero::before, .article-head::before { --grid-line: rgba(16, 18, 20, 0.09); opacity: 1; }
+.article-head::before, .nf::before {
+  -webkit-mask-image: linear-gradient(100deg, transparent 45%, #000 100%);
+  mask-image: linear-gradient(100deg, transparent 45%, #000 100%);
+}
+
+/* ── 網格光掃：一道斜向的亮帶每隔幾秒掃過網格線，只在原本網格淡出的範圍內出現 ── */
+.hero, .page-hero { isolation: isolate; }
+.hero::before, .page-hero::before { z-index: -1; }
+.hero { --gm: radial-gradient(ellipse 60% 70% at 75% 40%, #000 0%, transparent 75%); }
+.page-hero, .article-head, .nf { --gm: linear-gradient(100deg, transparent 45%, #000 100%); }
+main > section.section:not(.section--sunken):not(.section--plain):nth-of-type(odd), .pp-hero { --gm: radial-gradient(ellipse 48% 75% at 100% 0%, #000 0%, transparent 72%); }
+main > section.section--dark { --gm: radial-gradient(ellipse 55% 85% at 0% 100%, #000 0%, transparent 72%); --sweep: rgba(255, 255, 255, 0.55); }
+.hero::after, .page-hero::after,
+main > section.section:not(.section--sunken):not(.section--plain):nth-of-type(odd)::after,
+main > section.section--dark::after,
+.pp-hero::after, .article-head::after, .nf::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  --c: var(--sweep, rgba(24, 104, 219, 0.55));
+  background-image: linear-gradient(var(--c) 1px, transparent 1px), linear-gradient(90deg, var(--c) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 42%, #000 50%, transparent 58%), var(--gm);
+  mask-image: linear-gradient(115deg, transparent 42%, #000 50%, transparent 58%), var(--gm);
+  -webkit-mask-size: 300% 100%, 100% 100%; mask-size: 300% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 150% 0, 0 0; mask-position: 150% 0, 0 0;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: grid-sweep 10s ease-in-out infinite;
+}
+main > section.section--dark::after { animation-delay: 3s; }
+.pp-hero::after, .article-head::after { animation-delay: 1.2s; }
+@keyframes grid-sweep {
+  0% { -webkit-mask-position: 150% 0, 0 0; mask-position: 150% 0, 0 0; }
+  55%, 100% { -webkit-mask-position: -50% 0, 0 0; mask-position: -50% 0, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::after, .page-hero::after, main > section.section::after, .pp-hero::after, .article-head::after, .nf::after { animation: none; display: none; }
+}
