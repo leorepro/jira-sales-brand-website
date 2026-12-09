@@ -46,11 +46,11 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
+        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com https://px.ads.linkedin.com https://*.g.doubleclick.net https://www.google.com https://www.google.com.tw",
         "media-src 'self'",
         "font-src 'self' https://fonts.gstatic.com",
-        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-        "frame-src https://www.googletagmanager.com",
+        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net https://px.ads.linkedin.com https://cdn.linkedin.oribi.io",
+        "frame-src https://www.googletagmanager.com https://www.facebook.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self' https://gotica.io",
@@ -62,6 +62,9 @@ export default defineConfig({
           { resource: "'self'", kind: 'element' },
           { resource: 'https://www.googletagmanager.com', kind: 'element' },
           { resource: 'https://*.googletagmanager.com', kind: 'element' },
+          // Meta Pixel 與 LinkedIn Insight Tag（在 GTM 用範本代碼安裝時會從這些網域載入）
+          { resource: 'https://connect.facebook.net', kind: 'element' },
+          { resource: 'https://snap.licdn.com', kind: 'element' },
         ],
       },
       styleDirective: {
