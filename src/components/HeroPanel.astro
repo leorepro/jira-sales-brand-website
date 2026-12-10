@@ -4,9 +4,10 @@
 // items：icon（src/assets/products/<icon>.svg）沒給就顯示序號；有 href 的整列可以點（點擊會被全站 GA 追蹤記錄）。
 import ProductIcon from './ProductIcon.astro';
 export type HeroItem = { icon?: string; title: string; note?: string; href?: string; external?: boolean };
-const { label, items } = Astro.props as { label: string; items: HeroItem[] };
+// tiles：項目多時改成三欄小方塊（圖示在上、名稱在下，不顯示說明與箭頭）
+const { label, items, tiles = false } = Astro.props as { label: string; items: HeroItem[]; tiles?: boolean };
 ---
-<aside class="hero-panel" aria-label={label}>
+<aside class:list={['hero-panel', tiles && 'hero-panel--tiles']} aria-label={label}>
   <span class="hero-panel__label">{label}</span>
   <ul>
     {items.map((it, i) => {

@@ -11,8 +11,8 @@ const lockups = import.meta.glob<string>('../../assets/lockups/*.svg', { eager: 
 const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/product-media/**/*.{png,jpg,jpeg,webp}', { eager: true });
 const hero = (p: any) => (p.media.hero ? images[`../../assets/product-media/${p.key}/${p.media.hero}`]?.default : undefined);
 import HeroPanel from '../../components/HeroPanel.astro';
-// 頁首右側面板：列出前幾個產品，點了進產品頁
-const heroItems = products.slice(0, 5).map((p: any) => ({ icon: p.icon, title: p.name, note: p.category, href: url(`products/${p.key}/`) }));
+// 頁首右側面板：列出全部產品，點了進產品頁
+const heroItems = products.map((p: any) => ({ icon: p.icon, title: p.name, note: p.category, href: url(`products/${p.key}/`) }));
 ---
 <Base cta={false} title="Atlassian 產品介紹：Jira、Confluence、JSM、Guard" description="Jira、Confluence、Loom、Trello、Bitbucket、Jira Service Management、Atlassian Guard：鈦坦科技最常協助企業導入的 Atlassian 產品介紹。">
   <section class="page-hero">
@@ -22,7 +22,7 @@ const heroItems = products.slice(0, 5).map((p: any) => ({ icon: p.icon, title: p
       <h1>產品</h1>
       <p>鈦坦科技最常協助企業導入的 Atlassian 產品。可以單獨採用，也可以搭配組合方案一起規劃。</p>
       </div>
-      <HeroPanel label="常見產品" items={heroItems} />
+      <HeroPanel label="全部產品" items={heroItems} tiles />
     </div>
   </section>
 

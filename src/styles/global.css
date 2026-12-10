@@ -969,6 +969,17 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
 .hero-panel__num { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--tint, #eef2fb); color: var(--accent-text, var(--blue)); font-family: var(--mono); font-weight: 600; font-size: 0.85rem; }
 .hero-panel__arrow { flex: none; color: var(--muted); font-size: 1rem; }
 .hero-panel .picon { flex: none; }
+/* 三欄小方塊版（產品總覽頁，一次列出全部產品） */
+.hero-panel--tiles ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hero-panel--tiles li { display: grid; }
+.hero-panel--tiles li > * { flex-direction: column; justify-content: center; text-align: center; gap: 0.55rem; padding: 1rem 0.5rem; }
+.hero-panel--tiles li { min-width: 0; }
+.hero-panel--tiles .hero-panel__text { flex: none; width: 100%; }
+.hero-panel--tiles .hero-panel__text b { -webkit-line-clamp: 4; }
+@media (max-width: 520px) { .hero-panel--tiles ul { gap: 0.4rem; } .hero-panel--tiles li > * { padding: 0.8rem 0.3rem; } .hero-panel.hero-panel--tiles .hero-panel__text b { font-size: 0.72rem; } }
+.hero-panel--tiles .hero-panel__text b { font-size: 0.92rem; }
+.hero-panel--tiles .hero-panel__text small, .hero-panel--tiles .hero-panel__arrow { display: none; }
+.hero-panel--tiles li > a:hover { transform: translateY(-2px); }
 @media (max-width: 1000px) { .hero-split { grid-template-columns: 1fr; gap: 2rem; } .hero-panel { max-width: 560px; } }
 .hero-count { margin-top: 1.5rem !important; font-family: var(--mono); font-size: 0.9rem !important; color: var(--muted); }
 .hero-count b { font-size: 1.6rem; color: var(--ink); font-family: var(--font, inherit); margin-right: 0.35rem; }
