@@ -177,8 +177,8 @@ if (!noindex && segs.length) {
         // 所有可以點的東西：連結、按鈕、FAQ 摺疊標題（summary）、自訂按鈕與分頁
         const el = (e.target as Element | null)?.closest?.('a[href], button, summary, [role="button"], [role="tab"], input[type="submit"], input[type="button"]');
         if (!el || el.closest('[data-consent], [data-consent-open]')) return;
-        // 文字依序取：aria-label、內文、按鈕 value、裡面圖片的 alt（例如客戶 logo 連結沒有文字）、title
-        const text = (el.getAttribute('aria-label') || el.textContent?.trim() || (el as HTMLInputElement).value || el.querySelector('img[alt]')?.getAttribute('alt') || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        // 文字依序取：data-track（卡片類連結指定的乾淨名稱）、aria-label、內文、按鈕 value、裡面圖片的 alt（例如客戶 logo 連結沒有文字）、title
+        const text = (el.getAttribute('data-track') || el.getAttribute('aria-label') || el.textContent?.trim() || (el as HTMLInputElement).value || el.querySelector('img[alt]')?.getAttribute('alt') || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
         const data: Record<string, string> = { click_text: text, click_area: areaOf(el), page_path: location.pathname };
         let event = 'tab_click';
         if (el instanceof HTMLAnchorElement) {

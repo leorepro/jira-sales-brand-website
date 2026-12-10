@@ -212,7 +212,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
         <h2>其他產品</h2>
       </div>
       <div class="pp-others">
-        {others.map((o) => <a class={`pp-other tone-${o.tone}`} href={url(`products/${o.key}/`)}><ProductIcon icon={o.icon} name={o.name} /><span><b>{o.name}</b><small>{o.category}</small></span></a>)}
+        {others.map((o) => <a class={`pp-other tone-${o.tone}`} data-track={o.name} href={url(`products/${o.key}/`)}><ProductIcon icon={o.icon} name={o.name} /><span><b>{o.name}</b><small>{o.category}</small></span></a>)}
       </div>
     </div>
   </section>

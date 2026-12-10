@@ -26,14 +26,14 @@ const heroItems = products.map((p: any) => ({ icon: p.icon, title: p.name, note:
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="product_list">
     <div class="wrap">
       <div class="pp-index">
         {products.map((p: any) => {
           const h = hero(p);
           const lk = lockups[`../../assets/lockups/${p.key}.svg`];
           return (
-            <a class={`pp-card tone-${p.tone} reveal`} href={url(`products/${p.key}/`)}>
+            <a class={`pp-card tone-${p.tone} reveal`} data-track={p.name} href={url(`products/${p.key}/`)}>
               <span class="pp-card__media">
                 {h ? <Image src={h} alt="" widths={[480, 800]} sizes="(max-width: 700px) 92vw, 400px" /> : <span class="pp-card__icon"><ProductIcon icon={p.icon} name={p.name} large /></span>}
               </span>

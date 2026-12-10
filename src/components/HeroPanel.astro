@@ -18,7 +18,7 @@ const { label, items, tiles = false } = Astro.props as { label: string; items: H
           {it.href && <span class="hero-panel__arrow" aria-hidden="true">{it.external ? '↗' : '→'}</span>}
         </>
       );
-      return <li>{it.href ? <a href={it.href} target={it.external ? '_blank' : undefined} rel={it.external ? 'noopener' : undefined}>{inner}</a> : <div>{inner}</div>}</li>;
+      return <li>{it.href ? <a href={it.href} data-track={it.title} target={it.external ? '_blank' : undefined} rel={it.external ? 'noopener' : undefined}>{inner}</a> : <div>{inner}</div>}</li>;
     })}
   </ul>
 </aside>
