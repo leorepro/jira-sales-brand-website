@@ -102,7 +102,11 @@ main > section.section--sunken { background: linear-gradient(180deg, transparent
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.9); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--line); }
 .header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 0.7rem; color: var(--ink); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; line-height: 1.1; }
-.brand:hover { text-decoration: none; }
+.brand a { color: inherit; display: inline-flex; align-items: center; }
+.brand a:hover { text-decoration: none; }
+.brand__ts { transition: opacity 0.15s; }
+.brand__ts:hover { opacity: 0.65; }
+.brand a.brand__name { color: var(--blue); }
 .brand .tslogo { height: 20px; width: auto; flex: none; }
 .brand__name { padding-left: 0.8rem; border-left: 1px solid #c7cad1; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; color: var(--blue); white-space: nowrap; }
 @media (max-width: 520px) { .brand .tslogo { height: 15px; } .brand__name { font-size: 0.9rem; padding-left: 0.6rem; } }
