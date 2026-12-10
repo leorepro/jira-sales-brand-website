@@ -243,6 +243,12 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .pain::after { content: ''; position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 50%; background: var(--accent); opacity: 0.14; }
 .pain--2 { --accent: #e06c00; --tint: #fff3d6; }
 .pain--3 { --accent: var(--purple); --tint: #f6edfb; }
+.pain--4 { --accent: #1f845a; --tint: #e3f8ee; }
+/* 痛點卡片：四欄 → 2x2 → 單欄，任何寬度都不會落單 */
+.pains { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 1100px) { .pains { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pains { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1101px) { .pains .pain { padding: 1.75rem 1.5rem 2rem; } .pains .pain h3 { font-size: 1.3rem; } }
 .pain__num { display: inline-block; font-family: var(--mono); font-size: 0.8rem; color: #fff; background: var(--accent); padding: 0.15rem 0.65rem; border-radius: 999px; letter-spacing: 0.1em; }
 .pain__icon { width: 76px; height: 76px; margin: 1.5rem 0 1.25rem; border-radius: 20px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 35%, transparent); }
 .pain__icon img { width: 44px; height: 44px; object-fit: contain; filter: brightness(0) invert(1); }

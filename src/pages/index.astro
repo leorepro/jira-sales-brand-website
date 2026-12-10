@@ -44,6 +44,7 @@ const pains = [
   { icon: iconTeam, title: '跨團隊溝通卡關', text: '面對跨團隊與非同步協作時，溝通與任務確認流程不夠順暢，影響開發進度。' },
   { icon: iconTime, title: '事件管理耗時', text: '軟體運行中發生事件時，需要記錄、追蹤與後續檢討，但系統整合困難，增加追蹤與應變成本。' },
   { icon: iconStuck, title: '數位轉型卡關', text: '表單數位化後仍依賴紙本簽核，流程繁瑣且易出錯，隨表單數量增加，時間成本持續攀升。' },
+  { svg: true, title: '工具分散難整合', text: '需求、文件與程式碼散落在不同工具，資訊無法同步，主管難以即時掌握專案全貌。' },
 ];
 const quotes = [
   { text: '透過 Jira 的自動化功能，我們的團隊在人力不變的情況下，issue 的處理量提升 100%，有效大量提高團隊效能！', who: '鈦坦科技', role: '技術團隊經理' },
@@ -152,11 +153,13 @@ const schema = [
         <h2>敏捷轉型的路上，你是否和鈦坦一樣碰到以下困難？</h2>
         <p>憑藉豐富實戰經驗與成功轉型歷程，期待成為你的 Jira 敏捷轉型夥伴，助攻全方位落實敏捷思維與實踐！</p>
       </div>
-      <div class="grid grid--3" style="gap: 2.5rem;">
+      <div class="pains">
         {pains.map((p, i) => (
           <div class={`pain pain--${i + 1} reveal`}>
             <span class="pain__num">0{i + 1}</span>
-            <div class="pain__icon"><Image src={p.icon} alt="" width={64} height={64} /></div>
+            <div class="pain__icon">{p.icon
+              ? <Image src={p.icon} alt="" width={64} height={64} />
+              : <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 15l5 5M20 15l-5 5"/></svg>}</div>
             <h3>{p.title}</h3>
             <p>{p.text}</p>
           </div>
