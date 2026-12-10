@@ -16,8 +16,9 @@ import iconTeam from '../assets/home/icon_team.png';
 import iconTime from '../assets/home/icon_time.png';
 import iconStuck from '../assets/home/icon_stuck.png';
 
-const byHomeOrder = (a: any, b: any) => (a.data.homeOrder ?? 99) - (b.data.homeOrder ?? 99);
-const cases = (await getArticles('cases')).sort(byHomeOrder);
+// 成功案例：最新的排最左邊
+const byNewest = (a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf();
+const cases = (await getArticles('cases')).sort(byNewest);
 const press = await getArticles('press');
 const posts = (await getArticles('blog')).slice(0, 8);
 const news = (await getArticles('news')).slice(0, 5) // 首頁最多顯示 5 則公告;
