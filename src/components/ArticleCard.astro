@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import { articleUrl, formatDate, shortTag, type Article } from '../data/util';
-const { article } = Astro.props as { article: Article };
+// extraTags：只給篩選用、不顯示在卡片上的標記（例如熱門文章）
+const { article, extraTags = [] } = Astro.props as { article: Article; extraTags?: string[] };
 const { data } = article;
 // 卡片都放在同一個分類的區塊裡，分類名稱每張都一樣，所以改標第一個主題標籤
 const topic = data.tags[0];
 // 底色由 CSS 依卡片在同一排的順序輪替（見 global.css 的 .acard:nth-child），相鄰的卡片不會同色
 ---
-<a class="acard reveal" href={articleUrl(article)} data-tags={data.tags.join('|')}>
+<a class="acard reveal" href={articleUrl(article)} data-tags={[...data.tags, ...extraTags].join('|')}>
   <div class="acard__img">
     {data.cover
       ? <Image src={data.cover} alt="" widths={[400, 800]} sizes="(max-width: 640px) 90vw, 400px" loading="lazy" />

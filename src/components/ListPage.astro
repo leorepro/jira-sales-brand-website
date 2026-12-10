@@ -4,6 +4,7 @@ import ArticleCard from './ArticleCard.astro';
 import MagCard from './MagCard.astro';
 import HeroPanel from './HeroPanel.astro';
 import { categories, type Category } from '../data/site';
+import { popularArticles } from '../data/popular';
 import { url, getArticles, articleUrl, formatDate } from '../data/util';
 const { category } = Astro.props as { category: Category };
 const meta = categories[category];
@@ -22,6 +23,10 @@ const blogTopics = [
   { key: 'faq', label: 'FAQ', tags: ['FAQ', '原廠支援'] },
   { key: 'event', label: '活動報導', tags: ['活動報導'] },
 ];
+// 熱門文章（清單在 src/data/popular.ts）：卡片多帶一個不顯示的標記，篩選列多一顆按鈕
+const HOT = '__hot';
+const isHot = (a: any) => category === 'blog' && popularArticles.includes(a.id);
+const hotCount = rest.filter(isHot).length;
 const counts = new Map<string, number>();
 rest.forEach((a) => a.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
 const countAny = (tags: string[]) => rest.filter((a) => a.data.tags.some((t) => tags.includes(t))).length;
@@ -30,6 +35,7 @@ const filters = (category === 'blog'
   ? blogTopics.map((t) => ({ key: t.key, label: t.label, value: t.tags.join('|'), count: countAny(t.tags) }))
   : [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([t, n]) => ({ key: '', label: t, value: t, count: n }))
 ).filter((f) => f.count > 0);
+if (hotCount > 0) filters.unshift({ key: 'hot', label: '熱門文章', value: HOT, count: hotCount });
 ---
 <Base title={meta.seoTitle} description={meta.seoDescription}>
   <section class="page-hero">
@@ -53,16 +59,16 @@ const filters = (category === 'blog'
     </section>
   )}
   {rest.length > 0 && (
-    <section class="section">
+    <section class="section" id="article_list">
       <div class="wrap">
         {featured.length > 0 ? <div class="section-head reveal"><h2>更多{meta.label}</h2></div> : <h2 class="sr-only">所有{meta.label}</h2>}
         {filters.length > 1 && (
           <div class="filters" role="group" aria-label="依主題篩選">
-            <button class="filter" type="button" aria-pressed="true" data-filter="">全部<span class="filter__count">{rest.length}</span></button>
-            {filters.map((f) => <button class={`filter ${f.key ? `filter--${f.key}` : ''}`} type="button" aria-pressed="false" data-filter={f.value}>{f.label}<span class="filter__count">{f.count}</span></button>)}
+            <button class="filter" type="button" aria-pressed="true" data-filter="" data-track="全部">全部<span class="filter__count">{rest.length}</span></button>
+            {filters.map((f) => <button class={`filter ${f.key ? `filter--${f.key}` : ''}`} type="button" aria-pressed="false" data-filter={f.value} data-track={f.label}>{f.label}<span class="filter__count">{f.count}</span></button>)}
           </div>
         )}
-        <div class="grid grid--3" data-list>{rest.map((a) => <ArticleCard article={a} />)}</div>
+        <div class="grid grid--3" data-list>{rest.map((a) => <ArticleCard article={a} extraTags={isHot(a) ? [HOT] : []} />)}</div>
         <p data-empty hidden>目前沒有符合這個主題的文章。</p>
         <nav class="pager" aria-label="文章分頁" data-pager hidden></nav>
       </div>
