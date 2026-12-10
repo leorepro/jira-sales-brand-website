@@ -12,7 +12,7 @@ export default {
       { title: 'Planner 行事曆', text: '把重要任務拖進行事曆，替它們排出專注時段。' },
       { title: '自動化與 Power-Ups', text: '用規則省去重複操作，並串接團隊常用的工具。' },
     ],
-    link: { label: '填寫表單，了解 Trello 方案', href: 'https://gotica.io/jira_contact' },
+    link: { label: '專人諮詢，了解 Trello 方案', href: 'https://gotica.io/jira_contact' },
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {

@@ -12,7 +12,7 @@ export default {
       { title: '可分享的路線圖', text: '把路線圖分享給利害關係人，收集留言、投票與回應。' },
       { title: '連結 Jira 交付', text: '產品決策連到 Jira 的執行工作，路線圖保持同步。' },
     ],
-    link: { label: '填寫表單，了解 Jira Product Discovery 方案', href: 'https://gotica.io/jira_contact' },
+    link: { label: '專人諮詢，了解 Jira Product Discovery 方案', href: 'https://gotica.io/jira_contact' },
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {

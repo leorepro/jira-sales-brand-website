@@ -12,7 +12,7 @@ export default {
       { title: '完整客戶脈絡', text: 'Teamwork Graph 串起知識庫、客戶紀錄與跨團隊資料。' },
       { title: '連結開發與產品團隊', text: '帶著完整脈絡把問題升級給開發，把回饋交給產品。' },
     ],
-    link: { label: '填寫表單，了解 Customer Service Management', href: 'https://gotica.io/jira_contact' },
+    link: { label: '專人諮詢，了解 Customer Service Management', href: 'https://gotica.io/jira_contact' },
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
