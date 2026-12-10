@@ -725,7 +725,9 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .pp-demo p { margin: 0; font-size: 1.05rem; max-width: 36em; }
 .pp-demo .btn { flex: none; }
 
-.pp-others { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 0.9rem; }
+.pp-others { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+@media (max-width: 1000px) { .pp-others { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pp-others { grid-template-columns: 1fr; } }
 .pp-other { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 18px; text-decoration: none; color: inherit; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
 .pp-other:hover { background: var(--tint); border-color: transparent; transform: translateY(-2px); text-decoration: none; }
 .pp-other .picon { width: 40px; height: 40px; flex: none; }
