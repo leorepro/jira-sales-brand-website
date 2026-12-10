@@ -386,9 +386,6 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .footer a:hover { color: var(--blue); text-decoration: none; }
 .footer__h { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin: 0.6rem 0 2.6rem; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
-.footer__logo { display: inline-block; margin-bottom: 2.2rem; }
-.footer__logo { color: var(--ink); }
-.footer__logo svg { height: 22px; width: auto; }
 .footer__main ul a { font-weight: 700; color: var(--ink); }
 .footer__more { display: inline-block; margin-top: 2rem; font-weight: 600; color: #1c2b42 !important; }
 .footer__social a { display: inline-flex; align-items: center; gap: 0.75rem; }

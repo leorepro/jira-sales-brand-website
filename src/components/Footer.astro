@@ -1,5 +1,4 @@
 ---
-import TitansoftLogo from './TitansoftLogo.astro';
 import SocialIcon from './SocialIcon.astro';
 import { siAtlassian } from 'simple-icons';
 import { liveResources, socials, contact, site, collections, products } from '../data/site';
@@ -20,7 +19,7 @@ const main = [
   <div class="footer__panel">
     <div class="footer__grid">
       <div class="footer__main">
-        <a class="footer__logo" href={url('')} aria-label={`${site.shortName} 首頁`}><TitansoftLogo height={22} /></a>
+        <h2 class="footer__h">網站導覽</h2>
         <ul>{main.map((n) => <li><a href={url(n.path)}>{n.label}</a></li>)}</ul>
       </div>
       <div>
