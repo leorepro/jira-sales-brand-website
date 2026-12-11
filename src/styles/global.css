@@ -113,6 +113,21 @@ main > section.section--sunken { background: linear-gradient(180deg, transparent
 .nav { display: flex; align-items: center; gap: 0.15rem; margin-left: auto; }
 .nav__link, .nav__toggle { padding: 0.5rem 0.9rem; border-radius: 999px; color: var(--ink-2); font-weight: 500; font-size: 0.98rem; background: none; border: 0; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 0.35rem; }
 .nav__link:hover, .nav__toggle:hover { background: var(--pill); text-decoration: none; }
+/* 桌機版選單：文字一律不換行；1081–1360px 之間逐步收窄間距與字級，避免「產品」「解決方案」被擠成兩行 */
+@media (min-width: 1081px) {
+  .nav__link, .nav__toggle { white-space: nowrap; flex: none; }
+  .header__inner > .brand { flex: none; }
+}
+@media (min-width: 1081px) and (max-width: 1360px) {
+  .header__inner { gap: 1rem; }
+  .nav__link, .nav__toggle { padding: 0.5rem 0.6rem; font-size: 0.93rem; gap: 0.3rem; }
+  .header__cta { gap: 0.6rem; margin-left: 0.4rem; }
+  .header__phone { font-size: 0.85rem; }
+}
+@media (min-width: 1081px) and (max-width: 1220px) {
+  .nav__link, .nav__toggle { padding: 0.45rem 0.5rem; font-size: 0.9rem; }
+  .header__phone { display: none; }
+}
 .nav__link[aria-current='page'] { background: var(--ink); color: #fff; }
 .nav__item { position: relative; }
 .nav__toggle::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.15s; }
