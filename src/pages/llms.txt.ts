@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
     link('解決方案', abs(url('solutions/')), 'Jira 導入、授權、教育訓練與雲端搬遷'),
     link('Atlassian AI', abs(url('ai/')), 'Rovo、Teamwork Graph、AMP 與 AI 安全信任'),
     link('Atlassian Cloud 功能路線圖 2026–2027', abs(url('cloud-roadmap/')), 'Jira、Confluence、JSM、Rovo 等產品已發布與即將推出的重點功能時間軸'),
-    link('Atlassian DC Data Center 停售與雲端遷移指南', abs(url('data-center/')), '2029 終止時程、受影響產品、因應方式與原廠遷移優惠'),
+    link('Atlassian Data Center（DC）停售與雲端遷移指南', abs(url('data-center/')), '2029 終止時程、受影響產品、因應方式與原廠遷移優惠'),
     link('Atlassian Trust Center 重點說明', abs(url('trust/')), '安全、合規、隱私與 AI 的原廠資源整理'),
     link('聯絡我們', abs(url('contact/'))),
     '',
