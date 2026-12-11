@@ -11,7 +11,7 @@ export const roadmapCategories: Record<string, string> = {
   ai: 'AI',
   itsm: 'IT 服務管理',
   work: '工作管理',
-  devops: 'Agile 與 DevOps',
+  devops: 'Agile／DevOps',
   security: '資安',
   admin: '管理',
   analytics: '分析',

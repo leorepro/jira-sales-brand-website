@@ -34,6 +34,18 @@ const count = (st: string) => items.filter((it) => it.st === st).length;
 const gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
 const chart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
 const generic: Record<string, string> = { admin: gear, analytics: chart };
+// 分類圖示（自繪的 24×24 線條圖）與代表色
+const ci = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const catIcon: Record<string, { svg: string; color: string }> = {
+  ai: { color: '#803fa5', svg: ci('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"/>') },
+  itsm: { color: '#e06c00', svg: ci('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19a4 4 0 0 1-4 3H13"/>') },
+  work: { color: '#1868db', svg: ci('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 10 1.5 1.5L11 9M14 10.5h3M7 15.5h.01M11 15.5h6"/>') },
+  devops: { color: '#1d9aaa', svg: ci('<path d="M12 12c-2-2.7-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1.3 5.5-4Zm0 0c2 2.7 3.5 4 5.5 4a4 4 0 0 0 0-8c-2 0-3.5 1.3-5.5 4Z"/>') },
+  security: { color: '#4c6b1f', svg: ci('<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/>') },
+  admin: { color: '#44546f', svg: ci('<path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>') },
+  analytics: { color: '#c9372c', svg: ci('<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>') },
+  perf: { color: '#b38600', svg: ci('<path d="M4.5 18a9 9 0 1 1 15 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13" r="1.3"/>') },
+};
 ---
 <Base title="Atlassian Cloud Roadmap 2026–2027：Jira、Confluence、JSM、Rovo 重點功能時間軸" description="依 Atlassian 原廠 Cloud Roadmap 整理 2026–2027 年的重點功能：Jira、Confluence、Jira Service Management、Rovo、Bitbucket、Guard 等產品已發布與即將推出的功能，可依狀態、年份、產品與分類篩選。">
   <section class="page-hero" id="rm-hero">
@@ -90,7 +102,7 @@ const generic: Record<string, string> = { admin: gear, analytics: chart };
         <div class="rm-filter__row">
           <span class="rm-filter__label">分類</span>
           <div class="rm-chips" role="group" aria-label="依分類篩選（可複選）">
-            {usedCats.map((k) => <button type="button" class="rm-chip" aria-pressed="false" data-filter data-g="cat" data-v={k} data-track={`分類：${roadmapCategories[k]}`}>{roadmapCategories[k]}</button>)}
+            {usedCats.map((k) => <button type="button" class="rm-chip" aria-pressed="false" data-filter data-g="cat" data-v={k} data-track={`分類：${roadmapCategories[k]}`}><span class="rm-cicon" style={`--c:${catIcon[k].color}`} set:html={catIcon[k].svg} />{roadmapCategories[k]}</button>)}
           </div>
         </div>
       </div>
@@ -117,7 +129,7 @@ const generic: Record<string, string> = { admin: gear, analytics: chart };
                           <div class="rm-card">
                             <div class="rm-card__top">
                               <span class:list={['rm-badge', `rm-badge--${it.st}`]}>{stLabel[it.st]}</span>
-                              <span class="rm-cat">{roadmapCategories[it.cat]}</span>
+                              <span class="rm-cat"><span class="rm-cicon" style={`--c:${catIcon[it.cat].color}`} set:html={catIcon[it.cat].svg} />{roadmapCategories[it.cat]}</span>
                             </div>
                             <h3>{it.zh}</h3>
                             <p class="rm-en">{it.title}</p>
@@ -184,14 +196,19 @@ const generic: Record<string, string> = { admin: gear, analytics: chart };
   .rm-filter__count { margin-left: auto; font-size: 0.88rem; color: var(--muted); }
   .rm-filter__count strong { color: var(--ink); font-size: 1.05rem; }
   .rm-clear { border: 0; background: var(--yellow); color: var(--ink); font: inherit; font-size: 0.85rem; font-weight: 700; padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; }
-  .rm-chips { display: flex; gap: 0.3rem; flex-wrap: wrap; flex: 1; min-width: 0; }
-  .rm-chip { display: inline-flex; align-items: center; gap: 0.4rem; border: 1.5px solid var(--line); background: var(--surface); font: inherit; font-size: 0.8rem; font-weight: 500; color: var(--text); padding: 0.22rem 0.6rem 0.22rem 0.4rem; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: border-color 0.15s, background 0.15s; }
-  .rm-chips[aria-label^='依分類'] .rm-chip { padding-left: 0.75rem; }
+  .rm-chips { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.35rem; flex: 1; min-width: 0; }
+  .rm-chip { display: inline-flex; align-items: center; gap: 0.4rem; border: 1.5px solid var(--line); background: var(--surface); font: inherit; font-size: 0.8rem; font-weight: 500; color: var(--text); padding: 0.3rem 0.55rem 0.3rem 0.4rem; border-radius: 10px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; transition: border-color 0.15s, background 0.15s; }
   .rm-chip:hover { border-color: var(--ink); }
   .rm-chip[aria-pressed='true'] { border-color: var(--blue); background: #e9f2ff; color: #0b4fb3; font-weight: 600; }
   .rm-chip .picon, .rm-apps .picon { width: 18px; height: 18px; }
   .rm-gicon { width: 18px; height: 18px; border-radius: 5px; background: #44546f; color: #fff; display: grid; place-items: center; flex: none; }
   .rm-gicon svg { width: 12px; height: 12px; }
+  .rm-cicon { width: 18px; height: 18px; border-radius: 5px; background: color-mix(in srgb, var(--c) 20%, #fff); color: var(--c); display: grid; place-items: center; flex: none; }
+  .rm-cicon svg { width: 12px; height: 12px; }
+  .rm-filter__row { align-items: flex-start; }
+  .rm-filter__row:first-child { align-items: center; }
+  .rm-filter__row > .rm-filter__label { width: 2.2em; padding-top: 0.4rem; }
+  .rm-filter__row:first-child > .rm-filter__label { width: auto; padding-top: 0; }
   .rm-empty { text-align: center; padding: 3rem 0; color: var(--muted); font-size: 1.05rem; }
 
   /* 年份橫幅 */
@@ -226,7 +243,7 @@ const generic: Record<string, string> = { admin: gear, analytics: chart };
   .rm-badge { font-size: 0.74rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 6px; letter-spacing: 0.02em; }
   .rm-badge--soon { background: #fff0d9; color: #a84300; }
   .rm-badge--rel { background: #e3f4d2; color: #3b5a12; }
-  .rm-cat { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
+  .rm-cat { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); display: inline-flex; align-items: center; gap: 0.35rem; }
   .rm-card h3 { font-size: 1.12rem; line-height: 1.4; margin: 0; }
   .rm-en { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
   .rm-apps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 0.45rem; padding: 0; margin: 0.75rem 0 0; }
@@ -254,13 +271,16 @@ const generic: Record<string, string> = { admin: gear, analytics: chart };
   .rm-status__go { flex: none; color: #fff; font-weight: 600; font-family: var(--mono); font-size: 0.9rem; border: 1.5px solid rgba(255, 255, 255, 0.5); padding: 0.5rem 1rem; border-radius: 999px; }
   .rm-status:hover .rm-status__go { background: #fff; color: var(--ink); }
 
+  @media (max-width: 1180px) and (min-width: 901px) { .rm-chips { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   @media (max-width: 900px) {
     .rm-filter { position: static; padding: 0.8rem; }
     .rm-filter__count { margin-left: 0; }
     .rm-filter__row { flex-wrap: nowrap; }
     .rm-filter__row:first-child { flex-wrap: wrap; }
     .rm-seg { margin-right: 0; }
-    .rm-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .rm-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .rm-chip { flex: none; overflow: visible; }
+    .rm-filter__row > .rm-filter__label { width: auto; }
     .rm-q { position: static; justify-content: flex-start; padding-left: 0; }
     .rm-group::before { left: 9px; margin-left: 0; }
     .rm-body { display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding-left: 34px; }
