@@ -308,7 +308,12 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
   .dc-tl__badge { align-self: flex-start; margin-top: 0.4rem; font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--line); color: var(--muted); }
   .is-past .dc-tl__badge { background: var(--line); color: var(--muted); }
   .is-past .dc-tl__date { color: var(--muted); }
-  .is-next .dc-tl__badge { background: var(--c); color: #fff; }
+  /* 還沒到的期限才是客戶要注意的：用暖色、加大；最近的一個用實心紅橘色 */
+  .dc-tl__item:not(.is-past) .dc-tl__badge { background: #fff0d9; color: #a84300; font-size: 0.85rem; font-weight: 700; padding: 0.25rem 0.7rem; }
+  .dc-tl__item:not(.is-past) .dc-tl__badge::before { content: '⏳ '; }
+  .dc-tl__item.is-next .dc-tl__badge { background: #d9480f; color: #fff; }
+  .dc-tl__item:not(.is-past) .dc-tl__dot { border-color: #f08c00; }
+  .dc-tl__item.is-next .dc-tl__dot { border-color: #d9480f; box-shadow: 0 0 0 6px rgba(217, 72, 15, 0.18); }
   .dc-tl__item:not(.is-next) .dc-tl__today { display: none; }
   .dc-tl__item h3 { font-size: 1.1rem; margin: 0.75rem 0 0.5rem; }
   .dc-tl__item p { font-size: 0.95rem; margin: 0 0 0.9rem; }
