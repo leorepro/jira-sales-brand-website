@@ -1,5 +1,6 @@
 ---
 title: "身為 Jira 管理員會知道如何把 Trello 資料搬遷到 Jira（2024 iThome 鐵人賽 IT管理 第 24 篇）"
+seoTitle: "Trello 資料搬遷到 Jira 教學"
 description: "你是否跟我一樣，是 Trello 的愛用者？ 2024 年我們接收到許多想把 Trello 資料搬遷到 Jira 的提問，原因可能是："
 category: blog
 date: 2025-06-19

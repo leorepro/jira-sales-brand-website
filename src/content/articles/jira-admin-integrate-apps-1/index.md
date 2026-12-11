@@ -1,5 +1,6 @@
 ---
 title: "身為 Jira 管理員依使用者需求整合 Apps 應用程式（1）（2024 iThome 鐵人賽 IT管理 第 28 篇）"
+seoTitle: "Jira 整合 Apps 應用程式教學（1）"
 description: "本篇文章要分享的是： 一、為何需要整合 Apps二、Marketplace 介紹。三、如何安裝、管理 Apps"
 category: blog
 date: 2025-02-01

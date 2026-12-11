@@ -1,5 +1,6 @@
 ---
 title: "[活動報導]-員工 40% 時間都在找資料 —Atlassian Rovo 如何用 TeamWork Graph 重建企業知識管理"
+seoTitle: "Rovo 如何用 Teamwork Graph 重建企業知識管理"
 description: "根據 Atlassian 研究，企業員工平均有 40% 的工作時間耗費在搜尋資料上。知識散落在各 SaaS 工具中、隨員工離職消失、買了工具卻難以落地 — — 這三大問題是企業導入 AI 前必須解決的根本障礙。本文整理鈦…"
 category: blog
 date: 2026-07-01

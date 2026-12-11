@@ -1,5 +1,6 @@
 ---
 title: "[技術傳教士]-Atlassian Confluence Slides 教學：從頁面到簡報的 AI 原生工作流"
+seoTitle: "Confluence Slides 教學：用 AI 把頁面變成簡報"
 description: "會議紀錄寫在 Confluence，數據放在 Jira，簡報卻要在 NotebookLLM 生內容、Canva 或 PowerPoint 排版 — 這個「工具接力」的流程，多數 PM 和顧問應該不陌生。Atlassian…"
 category: blog
 date: 2026-08-03

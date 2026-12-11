@@ -1,5 +1,6 @@
 ---
 title: "[Atlassian News]Atlassian Data Center 2029 正式終止！完整時程、FAQ 與雲端遷移指南"
+seoTitle: "Atlassian Data Center 2029 終止：時程、FAQ 與遷移指南"
 description: "Atlassian 宣布 Data Center 產品線將於 2029 年 3 月 28 日全面終止生命週期 (End of Life, EOL)，包含 Jira Software、Jira Service Management、Co…"
 category: blog
 date: 2025-10-03

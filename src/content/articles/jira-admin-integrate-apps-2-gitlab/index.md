@@ -1,5 +1,6 @@
 ---
 title: "身為 Jira 管理員依使用者需求整合 Apps 應用程式（2）以 Gitlub 為例(2024 iThome 鐵人賽 IT管理 第 29篇)"
+seoTitle: "Jira 整合 Apps 教學（2）：串接 GitLab"
 description: "如果 Jira 使用者是軟體開發團隊，他們應該會關心在 Jira 中可以查看哪些開發資料，可以整合到哪些開發工具，因此會需要 Jira 管理員協助下載並開放 Apps 使用。因此，今天分享的是：一、在 Jira 可以查看的開發資料。二…"
 category: blog
 date: 2025-02-01

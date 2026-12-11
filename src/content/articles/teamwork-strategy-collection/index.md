@@ -1,5 +1,6 @@
 ---
 title: "🚀 Atlassian 推出 Teamwork & Strategy Collection：協作與策略的全新未來"
+seoTitle: "Atlassian Teamwork & Strategy Collection 介紹"
 description: "Atlassian 在 Team ’25 釋出多項重磅新消息，當中最值得企業與團隊留意的，莫過於 Teamwork Collection 與 Strategy Collection 的全新登場。"
 category: blog
 date: 2025-04-23

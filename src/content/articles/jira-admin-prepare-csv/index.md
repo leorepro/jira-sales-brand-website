@@ -1,5 +1,6 @@
 ---
 title: "身為 Jira 管理員會準備用於導入 Jira 的 CSV 文件（2024 iThome 鐵人賽 IT管理 第 26 篇）"
+seoTitle: "Jira CSV 匯入前準備：如何整理 CSV 文件"
 description: "我們在 Day 24 — 身為 Jira 管理員會使用 CSV 檔案將資料匯入到 Jira 示範了匯入 CSV 檔案到 Jira 的步驟，但要如何準備檔案才能有效的達成搬遷的任務呢？今天就來分享囉。"
 category: blog
 date: 2025-06-19

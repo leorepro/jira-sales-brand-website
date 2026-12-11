@@ -1,5 +1,6 @@
 ---
 title: "【重要公告】Atlassian 12/3 起對 Rovo、Automation 等功能超額用量收費（UBP）：請於生效前關閉超額使用或設定上限"
+seoTitle: "Atlassian 超額用量收費（UBP）12/3 起生效：請設定上限"
 description: "Atlassian 將針對 Rovo、Automation、Assets 等功能導入用量計費（UBP），超額用量自 2026 年 12 月 3 日起收費。建議在生效前確認用量，並決定是否開放超額使用。"
 category: news
 date: 2026-09-22

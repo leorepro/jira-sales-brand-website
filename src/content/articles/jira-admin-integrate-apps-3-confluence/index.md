@@ -1,5 +1,6 @@
 ---
 title: "身為 Jira 管理員依使用者需求整合 Apps 應用程式（3）以 Confluence 為例（2024 iThome 鐵人賽 IT管理 第 30 篇）"
+seoTitle: "Jira 整合 Apps 教學（3）：串接 Confluence"
 description: "Jira 可以連結多個 Atlassian Cloud 產品如 Confluence spaces、Bamboo build projects 和 Bitbucket repositories 等。本篇文章談如何連結 Confluen…"
 category: blog
 date: 2025-02-01

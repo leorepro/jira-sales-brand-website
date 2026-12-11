@@ -1,5 +1,6 @@
 ---
 title: "[Atlassian News]【 Bitbucket 管理員請注意】請在 2025 年 9 月 2 日前將 Workspace 連結至 Atlassian Organization！"
+seoTitle: "Bitbucket Workspace 連結 Atlassian Organization 期限提醒"
 description: "隨著 Atlassian 不斷整合旗下雲端產品，Bitbucket Cloud 也邁入了更進一步的整合里程碑。為了提供使用者更一致、統一的平台體驗，Bitbucket Cloud 正逐步與 Atlassian 平台進行深度整合，未來將…"
 category: blog
 date: 2025-08-04

@@ -16,7 +16,7 @@ export type CollectionPage = {
 export const collectionPages: Record<string, CollectionPage> = {
   teamwork: {
     official: 'https://www.atlassian.com/collections/teamwork',
-    seoTitle: 'Teamwork Collection：Jira、Confluence、Loom 與 Rovo 的團隊協作組合',
+    seoTitle: 'Teamwork Collection：Jira、Confluence、Loom 協作組合',
     lede: '把團隊已經累積的脈絡，變成從想法到交付的清楚路徑。規劃、文件與交付需要的工具都在同一個地方。',
     highlightsTitle: '讓 Agent 替團隊分擔工作',
     highlights: [
@@ -40,7 +40,7 @@ export const collectionPages: Record<string, CollectionPage> = {
   },
   service: {
     official: 'https://www.atlassian.com/collections/service',
-    seoTitle: 'Service Collection：JSM、Customer Service Management、Assets 與 Rovo 的服務管理組合',
+    seoTitle: 'Service Collection：JSM、Assets 與 Rovo 服務管理組合',
     lede: '由 AI 驅動的高速服務管理。在同一個平台上串起整個企業的團隊，替員工與客戶提供更好的服務體驗，並讓關鍵服務持續運作。',
     highlightsTitle: 'Service Collection 可以做到的事',
     highlights: [
@@ -87,7 +87,7 @@ export const collectionPages: Record<string, CollectionPage> = {
   },
   software: {
     official: 'https://www.atlassian.com/collections/software',
-    seoTitle: 'Software Collection：Rovo Dev、DX、Pipelines 與 Bitbucket 的開發組合',
+    seoTitle: 'Software Collection：Rovo Dev、Bitbucket 開發組合',
     lede: '又快又好地交付軟體。用 AI 原生的軟體開發生命週期，衡量並提升每個軟體團隊的生產力、品質與速度。',
     highlightsTitle: '給每個團隊的 AI 原生開發流程',
     highlights: [
@@ -112,7 +112,7 @@ export const collectionPages: Record<string, CollectionPage> = {
   },
   product: {
     official: 'https://www.atlassian.com/collections/product',
-    seoTitle: 'Product Collection：Feedback、Jira Product Discovery 與 Rovo 的產品決策組合',
+    seoTitle: 'Product Collection：Jira Product Discovery 產品決策組合',
     lede: '為 AI 時代更好的產品決策而生。把客戶洞察、產品優先排序與交付放進同一個地方，讓團隊有把握地打造產品。',
     note: 'Product Collection 目前透過搶先體驗計畫（Early Access Program）逐步開放。',
     highlightsTitle: 'Product Collection 可以做到的事',

@@ -1,5 +1,6 @@
 ---
 title: "[活動報導]-Harness Context with Rovo：Atlassian Rovo 三大功能降低 Token 48%消耗並提升 44% 開發品質"
+seoTitle: "Harness Context with Rovo：Token 消耗降低 48%"
 description: "在 2026 年 5月 28日 Atlassian 舉辦的 「Team ’26 Asia Connect 人類與 AI 的全新協作模式」分享活動中，新加坡商鈦坦科技的 Leo 以「Harness Context with…"
 category: blog
 date: 2026-07-20

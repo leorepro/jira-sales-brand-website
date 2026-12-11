@@ -1,5 +1,6 @@
 ---
 title: "用 Atlassian Guard （Standard）管好帳號：從 IdP 串接到 JSM Customer 授權問題"
+seoTitle: "Atlassian Guard Standard 實戰：IdP 串接與帳號管理"
 description: "在導入 Atlassian Guard（Standard）時，許多團隊會把它當成單純的 SSO 工具，但實務上它的核心其實是「帳號治理（Identity Governance）」。"
 category: blog
 date: 2026-05-20

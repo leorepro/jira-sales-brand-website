@@ -1,5 +1,6 @@
 ---
 title: "從異常登入到停權處理：Atlassian Guard (Premium) 的 Detect & Respond 實戰示範"
+seoTitle: "Atlassian Guard Premium 實戰：異常登入偵測與停權處理"
 description: "Atlassian Guard 在 Premium 層級想解決的，正是這個斷裂 — — 把「偵測（Detect）」與「回應（Respond）」串成一條完整流程。"
 category: blog
 date: 2026-05-28

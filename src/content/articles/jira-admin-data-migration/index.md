@@ -1,5 +1,6 @@
 ---
 title: "身為 Jira 管理員會知道如何把資料從其他工作轉移 Jira（2024 iThome 鐵人賽 IT管理 第 23 篇）"
+seoTitle: "Jira 資料轉移教學：把其他工具的資料搬進 Jira"
 description: "1. 用 CSV 格式匯入數據到 Jira Cloud 產品，例如：Axosoft、Excel、Github、Pivotal Tracker、Rally、Redmine、Azure DevOps、Trac、VersionOne、You…"
 category: blog
 date: 2025-06-19

@@ -1,5 +1,6 @@
 ---
 title: "[Atlassian原廠消息]-從 JSM 進化成 Service Collection：以 AI 驅動的服務管理，JSM 既有用戶在 2026 年 2 月自動轉換"
+seoTitle: "JSM 進化為 Service Collection：2026 年 2 月自動轉換"
 description: "在 Atlassian Team ’25 Europe 大會上，全新的 Service Collection 正式亮相。它不僅是 Jira Service Management (JSM) 的進化，更是 Atlassian 在企業服務…"
 category: blog
 date: 2026-01-06

@@ -1,5 +1,6 @@
 ---
 title: "鈦坦科技助力國際飲料品牌 CoCo 都可 用 Jira Service Management 提升 3 倍服務效率、強化跨國協作"
+seoTitle: "CoCo 都可導入 Jira Service Management：服務效率提升 3 倍"
 description: "來自台灣、全球據點橫跨近 50 國的 CoCo 都可，以成功導入 Atlassian 雲端工具獲得原廠高度關注，甚至親自來台實地訪談。CoCo 都可為什麼選擇…"
 category: cases
 date: 2025-04-16

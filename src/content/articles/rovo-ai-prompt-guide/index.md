@@ -1,5 +1,6 @@
 ---
 title: "Rovo AI prompt 提示指南-讓你從 Automation 高手變 AI 協作專家Human & AI Collaboration"
+seoTitle: "Rovo AI Prompt 提示指南：從 Automation 到 AI 協作"
 description: "還在用傳統方式寫 AI 指令嗎？許多企業 Jira 使用者雖然熟悉 Automation，但在使用 Rovo AI 時卻不知道如何下達有效指令。本文將提供 prompt 基礎技巧，並以 CTO、產品經理、首席工程師、IT…"
 category: blog
 date: 2026-03-03

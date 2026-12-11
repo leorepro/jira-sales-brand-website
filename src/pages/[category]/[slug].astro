@@ -49,7 +49,7 @@ const schema = [
   },
 ];
 ---
-<Base title={data.title} description={data.description} image={data.cover?.src} type="article" published={data.date} schema={schema}>
+<Base title={data.seoTitle ?? data.title} description={data.description} image={data.cover?.src} type="article" published={data.date} schema={schema}>
   <article>
     <header class="article-head">
       <div class="wrap">

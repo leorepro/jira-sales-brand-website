@@ -1,5 +1,6 @@
 ---
 title: "[技術傳教士]-Jira Cloud 跨站搬遷實戰 2：官方說會複製，我的 Organizations 卻是空的｜JSM 搬完要驗的三件事"
+seoTitle: "Jira Cloud 跨站搬遷 2：JSM 搬完要驗的三件事"
 description: "用 Data transfer 搬完 Jira Service Management，303 張工單的 Organizations 欄位全空？官方清單寫會複製組織，卻沒寫工單與組織的關聯。本文分享用 REST API 補回資料的做法，以及 JSM 搬完要驗的三件事。"
 category: blog
 date: 2026-11-06

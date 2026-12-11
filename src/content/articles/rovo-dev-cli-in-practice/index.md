@@ -1,5 +1,6 @@
 ---
 title: "[活動報導]-鈦坦科技實作 Atlassian Rovo Dev CLI 讓 AI 接手重複工作，如何年省 20% 開發時間"
+seoTitle: "Rovo Dev CLI 實作：如何年省 20% 開發時間"
 description: "鈦坦科技於 7/24 舉辦「AI 驅動工作直達時代：Atlassian Rovo Dev CLI 打造零斷鏈協作新境界」Webinar，深度解析 Atlassian 攜手 Anthropic 打造 Rovo Dev CLI ，讓 Te…"
 category: blog
 date: 2025-08-08

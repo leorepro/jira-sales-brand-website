@@ -1,5 +1,6 @@
 ---
 title: "[技術傳教士]-Atlassian Loom 讓會議時間減少29%、啟動專案速度提升53%，重新定義人與人溝通方式"
+seoTitle: "Atlassian Loom：會議時間減少 29%、專案啟動快 53%"
 description: "全球首創異步視訊溝通平台 Loom 正在重塑企業協作模式，幫助遠程工作團隊減少 29% 無效會議時間，啟動專案速度提升 53%。 這款與 Atlassian Jira、Confluence 深度整合的企業級視頻工具，已成功為 Remo…"
 category: blog
 date: 2025-10-13

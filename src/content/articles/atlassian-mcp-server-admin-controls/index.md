@@ -1,5 +1,6 @@
 ---
 title: "[實務指南] 最完整 Atlassian MCP server 管理設定：站台管理員必看的六個控制點與十二個情境完整解析"
+seoTitle: "Atlassian MCP Server 管理設定：六個控制點完整解析"
 description: "Claude、ChatGPT 等 AI 工具連接 Jira 與 Confluence 時，管理員該看哪裡？完整整理 Atlassian MCP server 的六個控制點、十二個管理情境與十五分鐘盤點清單。"
 category: blog
 date: 2026-12-09

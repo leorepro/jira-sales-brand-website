@@ -1,5 +1,6 @@
 ---
 title: "[Atlassian News]-Rovo Dev CLI ：Claude 等級的 Agentic AI 進駐你的命令列介面"
+seoTitle: "Rovo Dev CLI：把 Agentic AI 帶進命令列"
 description: "Atlassian 推出 Rovo Dev CLI，這是首個完美整合 Jira、Confluence 和 Bitbucket 在 Terminal 中的 AI 智能開發代理。具備 Claude…"
 category: blog
 date: 2025-07-18

@@ -1,5 +1,6 @@
 ---
 title: "身為 Jira 管理員會設定 Automation rule 一次更新不同 Jira Board 的 Tasks（2024 iThome 鐵人賽 IT管理 第 27 篇）"
+seoTitle: "Jira Automation 教學：一次更新多個 Board 的 Tasks"
 description: "Automation rule — 不同 Jira Board 的 Tasks 會一併更新數值 今天想來設定一個 Automation，這是來自一個使用者的需求，"
 category: blog
 date: 2025-06-16

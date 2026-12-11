@@ -1,5 +1,6 @@
 ---
 title: "身為 Jira 管理員會使用 CSV 檔案將資料匯入到 Jira（2024 iThome 鐵人賽 IT管理 第 25 篇）"
+seoTitle: "Jira CSV 匯入教學：用 CSV 檔把資料匯入 Jira"
 description: "我們在 Day 22 — 身為 Jira 管理員會知道如何把資料從其他工作轉移 Jira 提過，從其他工具或應用程式匯入數據到 Jira 可分為三種方式，其中，透過 CSV 匯入器，可以輕鬆地將資料從其他專案管理工具傳輸到 Jira，…"
 category: blog
 date: 2025-06-19

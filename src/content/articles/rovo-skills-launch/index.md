@@ -1,5 +1,6 @@
 ---
 title: "Atlassian Rovo Skills 正式上線：讓 AI 從「通用聊天」進化為「專家級助手」的 5 個關鍵啟示"
+seoTitle: "Atlassian Rovo Skills 上線：讓 AI 成為專家級助手"
 description: "在 AI 席捲職場的今天，許多專業人士都有同一個痛點：AI 明明擁有龐大的知識儲備，處理具體任務時卻常常給出太過通泛、難以落地的答案。我們在對話框裡反覆修改指令（Prompt），試圖讓 AI 聽懂需求，結果往往事倍功半。"
 category: blog
 date: 2026-06-08

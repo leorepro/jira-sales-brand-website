@@ -1,5 +1,6 @@
 ---
 title: "新加坡商鈦坦科技率先取得 Atlassian Rovo Fundamentals 認證 展現專業及技術領先精神"
+seoTitle: "鈦坦科技率先取得 Atlassian Rovo Fundamentals 認證"
 description: "新加坡商鈦坦科技（Titansoft）團隊近日率先取得由 Atlassian 官方頒發的最新「Rovo Fundamentals」認證，展現公司在 Atlassian 企業解決方案上的深厚專業與對於新技術的積極追求。"
 category: blog
 date: 2025-10-28

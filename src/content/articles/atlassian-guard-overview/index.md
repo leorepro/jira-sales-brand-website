@@ -1,5 +1,6 @@
 ---
 title: "Atlassian Guard 是什麼？用 Protect / Detect / Respond 一次看懂企業級資安策略"
+seoTitle: "Atlassian Guard 是什麼？Protect、Detect、Respond 一次看懂"
 description: "從帳號控管到資安事件回應，Atlassian Guard 如何成為 Cloud 組織的安全中樞"
 category: blog
 date: 2026-05-06

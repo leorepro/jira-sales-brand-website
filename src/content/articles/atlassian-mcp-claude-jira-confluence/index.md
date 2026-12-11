@@ -1,5 +1,6 @@
 ---
 title: "[技術傳教士]-Atlassian 推出 MCP，鈦坦科技實測從 Claude 呼叫 Jira 和 Confluence工作"
+seoTitle: "Atlassian MCP 實測：用 Claude 操作 Jira 與 Confluence"
 description: "Atlassian 推出 Remote Model Context Protocol (MCP) Server，新加坡商鈦坦科技搶先實測，並受邀於 2025 年 6 月 7 日【實體活動 】 Atlassian TEAM’25 台灣社…"
 category: blog
 date: 2025-06-11

@@ -12,6 +12,8 @@ const articles = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // 搜尋結果用的較短標題（<title> 與分享預覽）；沒填就用 title。頁面上顯示的仍是 title。
+      seoTitle: z.string().optional(),
       description: z.string(),
       // cases = 成功案例、press = 媒體報導、blog = 技術文章、news = 最新公告
       category: z.enum(['cases', 'press', 'blog', 'news']),
