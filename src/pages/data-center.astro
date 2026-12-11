@@ -30,7 +30,15 @@ const timeline = [
   { date: '2027-06-30', label: '2027 年 6 月', title: 'Cloud Enterprise 首年折扣截止', text: '在這之前購買 Cloud Enterprise 版，第一年可能享有 10–20% 折扣（需符合資格）。', href: src.faq },
   { date: '2028-03-30', label: '2028/3/30', title: '既有客戶停止新購與擴充', text: '既有客戶不能再新購 Data Center 訂閱、擴充人數或購買 Marketplace App。續約不受影響。', href: src.faq },
   { date: '2029-03-28', label: '2029/3/28', title: 'Data Center 終止（End of Life）', text: '受影響的 Data Center 產品與 Marketplace App 授權全部到期，環境轉為唯讀，之後不再有技術支援與資安修補。', href: src.faq },
-].map((t) => ({ ...t, past: new Date(`${t.date}T23:59:59-08:00`) < today }));
+].map((t) => {
+  // 原廠的截止時間是當天 23:59 PST；days 是距離截止還有幾天（已過則為負數）
+  const end = new Date(`${t.date}T23:59:59-08:00`);
+  const days = Math.ceil((end.getTime() - today.getTime()) / 86400000);
+  return { ...t, end: end.toISOString(), days, past: days <= 0 };
+});
+// 已過的日期：定價調整標「已生效」，其餘期限標「已到期」
+const pastLabel = (t: { date: string }) => (t.date === '2026-02-17' ? '已生效' : '已到期');
+const badgeText = (t: { date: string; days: number; past: boolean }) => (t.past ? `${pastLabel(t)}・已過 ${-t.days} 天` : `還剩 ${t.days} 天`);
 const next = timeline.find((t) => !t.past);
 const todayLabel = `${today.getFullYear()}/${today.getMonth() + 1}/${today.getDate()}`;
 
@@ -111,15 +119,15 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
       <div class="section-head reveal">
         <span class="eyebrow">Timeline</span>
         <h2>關鍵時程</h2>
-        <p>原廠以三年分階段結束 Data Center。已經過去的日期會標示「已生效」。</p>
+        <p>原廠以三年分階段結束 Data Center。每個日期旁邊會顯示距離截止還剩幾天，已經過去的會標示已到期。</p>
       </div>
       <ol class="dc-tl" aria-label="Data Center 終止時程">
         {timeline.map((t) => (
-          <li class={`dc-tl__item reveal${t.past ? ' is-past' : ''}${t === next ? ' is-next' : ''}`}>
-            {t === next && <span class="dc-tl__today" aria-label={`今天 ${todayLabel}`}>今天 {todayLabel}</span>}
+          <li class={`dc-tl__item reveal${t.past ? ' is-past' : ''}${t === next ? ' is-next' : ''}`} data-end={t.end} data-past-label={pastLabel(t)}>
+            <span class="dc-tl__today">今天 {todayLabel}</span>
             <span class="dc-tl__dot" aria-hidden="true"></span>
             <span class="dc-tl__date">{t.label}</span>
-            <span class={`dc-tl__badge${t === next ? ' dc-tl__badge--next' : ''}`}>{t.past ? '已生效' : t === next ? '下一個關卡' : '即將到來'}</span>
+            <span class="dc-tl__badge">{badgeText(t)}</span>
             <h3>{t.title}</h3>
             <p>{t.text}</p>
             <a class="arrow-link" href={t.href} target="_blank" rel="noopener" data-track={`時程出處：${t.title}`}>原廠出處</a>
@@ -265,6 +273,24 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
   <CtaBand title="Data Center 終止前，先把遷移計畫排好" label={cta} />
 </Base>
 
+<script>
+  // 時間軸的倒數天數在訪客的瀏覽器重新計算，網站沒有重新發布時數字也會是當天的。
+  const items = [...document.querySelectorAll<HTMLElement>('.dc-tl__item')];
+  const now = Date.now();
+  const d = new Date();
+  const todayText = `今天 ${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+  let nextFound = false;
+  for (const el of items) {
+    const days = Math.ceil((new Date(el.dataset.end!).getTime() - now) / 86400000);
+    const past = days <= 0;
+    el.classList.toggle('is-past', past);
+    el.classList.toggle('is-next', !past && !nextFound);
+    if (!past) nextFound = true;
+    el.querySelector('.dc-tl__badge')!.textContent = past ? `${el.dataset.pastLabel}・已過 ${-days} 天` : `還剩 ${days} 天`;
+    el.querySelector('.dc-tl__today')!.textContent = todayText;
+  }
+</script>
+
 <style>
   /* 時間軸：桌機橫向、手機直向；已生效的線段與節點用實心藍，下一個關卡加光圈並標出「今天」 */
   .dc-tl { --c: var(--blue, #1868db); list-style: none; margin: 0; padding: 2.75rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1.25rem; }
@@ -281,7 +307,8 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
   .dc-tl__date { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
   .dc-tl__badge { align-self: flex-start; margin-top: 0.4rem; font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--line); color: var(--muted); }
   .is-past .dc-tl__badge { background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
-  .dc-tl__badge--next { background: var(--c); color: #fff; }
+  .is-next .dc-tl__badge { background: var(--c); color: #fff; }
+  .dc-tl__item:not(.is-next) .dc-tl__today { display: none; }
   .dc-tl__item h3 { font-size: 1.1rem; margin: 0.75rem 0 0.5rem; }
   .dc-tl__item p { font-size: 0.95rem; margin: 0 0 0.9rem; }
   .is-past h3, .is-past p { color: var(--muted); }
