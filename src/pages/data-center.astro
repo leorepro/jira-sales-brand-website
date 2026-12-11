@@ -127,13 +127,13 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
 const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title }));
 ---
-<Base title="Atlassian Data Center 停售與雲端遷移指南：2029 終止時程、受影響產品與遷移優惠" description="Atlassian Data Center 將於 2029 年 3 月 28 日終止，2028 年 3 月 30 日起既有客戶不能再新購與擴充。鈦坦科技依原廠官方資訊整理完整時程、受影響產品、三種因應方式與原廠遷移優惠，協助企業規劃 Jira、Confluence、JSM 上雲。" schema={faqSchema} cta={false}>
+<Base title="Atlassian DC Data Center 停售與雲端遷移指南：2029 終止時程、受影響產品與遷移優惠" description="Atlassian Data Center 將於 2029 年 3 月 28 日終止，2028 年 3 月 30 日起既有客戶不能再新購與擴充。鈦坦科技依原廠官方資訊整理完整時程、受影響產品、三種因應方式與原廠遷移優惠，協助企業規劃 Jira、Confluence、JSM 上雲。" schema={faqSchema} cta={false}>
   <section class="page-hero" id="dc-hero">
     <div class="wrap hero-split">
       <div>
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>Data Center 停售與遷移</span></nav>
       <span class="eyebrow">Data Center End of Life</span>
-      <h1>Atlassian Data Center 停售與雲端遷移指南</h1>
+      <h1>Atlassian DC Data Center 停售與雲端遷移指南</h1>
       <p>Atlassian 宣布 Jira、Confluence、Jira Service Management 等 Data Center 產品將於 <strong>2029 年 3 月 28 日</strong>終止，之後環境轉為唯讀。{next && <>下一個關鍵日期是 <strong>{next.label}</strong>：{next.title}。</>}這裡依原廠官方資訊，整理時程、受影響產品、因應方式與遷移優惠。</p>
       <p style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem 1rem">
         <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">{cta}</a>
