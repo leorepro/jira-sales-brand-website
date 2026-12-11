@@ -11,6 +11,7 @@ const lockups = import.meta.glob<string>('../../assets/lockups/*.svg', { eager: 
 const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/product-media/**/*.{png,jpg,jpeg,webp}', { eager: true });
 const hero = (p: any) => (p.media.hero ? images[`../../assets/product-media/${p.key}/${p.media.hero}`]?.default : undefined);
 import HeroPanel from '../../components/HeroPanel.astro';
+import roadmapHero from '../../assets/illustrations/roadmap-hero.png';
 // 頁首右側面板：列出全部產品，點了進產品頁
 const heroItems = products.map((p: any) => ({ icon: p.icon, title: p.name, note: p.category, href: url(`products/${p.key}/`) }));
 ---
@@ -50,6 +51,20 @@ const heroItems = products.map((p: any) => ({ icon: p.icon, title: p.name, note:
     </div>
   </section>
 
+  <section class="section section--tight" id="product_roadmap">
+    <div class="wrap">
+      <a class="pp-roadmap reveal" href={url('cloud-roadmap/')} data-track="Cloud 功能路線圖 2026–2027">
+        <Image src={roadmapHero} alt="" widths={[360, 640]} sizes="(max-width: 700px) 60vw, 300px" />
+        <span class="pp-roadmap__text">
+          <span class="eyebrow">Cloud Roadmap</span>
+          <strong>Atlassian Cloud 功能路線圖 2026–2027</strong>
+          <span>這些產品最近上線了什麼、接下來會推出什麼？依原廠 Cloud Roadmap 整理成時間軸，可依產品與分類篩選。</span>
+          <span class="arrow-link">看功能路線圖</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <section class="section section--sunken">
     <div class="wrap" style="text-align:center">
       <div class="section-head section-head--center reveal">
@@ -62,3 +77,13 @@ const heroItems = products.map((p: any) => ({ icon: p.icon, title: p.name, note:
   </section>
   <CtaBand />
 </Base>
+
+<style>
+  .pp-roadmap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; background: #e9f2ff; border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2.25rem); color: inherit; transition: box-shadow 0.2s, transform 0.2s; }
+  .pp-roadmap:hover { text-decoration: none; box-shadow: var(--shadow); transform: translateY(-2px); }
+  .pp-roadmap img { width: 100%; height: auto; }
+  .pp-roadmap__text { display: grid; gap: 0.5rem; }
+  .pp-roadmap__text .eyebrow { margin: 0; }
+  .pp-roadmap__text strong { font-size: clamp(1.3rem, 2.6vw, 1.8rem); color: var(--ink); line-height: 1.3; }
+  @media (max-width: 700px) { .pp-roadmap { grid-template-columns: 1fr; } .pp-roadmap img { max-width: 240px; } }
+</style>

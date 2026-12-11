@@ -63,13 +63,6 @@ export const resources: Resource[] = [
     accent: 'teal',
   },
   {
-    title: 'Cloud 功能路線圖 2026–2027',
-    topic: '產品動態',
-    description: '依原廠 Cloud Roadmap 整理 Jira、Confluence、JSM、Rovo 等產品 2026–2027 年已發布與即將推出的重點功能，可依產品與分類篩選。',
-    path: 'cloud-roadmap/',
-    accent: 'blue',
-  },
-  {
     title: 'Data Center 停售與遷移指南',
     topic: '雲端遷移',
     description: 'Atlassian Data Center 將於 2029 年 3 月 28 日終止。依原廠官方資訊整理完整時程、受影響產品、因應方式與遷移優惠。',

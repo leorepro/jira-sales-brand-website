@@ -44,7 +44,7 @@ const isCurrent = (path: string) => current.startsWith(url(path));
           </div>
         ) : item.path === 'products/' ? (
           <div class="nav__item" data-dropdown>
-            <button class={`nav__toggle ${isCurrent(item.path) ? 'is-current' : ''}`} type="button" aria-expanded="false" aria-haspopup="true">{item.label}</button>
+            <button class={`nav__toggle ${isCurrent(item.path) || isCurrent('cloud-roadmap/') ? 'is-current' : ''}`} type="button" aria-expanded="false" aria-haspopup="true">{item.label}</button>
             <div class="dropdown dropdown--products">
               <div class="dropdown__grid">
                 {products.map((p) => (
@@ -54,7 +54,7 @@ const isCurrent = (path: string) => current.startsWith(url(path));
                   </a>
                 ))}
               </div>
-              <div class="dropdown__all"><a href={url(item.path)}>查看全部產品 →</a></div>
+              <div class="dropdown__all dropdown__all--two"><a href={url(item.path)}>查看全部產品 →</a><a href={url('cloud-roadmap/')} aria-current={current.startsWith(url('cloud-roadmap/')) ? 'page' : undefined}>Cloud 功能路線圖 2026–2027 →</a></div>
             </div>
           </div>
         ) : (
