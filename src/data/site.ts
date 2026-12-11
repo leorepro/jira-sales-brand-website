@@ -5,8 +5,8 @@ export const site = {
   shortName: 'GO Jira',
   company: '新加坡商鈦坦科技',
   tagline: '台灣唯一專注 Atlassian 代理，推動企業以 Jira 實現敏捷轉型',
-  // 首頁的搜尋結果標題：控制在約 30 個字內，前段放 Jira 購買者會搜尋的字（購買、授權、導入、代理商）
-  homeTitle: 'Jira 購買、授權與導入｜Atlassian 台灣代理商 GO Jira',
+  // 首頁的搜尋結果標題：品牌在前，後段放 Jira 購買者會搜尋的字（購買、授權、導入）
+  homeTitle: 'GO Jira｜新加坡商鈦坦科技｜Jira 購買、授權與導入',
   homeDescription:
     '想購買 Jira、Confluence 或 Jira Service Management？鈦坦科技是 Atlassian Gold 合作夥伴，提供授權報價、導入顧問、教育訓練與雲端搬遷。',
   description:
