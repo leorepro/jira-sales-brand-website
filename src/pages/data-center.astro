@@ -12,6 +12,28 @@ import HeroPanel from '../components/HeroPanel.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { contact } from '../data/site';
 import { url } from '../data/util';
+import { Image } from 'astro:assets';
+import ProductIcon from '../components/ProductIcon.astro';
+import blocks from '../assets/illustrations/blocks.png';
+import ribbon from '../assets/illustrations/ribbon.png';
+import caseCover from '../content/articles/104-jira-cloud-migration/cover.webp';
+
+// 線條圖示（自繪的 24×24 SVG 內容），用在卡片與步驟上讓版面不只有文字
+const icons: Record<string, string> = {
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/>',
+  hybrid: '<rect x="2" y="12" width="11" height="9" rx="2"/><path d="M5 15.5h.01M5 18h.01"/><path d="M19.5 11H14a4.5 4.5 0 1 1 4.3-5.8h1.2a2.9 2.9 0 1 1 0 5.8Z"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="M12 8v4l2.5 1.5"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
+  credit: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5h-4.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9"/>',
+  dual: '<rect x="3" y="3" width="13" height="13" rx="2"/><rect x="8" y="8" width="13" height="13" rx="2"/>',
+  percent: '<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  launch: '<path d="M7 17 17 7M8 7h9v9"/>',
+  learn: '<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+};
+const svg = (name: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 
 const src = {
   faq: 'https://www.atlassian.com/licensing/data-center-end-of-life',
@@ -42,24 +64,32 @@ const badgeText = (t: { date: string; days: number; past: boolean }) => (t.past 
 const next = timeline.find((t) => !t.past);
 const todayLabel = `${today.getFullYear()}/${today.getMonth() + 1}/${today.getDate()}`;
 
-const affected = ['Jira Software Data Center', 'Jira Service Management Data Center', 'Confluence Data Center', 'Crowd Data Center', 'Data Center 行動版 App', 'Atlassian 自家的 Data Center App', '上述產品的 Marketplace 第三方 App'];
+const affected = [
+  { name: 'Jira Software Data Center', icon: 'jira' },
+  { name: 'Jira Service Management Data Center', icon: 'jsm' },
+  { name: 'Confluence Data Center', icon: 'confluence' },
+  { name: 'Crowd Data Center' },
+  { name: 'Data Center 行動版 App' },
+  { name: 'Atlassian 自家的 Data Center App' },
+  { name: '上述產品的 Marketplace 第三方 App' },
+];
 const notAffected = [
-  { name: 'Bitbucket Data Center', note: '不會終止，改提供 Bitbucket Hybrid License' },
+  { name: 'Bitbucket Data Center', icon: 'bitbucket', note: '不會終止，改提供 Bitbucket Hybrid License' },
   { name: 'Bamboo Data Center', note: '不會終止，同樣納入 Bitbucket Hybrid License' },
-  { name: 'Jira Align Data Center', note: '不在這次終止範圍內' },
+  { name: 'Jira Align Data Center', icon: 'align', note: '不在這次終止範圍內' },
 ];
 
 const options = [
-  { accent: 'blue', tag: '主要路線', title: '遷移到 Atlassian Cloud', text: '要繼續使用 Jira、Confluence、JSM，最終都需要移到雲端。原廠建議及早開始評估、試搬，預留足夠時間處理 App 與客製化。', note: '適用：所有受影響產品' },
-  { accent: 'lime', tag: 'Bitbucket／Bamboo', title: '改用 Bitbucket Hybrid License', text: '原始碼與 CI/CD 可以繼續留在自己管理的環境。現有訂閱到期時改續 Hybrid License，就能同時使用 Bitbucket Data Center、Bamboo Data Center 與 Bitbucket Cloud，不需要搬資料。', note: '適用：既有 Bitbucket、Bamboo Data Center 客戶' },
-  { accent: 'orange', tag: '個案審核', title: '例外延長維護', text: '對於因法規、資料主權等特殊需求而無法如期上雲的客戶，原廠承諾以個案方式提供 2029/3/28 之後的延長維護，或多年期的 Data Center 延長。需要主動向原廠提出。', note: '適用：經原廠審核的特定客戶' },
+  { accent: 'blue', icon: 'cloud', tag: '主要路線', title: '遷移到 Atlassian Cloud', text: '要繼續使用 Jira、Confluence、JSM，最終都需要移到雲端。原廠建議及早開始評估、試搬，預留足夠時間處理 App 與客製化。', note: '適用：所有受影響產品' },
+  { accent: 'lime', icon: 'hybrid', tag: 'Bitbucket／Bamboo', title: '改用 Bitbucket Hybrid License', text: '原始碼與 CI/CD 可以繼續留在自己管理的環境。現有訂閱到期時改續 Hybrid License，就能同時使用 Bitbucket Data Center、Bamboo Data Center 與 Bitbucket Cloud，不需要搬資料。', note: '適用：既有 Bitbucket、Bamboo Data Center 客戶' },
+  { accent: 'orange', icon: 'shield', tag: '個案審核', title: '例外延長維護', text: '對於因法規、資料主權等特殊需求而無法如期上雲的客戶，原廠承諾以個案方式提供 2029/3/28 之後的延長維護，或多年期的 Data Center 延長。需要主動向原廠提出。', note: '適用：經原廠審核的特定客戶' },
 ];
 
 const incentives = [
-  { title: '雲端遷移試用', text: '一般 Cloud 試用只有 7 天；遷移試用可以用到你的 Data Center 訂閱到期為止，有充分時間試搬與驗證。', who: '所有客戶' },
-  { title: 'Step-up credits', text: '把 Data Center 尚未用完的維護合約，依比例折抵成雲端費用，避免遷移期間兩邊重複付費。', who: '符合資格的客戶' },
-  { title: 'Dual licensing', text: '規模較大、需要較長遷移時間的客戶，可以在遷移期間同時持有雲端與 Data Center 授權，不必兩邊都付全額。', who: '大型客戶' },
-  { title: 'Cloud Enterprise 首年折扣', text: '2027 年 6 月前購買 Cloud Enterprise 版，第一年可能享有 10–20% 折扣。', who: '所有客戶（需符合資格）' },
+  { icon: 'flask', title: '雲端遷移試用', text: '一般 Cloud 試用只有 7 天；遷移試用可以用到你的 Data Center 訂閱到期為止，有充分時間試搬與驗證。', who: '所有客戶' },
+  { icon: 'credit', title: 'Step-up credits', text: '把 Data Center 尚未用完的維護合約，依比例折抵成雲端費用，避免遷移期間兩邊重複付費。', who: '符合資格的客戶' },
+  { icon: 'dual', title: 'Dual licensing', text: '規模較大、需要較長遷移時間的客戶，可以在遷移期間同時持有雲端與 Data Center 授權，不必兩邊都付全額。', who: '大型客戶' },
+  { icon: 'percent', title: 'Cloud Enterprise 首年折扣', text: '2027 年 6 月前購買 Cloud Enterprise 版，第一年可能享有 10–20% 折扣。', who: '所有客戶（需符合資格）' },
 ];
 const programs = [
   { size: '1,000 人以下', title: '自助遷移工具', text: '原廠的遷移資源與工具，搭配合作夥伴協助評估與試搬。' },
@@ -68,11 +98,11 @@ const programs = [
 ];
 
 const steps = [
-  { n: '01', title: '現況盤點', text: '盤點產品版本、使用人數、Marketplace App、客製欄位與流程、外部整合，以及法規與資料駐地需求。' },
-  { n: '02', title: '雲端方案評估', text: '對照雲端功能與原廠路線圖，找出 App 的雲端版或替代做法，並試算授權費用與可用的遷移優惠。' },
-  { n: '03', title: '試搬與驗證', text: '用遷移試用環境實際搬一次資料，請各部門代表驗收，修正權限、欄位與自動化規則。' },
-  { n: '04', title: '正式遷移', text: '安排切換時段與凍結期，完成正式搬遷、DNS 與整合切換，並保留原環境的唯讀備份。' },
-  { n: '05', title: '上線培訓', text: '提供管理者與使用者教育訓練，說明雲端與 Data Center 操作上的差異，協助團隊順利上手。' },
+  { icon: 'clipboard', n: '01', title: '現況盤點', text: '盤點產品版本、使用人數、Marketplace App、客製欄位與流程、外部整合，以及法規與資料駐地需求。' },
+  { icon: 'search', n: '02', title: '雲端方案評估', text: '對照雲端功能與原廠路線圖，找出 App 的雲端版或替代做法，並試算授權費用與可用的遷移優惠。' },
+  { icon: 'check', n: '03', title: '試搬與驗證', text: '用遷移試用環境實際搬一次資料，請各部門代表驗收，修正權限、欄位與自動化規則。' },
+  { icon: 'launch', n: '04', title: '正式遷移', text: '安排切換時段與凍結期，完成正式搬遷、DNS 與整合切換，並保留原環境的唯讀備份。' },
+  { icon: 'learn', n: '05', title: '上線培訓', text: '提供管理者與使用者教育訓練，說明雲端與 Data Center 操作上的差異，協助團隊順利上手。' },
 ];
 
 const checklist = [
@@ -146,11 +176,11 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
       <div class="grid grid--2">
         <div class="card card--tint tint-orange reveal">
           <span class="chip chip--orange" style="align-self:flex-start">將於 2029/3/28 終止</span>
-          <ul class="dc-list">{affected.map((a) => <li>{a}</li>)}</ul>
+          <ul class="dc-plist">{affected.map((a) => <li>{a.icon ? <ProductIcon icon={a.icon} name={a.name} /> : <span class="dc-pdot" aria-hidden="true"></span>}<span>{a.name}</span></li>)}</ul>
         </div>
         <div class="card card--tint tint-lime reveal">
           <span class="chip chip--lime" style="align-self:flex-start">不在終止範圍內</span>
-          <ul class="dc-list">{notAffected.map((n) => <li><strong>{n.name}</strong><br /><span class="dc-muted">{n.note}</span></li>)}</ul>
+          <ul class="dc-plist">{notAffected.map((n) => <li>{n.icon ? <ProductIcon icon={n.icon} name={n.name} /> : <span class="dc-pdot" aria-hidden="true"></span>}<span><strong>{n.name}</strong><br /><span class="dc-muted">{n.note}</span></span></li>)}</ul>
         </div>
       </div>
     </div>
@@ -166,6 +196,7 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
       <div class="grid grid--3">
         {options.map((o) => (
           <div class={`card card--tint tint-${o.accent} reveal`}>
+            <span class="dc-ico dc-ico--lg" set:html={svg(o.icon)} />
             <span class={`chip chip--${o.accent}`} style="align-self:flex-start">{o.tag}</span>
             <h3 style="margin-top:1rem">{o.title}</h3>
             <p>{o.text}</p>
@@ -178,6 +209,7 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
 
   <section class="section section--sunken" id="dc-incentives">
     <div class="wrap">
+      <Image class="dc-ribbon" src={ribbon} alt="" width={130} />
       <div class="section-head reveal">
         <span class="eyebrow">Migration incentives</span>
         <h2>原廠提供的遷移資源與優惠</h2>
@@ -186,6 +218,7 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
       <div class="grid grid--4">
         {incentives.map((i) => (
           <div class="card reveal">
+            <span class="dc-ico" set:html={svg(i.icon)} />
             <span class="chip chip--blue" style="align-self:flex-start">{i.who}</span>
             <h3 style="margin-top:1rem">{i.title}</h3>
             <p>{i.text}</p>
@@ -216,15 +249,23 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
       <ol class="dc-steps">
         {steps.map((s) => (
           <li class="dc-step reveal">
-            <span class="dc-step__n">{s.n}</span>
+            <span class="dc-step__top"><span class="dc-ico dc-ico--round" set:html={svg(s.icon)} /><span class="dc-step__n">{s.n}</span></span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
           </li>
         ))}
       </ol>
       <h3 class="dc-subhead reveal">我們的遷移實戰</h3>
-      <div class="linkcards">
-        <LinkCard title="104 資訊科技 Jira 無痛轉雲端" path="cases/104-jira-cloud-migration/" label="看客戶案例" />
+      <a class="dc-case reveal" href={url('cases/104-jira-cloud-migration/')} data-track="案例：104 資訊科技 Jira 無痛轉雲端">
+        <Image class="dc-case__img" src={caseCover} alt="鈦坦科技獲 Atlassian 原廠頒發獎項" widths={[480, 960]} sizes="(max-width: 900px) 92vw, 440px" />
+        <div class="dc-case__body">
+          <span class="chip chip--lime" style="align-self:flex-start">客戶案例</span>
+          <h3>104 資訊科技：Jira 無痛轉雲端</h3>
+          <p>從決定上雲的契機、選擇合作夥伴的考量，到搬遷後的心得，看 104 資訊科技如何與鈦坦科技一起完成 Jira 地端轉雲端。</p>
+          <span class="arrow-link">看完整案例</span>
+        </div>
+      </a>
+      <div class="linkcards" style="margin-top:1.25rem">
         <LinkCard title="Jira Cloud 跨站搬遷實戰：日期全變 1 月怎麼修" path="blog/jira-cloud-migration-1-dates/" label="看技術文章" />
         <LinkCard title="Jira Cloud 跨站搬遷實戰 2：JSM 搬完要驗的三件事" path="blog/jira-cloud-migration-2-jsm/" label="看技術文章" />
       </div>
@@ -238,8 +279,13 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
         <h2>遷移前，先回答這六個問題</h2>
         <p>這些是評估雲端遷移時最常卡關的地方。先整理好答案，遷移評估會快很多。</p>
       </div>
-      <ol class="dc-check reveal">{checklist.map((c) => <li>{c}</li>)}</ol>
-      <p class="reveal" style="margin-top:2rem"><a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">{cta}</a></p>
+      <div class="dc-checkwrap">
+        <div>
+          <ol class="dc-check reveal">{checklist.map((c) => <li>{c}</li>)}</ol>
+          <p class="reveal" style="margin-top:2rem"><a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">{cta}</a></p>
+        </div>
+        <Image class="dc-art reveal" src={blocks} alt="" width={320} />
+      </div>
     </div>
   </section>
 
@@ -328,15 +374,37 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
     .dc-tl__today { position: static; align-self: flex-start; margin-bottom: 0.6rem; order: -1; }
     .dc-tl__today::after { display: none; }
   }
-  .dc-list { margin: 1.25rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+  .dc-plist { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+  .dc-plist li { display: flex; align-items: center; gap: 0.85rem; background: rgba(255, 255, 255, 0.7); border-radius: 12px; padding: 0.7rem 0.9rem; font-weight: 500; }
+  .dc-pdot { width: 32px; height: 32px; flex: none; border-radius: 9px; background: rgba(9, 30, 66, 0.08); position: relative; }
+  .dc-pdot::after { content: ''; position: absolute; inset: 11px; border-radius: 3px; background: rgba(9, 30, 66, 0.35); }
+  .dc-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--blue, #1868db) 10%, #fff); color: var(--blue, #1868db); margin-bottom: 1rem; flex: none; }
+  .dc-ico :global(svg) { width: 24px; height: 24px; }
+  .dc-ico--lg { width: 56px; height: 56px; border-radius: 16px; background: rgba(255, 255, 255, 0.75); color: var(--ink); }
+  .dc-ico--lg :global(svg) { width: 30px; height: 30px; }
+  .dc-ico--round { border-radius: 50%; margin: 0; }
+  .dc-step__top { display: flex; align-items: center; gap: 0.75rem; }
+  #dc-incentives .wrap { position: relative; }
+  .dc-ribbon { position: absolute; right: 0; top: -1.5rem; width: 130px; height: auto; }
+  @media (max-width: 900px) { .dc-ribbon { display: none; } }
+  .dc-case { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: inherit; transition: box-shadow 0.2s, transform 0.2s; }
+  .dc-case:hover { box-shadow: 0 12px 32px rgba(9, 30, 66, 0.12); transform: translateY(-2px); }
+  .dc-case :global(.dc-case__img) { width: 100%; height: 100%; min-height: 240px; object-fit: cover; display: block; }
+  .dc-case__body { padding: 2rem; display: flex; flex-direction: column; gap: 0.75rem; justify-content: center; }
+  .dc-case__body h3 { margin: 0; font-size: 1.4rem; }
+  .dc-case__body p { margin: 0; }
+  @media (max-width: 900px) { .dc-case { grid-template-columns: minmax(0, 1fr); } }
+  .dc-checkwrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 3rem; align-items: center; }
+  .dc-checkwrap :global(.dc-art) { width: 100%; height: auto; }
+  @media (max-width: 900px) { .dc-checkwrap { grid-template-columns: minmax(0, 1fr); } .dc-checkwrap :global(.dc-art) { display: none; } }
   .dc-muted { color: var(--muted); font-size: 0.92rem; }
   .dc-subhead { margin: 3rem 0 1.25rem; font-size: 1.25rem; }
   .dc-size { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--blue, #1868db); margin-bottom: 0.5rem; }
   .dc-source { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }
   .dc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
-  .dc-step { border-left: 2px solid var(--line); padding: 0.25rem 0 0.25rem 1.25rem; }
+  .dc-step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
   .dc-step__n { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--blue, #1868db); }
-  .dc-step h3 { font-size: 1.1rem; margin: 0.4rem 0 0.5rem; }
+  .dc-step h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
   .dc-step p { font-size: 0.95rem; margin: 0; }
   @media (max-width: 1100px) { .dc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .dc-steps { grid-template-columns: minmax(0, 1fr); } }
