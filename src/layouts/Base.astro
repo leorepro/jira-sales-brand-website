@@ -21,7 +21,7 @@ interface Props {
 }
 const { title, description = site.description, image, cta = true, type = 'website', published, noindex = false, schema } = Astro.props;
 // 搜尋結果的標題約顯示 30 個中文字：文章標題本身已經很長，後面只接品牌短名
-const fullTitle = !title ? site.homeTitle : type === 'article' ? `${title}｜${site.shortName}` : `${title}｜${site.name}`;
+const fullTitle = !title ? site.homeTitle : `${title}｜${site.shortName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const notoCss = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap';
 // 沒有指定分享圖的頁面，用 public/og-default.png
