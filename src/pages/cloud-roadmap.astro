@@ -1,0 +1,336 @@
+---
+// Atlassian Cloud Roadmap 2026–2027 重點功能：左右交錯的垂直時間軸 + 上方過濾器。
+// 資料在 src/data/cloud-roadmap.ts（來源：https://www.atlassian.com/roadmap/cloud）。
+// 過濾與左右分欄都在瀏覽器端做：每次過濾後，把看得到的項目依序一左一右重新排進兩欄。
+// GA：過濾按鈕帶 data-filter → 全站的 filter_click；「了解更多」是 <summary> → faq_open（click_text 為「Roadmap：功能名稱」）；
+//     「看原廠說明」是站外連結 → outbound_click。click_area 都是區塊 id（rm-timeline）。
+import Base from '../layouts/Base.astro';
+import ProductIcon from '../components/ProductIcon.astro';
+import { Image } from 'astro:assets';
+import { contact } from '../data/site';
+import { url } from '../data/util';
+import { roadmapItems, roadmapApps, roadmapCategories, roadmapSource, roadmapUpdated, roadmapLink } from '../data/cloud-roadmap';
+import hero from '../assets/illustrations/roadmap-hero.png';
+import blocks from '../assets/illustrations/blocks.png';
+import ribbon from '../assets/illustrations/ribbon.png';
+
+const statusUrl = 'https://status.atlassian.com/';
+const stLabel = { soon: '即將推出', rel: '已發布' } as const;
+
+// 季度由新到舊；同一季「即將推出」排在「已發布」前面
+const items = roadmapItems
+  .map((it, i) => ({ ...it, i }))
+  .sort((a, b) => b.q.localeCompare(a.q) || (a.st === b.st ? a.i - b.i : a.st === 'soon' ? -1 : 1))
+  .map((it, i) => ({ ...it, i }));
+const quarters = [...new Set(items.map((it) => it.q))];
+const years = [...new Set(quarters.map((q) => q.slice(0, 4)))];
+const yearArt: Record<string, { img: ImageMetadata; note: string }> = {
+  '2027': { img: ribbon, note: '原廠預告中的功能' },
+  '2026': { img: blocks, note: '今年已發布與年底前預計推出的功能' },
+};
+const usedApps = Object.keys(roadmapApps).filter((k) => items.some((it) => it.apps.includes(k)));
+const usedCats = Object.keys(roadmapCategories).filter((k) => items.some((it) => it.cat === k));
+const count = (st: string) => items.filter((it) => it.st === st).length;
+const gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
+const chart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+const generic: Record<string, string> = { admin: gear, analytics: chart };
+---
+<Base title="Atlassian Cloud Roadmap 2026–2027：Jira、Confluence、JSM、Rovo 重點功能時間軸" description="依 Atlassian 原廠 Cloud Roadmap 整理 2026–2027 年的重點功能：Jira、Confluence、Jira Service Management、Rovo、Bitbucket、Guard 等產品已發布與即將推出的功能，可依狀態、年份、產品與分類篩選。">
+  <section class="page-hero" id="rm-hero">
+    <div class="wrap hero-split">
+      <div>
+        <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>Cloud Roadmap</span></nav>
+        <span class="eyebrow">Atlassian Cloud Roadmap</span>
+        <h1>Atlassian Cloud Roadmap 2026–2027 重點功能</h1>
+        <p>Atlassian Cloud 每一季都有新功能上線。這裡依原廠公開的 Cloud Roadmap，整理 2026 到 2027 年<strong>已發布</strong>與<strong>即將推出</strong>的重點功能，用時間軸一次看完，並可依產品與分類篩選。</p>
+        <ul class="rm-stats">
+          <li><strong>{count('soon')}</strong><span>即將推出</span></li>
+          <li><strong>{count('rel')}</strong><span>已發布</span></li>
+          <li><strong>{usedApps.length}</strong><span>涵蓋產品</span></li>
+        </ul>
+        <p style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem 1rem">
+          <a class="btn btn--primary" href="#rm-timeline">看時間軸</a>
+          <a class="btn btn--ghost" href={roadmapSource} target="_blank" rel="noopener">看原廠 Cloud Roadmap ↗</a>
+        </p>
+        <p class="rm-src">資料來源：Atlassian Cloud Roadmap（原廠更新日 {roadmapUpdated}）</p>
+      </div>
+      <Image class="rm-hero__img" src={hero} alt="Atlassian Cloud Roadmap 主視覺：雙手拿著望遠鏡眺望" widths={[480, 760, 1100]} sizes="(max-width: 1000px) 90vw, 560px" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section section--plain" id="rm-timeline">
+    <div class="wrap">
+      <div class="rm-filter" data-rm-filter>
+        <div class="rm-filter__row">
+          <span class="rm-filter__label">狀態</span>
+          <div class="rm-seg" role="group" aria-label="依狀態篩選">
+            <button type="button" class="is-on" data-filter data-g="st" data-v="" data-track="狀態：全部">全部</button>
+            <button type="button" data-filter data-g="st" data-v="soon" data-track="狀態：即將推出">即將推出</button>
+            <button type="button" data-filter data-g="st" data-v="rel" data-track="狀態：已發布">已發布</button>
+          </div>
+          <span class="rm-filter__label">年份</span>
+          <div class="rm-seg" role="group" aria-label="依年份篩選">
+            <button type="button" class="is-on" data-filter data-g="year" data-v="" data-track="年份：全部">全部</button>
+            {years.map((y) => <button type="button" data-filter data-g="year" data-v={y} data-track={`年份：${y}`}>{y}</button>)}
+          </div>
+          <span class="rm-filter__count" aria-live="polite"><strong data-rm-count>{items.length}</strong> / {items.length} 項</span>
+          <button type="button" class="rm-clear" data-filter data-rm-clear data-track="清除篩選" hidden>清除篩選</button>
+        </div>
+        <div class="rm-filter__row">
+          <span class="rm-filter__label">產品</span>
+          <div class="rm-chips" role="group" aria-label="依產品篩選（可複選）">
+            {usedApps.map((k) => (
+              <button type="button" class="rm-chip" aria-pressed="false" title={roadmapApps[k].name} data-filter data-g="app" data-v={k} data-track={`產品：${roadmapApps[k].name}`}>
+                {roadmapApps[k].icon ? <ProductIcon icon={roadmapApps[k].icon} name={roadmapApps[k].name} /> : <span class="rm-gicon" set:html={generic[k]} />}
+                {roadmapApps[k].short || roadmapApps[k].name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="rm-filter__row">
+          <span class="rm-filter__label">分類</span>
+          <div class="rm-chips" role="group" aria-label="依分類篩選（可複選）">
+            {usedCats.map((k) => <button type="button" class="rm-chip" aria-pressed="false" data-filter data-g="cat" data-v={k} data-track={`分類：${roadmapCategories[k]}`}>{roadmapCategories[k]}</button>)}
+          </div>
+        </div>
+      </div>
+
+      <p class="rm-empty" data-rm-empty hidden>沒有符合條件的功能，請放寬篩選條件。</p>
+
+      {years.map((y) => (
+        <div class="rm-year" data-rm-year={y}>
+          <div class="rm-year__head">
+            <Image src={yearArt[y].img} alt="" widths={[160, 320]} sizes="120px" />
+            <div><strong>{y}</strong><span>{yearArt[y].note}</span></div>
+          </div>
+          {quarters.filter((q) => q.startsWith(y)).map((q) => {
+            const list = items.filter((it) => it.q === q);
+            return (
+              <div class="rm-group" data-rm-group>
+                <h2 class="rm-q"><span>{q.slice(0, 4)} {q.slice(4)}</span><small><b data-rm-qcount>{list.length}</b> 項</small></h2>
+                <div class="rm-body">
+                  {[0, 1].map((side) => (
+                    <div class:list={['rm-col', side ? 'rm-col--r' : 'rm-col--l']} data-rm-col>
+                      {list.filter((_, n) => n % 2 === side).map((it) => (
+                        <article class:list={['rm-item', `rm-item--${it.st}`]} style={`--i:${it.i}`} data-i={it.i} data-st={it.st} data-year={y} data-cat={it.cat} data-apps={it.apps.join(' ')}>
+                          <span class="rm-dot" aria-hidden="true"></span>
+                          <div class="rm-card">
+                            <div class="rm-card__top">
+                              <span class:list={['rm-badge', `rm-badge--${it.st}`]}>{stLabel[it.st]}</span>
+                              <span class="rm-cat">{roadmapCategories[it.cat]}</span>
+                            </div>
+                            <h3>{it.zh}</h3>
+                            <p class="rm-en">{it.title}</p>
+                            <ul class="rm-apps" aria-label="適用產品">
+                              {it.apps.map((k) => (
+                                <li>
+                                  {roadmapApps[k].icon ? <ProductIcon icon={roadmapApps[k].icon} name={roadmapApps[k].name} /> : <span class="rm-gicon" set:html={generic[k]} />}
+                                  {roadmapApps[k].name}
+                                </li>
+                              ))}
+                            </ul>
+                            <details class="rm-more">
+                              <summary data-track={`Roadmap：${it.title}`}>了解更多</summary>
+                              <p>{it.sum}</p>
+                              <dl>
+                                <div><dt>狀態</dt><dd>{stLabel[it.st]}</dd></div>
+                                <div><dt>時程</dt><dd>{q.slice(0, 4)} {q.slice(4)}</dd></div>
+                                <div><dt>分類</dt><dd>{roadmapCategories[it.cat]}</dd></div>
+                              </dl>
+                              <a href={roadmapLink(it.slug)} target="_blank" rel="noopener" data-track={`原廠說明：${it.title}`}>看原廠說明 ↗</a>
+                            </details>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+
+      <p class="rm-note">時程與內容以 <a href={roadmapSource} target="_blank" rel="noopener">Atlassian 原廠 Cloud Roadmap</a> 為準。原廠說明 roadmap 只代表產品方向、不是交付承諾，功能與時間都可能調整，不建議當成採購決策的唯一依據。功能名稱保留原廠英文，中文重點由鈦坦科技整理。</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="rm-status">
+    <div class="wrap">
+      <a class="rm-status" href={statusUrl} target="_blank" rel="noopener" data-track="Atlassian 服務狀態">
+        <span class="rm-status__dot" aria-hidden="true"></span>
+        <span class="rm-status__text"><strong>Jira 或 Confluence 連不上？先看原廠服務狀態</strong><span>Atlassian Status 即時公告 Jira、Jira Service Management、Confluence、Bitbucket、Rovo、Loom、Trello 等雲端服務的運作狀況與事件處理進度。</span></span>
+        <span class="rm-status__go">status.atlassian.com ↗</span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .rm-hero__img { width: 100%; height: auto; }
+  .rm-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0; margin: 1.5rem 0 0; }
+  .rm-stats li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.7rem 1.1rem; min-width: 104px; }
+  .rm-stats strong { display: block; font-size: 1.7rem; line-height: 1.1; color: var(--ink); }
+  .rm-stats span { font-size: 0.85rem; color: var(--muted); }
+  .rm-src { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+
+  /* 過濾器 */
+  .rm-filter { position: sticky; top: var(--rm-top, 72px); z-index: 20; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.7rem 1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; margin-bottom: 2.5rem; }
+  .rm-filter__row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; min-width: 0; }
+  .rm-filter__label { font-size: 0.8rem; font-weight: 600; color: var(--muted); flex: none; }
+  .rm-seg { display: inline-flex; background: var(--pill); border-radius: 999px; padding: 3px; margin-right: 0.6rem; }
+  .rm-seg button { border: 0; background: none; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--text); padding: 0.35rem 0.9rem; border-radius: 999px; cursor: pointer; }
+  .rm-seg button.is-on { background: var(--ink); color: #fff; }
+  .rm-filter__count { margin-left: auto; font-size: 0.88rem; color: var(--muted); }
+  .rm-filter__count strong { color: var(--ink); font-size: 1.05rem; }
+  .rm-clear { border: 0; background: var(--yellow); color: var(--ink); font: inherit; font-size: 0.85rem; font-weight: 700; padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer; }
+  .rm-chips { display: flex; gap: 0.3rem; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .rm-chip { display: inline-flex; align-items: center; gap: 0.4rem; border: 1.5px solid var(--line); background: var(--surface); font: inherit; font-size: 0.8rem; font-weight: 500; color: var(--text); padding: 0.22rem 0.6rem 0.22rem 0.4rem; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: border-color 0.15s, background 0.15s; }
+  .rm-chips[aria-label^='依分類'] .rm-chip { padding-left: 0.75rem; }
+  .rm-chip:hover { border-color: var(--ink); }
+  .rm-chip[aria-pressed='true'] { border-color: var(--blue); background: #e9f2ff; color: #0b4fb3; font-weight: 600; }
+  .rm-chip .picon, .rm-apps .picon { width: 18px; height: 18px; }
+  .rm-gicon { width: 18px; height: 18px; border-radius: 5px; background: #44546f; color: #fff; display: grid; place-items: center; flex: none; }
+  .rm-gicon svg { width: 12px; height: 12px; }
+  .rm-empty { text-align: center; padding: 3rem 0; color: var(--muted); font-size: 1.05rem; }
+
+  /* 年份橫幅 */
+  .rm-year__head { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1rem 0 0.5rem; }
+  .rm-year__head img { width: 104px; height: auto; }
+  .rm-year__head strong { display: block; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; color: var(--ink); letter-spacing: -0.02em; }
+  .rm-year__head span { color: var(--muted); font-size: 0.95rem; }
+
+  /* 時間軸 */
+  .rm-group { position: relative; padding-bottom: 1.5rem; }
+  .rm-group::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: linear-gradient(180deg, var(--blue), #9cc3ff); border-radius: 3px; }
+  .rm-q { position: sticky; top: calc(var(--rm-top, 72px) + var(--rm-fh, 0px) + 10px); z-index: 5; display: flex; justify-content: center; margin: 0 0 1.75rem; font-size: 1rem; pointer-events: none; }
+  .rm-q span { background: var(--blue); color: #fff; font-weight: 700; padding: 0.45rem 1.1rem; border-radius: 999px 0 0 999px; font-family: var(--mono); letter-spacing: 0.04em; }
+  .rm-q small { background: var(--ink); color: #fff; font-weight: 500; font-size: 0.85rem; padding: 0.45rem 0.9rem; border-radius: 0 999px 999px 0; display: flex; align-items: center; gap: 0.25rem; }
+  .rm-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 76px; align-items: start; }
+  .rm-col { display: flex; flex-direction: column; gap: 22px; }
+  .rm-col--r { padding-top: 56px; }
+  .rm-item { position: relative; }
+  .rm-item[hidden] { display: none; }
+  .rm-dot { position: absolute; top: 26px; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3.5px solid var(--blue); z-index: 2; }
+  .rm-item--soon .rm-dot { border-color: var(--orange); }
+  .rm-col--l .rm-dot { right: -45.5px; }
+  .rm-col--r .rm-dot { left: -45.5px; }
+  .rm-item::after { content: ''; position: absolute; top: 32px; height: 2px; width: 32px; background: var(--line); }
+  .rm-col--l .rm-item::after { right: -32px; }
+  .rm-col--r .rm-item::after { left: -32px; }
+  .rm-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.15rem 1.25rem 1rem; transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s; }
+  .rm-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .rm-item--soon .rm-card { border-top: 3px solid var(--orange); }
+  .rm-item--rel .rm-card { border-top: 3px solid var(--blue); }
+  .rm-card__top { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .rm-badge { font-size: 0.74rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 6px; letter-spacing: 0.02em; }
+  .rm-badge--soon { background: #fff0d9; color: #a84300; }
+  .rm-badge--rel { background: #e3f4d2; color: #3b5a12; }
+  .rm-cat { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
+  .rm-card h3 { font-size: 1.12rem; line-height: 1.4; margin: 0; }
+  .rm-en { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+  .rm-apps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 0.45rem; padding: 0; margin: 0.75rem 0 0; }
+  .rm-apps li { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--text); background: var(--sunken); border-radius: 999px; padding: 0.2rem 0.6rem 0.2rem 0.35rem; }
+  .rm-more { margin-top: 0.8rem; border-top: 1px dashed var(--line); padding-top: 0.6rem; }
+  .rm-more summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; color: var(--blue); list-style: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .rm-more summary::-webkit-details-marker { display: none; }
+  .rm-more summary::after { content: '+'; font-size: 1.05rem; line-height: 1; }
+  .rm-more[open] summary::after { content: '–'; }
+  .rm-more p { margin: 0.6rem 0 0; font-size: 0.95rem; line-height: 1.7; color: var(--text); }
+  .rm-more dl { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0.7rem 0 0; font-size: 0.82rem; }
+  .rm-more dl div { display: flex; gap: 0.4rem; }
+  .rm-more dt { color: var(--muted); }
+  .rm-more dd { margin: 0; font-weight: 600; color: var(--ink); }
+  .rm-more a { display: inline-block; margin-top: 0.7rem; font-size: 0.88rem; font-weight: 600; }
+  .rm-note { max-width: 860px; margin: 2rem auto 0; font-size: 0.88rem; color: var(--muted); text-align: center; line-height: 1.7; }
+
+  /* 服務狀態 */
+  .rm-status { display: flex; align-items: center; gap: 1.1rem; background: var(--dark); color: #c9cbd1; border-radius: var(--radius); padding: 1.4rem 1.6rem; }
+  .rm-status:hover { text-decoration: none; }
+  .rm-status__dot { width: 14px; height: 14px; border-radius: 50%; background: #5ad17a; box-shadow: 0 0 0 6px rgba(90, 209, 122, 0.2); flex: none; }
+  .rm-status__text { flex: 1; display: grid; gap: 0.25rem; }
+  .rm-status__text strong { color: #fff; font-size: 1.1rem; }
+  .rm-status__text span { font-size: 0.92rem; line-height: 1.6; }
+  .rm-status__go { flex: none; color: #fff; font-weight: 600; font-family: var(--mono); font-size: 0.9rem; border: 1.5px solid rgba(255, 255, 255, 0.5); padding: 0.5rem 1rem; border-radius: 999px; }
+  .rm-status:hover .rm-status__go { background: #fff; color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .rm-filter { position: static; padding: 0.8rem; }
+    .rm-filter__count { margin-left: 0; }
+    .rm-filter__row { flex-wrap: nowrap; }
+    .rm-filter__row:first-child { flex-wrap: wrap; }
+    .rm-seg { margin-right: 0; }
+    .rm-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .rm-q { position: static; justify-content: flex-start; padding-left: 0; }
+    .rm-group::before { left: 9px; margin-left: 0; }
+    .rm-body { display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding-left: 34px; }
+    .rm-col { display: contents; }
+    .rm-item { order: var(--i); }
+    .rm-col--l .rm-dot, .rm-col--r .rm-dot { left: -32.5px; right: auto; }
+    .rm-col--l .rm-item::after, .rm-col--r .rm-item::after { left: -18px; right: auto; width: 18px; }
+    .rm-year__head { justify-content: flex-start; }
+    .rm-year__head img { width: 72px; }
+    .rm-status { flex-wrap: wrap; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-rm-filter]');
+  if (root) {
+    const state = { st: '', year: '', app: new Set<string>(), cat: new Set<string>() };
+    const items = [...document.querySelectorAll<HTMLElement>('.rm-item')];
+    const countEl = document.querySelector('[data-rm-count]')!;
+    const clearBtn = root.querySelector<HTMLElement>('[data-rm-clear]')!;
+    const emptyEl = document.querySelector<HTMLElement>('[data-rm-empty]')!;
+
+    const apply = () => {
+      let shown = 0;
+      for (const it of items) {
+        const apps = (it.dataset.apps || '').split(' ');
+        const ok = (!state.st || it.dataset.st === state.st) && (!state.year || it.dataset.year === state.year) && (!state.app.size || apps.some((a) => state.app.has(a))) && (!state.cat.size || state.cat.has(it.dataset.cat || ''));
+        it.hidden = !ok;
+        if (ok) shown++;
+      }
+      // 每一季把看得到的項目依序一左一右重新排進兩欄
+      document.querySelectorAll<HTMLElement>('[data-rm-group]').forEach((g) => {
+        const cols = g.querySelectorAll<HTMLElement>('[data-rm-col]');
+        const vis = [...g.querySelectorAll<HTMLElement>('.rm-item')].filter((it) => !it.hidden).sort((a, b) => Number(a.dataset.i) - Number(b.dataset.i));
+        vis.forEach((it, n) => cols[n % 2].appendChild(it));
+        g.hidden = vis.length === 0;
+        g.querySelector('[data-rm-qcount]')!.textContent = String(vis.length);
+      });
+      document.querySelectorAll<HTMLElement>('[data-rm-year]').forEach((y) => { y.hidden = !y.querySelector('[data-rm-group]:not([hidden])'); });
+      countEl.textContent = String(shown);
+      emptyEl.hidden = shown > 0;
+      clearBtn.hidden = !(state.st || state.year || state.app.size || state.cat.size);
+      root.querySelectorAll<HTMLElement>('[data-g]').forEach((b) => {
+        const g = b.dataset.g as 'st' | 'year' | 'app' | 'cat';
+        const v = b.dataset.v || '';
+        if (g === 'st' || g === 'year') b.classList.toggle('is-on', state[g] === v);
+        else b.setAttribute('aria-pressed', String(state[g].has(v)));
+      });
+    };
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('button');
+      if (!b) return;
+      if (b.hasAttribute('data-rm-clear')) { state.st = ''; state.year = ''; state.app.clear(); state.cat.clear(); }
+      else {
+        const g = b.dataset.g as 'st' | 'year' | 'app' | 'cat';
+        const v = b.dataset.v || '';
+        if (g === 'st' || g === 'year') state[g] = v;
+        else state[g].has(v) ? state[g].delete(v) : state[g].add(v);
+      }
+      apply();
+    });
+
+    // 過濾器黏在頁首下方；季度標籤再黏在過濾器下方
+    const header = document.querySelector<HTMLElement>('.header');
+    const setVars = () => {
+      document.documentElement.style.setProperty('--rm-top', `${(header?.offsetHeight || 64) + 8}px`);
+      document.documentElement.style.setProperty('--rm-fh', `${root.offsetHeight}px`);
+    };
+    setVars();
+    addEventListener('resize', setVars);
+  }
+</script>
