@@ -13,7 +13,7 @@ const hero = (p: any) => (p.media.hero ? images[`../../assets/product-media/${p.
 import HeroPanel from '../../components/HeroPanel.astro';
 import roadmapHero from '../../assets/illustrations/roadmap-hero.png';
 // 頁首右側面板：列出全部產品，點了進產品頁
-const heroItems = [...products.map((p: any) => ({ icon: p.icon, title: p.name, note: p.category, href: url(`products/${p.key}/`) })), { icon: 'roadmap', title: 'Cloud 功能路線圖', note: '2026–2027 重點功能', href: url('cloud-roadmap/') }];
+const heroItems = [...products.map((p: any) => ({ icon: p.icon, title: p.name, note: p.category, href: url(`products/${p.key}/`) })), { icon: 'roadmap', title: '雲端產品路線圖', note: '2026–2027 重點功能', href: url('cloud-roadmap/') }];
 ---
 <Base cta={false} title="Atlassian 產品介紹：Jira、Confluence、JSM、Guard" description="Jira、Confluence、Loom、Trello、Bitbucket、Jira Service Management、Atlassian Guard：鈦坦科技最常協助企業導入的 Atlassian 產品介紹。">
   <section class="page-hero">
@@ -53,11 +53,11 @@ const heroItems = [...products.map((p: any) => ({ icon: p.icon, title: p.name, n
 
   <section class="section section--tight" id="product_roadmap">
     <div class="wrap">
-      <a class="pp-roadmap reveal" href={url('cloud-roadmap/')} data-track="Cloud 功能路線圖 2026–2027">
+      <a class="pp-roadmap reveal" href={url('cloud-roadmap/')} data-track="雲端產品路線圖 2026–2027">
         <Image src={roadmapHero} alt="" widths={[360, 640]} sizes="(max-width: 700px) 60vw, 300px" />
         <span class="pp-roadmap__text">
           <span class="eyebrow">Cloud Roadmap</span>
-          <strong>Atlassian Cloud 功能路線圖 2026–2027</strong>
+          <strong>Atlassian 雲端產品路線圖 2026–2027</strong>
           <span>這些產品最近上線了什麼、接下來會推出什麼？依原廠 Cloud Roadmap 整理成時間軸，可依產品與分類篩選。</span>
           <span class="arrow-link">看功能路線圖</span>
         </span>

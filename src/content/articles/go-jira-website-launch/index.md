@@ -1,6 +1,6 @@
 ---
 title: "GO Jira 官方網站全新上線"
-description: "鈦坦科技 Atlassian 代理服務的官方網站上線：產品介紹、Atlassian AI、組合方案、成功案例、技術文章、Data Center 遷移指南與 Cloud 功能路線圖，都整理在這裡。"
+description: "鈦坦科技 Atlassian 代理服務的官方網站上線：產品介紹、Atlassian AI、組合方案、成功案例、技術文章、Data Center 遷移指南與雲端產品路線圖，都整理在這裡。"
 category: news
 date: 2026-12-08
 tags: ["鈦坦科技"]
@@ -12,7 +12,7 @@ author: "新加坡商鈦坦科技"
 ## 認識產品
 
 - [產品介紹](../../products/)：Jira、Jira Product Discovery、Confluence、Loom、Trello、Bitbucket、Jira Service Management、Customer Service Management 與 Atlassian Guard，每個產品都有獨立的介紹頁，說明適合的團隊、核心功能與方案差異
-- [Cloud 功能路線圖 2026–2027](../../cloud-roadmap/)：依原廠 Cloud Roadmap 整理成時間軸，可依產品與分類篩選，快速看到最近上線與即將推出的功能
+- [雲端產品路線圖 2026–2027](../../cloud-roadmap/)：依原廠 Cloud Roadmap 整理成時間軸，可依產品與分類篩選，快速看到最近上線與即將推出的功能
 - [Atlassian AI](../../ai/)：Rovo 企業 AI、Teamwork Graph、人與 Agent 協作的 [AMP](../../ai/amp/)，以及原廠在 AI 安全上的做法
 
 ## 規劃導入
