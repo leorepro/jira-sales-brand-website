@@ -53,8 +53,12 @@ const isCurrent = (path: string) => current.startsWith(url(path));
                     <span><strong>{p.name}</strong><span class="desc">{p.category}</span></span>
                   </a>
                 ))}
+                <a class="dropdown__product" href={url('cloud-roadmap/')} aria-current={current.startsWith(url('cloud-roadmap/')) ? 'page' : undefined}>
+                  <ProductIcon icon="roadmap" name="Cloud 功能路線圖" />
+                  <span><strong>Cloud 功能路線圖</strong><span class="desc">2026–2027 重點功能</span></span>
+                </a>
               </div>
-              <div class="dropdown__all dropdown__all--two"><a href={url(item.path)}>查看全部產品 →</a><a href={url('cloud-roadmap/')} aria-current={current.startsWith(url('cloud-roadmap/')) ? 'page' : undefined}>Cloud 功能路線圖 2026–2027 →</a></div>
+              <div class="dropdown__all"><a href={url(item.path)}>查看全部產品 →</a></div>
             </div>
           </div>
         ) : (

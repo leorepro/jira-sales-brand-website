@@ -24,9 +24,11 @@ const main = [
       </div>
       <div>
         <h2 class="footer__h">產品</h2>
-        <ul>{products.map((p) => <li><a href={url(`products/${p.key}/`)}>{p.name}</a></li>)}</ul>
+        <ul>
+          {products.map((p) => <li><a href={url(`products/${p.key}/`)}>{p.name}</a></li>)}
+          <li><a href={url('cloud-roadmap/')}>Cloud 功能路線圖</a></li>
+        </ul>
         <a class="footer__more" href={url('products/')}>查看全部產品 →</a>
-        <a class="footer__more" href={url('cloud-roadmap/')}>Cloud 功能路線圖 →</a>
       </div>
       <div>
         <h2 class="footer__h">組合方案</h2>
