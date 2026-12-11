@@ -11,7 +11,10 @@ import { site } from '../data/site';
 import { url } from '../data/util';
 
 interface Props {
-  title?: string; description?: string; image?: string; cta?: boolean; type?: 'website' | 'article';
+  title?: string;
+  // exactTitle：完整的 <title>，不再自動加「｜GO Jira」結尾（例如指定品牌放前面的頁面）
+  exactTitle?: string;
+  description?: string; image?: string; cta?: boolean; type?: 'website' | 'article';
   /** 文章發布日期（輸出 article:published_time） */
   published?: Date;
   /** 不讓搜尋引擎收錄（例如 404 頁） */
@@ -19,9 +22,9 @@ interface Props {
   /** 結構化資料（JSON-LD），可傳一個或多個 schema.org 物件 */
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, description = site.description, image, cta = true, type = 'website', published, noindex = false, schema } = Astro.props;
+const { title, exactTitle, description = site.description, image, cta = true, type = 'website', published, noindex = false, schema } = Astro.props;
 // 搜尋結果的標題約顯示 30 個中文字：文章標題本身已經很長，後面只接品牌短名
-const fullTitle = !title ? site.homeTitle : `${title}｜${site.shortName}`;
+const fullTitle = exactTitle ? exactTitle : !title ? site.homeTitle : `${title}｜${site.shortName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const notoCss = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap';
 // 沒有指定分享圖的頁面，用 public/og-default.png

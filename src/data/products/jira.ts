@@ -4,6 +4,8 @@
 export default {
   // ── 頁首與「核心功能」四格 ──
   key: 'jira', icon: 'jira', tone: 'teamwork', name: 'Jira', category: '專案與工作管理',
+    // 搜尋結果標題（完整 <title>，不會再加結尾）；沒填就用「名稱｜分類：導入、授權與教育訓練｜GO Jira」
+    seoTitle: 'GO Jira｜新加坡商鈦坦科技｜Jira 導入、授權與教育訓練',
     headline: '從規劃到交付，所有工作都在同一個地方',
     description: '用工作項目、看板與時程表把團隊的工作攤開來，搭配自動化規則減少重複操作。軟體、行銷、營運等不同團隊都能用同一套工具協作。',
     features: [

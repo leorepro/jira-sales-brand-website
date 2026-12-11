@@ -55,7 +55,7 @@ const linkedId = 'path' in p.link ? p.link.path.replace(/\/$/, '').split('/').po
 const tagged = all.filter((a) => a.data.tags.some((t: string) => p.relatedTags.some((r: string) => t.toLowerCase() === r.toLowerCase())));
 const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) => a.id !== linkedId)].slice(0, 3);
 ---
-<Base cta={false} title={`${p.name}｜${p.category}：導入、授權與教育訓練`} description={`${p.name}：${p.headline}。${p.description}`} image={hero?.src} schema={schema}>
+<Base cta={false} title={`${p.name}｜${p.category}：導入、授權與教育訓練`} exactTitle={p.seoTitle} description={`${p.name}：${p.headline}。${p.description}`} image={hero?.src} schema={schema}>
   <section class={`pp-hero tone-${p.tone}`}>
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/')}>產品</a><span>/</span><span>{p.name}</span></nav>
