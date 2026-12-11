@@ -9,12 +9,12 @@ author: "鈦坦科技｜你的 Jira 神隊友"
 sourceUrl: "https://medium.com/titansoft-atlassian-consultant/atlassian-news-atlassian-data-center-2029-%E6%AD%A3%E5%BC%8F%E7%B5%82%E6%AD%A2-%E5%AE%8C%E6%95%B4%E6%99%82%E7%A8%8B-faq-%E8%88%87%E9%9B%B2%E7%AB%AF%E9%81%B7%E7%A7%BB%E6%8C%87%E5%8D%97-b8f57a43b570"
 ---
 
-#### Atlassian 宣布 Data Center 產品線將於 2029 年 3 月 28 日全面終止生命週期 (End of Life, EOL)，包含 Jira Software、Jira Service Management、Confluence、Bamboo、Crowd 等核心產品。這不僅是產品下架，更是一個技術與商業策略的轉折點：未來的創新將完全聚焦在 Atlassian Cloud。
+#### Atlassian 宣布 Data Center 產品線將於 2029 年 3 月 28 日全面終止生命週期 (End of Life, EOL)，包含 Jira Software、Jira Service Management、Confluence、Crowd 等核心產品。這不僅是產品下架，更是一個技術與商業策略的轉折點：未來的創新將完全聚焦在 Atlassian Cloud。
 以下整理官方最新 FAQ、重大時程與遷移建議，幫助企業提前布局。
 
 ![Atlassian Data Center 2029 正式終止！完整時程、FAQ 與雲端遷移指南](./image-01.webp)
 
-Atlassian 宣布 Data Center 產品線將於 2029 年 3 月 28 日全面終止生命週期 (End of Life, EOL)，包含 Jira Software、Jira Service Management、Confluence、Bamboo、Crowd 等核心產品。  
+Atlassian 宣布 Data Center 產品線將於 2029 年 3 月 28 日全面終止生命週期 (End of Life, EOL)，包含 Jira Software、Jira Service Management、Confluence、Crowd 等核心產品。  
 這不僅是產品下架，更是一個技術與商業策略的轉折點：未來的創新將完全聚焦在 Atlassian Cloud。  
 以下整理官方最新 FAQ、重大時程與遷移建議，幫助企業提前布局。
 
@@ -25,7 +25,7 @@ Atlassian 宣布 Data Center 產品線將於 2029 年 3 月 28 日全面終止�
 Atlassian 的核心產品策略已全面聚焦 <strong>Cloud 雲端平台</strong>，原因包括：
 
 <strong>1. 雲端創新速度</strong>  
- Atlassian Cloud 每月部署次數超過 <strong>8,000 次</strong>，能快速提供最新功能，例如 <strong>Rovo AI</strong>、跨產品自動化、Teamwork Graph 數據整合，這些功能 Data Center 無法同步。（資料來源：[https://www.atlassian.com/licensing/data-center-end-of-life?utm\_source=chatgpt.com#data-center-eol-general-questions](https://www.atlassian.com/licensing/data-center-end-of-life?utm_source=chatgpt.com#data-center-eol-general-questions)）
+ Atlassian Cloud 每月部署次數超過 <strong>8,000 次</strong>，能快速提供最新功能，例如 <strong>Rovo AI</strong>、跨產品自動化、Teamwork Graph 數據整合，這些功能 Data Center 無法同步。（資料來源：[https://www.atlassian.com/licensing/data-center-end-of-life?utm\_source=chatgpt.com#data-center-eol-general-questions](https://www.atlassian.com/licensing/data-center-end-of-life#data-center-eol-general-questions)）
 
 <strong>2. 成本結構更優</strong>  
  無需自建硬體、維護伺服器與管理安全修補，客戶經過遷移會看到較低成本、減少停機風險與安全問題。
@@ -47,18 +47,18 @@ Atlassian 的核心產品策略已全面聚焦 <strong>Cloud 雲端平台</stron
     停止對 <strong>新客戶</strong> 銷售授權  
     新客戶將無法再購買或要求報價任何受影響的 Data Center 產品與相關 App 授權。
 - <strong>2028/3/30</strong>  
-    停止對 <strong>既有客戶</strong> 銷售或續購授權  
-    既有客戶將無法再購買受影響的 Data Center 產品與相關 App 授權，也無法擴充現有授權。
+    停止對 <strong>既有客戶</strong> 銷售新授權與擴充  
+    既有客戶將無法再新購受影響的 Data Center 產品與相關 App 授權，也無法擴充現有授權；既有授權仍可續約至 2029/3/28。
 - <strong>2029/3/28</strong>  
     <strong>Data Center 產品終止服務（End of Life）</strong>  
     所有 Data Center 產品與 App 將停止支援與安全修補，環境將轉為唯讀模式。任何續約將依比例計算至此日期。  
-    ＊官方提供「延長維護（Extended Maintenance）」選項，但僅限特例且需額外費用。
+    ＊官方提供「延長維護（Extended Maintenance）」選項，但僅限特例、需經原廠個案審核。
 
 💡 <strong>例外</strong>：
 
-- <strong>Bitbucket Data Center</strong> 不在 EOL 範圍，將提供 Hybrid License 允許同時使用 Bitbucket DC 與 Bitbucket Cloud。
+- <strong>Bitbucket Data Center</strong> 與 <strong>Bamboo Data Center</strong> 不在 EOL 範圍，將提供 Bitbucket Hybrid License，允許同時使用 Bitbucket DC、Bamboo DC 與 Bitbucket Cloud。
 - <strong>Jira Align Data Center</strong> 不受此計畫影響。
-- 特殊產業可申請 <strong>Extended Maintenance</strong>，但需額外費用並經個案審核。
+- 有特殊需求的客戶可向原廠申請 <strong>Extended Maintenance</strong>，需經個案審核。
 
 ### ❓ 常見問題 (FAQ)
 
@@ -66,16 +66,16 @@ Atlassian 的核心產品策略已全面聚焦 <strong>Cloud 雲端平台</stron
 ➡️ 可以，但 <strong>2029/3/28 之後</strong>將不再有任何技術支援或安全性更新，連網環境將面臨極大資安風險。
 
 <strong>Q2. 我已經購買的授權可以續約多久？</strong>  
-➡️ 現有客戶最晚可續約至 <strong>2028/3/30</strong>，續約期限不得超過 2029/3/28。
+➡️ 現有客戶可依目前的人數與 App 續約至 <strong>2029/3/28</strong>；若 12 個月的續約會超過這天，費用會按比例計算到 2029/3/28。但自 <strong>2028/3/30</strong> 起不能再新購、擴充人數或購買 Marketplace App。
 
 <strong>Q3. 我的外掛 (Marketplace App) 怎麼辦？</strong>  
 ➡️ Data Center App 將陸續停止更新，建議提前確認是否有 <strong>Cloud 版本</strong>或可替代方案。
 
 <strong>Q4. 如果我有法規或資料駐地要求，Cloud 能符合嗎？</strong>  
-➡️ Atlassian Cloud 已支援 <strong>資料駐地 (Data Residency)</strong> 與 <strong>FedRAMP High / IL5</strong>，可滿足政府、金融等高度合規需求。
+➡️ Atlassian Cloud 已支援 <strong>資料駐地 (Data Residency)</strong>，並提供 FedRAMP Moderate 授權的 Atlassian Government Cloud 與單一租戶的 Atlassian Isolated Cloud。<strong>FedRAMP High / IL5</strong> 環境原廠承諾會在 Data Center 終止前建置完成並送審，目前尚未取得授權。
 
 <strong>Q5. 不想上雲，可以申請延長維護嗎？</strong>  
-➡️ 少數客戶可申請 <strong>Extended Maintenance</strong>，但需額外費用且僅為過渡方案，並非長久解決之道。
+➡️ 少數客戶可申請 <strong>Extended Maintenance</strong>，需經原廠個案審核，且僅為過渡方案，並非長久解決之道。
 
 <strong>Q6.哪些產品受到影響？</strong>  
 ➡️ 受影響的產品包含：
@@ -83,7 +83,6 @@ Atlassian 的核心產品策略已全面聚焦 <strong>Cloud 雲端平台</stron
 - Jira Software Data Center
 - Jira Service Management Data Center
 - Confluence Data Center
-- Bamboo Data Center
 - Crowd Data Center
 - Data Center 行動版 App
 - Atlassian 自家及第三方 Marketplace Data Center App  
@@ -93,7 +92,7 @@ Atlassian 的核心產品策略已全面聚焦 <strong>Cloud 雲端平台</stron
 ➡️ Bitbucket DC 將提供 <strong>Hybrid License</strong>，允許同時使用 Data Center 與 Cloud，給予源碼管理更長的遷移彈性。
 
 <strong>Q8. 如果目前無法立即遷移到 Cloud 怎麼辦？</strong>  
-➡️ Atlassian Cloud 已持續擴展功能與合規選項（資料主權、機密資料處理等）。若仍無法立即上雲，可向 Atlassian 申請 <strong>Extended Maintenance</strong>，但僅限個案並需額外費用。
+➡️ Atlassian Cloud 已持續擴展功能與合規選項（資料主權、機密資料處理等）。若仍無法立即上雲，可向 Atlassian 申請 <strong>Extended Maintenance</strong>，但僅限個案審核。
 
 <strong>Q9. 若在 2029/3/28 前未採取任何行動會怎樣？</strong>  
 ➡️ 若未採取任何行動，Data Center 授權將於 <strong>2029/3/28 23:59 PST</strong> 到期並轉為唯讀，產品將無法再使用，也無法獲得安全修補。
@@ -119,6 +118,8 @@ Atlassian 的核心產品策略已全面聚焦 <strong>Cloud 雲端平台</stron
 #### Step 4. 2027 前啟動正式遷移
 
 - 轉移規模大的企業需 12–18 個月，保留充足緩衝期以避免 EOL 風險。
+
+> 📌 <strong>2026/12 更新</strong>：本文已依 Atlassian 官方 FAQ 更正 Bamboo、續約期限與 FedRAMP 的說明。最新的完整時程、遷移優惠與常見問題，請看 [Data Center 停售與雲端遷移指南](/data-center/)。
 
 ### 🤝 找鈦坦科技，讓轉型更安心
 

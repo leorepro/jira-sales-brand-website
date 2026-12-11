@@ -1,0 +1,311 @@
+---
+// Atlassian Data Center 停售與雲端遷移專題頁。
+// 內容只寫 Atlassian 官方頁面查證過的事實（日期、產品、優惠），每段都附原廠出處；沒有官方數字的地方不寫數字。
+// 主要來源：
+//   https://www.atlassian.com/licensing/data-center-end-of-life（官方 FAQ）
+//   https://www.atlassian.com/blog/announcements/atlassian-ascend（2025-09-08 原廠公告）
+//   https://www.atlassian.com/licensing/future-list-pricing/data-center-pricing/faqs（2026-02-17 定價調整）
+// 點擊追蹤沿用 Base.astro 的全站事件：每個區塊都有 id（成為 click_area），「預約遷移評估」連到表單會記成 cta_form_click。
+import Base from '../layouts/Base.astro';
+import LinkCard from '../components/LinkCard.astro';
+import HeroPanel from '../components/HeroPanel.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { contact } from '../data/site';
+import { url } from '../data/util';
+
+const src = {
+  faq: 'https://www.atlassian.com/licensing/data-center-end-of-life',
+  blog: 'https://www.atlassian.com/blog/announcements/atlassian-ascend',
+  pricing: 'https://www.atlassian.com/licensing/future-list-pricing/data-center-pricing/faqs',
+  migration: 'https://www.atlassian.com/migration',
+  roadmap: 'https://www.atlassian.com/roadmap/cloud',
+};
+const cta = '預約遷移評估';
+
+// 時程：依建置當天判斷哪些已經生效
+const today = new Date();
+const timeline = [
+  { date: '2026-02-17', label: '2026/2/17', title: 'Data Center 定價調整', text: 'Jira、Confluence、Jira Service Management 等 Data Center 產品調整定價；在這天之後續約，就會套用新價格。', href: src.pricing },
+  { date: '2026-03-30', label: '2026/3/30', title: '停止對新客戶銷售', text: '新客戶不能再購買 Data Center 訂閱，也不能購買新的 Marketplace Data Center App。', href: src.faq },
+  { date: '2027-06-30', label: '2027 年 6 月', title: 'Cloud Enterprise 首年折扣截止', text: '在這之前購買 Cloud Enterprise 版，第一年可能享有 10–20% 折扣（需符合資格）。', href: src.faq },
+  { date: '2028-03-30', label: '2028/3/30', title: '既有客戶停止新購與擴充', text: '既有客戶不能再新購 Data Center 訂閱、擴充人數或購買 Marketplace App。續約不受影響。', href: src.faq },
+  { date: '2029-03-28', label: '2029/3/28', title: 'Data Center 終止（End of Life）', text: '受影響的 Data Center 產品與 Marketplace App 授權全部到期，環境轉為唯讀，之後不再有技術支援與資安修補。', href: src.faq },
+].map((t) => ({ ...t, past: new Date(`${t.date}T23:59:59-08:00`) < today }));
+const next = timeline.find((t) => !t.past);
+const todayLabel = `${today.getFullYear()}/${today.getMonth() + 1}/${today.getDate()}`;
+
+const affected = ['Jira Software Data Center', 'Jira Service Management Data Center', 'Confluence Data Center', 'Crowd Data Center', 'Data Center 行動版 App', 'Atlassian 自家的 Data Center App', '上述產品的 Marketplace 第三方 App'];
+const notAffected = [
+  { name: 'Bitbucket Data Center', note: '不會終止，改提供 Bitbucket Hybrid License' },
+  { name: 'Bamboo Data Center', note: '不會終止，同樣納入 Bitbucket Hybrid License' },
+  { name: 'Jira Align Data Center', note: '不在這次終止範圍內' },
+];
+
+const options = [
+  { accent: 'blue', tag: '主要路線', title: '遷移到 Atlassian Cloud', text: '要繼續使用 Jira、Confluence、JSM，最終都需要移到雲端。原廠建議及早開始評估、試搬，預留足夠時間處理 App 與客製化。', note: '適用：所有受影響產品' },
+  { accent: 'lime', tag: 'Bitbucket／Bamboo', title: '改用 Bitbucket Hybrid License', text: '原始碼與 CI/CD 可以繼續留在自己管理的環境。現有訂閱到期時改續 Hybrid License，就能同時使用 Bitbucket Data Center、Bamboo Data Center 與 Bitbucket Cloud，不需要搬資料。', note: '適用：既有 Bitbucket、Bamboo Data Center 客戶' },
+  { accent: 'orange', tag: '個案審核', title: '例外延長維護', text: '對於因法規、資料主權等特殊需求而無法如期上雲的客戶，原廠承諾以個案方式提供 2029/3/28 之後的延長維護，或多年期的 Data Center 延長。需要主動向原廠提出。', note: '適用：經原廠審核的特定客戶' },
+];
+
+const incentives = [
+  { title: '雲端遷移試用', text: '一般 Cloud 試用只有 7 天；遷移試用可以用到你的 Data Center 訂閱到期為止，有充分時間試搬與驗證。', who: '所有客戶' },
+  { title: 'Step-up credits', text: '把 Data Center 尚未用完的維護合約，依比例折抵成雲端費用，避免遷移期間兩邊重複付費。', who: '符合資格的客戶' },
+  { title: 'Dual licensing', text: '規模較大、需要較長遷移時間的客戶，可以在遷移期間同時持有雲端與 Data Center 授權，不必兩邊都付全額。', who: '大型客戶' },
+  { title: 'Cloud Enterprise 首年折扣', text: '2027 年 6 月前購買 Cloud Enterprise 版，第一年可能享有 10–20% 折扣。', who: '所有客戶（需符合資格）' },
+];
+const programs = [
+  { size: '1,000 人以下', title: '自助遷移工具', text: '原廠的遷移資源與工具，搭配合作夥伴協助評估與試搬。' },
+  { size: '1,000 人以上', title: 'Atlassian FastShift Program', text: '原廠免費的加速遷移計畫，原廠表示可將遷移時程從 12–16 個月縮短到 2–6 個月。' },
+  { size: '5,000 人以上', title: 'Solution Design Acceleration', text: '原廠針對大型企業的解決方案設計加速計畫。' },
+];
+
+const steps = [
+  { n: '01', title: '現況盤點', text: '盤點產品版本、使用人數、Marketplace App、客製欄位與流程、外部整合，以及法規與資料駐地需求。' },
+  { n: '02', title: '雲端方案評估', text: '對照雲端功能與原廠路線圖，找出 App 的雲端版或替代做法，並試算授權費用與可用的遷移優惠。' },
+  { n: '03', title: '試搬與驗證', text: '用遷移試用環境實際搬一次資料，請各部門代表驗收，修正權限、欄位與自動化規則。' },
+  { n: '04', title: '正式遷移', text: '安排切換時段與凍結期，完成正式搬遷、DNS 與整合切換，並保留原環境的唯讀備份。' },
+  { n: '05', title: '上線培訓', text: '提供管理者與使用者教育訓練，說明雲端與 Data Center 操作上的差異，協助團隊順利上手。' },
+];
+
+const checklist = [
+  '目前使用哪些 Data Center 產品？各有多少使用者？授權何時到期？',
+  '安裝了哪些 Marketplace App？哪些是每天在用、不能沒有的？',
+  '有沒有直接查 Data Center 資料庫的報表，或大量依賴 REST API、自動化的流程？',
+  '有沒有資料駐地、稽核、產業法規等必須符合的要求？',
+  '目前用哪些工具監控 Data Center 的效能與可用性？',
+  '同時用 Bitbucket、Bamboo 嗎？原始碼與 CI/CD 是否必須留在自己的環境？',
+];
+
+const faq = [
+  { q: '2029/3/28 之後還能繼續用 Data Center 嗎？', a: '授權到期後環境會變成唯讀：資料看得到，但不能新增資料或執行新的動作，也不再有產品更新與技術支援。原廠強烈建議不要讓唯讀的環境繼續連在網路上，因為之後不會再有資安修補；若需要長期查閱歷史資料，請先做好備份。' },
+  { q: '我現在還能續約 Data Center 嗎？', a: '可以。既有客戶可以依現有人數與 App 續約到 2029/3/28；若 12 個月的續約會超過這天，費用會按比例計算到 2029/3/28 為止。但從 2028/3/30 起，既有客戶就不能再新購訂閱、擴充人數或購買 Marketplace App。' },
+  { q: '到終止日之前，原廠還會提供哪些支援？', a: '到 2029/3/28 為止，原廠會繼續提供 Data Center 的技術支援、重大資安漏洞的修補，以及 Data Center 連接 Atlassian Cloud 的連接器（例如 Rovo、Atlassian Guard Premium）。' },
+  { q: 'Bitbucket 和 Bamboo 也要搬上雲嗎？', a: '不一定。Bitbucket 與 Bamboo Data Center 不會在 2029 年終止。既有客戶在訂閱到期時可以改續 Bitbucket Hybrid License，同時使用 Bitbucket Data Center、Bamboo Data Center 與 Bitbucket Cloud，原本的環境不需要搬資料。' },
+  { q: '我們有法規或資料主權需求，雲端可以符合嗎？', a: '原廠已提供資料駐地，以及 Atlassian Isolated Cloud（單一租戶）等部署選項，並持續在 Cloud 路線圖上增加功能。若目前的雲端選項確實無法符合需求，原廠承諾以個案方式提供延長維護。建議先對照 Trust Center 與路線圖，再和我們一起向原廠確認。' },
+  { q: '我們的 Data Center 做了很多客製，雲端做得到嗎？', a: '雲端的能力與 Data Center 不同。原廠表示多數客戶改用雲端原生功能後，反而簡化了客製；真的需要時，可以用 Forge 開發雲端 App 或整合。實際做法要逐項對照，這也是遷移評估的重點。' },
+  { q: '雲端會比 Data Center 貴嗎？', a: '原廠說明雲端的每人費用高於 Data Center，但包含更多產品功能與平台能力；實際差異要看人數、方案與 App。可以搭配遷移試用、Step-up credits、Dual licensing 等優惠降低遷移期間的成本。歡迎讓我們幫你試算。' },
+];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+
+const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title }));
+---
+<Base title="Atlassian Data Center 停售與雲端遷移指南：2029 終止時程、受影響產品與遷移優惠" description="Atlassian Data Center 將於 2029 年 3 月 28 日終止，2028 年 3 月 30 日起既有客戶不能再新購與擴充。鈦坦科技依原廠官方資訊整理完整時程、受影響產品、三種因應方式與原廠遷移優惠，協助企業規劃 Jira、Confluence、JSM 上雲。" schema={faqSchema} cta={false}>
+  <section class="page-hero" id="dc-hero">
+    <div class="wrap hero-split">
+      <div>
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>Data Center 停售與遷移</span></nav>
+      <span class="eyebrow">Data Center End of Life</span>
+      <h1>Atlassian Data Center 停售與雲端遷移指南</h1>
+      <p>Atlassian 宣布 Jira、Confluence、Jira Service Management 等 Data Center 產品將於 <strong>2029 年 3 月 28 日</strong>終止，之後環境轉為唯讀。{next && <>下一個關鍵日期是 <strong>{next.label}</strong>：{next.title}。</>}這裡依原廠官方資訊，整理時程、受影響產品、因應方式與遷移優惠。</p>
+      <p style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem 1rem">
+        <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">{cta}</a>
+        <a class="btn btn--ghost" href={src.faq} target="_blank" rel="noopener">看原廠官方說明 ↗</a>
+      </p>
+      </div>
+      <HeroPanel label="關鍵時程" items={heroItems} />
+    </div>
+  </section>
+
+  <section class="section" id="dc-timeline">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Timeline</span>
+        <h2>關鍵時程</h2>
+        <p>原廠以三年分階段結束 Data Center。已經過去的日期會標示「已生效」。</p>
+      </div>
+      <ol class="dc-tl" aria-label="Data Center 終止時程">
+        {timeline.map((t) => (
+          <li class={`dc-tl__item reveal${t.past ? ' is-past' : ''}${t === next ? ' is-next' : ''}`}>
+            {t === next && <span class="dc-tl__today" aria-label={`今天 ${todayLabel}`}>今天 {todayLabel}</span>}
+            <span class="dc-tl__dot" aria-hidden="true"></span>
+            <span class="dc-tl__date">{t.label}</span>
+            <span class={`dc-tl__badge${t === next ? ' dc-tl__badge--next' : ''}`}>{t.past ? '已生效' : t === next ? '下一個關卡' : '即將到來'}</span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            <a class="arrow-link" href={t.href} target="_blank" rel="noopener" data-track={`時程出處：${t.title}`}>原廠出處</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="dc-products">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Affected products</span>
+        <h2>哪些產品會受影響？</h2>
+      </div>
+      <div class="grid grid--2">
+        <div class="card card--tint tint-orange reveal">
+          <span class="chip chip--orange" style="align-self:flex-start">將於 2029/3/28 終止</span>
+          <ul class="dc-list">{affected.map((a) => <li>{a}</li>)}</ul>
+        </div>
+        <div class="card card--tint tint-lime reveal">
+          <span class="chip chip--lime" style="align-self:flex-start">不在終止範圍內</span>
+          <ul class="dc-list">{notAffected.map((n) => <li><strong>{n.name}</strong><br /><span class="dc-muted">{n.note}</span></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dc-options">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Your options</span>
+        <h2>現在有三條路可以選</h2>
+        <p>原廠的最終方向是雲端，但依產品與需求不同，因應方式也不同。</p>
+      </div>
+      <div class="grid grid--3">
+        {options.map((o) => (
+          <div class={`card card--tint tint-${o.accent} reveal`}>
+            <span class={`chip chip--${o.accent}`} style="align-self:flex-start">{o.tag}</span>
+            <h3 style="margin-top:1rem">{o.title}</h3>
+            <p>{o.text}</p>
+            <p class="dc-muted" style="margin-top:auto">{o.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="dc-incentives">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Migration incentives</span>
+        <h2>原廠提供的遷移資源與優惠</h2>
+        <p>以下是原廠公開的遷移優惠。實際適用條件以原廠審核為準，我們可以協助你確認並一起規劃。</p>
+      </div>
+      <div class="grid grid--4">
+        {incentives.map((i) => (
+          <div class="card reveal">
+            <span class="chip chip--blue" style="align-self:flex-start">{i.who}</span>
+            <h3 style="margin-top:1rem">{i.title}</h3>
+            <p>{i.text}</p>
+          </div>
+        ))}
+      </div>
+      <h3 class="dc-subhead reveal">依企業規模的原廠遷移計畫</h3>
+      <div class="grid grid--3">
+        {programs.map((p) => (
+          <div class="card reveal">
+            <span class="dc-size">{p.size}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="dc-source reveal">資料來源：<a href={src.faq} target="_blank" rel="noopener">Data Center End of Life FAQ</a>、<a href={src.blog} target="_blank" rel="noopener">Atlassian 原廠公告（2025/9/8）</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="dc-process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How we help</span>
+        <h2>鈦坦科技的雲端遷移流程</h2>
+        <p>從盤點、試搬到上線培訓，一步步陪你完成。每個階段都有明確的產出，方便向內部說明進度與風險。</p>
+      </div>
+      <ol class="dc-steps">
+        {steps.map((s) => (
+          <li class="dc-step reveal">
+            <span class="dc-step__n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <h3 class="dc-subhead reveal">我們的遷移實戰</h3>
+      <div class="linkcards">
+        <LinkCard title="104 資訊科技 Jira 無痛轉雲端" path="cases/104-jira-cloud-migration/" label="看客戶案例" />
+        <LinkCard title="Jira Cloud 跨站搬遷實戰：日期全變 1 月怎麼修" path="blog/jira-cloud-migration-1-dates/" label="看技術文章" />
+        <LinkCard title="Jira Cloud 跨站搬遷實戰 2：JSM 搬完要驗的三件事" path="blog/jira-cloud-migration-2-jsm/" label="看技術文章" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="dc-checklist">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Readiness check</span>
+        <h2>遷移前，先回答這六個問題</h2>
+        <p>這些是評估雲端遷移時最常卡關的地方。先整理好答案，遷移評估會快很多。</p>
+      </div>
+      <ol class="dc-check reveal">{checklist.map((c) => <li>{c}</li>)}</ol>
+      <p class="reveal" style="margin-top:2rem"><a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">{cta}</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="dc-faq">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>常見問題</h2>
+      </div>
+      <div class="faq reveal">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="dc-resources">
+    <div class="wrap">
+      <h2 class="linkcards-head">原廠官方資源</h2>
+      <div class="linkcards">
+        <LinkCard title="Data Center End of Life 官方 FAQ" href={src.faq} label="看原廠說明" />
+        <LinkCard title="Atlassian 原廠公告：Ascend to the cloud" href={src.blog} label="看原廠公告" />
+        <LinkCard title="Atlassian Migration Program" href={src.migration} label="看遷移資源" />
+        <LinkCard title="Cloud 產品路線圖" href={src.roadmap} label="看路線圖" />
+        <LinkCard title="Atlassian Trust Center 中文整理" path="trust/" label="看資安與合規" />
+        <LinkCard title="Data Center 定價調整 FAQ" href={src.pricing} label="看原廠說明" />
+      </div>
+      <p class="reveal" style="margin-top:2rem;color:var(--muted)">本頁內容整理自 Atlassian 官方網站（2026 年 12 月查證），實際日期、適用產品與優惠條件請以<a href={src.faq} target="_blank" rel="noopener">原廠網站</a>為準。需要協助評估，歡迎來電 <a href={contact.phoneHref}>{contact.phone}</a>。</p>
+    </div>
+  </section>
+
+  <CtaBand title="Data Center 終止前，先把遷移計畫排好" label={cta} />
+</Base>
+
+<style>
+  /* 時間軸：桌機橫向、手機直向；已生效的線段與節點用實心藍，下一個關卡加光圈並標出「今天」 */
+  .dc-tl { --c: var(--blue, #1868db); list-style: none; margin: 0; padding: 2.75rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1.25rem; }
+  .dc-tl__item { position: relative; display: flex; flex-direction: column; padding-top: 2rem; }
+  .dc-tl__item::before { content: ''; position: absolute; top: 0.55rem; left: 0; right: -1.25rem; height: 3px; background: var(--line); }
+  .dc-tl__item:last-child::before { right: 0; }
+  .dc-tl__item.is-past::before { background: var(--c); }
+  .dc-tl__item.is-next::before { background: linear-gradient(90deg, var(--c) 0 0.6rem, var(--line) 0.6rem); }
+  .dc-tl__dot { position: absolute; top: 0; left: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; border: 3px solid var(--line); box-sizing: border-box; }
+  .is-past .dc-tl__dot { background: var(--c); border-color: var(--c); }
+  .is-next .dc-tl__dot { border-color: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 20%, transparent); }
+  .dc-tl__today { position: absolute; top: -2.6rem; left: -0.6rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: #fff; background: var(--ink); padding: 0.2rem 0.55rem; border-radius: 6px; white-space: nowrap; }
+  .dc-tl__today::after { content: ''; position: absolute; left: 0.85rem; bottom: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
+  .dc-tl__date { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
+  .dc-tl__badge { align-self: flex-start; margin-top: 0.4rem; font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--line); color: var(--muted); }
+  .is-past .dc-tl__badge { background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+  .dc-tl__badge--next { background: var(--c); color: #fff; }
+  .dc-tl__item h3 { font-size: 1.1rem; margin: 0.75rem 0 0.5rem; }
+  .dc-tl__item p { font-size: 0.95rem; margin: 0 0 0.9rem; }
+  .is-past h3, .is-past p { color: var(--muted); }
+  .dc-tl__item .arrow-link { margin-top: auto; font-size: 0.9rem; }
+  @media (max-width: 900px) {
+    .dc-tl { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 0; }
+    .dc-tl__item { padding: 0 0 2.25rem 2.5rem; }
+    .dc-tl__item::before { top: 0.6rem; bottom: -0.6rem; left: 0.5rem; right: auto; width: 3px; height: auto; }
+    .dc-tl__item:last-child::before { display: none; }
+    .dc-tl__item.is-next::before { background: var(--line); }
+    .dc-tl__today { position: static; align-self: flex-start; margin-bottom: 0.6rem; order: -1; }
+    .dc-tl__today::after { display: none; }
+  }
+  .dc-list { margin: 1.25rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+  .dc-muted { color: var(--muted); font-size: 0.92rem; }
+  .dc-subhead { margin: 3rem 0 1.25rem; font-size: 1.25rem; }
+  .dc-size { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--blue, #1868db); margin-bottom: 0.5rem; }
+  .dc-source { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }
+  .dc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+  .dc-step { border-left: 2px solid var(--line); padding: 0.25rem 0 0.25rem 1.25rem; }
+  .dc-step__n { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--blue, #1868db); }
+  .dc-step h3 { font-size: 1.1rem; margin: 0.4rem 0 0.5rem; }
+  .dc-step p { font-size: 0.95rem; margin: 0; }
+  @media (max-width: 1100px) { .dc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .dc-steps { grid-template-columns: minmax(0, 1fr); } }
+  .dc-check { max-width: 860px; margin: 0; padding-left: 1.4rem; display: grid; gap: 0.9rem; font-size: 1.05rem; }
+</style>

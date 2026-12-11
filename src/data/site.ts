@@ -63,6 +63,13 @@ export const resources: Resource[] = [
     accent: 'teal',
   },
   {
+    title: 'Data Center 停售與遷移指南',
+    topic: '雲端遷移',
+    description: 'Atlassian Data Center 將於 2029 年 3 月 28 日終止。依原廠官方資訊整理完整時程、受影響產品、因應方式與遷移優惠。',
+    path: 'data-center/',
+    accent: 'orange',
+  },
+  {
     title: 'Atlassian Guard 資安指南',
     topic: '資安',
     description: 'Guard Standard 與 Premium 完整比較：身分串接、資料分級、內容偵測與事件回應，一次看懂功能對照、合規與導入步驟。',

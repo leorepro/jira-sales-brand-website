@@ -2,7 +2,7 @@
 import { contact } from '../data/site';
 import { Image } from 'astro:assets';
 import chat from '../assets/illustrations/chat.png';
-const { title = '準備好開始你的 Jira 敏捷轉型了嗎？' } = Astro.props;
+const { title = '準備好開始你的 Jira 敏捷轉型了嗎？', label = '預約專人諮詢' } = Astro.props;
 ---
 <section class="cta" id="contact">
   <div class="wrap cta__inner">
@@ -10,7 +10,7 @@ const { title = '準備好開始你的 Jira 敏捷轉型了嗎？' } = Astro.pro
     <h2>{title}</h2>
     <div class="cta__row">
       <span>細節洽詢請來電 <a class="cta__phone" href={contact.phoneHref}>{contact.phone}</a> 或</span>
-      <a class="btn btn--yellow" href={contact.formUrl} target="_blank" rel="noopener">預約專人諮詢</a>
+      <a class="btn btn--yellow" href={contact.formUrl} target="_blank" rel="noopener">{label}</a>
     </div>
   </div>
 </section>
