@@ -297,16 +297,17 @@ const heroItems = timeline.slice(1).map((t) => ({ title: t.label, note: t.title 
   .dc-tl__item { position: relative; display: flex; flex-direction: column; padding-top: 2rem; }
   .dc-tl__item::before { content: ''; position: absolute; top: 0.55rem; left: 0; right: -1.25rem; height: 3px; background: var(--line); }
   .dc-tl__item:last-child::before { right: 0; }
-  .dc-tl__item.is-past::before { background: var(--c); }
-  .dc-tl__item.is-next::before { background: linear-gradient(90deg, var(--c) 0 0.6rem, var(--line) 0.6rem); }
+  .dc-tl__item.is-past::before { background: #c1c7d0; }
+  .dc-tl__item.is-next::before { background: var(--line); }
   .dc-tl__dot { position: absolute; top: 0; left: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; border: 3px solid var(--line); box-sizing: border-box; }
-  .is-past .dc-tl__dot { background: var(--c); border-color: var(--c); }
+  .is-past .dc-tl__dot { background: #c1c7d0; border-color: #c1c7d0; }
   .is-next .dc-tl__dot { border-color: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 20%, transparent); }
   .dc-tl__today { position: absolute; top: -2.6rem; left: -0.6rem; font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: #fff; background: var(--ink); padding: 0.2rem 0.55rem; border-radius: 6px; white-space: nowrap; }
   .dc-tl__today::after { content: ''; position: absolute; left: 0.85rem; bottom: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
   .dc-tl__date { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; }
   .dc-tl__badge { align-self: flex-start; margin-top: 0.4rem; font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--line); color: var(--muted); }
-  .is-past .dc-tl__badge { background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); }
+  .is-past .dc-tl__badge { background: var(--line); color: var(--muted); }
+  .is-past .dc-tl__date { color: var(--muted); }
   .is-next .dc-tl__badge { background: var(--c); color: #fff; }
   .dc-tl__item:not(.is-next) .dc-tl__today { display: none; }
   .dc-tl__item h3 { font-size: 1.1rem; margin: 0.75rem 0 0.5rem; }
