@@ -85,9 +85,13 @@ Automation 是 Atlassian Cloud 內建的工作流程引擎。新制把用量的�
 
 流程中的 Rovo 步驟（例如 Use Agent、Use Rovo）消耗的是 Rovo credits，不會從 Automation step 額度扣除。含有 Rovo 步驟的流程，需要同時留意兩種額度。
 
+Rovo credits 怎麼計算、如何試算預算，可以參考[用 Claude、ChatGPT 連 Jira 的 Rovo credits 計費解析](/blog/rovo-credits-mcp-billing/)。
+
 ## 額度用完會發生什麼
 
 額度用完後的結果取決於組織是否開啟超量計費（pay-as-you-go）：開啟時流程繼續執行並按量收費，關閉時新的流程會暫停。
+
+超額收費的生效時間，以及關閉超額使用、設定上限的做法，可以參考我們先前發布的[Atlassian 超額用量收費（UBP）公告](/news/atlassian-usage-based-pricing/)。
 
 ![額度用完後，超量計費開啟與關閉的兩種結果](./image-04.webp)
 <em>額度用完後，超量計費開啟與關閉的兩種結果</em>
