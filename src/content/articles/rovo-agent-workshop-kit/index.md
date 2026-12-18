@@ -1,7 +1,7 @@
 ---
 title: "[實務指南] Rovo agent: from zero to hero，在公司內辦一場 Rovo agent 工作坊的完整教材"
 seoTitle: "Rovo agent 工作坊教材：from zero to hero"
-description: "想讓團隊開始用 Rovo agent，最快的方法是辦一場半天的工作坊。這套教材包含行前清單、3 小時流程表、八個步驟的主持人提示、架構圖與 Rovo Studio 截圖，參加者最後帶走可貼進 Studio 的 agent 藍圖。"
+description: "想讓團隊開始用 Rovo agent，最快的方法是辦一場半天的工作坊。這套教材包含行前清單、可下載的投影簡報、3.5 小時流程表、八個步驟的主持人提示、架構圖與 Rovo Studio 截圖，參加者最後帶走可貼進 Studio 的 agent 藍圖。"
 category: blog
 date: 2026-12-18
 cover: ./cover.webp
@@ -11,14 +11,15 @@ author: "Leo Chiang"
 
 Rovo agent 是在 Jira、Confluence 和 Slack 裡替團隊做事的 AI 隊友。很多團隊已經有 Rovo，卻不知道第一個 agent 要從哪裡開始。讓大家開始動手最快的方法，是在公司內辦一場半天的工作坊：每個小組帶一件重複的工作進來，離開時帶走一份可以直接建立 agent 的藍圖。
 
-我們把這場工作坊整理成一頁互動教材，名稱是「Rovo agent: from zero to hero」。主辦人照著準備，參加者照著填寫，不需要另外做簡報。
+我們把這場工作坊整理成一頁互動教材，名稱是「Rovo agent: from zero to hero」。主辦人照著準備，參加者照著填寫，當天投影用的簡報也已經做好，可以直接下載。
 
 <p><a class="btn btn--primary" href="/ai/rovo-agent-workshop/">打開工作坊教材</a></p>
 
 ## 教材裡有什麼
 
 - 給主辦人的準備說明：適合的對象、建議人數、需要的角色，以及活動前、當天、活動後各要做什麼
-- 一張 3 小時的建議流程表，每個步驟都標了建議時間
+- 一張 3.5 小時的建議流程表，每個步驟都標了建議時間
+- 一份當天投影用的簡報 PDF（78 頁），每一頁都標了預估時間，[可以直接下載](/downloads/rovo-agent-workshop-slides.pdf)
 - 八個步驟，每一步都有主持人提示、一張架構圖、Rovo Studio 的實際截圖，以及現場練習的欄位
 - 三個可以一鍵載入的完成範例：客戶回饋分析、IT 服務台、品牌規範審查
 - 填完之後自動產生的三份成果：Rovo Studio 提示詞、完整設計規格、Evaluation 測試集 CSV

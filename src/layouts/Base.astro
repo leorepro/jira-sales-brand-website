@@ -152,7 +152,7 @@ if (!noindex && segs.length) {
       // 事件名稱：
       //   cta_form_click   點「專人諮詢」等導向聯絡表單（gotica.io/jira_contact）的連結 → 潛在客戶
       //   cta_phone_click  點電話　　cta_email_click  點 Email
-      //   file_download    點服務方案下載（gotica.io/jira_saleskit）
+      //   file_download    點服務方案下載（gotica.io/jira_saleskit）或站內 PDF（例如工作坊簡報）
       //   social_click     點 Facebook / Instagram / YouTube / Medium 等社群連結
       //   outbound_click   其他站外連結（專題網站、原廠頁、文章來源）
       //   nav_click        頁首、頁尾的站內連結　　internal_click  內文與卡片的站內連結
@@ -191,7 +191,7 @@ if (!noindex && segs.length) {
           if (u.protocol === 'tel:') event = 'cta_phone_click';
           else if (u.protocol === 'mailto:') event = 'cta_email_click';
           else if (/gotica\.io\/jira_contact/.test(href)) event = 'cta_form_click';
-          else if (/gotica\.io\/jira_saleskit/.test(href)) event = 'file_download';
+          else if (/gotica\.io\/jira_saleskit/.test(href) || /\.pdf$/i.test(u.pathname)) event = 'file_download';
           else if (el.closest('.source-note')) event = 'article_source_click';
           else if (/gotica\.io\/jira_titansoft_(fb|ig|yt|md)|facebook\.com|instagram\.com|youtube\.com|medium\.com|linkedin\.com/.test(href)) event = 'social_click';
           else if (u.host !== location.host) event = 'outbound_click';

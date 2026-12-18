@@ -35,7 +35,7 @@ const tree = (r: string, k: string[]) => `<div class="ws-tree">${r}<div class="w
 // ── 怎麼辦這場工作坊 ──
 const facts = [
   { k: '適合誰', v: '想讓團隊開始用 Rovo agent 的人', d: 'Jira 或 Confluence 管理員、部門主管、內部推廣 AI 的負責人。參加者不需要會寫程式。' },
-  { k: '建議時間', v: '半天，約 3 小時', d: '時間不夠時可以拆成兩場：前四步驟設計，後四步驟上線。' },
+  { k: '建議時間', v: '半天，約 3.5 小時', d: '時間不夠時可以拆成兩場：前四步驟設計，後四步驟上線。' },
   { k: '建議人數', v: '6 到 20 人，2 到 3 人一組', d: '同一組最好來自同一個團隊，手上有同一個真實流程。' },
   { k: '結束時帶走', v: '一份 agent 藍圖', d: '包含可以貼進 Rovo Studio 的提示詞、設計規格與測試集。' },
 ];
@@ -46,8 +46,8 @@ const blocks = tree(nd('Rovo agent', '在 Jira、Confluence 和 Slack 裡替團�
   nd('Triggers', '何時：由人、由事件或依排程啟動', 'y'),
 ]);
 const phases = [
-  { t: '活動前一週', c: 'p', items: ['確認每位參加者都能開啟 Rovo Studio', '確認練習會用到的 Jira 專案與 Confluence 空間有權限', '準備一個測試用的專案或空間，練習時不影響正式資料', '請每個人帶一件「每週都在重複做」的工作來', '把這一頁的網址寄給參加者'] },
-  { t: '活動當天', c: '', items: ['開場先載入一個範例，讓大家看到完成的樣子', '照八個步驟進行：先講解，再看畫面，然後動手填', '每一步結束前，請一到兩組說明自己填了什麼', '最後每組展示自己的 agent 藍圖'] },
+  { t: '活動前一週', c: 'p', items: ['確認每位參加者都能開啟 Rovo Studio', '確認練習會用到的 Jira 專案與 Confluence 空間有權限', '準備一個測試用的專案或空間，練習時不影響正式資料', '請每個人帶一件「每週都在重複做」的工作來', '下載簡報 PDF，自己先照著走一次', '把這一頁的網址寄給參加者'] },
+  { t: '活動當天', c: '', items: ['開場先載入一個範例，讓大家看到完成的樣子', '照八個步驟進行：先講解，再看畫面，然後動手填', '每一步結束前，請一到兩組說明自己填了什麼', '最後實際建立 agent，各組輪流 Demo，再一起回顧'] },
   { t: '活動後兩週', c: 'g', items: ['每組把藍圖裡的提示詞貼進 Rovo Studio 建立 agent', '挑一到兩個 agent 進行小範圍試點', '兩週後回顧使用數據與對話紀錄', '把做得好的 agent 分享給其他團隊'] },
 ];
 const roles = [
@@ -67,7 +67,9 @@ const agenda = [
   { m: 15, t: '步驟 6', d: 'Triggers', c: '' },
   { m: 25, t: '步驟 7', d: '測試與評估', c: 'g' },
   { m: 10, t: '步驟 8', d: '上線與治理', c: 'y' },
-  { m: 10, t: '成果分享', d: '各組展示藍圖', c: 'k' },
+  { m: 15, t: '上線測試', d: '在 Studio 建立並測試', c: '' },
+  { m: 15, t: 'Demo', d: '各組輪流展示', c: 'p' },
+  { m: 10, t: '回顧', d: '回饋與下一步', c: 'k' },
 ];
 const total = agenda.reduce((n, a) => n + a.m, 0);
 
@@ -198,7 +200,7 @@ const presets = {
 };
 
 const faq = [
-  { q: '這場工作坊要多久？', a: '建議半天，約 3 小時，可以走完八個步驟並留時間分享。時間不夠時可以拆成兩場：第一場做步驟 1 到 4，完成設計；第二場做步驟 5 到 8，完成測試與上線規劃。' },
+  { q: '這場工作坊要多久？', a: '建議半天，約 3.5 小時，可以走完八個步驟，並留時間實際建立 agent、Demo 與回顧。時間不夠時可以拆成兩場：第一場做步驟 1 到 4，完成設計；第二場做步驟 5 到 8，完成測試與上線規劃。' },
   { q: '參加者需要會寫程式嗎？', a: '不需要。Rovo Studio 用自然語言描述需求就能建立 agent，工作坊的重點是把問題、目標與做法講清楚。' },
   { q: '練習時填的內容會被傳到哪裡？', a: '不會傳到任何地方。這一頁填寫的內容只存在自己的瀏覽器裡，重新整理後還在，換一台電腦或清除瀏覽資料就會消失。重要的內容請用「複製」按鈕另外存起來。' },
   { q: '一定要當場在 Rovo Studio 建立 agent 嗎？', a: '不一定。工作坊可以只完成藍圖，會後再把提示詞貼進 Rovo Studio。如果參加者當天都有 Studio 權限，也可以在最後一段直接建立並測試。' },
@@ -208,7 +210,7 @@ const faq = [
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const data = { TA, TM, SF, GV, presets };
 ---
-<Base title="Rovo agent: from zero to hero｜公司內部工作坊教材" description="一套可以直接在公司內舉辦的 Rovo agent 工作坊教材：行前準備、3 小時流程表、八個步驟的主持人提示、架構圖與 Rovo Studio 截圖，參加者邊做邊填，最後帶走可貼進 Studio 的 agent 藍圖。">
+<Base title="Rovo agent: from zero to hero｜公司內部工作坊教材" description="一套可以直接在公司內舉辦的 Rovo agent 工作坊教材：行前準備、3.5 小時流程表、可下載的投影簡報、八個步驟的主持人提示、架構圖與 Rovo Studio 截圖，參加者邊做邊填，最後帶走可貼進 Studio 的 agent 藍圖。">
   <div class="ws">
   <section class="page-hero tone-product" id="ws-hero">
     <div class="wrap ai-hero">
@@ -219,6 +221,7 @@ const data = { TA, TM, SF, GV, presets };
         <p>一套可以直接在公司內舉辦的 Rovo agent 工作坊教材。照著這一頁準備與進行，半天之內，每個小組都能從一個重複的工作出發，設計出自己的第一個 agent。</p>
         <p class="ws-cta">
           <a class="btn btn--primary" href="#ws-plan">開始準備工作坊</a>
+          <a class="btn btn--ghost" href="/downloads/rovo-agent-workshop-slides.pdf" download data-track="下載工作坊簡報 PDF（頁首）">下載簡報 PDF</a>
           <a class="btn btn--ghost" href={contact.formUrl} target="_blank" rel="noopener">請顧問協助舉辦</a>
         </p>
       </div>
@@ -277,6 +280,14 @@ const data = { TA, TM, SF, GV, presets };
         {agenda.map((a) => (
           <div class={`ws-slot ${a.c}`} style={`--m:${a.m}`} role="listitem"><b>{a.t}</b>{a.d && <span>{a.d}</span>}<i>{a.m} 分</i></div>
         ))}
+      </div>
+
+      <div class="ws-deck reveal">
+        <div>
+          <h3>當天投影用的簡報</h3>
+          <p>78 頁，16:9，照流程表的順序排好：開場與時間規劃、agent 架構、八個步驟的畫面與提問、上線測試、Demo 與回顧。每一頁左下角都標了預估時間，練習頁用黃色標示。</p>
+        </div>
+        <a class="btn btn--primary" href="/downloads/rovo-agent-workshop-slides.pdf" download data-track="下載工作坊簡報 PDF（流程表）">下載簡報 PDF（8 MB）</a>
       </div>
 
       <div class="ws-presets reveal">
@@ -428,6 +439,10 @@ const data = { TA, TM, SF, GV, presets };
   .ws { --ws-p: #f5e9fc; --ws-b: #e9f2fe; --ws-g: #e9fccf; --ws-y: #fdf2cc; --ws-field: #f1f3f6; }
   .ws section[id] { scroll-margin-top: calc(var(--ws-top, 68px) + 56px); }
   .ws-h1b { display: block; }
+  .ws-deck { margin-top: 2rem; border: 1px solid var(--line, #e2e3e6); border-radius: 20px; padding: 1.5rem 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; flex-wrap: wrap; background: #fff; }
+  .ws-deck > div { flex: 1 1 26rem; }
+  .ws-deck h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+  .ws-deck p { margin: 0; font-size: 0.95rem; line-height: 1.75; color: var(--text); }
   .ws-shots a { display: block; cursor: zoom-in; }
   .ws-cta { margin-top: 1.75rem !important; display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
   .ws-sub { color: var(--muted); font-size: 0.98rem; margin: 0.25rem 0 1.25rem; }
