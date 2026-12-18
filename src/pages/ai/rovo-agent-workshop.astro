@@ -447,11 +447,11 @@ const data = { TA, TM, SF, GV, presets };
   .ws { --ws-p: #f5e9fc; --ws-b: #e9f2fe; --ws-g: #e9fccf; --ws-y: #fdf2cc; --ws-field: #f1f3f6; }
   .ws section[id] { scroll-margin-top: calc(var(--ws-top, 68px) + 56px); }
   .ws-h1b { display: block; }
-  /* 標題「Rovo agent:」：進頁面時逐字彩色波浪一次，結束回到黑色；滑鼠移上去再播一次 */
-  .ws-wv > span { display: inline-block; animation: ws-wave 1.1s calc(var(--i) * 80ms + 0.25s) cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+  /* 標題「Rovo agent:」：逐字彩色波浪約 1 秒，結束回到黑色；每 10 秒重播一次，滑鼠移上去立刻再播 */
+  .ws-wv > span { display: inline-block; animation: ws-wave 10s calc(var(--i) * 80ms + 0.25s) cubic-bezier(0.3, 0.6, 0.3, 1) infinite both; }
   .ws h1:hover .ws-wv > span { animation-name: ws-wave-again; }
-  @keyframes ws-wave { 0% { transform: translateY(0); color: var(--c); } 30% { transform: translateY(-0.2em); color: var(--c); } 60% { transform: translateY(0.04em); color: var(--c); } 80% { transform: translateY(0); color: var(--c); } 100% { transform: translateY(0); color: var(--ink); } }
-  @keyframes ws-wave-again { 0% { transform: translateY(0); color: var(--c); } 30% { transform: translateY(-0.2em); color: var(--c); } 60% { transform: translateY(0.04em); color: var(--c); } 80% { transform: translateY(0); color: var(--c); } 100% { transform: translateY(0); color: var(--ink); } }
+  @keyframes ws-wave { 0% { transform: translateY(0); color: var(--c); } 3.3% { transform: translateY(-0.2em); color: var(--c); } 6.6% { transform: translateY(0.04em); color: var(--c); } 8.8% { transform: translateY(0); color: var(--c); } 11%, 100% { transform: translateY(0); color: var(--ink); } }
+  @keyframes ws-wave-again { 0% { transform: translateY(0); color: var(--c); } 3.3% { transform: translateY(-0.2em); color: var(--c); } 6.6% { transform: translateY(0.04em); color: var(--c); } 8.8% { transform: translateY(0); color: var(--c); } 11%, 100% { transform: translateY(0); color: var(--ink); } }
   @media (prefers-reduced-motion: reduce) { .ws-wv > span { animation: none; } }
   /* 標題：zero 是淡灰字，hero 是藍字加黃色螢光筆與星星 */
   .ws-zero { color: #b7b9be; }
