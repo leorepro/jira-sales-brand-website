@@ -161,7 +161,7 @@ add(S, '<span class="stepno">Closing</span><h1>回顧與回饋</h1><p>先小組�
 s_question(S, '小組討論：今天的三個問題', ['今天最有收穫的是什麼？', '哪一步最卡？為什麼？', '回去之後，要做的第一件事是什麼？'], 3, '小組討論')
 s_question(S, '請每組派一位代表分享', ['每組約 1 分鐘', '也歡迎對今天的工作坊提出建議'], 4, '分享')
 add(S, '<h2>工作坊之後</h2><div class="cards3"><div><b>1</b><h3>一週內</h3><p>完成 agent 的建立與測試，開放給試點對象使用</p></div><div><b>2</b><h3>兩週後</h3><p>回顧使用數據與對話紀錄，修正 instructions</p></div><div><b>3</b><h3>持續</h3><p>把做得好的 agent 分享給其他團隊，並留意用量</p></div></div><div class="hosts one"><div><span>下一次回顧的日期</span><i></i></div></div>', 2)
-add(S, f'<div class="cover end">{logo(54)}<h1>謝謝大家</h1><p>今天的教材與練習表單</p><span class="url">{URL}</span><small>新加坡商鈦坦科技｜Atlassian 金級解決方案夥伴</small></div>', None, kind='title')
+add(S, f'<div class="cover end">{logo(54)}<h1>謝謝大家</h1><p>今天的教材與練習表單</p><span class="url">{URL}</span><small>新加坡商鈦坦科技｜Atlassian 黃金級解決方案夥伴</small></div>', None, kind='title')
 
 # ───────── 組成 HTML ─────────
 CSS = f"""

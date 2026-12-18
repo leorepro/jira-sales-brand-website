@@ -205,7 +205,7 @@ const faq = [
   { q: '練習時填的內容會被傳到哪裡？', a: '不會傳到任何地方。這一頁填寫的內容只存在自己的瀏覽器裡，重新整理後還在，換一台電腦或清除瀏覽資料就會消失。重要的內容請用「複製」按鈕另外存起來。' },
   { q: '一定要當場在 Rovo Studio 建立 agent 嗎？', a: '不一定。工作坊可以只完成藍圖，會後再把提示詞貼進 Rovo Studio。如果參加者當天都有 Studio 權限，也可以在最後一段直接建立並測試。' },
   { q: '截圖和我看到的畫面不一樣，怎麼辦？', a: '截圖是 2026 年 12 月的介面，Atlassian 會持續更新。Skills、Apps 等功能目前標示為 Beta，agent 自主動作與高自主 agent 屬於開發中或 early access 功能，實際以 Atlassian 官方公告為準。' },
-  { q: '可以請鈦坦科技協助舉辦嗎？', a: '可以。鈦坦科技是 Atlassian 金級解決方案夥伴，可以協助規劃內容、擔任主持人，或在會後協助試點與治理。歡迎透過「預約專人諮詢」與我們聯絡。' },
+  { q: '可以請鈦坦科技協助舉辦嗎？', a: '可以。鈦坦科技是 Atlassian 黃金級解決方案夥伴，可以協助規劃內容、擔任主持人，或在會後協助試點與治理。歡迎透過「預約專人諮詢」與我們聯絡。' },
 ];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const data = { TA, TM, SF, GV, presets };
