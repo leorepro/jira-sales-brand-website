@@ -219,7 +219,7 @@ const data = { TA, TM, SF, GV, presets };
       <div class="ai-hero__text">
         <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('ai/')}>AI</a><span>/</span><span>Rovo agent 工作坊</span></nav>
         <span class="eyebrow">Workshop kit</span>
-        <h1>Rovo agent: <span class="ws-h1b">from zero to hero</span></h1>
+        <h1>Rovo agent: <span class="ws-h1b">from <span class="ws-zero">zero</span> to <span class="ws-hero">hero<svg class="ws-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l3.6 11.2L35 17l-11.4 3.8L20 32l-3.6-11.2L5 17l11.4-3.8z"/><path d="M33 26l1.6 4.4L39 32l-4.4 1.6L33 38l-1.6-4.4L27 32l4.4-1.6z"/></svg></span></span></h1>
         <p>一套可以直接在公司內舉辦的 Rovo agent 工作坊教材。照著這一頁準備與進行，半天之內，每個小組都能從一個重複的工作出發，設計出自己的第一個 agent。</p>
         <p class="ws-cta">
           <a class="btn btn--primary" href="#ws-plan">開始準備工作坊</a>
@@ -444,6 +444,13 @@ const data = { TA, TM, SF, GV, presets };
   .ws { --ws-p: #f5e9fc; --ws-b: #e9f2fe; --ws-g: #e9fccf; --ws-y: #fdf2cc; --ws-field: #f1f3f6; }
   .ws section[id] { scroll-margin-top: calc(var(--ws-top, 68px) + 56px); }
   .ws-h1b { display: block; }
+  /* 標題：zero 是淡灰字，hero 是藍字加黃色螢光筆與星星 */
+  .ws-zero { color: #b7b9be; }
+  .ws-hero { position: relative; display: inline-block; color: var(--blue); padding: 0 0.12em; margin: 0 -0.12em; background: linear-gradient(transparent 58%, #ffd966 58%, #ffd966 92%, transparent 92%) no-repeat left / 100% 100%; border-radius: 0.08em; animation: ws-mark 0.9s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .ws-spark { position: absolute; right: -0.42em; top: -0.18em; width: 0.5em; height: 0.5em; fill: var(--yellow); animation: ws-twinkle 2.6s ease-in-out infinite; transform-origin: center; }
+  @keyframes ws-mark { from { background-size: 0% 100%; } }
+  @keyframes ws-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(0.72) rotate(12deg); opacity: 0.65; } }
+  @media (prefers-reduced-motion: reduce) { .ws-hero, .ws-spark { animation: none; } }
   .ws .ws-dl { background: var(--yellow); border-color: var(--yellow); color: var(--ink); display: inline-flex; align-items: center; gap: 0.5rem; }
   .ws .ws-dl:hover { background: #ffb928; border-color: #ffb928; color: var(--ink); }
   .ws-deck { margin-top: 2rem; border: 1px solid var(--line, #e2e3e6); border-radius: 20px; padding: 1.5rem 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; flex-wrap: wrap; background: #fff; }
