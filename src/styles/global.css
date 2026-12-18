@@ -936,6 +936,11 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
 .ai-card h3 { font-weight: 800; margin-bottom: 0.4rem; }
 .ai-card p { color: var(--ink-2); margin-bottom: 1.5rem; }
 .ai-card .arrow-link { margin-top: auto; }
+.ai-feature { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.ai-feature p { font-size: 1.1rem; margin: 0; }
+.ai-feature__shot img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(16, 18, 20, 0.14); background: #fff; transition: transform 0.2s; }
+.ai-feature__shot:hover img { transform: translateY(-4px); }
+@media (max-width: 1000px) { .ai-feature { grid-template-columns: minmax(0, 1fr); } }
 .ai-connectors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .ai-connectors li { display: inline-flex; align-items: center; gap: 0.55rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.95rem 0.45rem 0.6rem; font-size: 0.95rem; color: var(--ink); }
 .ai-connectors img { width: 22px; height: 22px; object-fit: contain; }
@@ -1000,3 +1005,5 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
 @media (max-width: 1000px) { .hero-split { grid-template-columns: 1fr; gap: 2rem; } .hero-panel { max-width: 560px; } }
 .hero-count { margin-top: 1.5rem !important; font-family: var(--mono); font-size: 0.9rem !important; color: var(--muted); }
 .hero-count b { font-size: 1.6rem; color: var(--ink); font-family: var(--font, inherit); margin-right: 0.35rem; }
+/* 文章內文裡的按鈕連結（例如導向教材頁）：維持按鈕的白字，不套用內文連結的顏色與底線 */
+.prose a.btn--primary, .prose a.btn--primary:hover { color: #fff; text-decoration: none; }

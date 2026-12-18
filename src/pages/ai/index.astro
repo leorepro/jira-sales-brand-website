@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import heroMain from '../../assets/amp/collab.webp';
 import heroSub from '../../assets/amp/governance.webp';
+import wsShot from '../../assets/rovo-workshop/editor.webp';
 import ProductIcon from '../../components/ProductIcon.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
@@ -51,7 +52,7 @@ const posts = (await getCollection('articles'))
         <p>Rovo 與 Teamwork Graph 是 Atlassian AI 的核心，加上原廠在安全與信任上的做法。</p>
       </div>
       <div class="ai-cards">
-        {aiLinks.map((p) => (
+        {aiLinks.filter((p) => !p.feature).map((p) => (
           <a class="ai-card reveal" href={p.path ? url(p.path) : p.href} target={p.path ? undefined : '_blank'} rel={p.path ? undefined : 'noopener'}>
             <span class="ai-card__icon">
               {p.icon ? <ProductIcon icon={p.icon} name={p.title} large /> : <span class="ai-mark" set:html={marks[p.key]} />}
@@ -62,6 +63,20 @@ const posts = (await getCollection('articles'))
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section tone-product" id="ai-workshop">
+    <div class="wrap ai-feature reveal">
+      <div>
+        <span class="eyebrow">Workshop kit</span>
+        <h2>Rovo agent: from zero to hero</h2>
+        <p>想讓團隊開始用 Rovo agent？這是一套可以直接在公司內舉辦的工作坊教材：行前準備、3 小時流程表、八個步驟的主持人提示，加上架構圖與 Rovo Studio 截圖。參加者邊做邊填，最後帶走可以貼進 Studio 的 agent 藍圖。</p>
+        <p style="margin-top:1.5rem"><a class="btn btn--primary" href={url('ai/rovo-agent-workshop/')} data-track="看 Rovo agent 工作坊教材">看工作坊教材</a></p>
+      </div>
+      <a class="ai-feature__shot" href={url('ai/rovo-agent-workshop/')} data-track="Rovo agent 工作坊截圖" aria-label="Rovo agent 工作坊教材">
+        <Image src={wsShot} alt="Rovo Studio 的 agent 編輯頁" widths={[640, 1280]} sizes="(max-width: 1000px) 92vw, 580px" />
+      </a>
     </div>
   </section>
 
