@@ -27,9 +27,9 @@ Rovo agent 是在 Jira、Confluence 和 Slack 裡替團隊做事的 AI 隊友。
 ![Rovo Studio 首頁：在輸入框描述需求，Studio 會提出計畫](./home.webp)
 <em>Rovo Studio 首頁：在輸入框描述需求，Studio 會提出計畫</em>
 
-## 先認識 agent 的四個積木
+## 先認識 agent 的四個組成
 
-每個 Rovo agent 由四個積木組成，工作坊就是依序把它們填滿：
+每個 Rovo agent 由四個部分組成，工作坊就是依序把它們填滿：
 
 - Instructions：agent 做什麼
 - Tools 與 Skills：agent 怎麼做
@@ -41,7 +41,7 @@ Rovo agent 是在 Jira、Confluence 和 Slack 裡替團隊做事的 AI 隊友。
 
 ## 工作坊的八個步驟
 
-1. 找到值得做的點子：從團隊重複在做、已經有固定做法的工作開始
+1. 選一個值得做的題目：從團隊重複在做、已經有固定做法的工作開始
 2. 定義目標：做什麼、多久做一次、在哪裡運作
 3. Instructions：寫下 agent 的工作，情境多的時候拆成 sub-agents
 4. Tools 與 Skills：決定 agent 能用哪些工具

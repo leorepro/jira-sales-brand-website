@@ -19,7 +19,7 @@ const TA = ['搜尋 Jira 工作項目', '建立或更新 Jira 工作項目', '�
 const TM = ['Slack', 'GitHub', 'Figma', 'Canva', 'Gamma', 'HubSpot', 'Google Calendar'];
 const SF = ['Rovo Chat', 'Jira 工作項目', 'Confluence 頁面', 'Automation 規則', 'Slack', 'JSM 服務台'];
 const GV = ['已用 evaluation 跑過測試集', '先在 draft 版本測試再發布', '確認可回溯的舊版本', '設定使用者與協作者權限', '規劃試點與意見回饋管道', '決定要追蹤的使用數據'];
-const NAMES = ['找點子', '定義目標', 'Instructions', 'Tools 與 Skills', 'Surfaces', 'Triggers', '測試與評估', '上線與治理'];
+const NAMES = ['選題目', '定義目標', 'Instructions', 'Tools 與 Skills', 'Surfaces', 'Triggers', '測試與評估', '上線與治理'];
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const chips = (arr: string[], p: string) => `<div class="ws-chips">${arr.map((t, i) => `<label><input type="checkbox" id="ws-${p}${i}"> ${esc(t)}</label>`).join('')}</div>`;
@@ -27,10 +27,10 @@ const fld = (id: string, lab: string, hint: string, ph: string, ta = 0) =>
   `<label class="ws-label" for="ws-${id}">${lab}${hint ? ` <span class="ws-hint">${hint}</span>` : ''}</label>` +
   (ta ? `<textarea id="ws-${id}" placeholder="${esc(ph)}"${ta > 1 ? ' class="ws-tall"' : ''}></textarea>` : `<input type="text" id="ws-${id}" placeholder="${esc(ph)}">`);
 
-// ── 架構圖的小積木 ──
+// ── 架構圖的組件 ──
 const nd = (t: string, s = '', c = '') => `<div class="ws-nd ${c}"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div>`;
 const flow = (a: string[]) => `<div class="ws-flow">${a.join('<i class="ws-arw" aria-hidden="true"></i>')}</div>`;
-const tree = (r: string, k: string[]) => `<div class="ws-tree">${r}<div class="ws-trunk"></div><div class="ws-kids">${k.join('')}</div></div>`;
+const tree = (r: string, k: string[]) => `<div class="ws-tree">${r}<div class="ws-trunk"></div><div class="ws-kids" style="--n:${k.length}">${k.join('')}</div></div>`;
 
 // ── 怎麼辦這場工作坊 ──
 const facts = [
@@ -57,8 +57,8 @@ const roles = [
   { t: '參加者', d: '兩到三人一組，帶著一個真實、重複發生的工作流程來。' },
 ];
 const agenda = [
-  { m: 15, t: '開場', d: '四個積木、看範例成品', c: 'k' },
-  { m: 20, t: '步驟 1', d: '找點子', c: 'p' },
+  { m: 15, t: '開場', d: 'agent 架構、看範例', c: 'k' },
+  { m: 20, t: '步驟 1', d: '選題目', c: 'p' },
   { m: 20, t: '步驟 2', d: '定義目標', c: '' },
   { m: 30, t: '步驟 3', d: 'Instructions', c: 'g' },
   { m: 10, t: '休息', d: '', c: 'r' },
@@ -72,19 +72,21 @@ const agenda = [
   { m: 10, t: '回顧', d: '回饋與下一步', c: 'k' },
 ];
 const total = agenda.reduce((n, a) => n + a.m, 0);
+const clock = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const agendaRows = agenda.map((a, i) => ({ ...a, at: clock(agenda.slice(0, i).reduce((n, x) => n + x.m, 0)) }));
 
 // ── 八個步驟 ──
 type Step = { t: string; lead: string; body: string; mins: number; tips: string[]; diagTitle: string; diag: string; shots: [string, string, string][]; form: string };
 const steps: Step[] = [
   {
-    t: '找到值得做的點子', mins: 20,
-    lead: '好的 agent 點子，通常藏在團隊已經在做、而且做得很煩的事情裡。',
-    body: '找點子可以從三個地方開始：已經建好的 Jira 與 automation 流程、團隊重複在做的工作，以及已經有清楚說明可以照著做的任務。先選對問題，後面的設計才會順。',
+    t: '選一個值得做的題目', mins: 20,
+    lead: '好的 agent 題目，通常藏在團隊已經在做、而且做得很煩的事情裡。',
+    body: '題目可以從三個地方開始：已經建好的 Jira 與 automation 流程、團隊重複在做的工作，以及已經有清楚說明可以照著做的任務。先選對問題，後面的設計才會順。',
     tips: ['請每個人先寫下三件重複的工作，再和同組討論，選出一件。', '優先選「每週都會發生、已經有固定做法」的工作。', '第一個 agent 不要挑跨很多部門的大流程，範圍小比較容易做完。'],
-    diagTitle: '從點子到上線的路徑',
-    diag: flow([nd('點子', '現有流程、重複工作、有 SOP 的任務', 'p'), nd('Build', '建立第一版，確認能解決你的情境'), nd('Improve', '測試、修正，讓它可以上線', 'g'), nd('上線', '交到團隊手上', 'k')]),
+    diagTitle: '從題目到上線的路徑',
+    diag: flow([nd('題目', '現有流程、重複工作、有 SOP 的任務', 'p'), nd('Build', '建立第一版，確認能解決你的情境'), nd('Improve', '測試、修正，讓它可以上線', 'g'), nd('上線', '交到團隊手上', 'k')]),
     shots: [
-      ['templates', '從範本開始', 'Studio 提供各部門常見情境的 agent 範本。先看別人怎麼做，最容易找到自己的點子。'],
+      ['templates', '從範本開始', 'Studio 提供各部門常見情境的 agent 範本。先看別人怎麼做，最容易想到自己的題目。'],
       ['agentslist', '組織裡已經有的 agents', '動手前先搜尋，避免重複打造同樣的 agent。'],
       ['automationlist', '現有的 automation 範本與規則', '已經在跑的規則，往往就是最適合交給 agent 的流程。'],
     ],
@@ -221,7 +223,7 @@ const data = { TA, TM, SF, GV, presets };
         <p>一套可以直接在公司內舉辦的 Rovo agent 工作坊教材。照著這一頁準備與進行，半天之內，每個小組都能從一個重複的工作出發，設計出自己的第一個 agent。</p>
         <p class="ws-cta">
           <a class="btn btn--primary" href="#ws-plan">開始準備工作坊</a>
-          <a class="btn btn--ghost" href="/downloads/rovo-agent-workshop-slides.pdf" download data-track="下載工作坊簡報 PDF（頁首）">下載簡報 PDF</a>
+          <a class="btn ws-dl" href="/downloads/rovo-agent-workshop-slides.pdf" download data-track="下載工作坊簡報 PDF（頁首）"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>下載簡報 PDF</a>
           <a class="btn btn--ghost" href={contact.formUrl} target="_blank" rel="noopener">請顧問協助舉辦</a>
         </p>
       </div>
@@ -245,8 +247,8 @@ const data = { TA, TM, SF, GV, presets };
         ))}
       </div>
       <div class="ws-panel reveal">
-        <h3>先認識 agent 的四個積木</h3>
-        <p class="ws-sub">工作坊的八個步驟，就是依序把這四個積木填滿，再加上測試與上線。開場時用這張圖說明即可。</p>
+        <h3>先認識 agent 的四個組成</h3>
+        <p class="ws-sub">工作坊的八個步驟，就是依序把這四個部分填好，再加上測試與上線。開場時用這張圖說明即可。</p>
         <Fragment set:html={blocks} />
       </div>
     </div>
@@ -275,10 +277,13 @@ const data = { TA, TM, SF, GV, presets };
       </div>
 
       <h3 class="ws-h reveal">建議流程表（共 {total} 分鐘）</h3>
-      <p class="ws-sub reveal">時間是建議值，可以依人數與熟悉程度調整。色塊寬度代表時間長短。</p>
+      <p class="ws-sub reveal">時間是建議值，可以依人數與熟悉程度調整。每格左上角是從開場算起的時間。</p>
+      <div class="ws-bar reveal" aria-hidden="true">
+        {agenda.map((a) => <span class={a.c} style={`flex:${a.m}`}></span>)}
+      </div>
       <div class="ws-agenda reveal" role="list">
-        {agenda.map((a) => (
-          <div class={`ws-slot ${a.c}`} style={`--m:${a.m}`} role="listitem"><b>{a.t}</b>{a.d && <span>{a.d}</span>}<i>{a.m} 分</i></div>
+        {agendaRows.map((a) => (
+          <div class={`ws-slot ${a.c}`} role="listitem"><i>{a.at}</i><b>{a.t}</b>{a.d && <span>{a.d}</span>}<em>{a.m} 分</em></div>
         ))}
       </div>
 
@@ -363,7 +368,7 @@ const data = { TA, TM, SF, GV, presets };
         <p>八個步驟填完之後，這裡會自動整理出三份內容。把提示詞貼進 Rovo Studio 首頁的輸入框，Studio 會先詢問缺少的資訊，再提出計畫並建立 agent。</p>
       </div>
       <div class="ws-panel reveal">
-        <h3>四個積木，一眼看完</h3>
+        <h3>四個組成，一眼看完</h3>
         <div class="ws-meter"><div><i id="ws-meter"></i></div><span id="ws-meterT">完成 0 / 8 步</span></div>
         <div class="ws-big" id="ws-sum"></div>
       </div>
@@ -439,6 +444,8 @@ const data = { TA, TM, SF, GV, presets };
   .ws { --ws-p: #f5e9fc; --ws-b: #e9f2fe; --ws-g: #e9fccf; --ws-y: #fdf2cc; --ws-field: #f1f3f6; }
   .ws section[id] { scroll-margin-top: calc(var(--ws-top, 68px) + 56px); }
   .ws-h1b { display: block; }
+  .ws .ws-dl { background: var(--yellow); border-color: var(--yellow); color: var(--ink); display: inline-flex; align-items: center; gap: 0.5rem; }
+  .ws .ws-dl:hover { background: #ffb928; border-color: #ffb928; color: var(--ink); }
   .ws-deck { margin-top: 2rem; border: 1px solid var(--line, #e2e3e6); border-radius: 20px; padding: 1.5rem 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; flex-wrap: wrap; background: #fff; }
   .ws-deck > div { flex: 1 1 26rem; }
   .ws-deck h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
@@ -472,10 +479,10 @@ const data = { TA, TM, SF, GV, presets };
   .ws-tree { display: flex; flex-direction: column; align-items: center; }
   .ws-tree > .ws-nd { flex: none; width: min(340px, 100%); text-align: center; }
   .ws-trunk { width: 2px; height: 18px; background: var(--ink); }
-  .ws-kids { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; padding-top: 18px; position: relative; }
-  .ws-kids::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; background: var(--ink); }
+  .ws-kids { --gap: 10px; --half: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n) / 2); width: 100%; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); padding-top: 18px; position: relative; }
+  .ws-kids::before { content: ''; position: absolute; top: 0; left: calc(var(--half) - 1px); right: calc(var(--half) - 1px); height: 2px; background: var(--ink); }
   .ws-kids > .ws-nd { position: relative; }
-  .ws-kids > .ws-nd::before { content: ''; position: absolute; top: -18px; left: 50%; width: 2px; height: 18px; background: var(--ink); }
+  .ws-kids > .ws-nd::before { content: ''; position: absolute; top: -18px; left: calc(50% - 1px); width: 2px; height: 18px; background: var(--ink); }
   .ws-lbl { font-weight: 700; font-size: 0.9rem; margin: 1.25rem 0 0.6rem; color: var(--muted); }
 
   /* 活動前、當天、活動後 */
@@ -491,14 +498,20 @@ const data = { TA, TM, SF, GV, presets };
   .ws-role b { color: var(--ink); } .ws-role p { margin: 0.3rem 0 0; font-size: 0.95rem; color: var(--ink-2); }
 
   /* 流程表 */
-  .ws-agenda { display: flex; gap: 4px; }
-  .ws-slot { flex: var(--m) 1 0; min-width: 0; background: var(--ws-b); border-radius: 10px; padding: 0.7rem 0.6rem; display: flex; flex-direction: column; gap: 0.15rem; }
-  .ws-slot b { font-size: 0.9rem; color: var(--ink); line-height: 1.3; }
-  .ws-slot span { font-size: 0.8rem; color: var(--text); line-height: 1.35; }
-  .ws-slot i { font-style: normal; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-top: auto; padding-top: 0.4rem; }
+  .ws-bar { display: flex; gap: 3px; height: 10px; margin-bottom: 0.75rem; }
+  .ws-bar span { border-radius: 4px; background: #cfe1fd; }
+  .ws-bar .p { background: #e3c6f5; } .ws-bar .g { background: #c9ee9b; } .ws-bar .y { background: #f9df8a; } .ws-bar .k { background: var(--blue); }
+  .ws-bar .r { background: #fff; border: 1px dashed #b7b9be; }
+  .ws-agenda { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .ws-slot { background: var(--ws-b); border-radius: 12px; padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.15rem; min-height: 7.5rem; }
+  .ws-slot i { font-style: normal; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+  .ws-slot b { font-size: 1rem; color: var(--ink); line-height: 1.3; }
+  .ws-slot span { font-size: 0.82rem; color: var(--text); line-height: 1.4; }
+  .ws-slot em { font-style: normal; font-weight: 700; font-size: 0.85rem; color: var(--ink); margin-top: auto; padding-top: 0.4rem; }
   .ws-slot.p { background: var(--ws-p); } .ws-slot.g { background: var(--ws-g); } .ws-slot.y { background: var(--ws-y); }
   .ws-slot.r { background: #fff; border: 1px dashed #b7b9be; }
-  .ws-slot.k { background: var(--blue); } .ws-slot.k b { color: #fff; } .ws-slot.k span, .ws-slot.k i { color: #dbe7fb; }
+  .ws-slot.k { background: var(--blue); } .ws-slot.k b, .ws-slot.k em { color: #fff; } .ws-slot.k span, .ws-slot.k i { color: #dbe7fb; }
+  @media (max-width: 1000px) { .ws-agenda { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   /* 範例按鈕 */
   .ws-presets { margin-top: clamp(2.25rem, 4vw, 3rem); background: var(--dark); color: #fff; border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.25rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.5rem 2.5rem; align-items: center; }
@@ -585,9 +598,11 @@ const data = { TA, TM, SF, GV, presets };
     .ws-phases { grid-template-columns: minmax(0, 1fr); }
     .ws-phase:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.3rem; }
     .ws-cols, .ws-presets, .ws-outs { grid-template-columns: minmax(0, 1fr); }
-    .ws-agenda { flex-direction: column; }
-    .ws-slot { flex: none; flex-direction: row; align-items: baseline; gap: 0.6rem; }
-    .ws-slot i { margin: 0 0 0 auto; padding: 0; }
+    .ws-agenda { grid-template-columns: 1fr; gap: 6px; }
+    .ws-slot { min-height: 0; flex-direction: row; align-items: baseline; gap: 0.6rem; padding: 0.6rem 0.8rem; }
+    .ws-slot i { flex: 0 0 2.4rem; }
+    .ws-slot em { margin: 0 0 0 auto; padding: 0; white-space: nowrap; }
+    .ws-kids { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 760px) {
     .ws-flow { flex-direction: column; }

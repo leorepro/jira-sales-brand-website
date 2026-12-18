@@ -51,11 +51,11 @@ def s_divider(section, n, title, lead, mins):
 S = '開場'
 add(S, f'<div class="cover">{logo(54)}<span class="tag">Workshop</span><h1>Rovo agent<em>from zero to hero</em></h1><p>從一件重複的工作出發，設計出團隊的第一個 Rovo agent</p></div>', None, kind='title')
 add(S, '<h2>今天的主持團隊</h2><div class="hosts"><div><span>主持人</span><i></i><small>帶流程、控制時間、示範畫面</small></div><div><span>Rovo 管理員</span><i></i><small>協助權限與工具連接的問題</small></div><div><span>助教</span><i></i><small>協助各組把內容寫清楚</small></div></div><p class="note">有任何問題，隨時舉手找我們。</p>', 1)
-s_bullets(S, '今天的目標', ['每一組選出<b>一件重複的工作</b>，把它設計成 Rovo agent', '認識 agent 的四個積木：Instructions、Tools 與 Skills、Surfaces、Triggers', '離開時，每一組都有一份<b>可以直接建立 agent 的藍圖</b>，並且實際測試過'], 1)
+s_bullets(S, '今天的目標', ['每一組選出<b>一件重複的工作</b>，把它設計成 Rovo agent', '認識 agent 的四個組成：Instructions、Tools 與 Skills、Surfaces、Triggers', '離開時，每一組都有一份<b>可以直接建立 agent 的藍圖</b>，並且實際測試過'], 1)
 add(S, '<h2>今天會帶走三份成果</h2><div class="cards3"><div><b>1</b><h3>Rovo Studio 提示詞</h3><p>貼進 Studio 首頁的輸入框，就能開始建立 agent</p></div><div><b>2</b><h3>完整設計規格</h3><p>目標、instructions、工具、位置、觸發方式與上線計畫</p></div><div><b>3</b><h3>Evaluation 測試集</h3><p>CSV 格式，可以直接上傳到 Studio 執行評估</p></div></div>', 1)
-steps8 = ['找點子', '定義目標', 'Instructions', 'Tools 與 Skills', 'Surfaces', 'Triggers', '測試與評估', '上線與治理']
+steps8 = ['選題目', '定義目標', 'Instructions', 'Tools 與 Skills', 'Surfaces', 'Triggers', '測試與評估', '上線與治理']
 add(S, '<h2>今天的流程：八個步驟</h2><p class="lead">每一步都是：先講解、看畫面，再動手填寫。</p><div class="grid8">' + ''.join(f'<div><b>{i+1}</b><span>{t}</span></div>' for i, t in enumerate(steps8)) + '</div><p class="note">步驟 1 到 4 完成設計，步驟 5 到 8 準備上線，最後實際建立、Demo 與回顧。</p>', 1)
-agenda = [(15, '開場', '目標、流程、認識 agent', 'k'), (20, '步驟 1', '找點子', 'p'), (20, '步驟 2', '定義目標', ''), (30, '步驟 3', 'Instructions', 'g'), (10, '休息', '', 'r'), (15, '步驟 4', 'Tools 與 Skills', 'y'), (10, '步驟 5', 'Surfaces', 'p'), (15, '步驟 6', 'Triggers', ''), (25, '步驟 7', '測試與評估', 'g'), (10, '步驟 8', '上線與治理', 'y'), (15, '上線測試', '在 Studio 建立並測試', ''), (15, 'Demo', '各組輪流展示', 'p'), (10, '回顧', '回饋與下一步', 'k')]
+agenda = [(15, '開場', '目標、流程、認識 agent', 'k'), (20, '步驟 1', '選題目', 'p'), (20, '步驟 2', '定義目標', ''), (30, '步驟 3', 'Instructions', 'g'), (10, '休息', '', 'r'), (15, '步驟 4', 'Tools 與 Skills', 'y'), (10, '步驟 5', 'Surfaces', 'p'), (15, '步驟 6', 'Triggers', ''), (25, '步驟 7', '測試與評估', 'g'), (10, '步驟 8', '上線與治理', 'y'), (15, '上線測試', '在 Studio 建立並測試', ''), (15, 'Demo', '各組輪流展示', 'p'), (10, '回顧', '回饋與下一步', 'k')]
 total = sum(a[0] for a in agenda)
 def clock(m): return f'{m // 60}:{m % 60:02d}'
 cells, t0 = [], 0
@@ -67,17 +67,17 @@ add(S, f'<h2>開始之前，請先準備好</h2><ol class="prep"><li>用電腦�
 # ───────── 認識 agent ─────────
 S = '認識 Rovo agent'
 s_bullets(S, 'Rovo agent 是什麼', ['在 Jira、Confluence 和 Slack 裡，<b>替團隊做事的 AI 隊友</b>', '在 Rovo Studio 用自然語言描述需求就能建立，不需要寫程式', '可以由人呼叫，也可以放進 automation，在背景自動執行'], 1)
-s_diagram(S, 'Agent 的架構：四個積木', '今天的八個步驟，就是依序把這四個積木填滿，再加上測試與上線。', tree(nd('Rovo agent', '替團隊做事的 AI 隊友', 'k'), [nd('Instructions', '做什麼：目的、工作內容、輸出格式'), nd('Tools 與 Skills', '怎麼做：能用的工具與固定流程', 'g'), nd('Surfaces', '在哪裡：agent 出現的位置', 'p'), nd('Triggers', '何時：由人、事件或排程啟動', 'y')]), 2)
-s_bullets(S, 'Instructions：agent 做什麼', ['定義 agent 的<b>目的與工作</b>，是最重要的一塊積木', '寫四件事：角色、要做的事、輸出格式、不該做的事', '情境變多、提示詞變長時，拆成專責的 sub-agents'], 1, '步驟 3 會動手寫')
+s_diagram(S, 'Agent 的架構：四個組成', '今天的八個步驟，就是依序把這四個部分填好，再加上測試與上線。', tree(nd('Rovo agent', '替團隊做事的 AI 隊友', 'k'), [nd('Instructions', '做什麼：目的、工作內容、輸出格式'), nd('Tools 與 Skills', '怎麼做：能用的工具與固定流程', 'g'), nd('Surfaces', '在哪裡：agent 出現的位置', 'p'), nd('Triggers', '何時：由人、事件或排程啟動', 'y')]), 2)
+s_bullets(S, 'Instructions：agent 做什麼', ['定義 agent 的<b>目的與工作</b>，是最重要的一個部分', '寫四件事：角色、要做的事、輸出格式、不該做的事', '情境變多、提示詞變長時，拆成專責的 sub-agents'], 1, '步驟 3 會動手寫')
 s_bullets(S, 'Tools 與 Skills：agent 怎麼做', ['<b>Tools</b> 讓 agent 能採取行動：搜尋與更新 Jira、建立 Confluence 頁面、建立服務請求', '透過 <b>MCP</b> 可以使用 Slack、GitHub、Figma 等外部工具，或公司自己的系統', '<b>Skills</b> 把工具串成可以重複的流程：用哪些工具、什麼順序、怎麼判斷'], 1, '步驟 4 會動手選')
 s_bullets(S, 'Surfaces 與 Triggers：在哪裡、何時', ['<b>Surfaces</b>：agent 出現的位置，例如 Rovo Chat、Jira 工作項目、Editor、Automation、Slack', '<b>Triggers</b>：agent 何時啟動，可以由人、由事件，或依排程', '把 agent 放進 automation，固定的步驟就變成會判斷的步驟'], 1, '步驟 5、6 會動手決定')
-add(S, f'<span class="tag">主持人示範</span><h2 class="q">先看一個完成的範例</h2>{bullets(["在教材頁的「開場先看一個完成的範例」按下「IT 服務台」", "畫面會跳到最後的 agent 藍圖：四個積木都已經填好", "看完按「清空重來」，接下來換大家填自己的內容"])}', 2, kind='question')
+add(S, f'<span class="tag">主持人示範</span><h2 class="q">先看一個完成的範例</h2>{bullets(["在教材頁的「開場先看一個完成的範例」按下「IT 服務台」", "畫面會跳到最後的 agent 藍圖：四個部分都已經填好", "看完按「清空重來」，接下來換大家填自己的內容"])}', 2, kind='question')
 
 # ───────── 八個步驟 ─────────
-S = '步驟 1　找點子'
-s_divider(S, 1, '找到值得做的點子', '好的 agent 點子，通常藏在團隊已經在做、而且做得很煩的事情裡。', 20)
-s_diagram(S, '從點子到上線的路徑', '點子可以從三個地方找：現有的 Jira 與 automation 流程、重複的工作、已經有 SOP 的任務。', flow([nd('點子', '現有流程、重複工作、有 SOP 的任務', 'p'), nd('Build', '建立第一版，確認能解決你的情境'), nd('Improve', '測試、修正，讓它可以上線', 'g'), nd('上線', '交到團隊手上', 'k')]), 2)
-s_shot(S, 'templates', '從範本開始', 'Studio 提供各部門常見情境的 agent 範本。先看別人怎麼做，最容易找到自己的點子。')
+S = '步驟 1　選題目'
+s_divider(S, 1, '選一個值得做的題目', '好的 agent 題目，通常藏在團隊已經在做、而且做得很煩的事情裡。', 20)
+s_diagram(S, '從題目到上線的路徑', '題目可以從三個地方找：現有的 Jira 與 automation 流程、重複的工作、已經有 SOP 的任務。', flow([nd('題目', '現有流程、重複工作、有 SOP 的任務', 'p'), nd('Build', '建立第一版，確認能解決你的情境'), nd('Improve', '測試、修正，讓它可以上線', 'g'), nd('上線', '交到團隊手上', 'k')]), 2)
+s_shot(S, 'templates', '從範本開始', 'Studio 提供各部門常見情境的 agent 範本。先看別人怎麼做，最容易想到自己的題目。')
 s_shot(S, 'agentslist', '組織裡已經有的 agents', '動手前先搜尋，避免重複打造同樣的 agent。')
 s_shot(S, 'automationlist', '現有的 automation 範本與規則', '已經在跑的規則，往往就是最適合交給 agent 的流程。')
 s_question(S, '你每週都在重複做的三件事是什麼？', ['每個人先自己寫下三件', '不用想能不能做成 agent，先寫出來'], 4, '個人練習')
