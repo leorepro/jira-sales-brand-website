@@ -79,4 +79,4 @@ Rovo agent 是在 Jira、Confluence 和 Slack 裡替團隊做事的 AI 隊友。
 
 需要有人協助規劃或擔任主持人，也歡迎與鈦坦科技聯絡。
 
-> 截圖為 2026 年 12 月的 Rovo Studio 介面，個人與客戶資訊已打馬賽克。Skills 等功能目前標示為 Beta，agent 自主動作屬於開發中或 early access 功能，實際以 Atlassian 官方公告為準。
+> 截圖為 2026 年 12 月的 Rovo Studio 介面。Skills 等功能目前標示為 Beta，agent 自主動作屬於開發中或 early access 功能，實際以 Atlassian 官方公告為準。
