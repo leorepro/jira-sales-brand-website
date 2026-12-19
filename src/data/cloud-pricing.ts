@@ -7,7 +7,7 @@ export const pricingUpdated = '2026 年 12 月';
 export const unitLabel = { users: '人', agents: '位 agent', creators: '位 creator' } as const;
 export type PriceProduct = {
   key: string; name: string; icons: string[]; note: string; unit: keyof typeof unitLabel; color: string;
-  editions: string[]; M: number[][]; A: (number[] | null)[]; minM?: number[]; hint?: string;
+  editions: string[]; M: number[][]; A: (number[] | null)[]; minM?: number[]; hint?: string; badge?: string;
 };
 export const priceProducts: PriceProduct[] = [
   { key: 'jira', name: 'Jira', icons: ['jira'], note: '專案與工作追蹤', unit: 'users', color: '#1868db', editions: ['Standard', 'Premium'],
@@ -37,7 +37,7 @@ export const priceProducts: PriceProduct[] = [
   { key: 'bb', name: 'Bitbucket', icons: ['bitbucket'], note: 'Git 程式碼管理與 CI/CD', unit: 'users', color: '#1d9aaa', editions: ['Standard', 'Premium'],
     M: [[100, 365, 250, 345, 5000, 310], [100, 800, 250, 730, 5000, 665]],
     A: [null, [10, 730, 15, 1200, 25, 2000, 50, 4000, 100, 8000, 200, 15300, 300, 22300, 400, 28900, 500, 35600, 600, 42200, 800, 55500, 1000, 69000, 1200, 82000, 1400, 95500, 1600, 108500, 1800, 122000, 2000, 135500, 2250, 152000, 2500, 169000, 2750, 185000, 3000, 202000, 3250, 218000, 3500, 235000, 3750, 252000, 4000, 268000, 4250, 285000, 4500, 302000, 4750, 318000, 5000, 335000]] },
-  { key: 'rovodev', name: 'Rovo Dev', icons: ['rovo-dev'], note: 'AI 開發者工具', unit: 'users', color: '#82b536', editions: ['Standard'],
+  { key: 'rovodev', name: 'Rovo Dev', icons: ['rovo-dev'], note: 'AI 開發者工具', badge: '即將併入 Collection', unit: 'users', color: '#82b536', editions: ['Standard'],
     M: [[5000, 2000]], A: [null],
     hint: '只有月繳，以使用者計價。原廠已公告 Rovo Dev 不再以獨立產品銷售，功能會併入符合資格的 Jira 與 Teamwork Collection 訂閱，購買前請先跟我們確認。' },
 ];

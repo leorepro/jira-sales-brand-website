@@ -4,19 +4,16 @@
 // GA：產品方塊、付款方式、幣別、「複製試算結果」都是按鈕 → 全站的 tab_click（click_text 用 data-track，click_area 是區塊 id）；
 //     ＋／− 與版本切換帶 data-notrack 不送事件（會一直按，數字沒有參考價值）；「預約專人諮詢」→ cta_form_click。
 import Base from '../layouts/Base.astro';
-import HeroPanel from '../components/HeroPanel.astro';
+import CtaBand from '../components/CtaBand.astro';
 import ProductIcon from '../components/ProductIcon.astro';
 import { contact } from '../data/site';
 import { url } from '../data/util';
 import { priceProducts, unitLabel, pricingUpdated } from '../data/cloud-pricing';
+import { products as siteProducts } from '../data/products';
+const entryNames = Object.fromEntries(siteProducts.map((x) => [x.key, x.name]));
 
 const formUrl = 'https://gotica.io/jira_contact';
-const heroItems = [
-  { title: '選擇產品', note: '可以複選，例如 Jira ＋ Confluence' },
-  { title: '填人數、選版本', note: 'Standard 或 Premium' },
-  { title: '比較月繳與年繳', note: '右側直接算出差額' },
-  { title: '預約專人取得正式報價', note: '多年約、大規模方案另外報價', href: formUrl, external: true },
-];
+const heroSteps = ['選擇產品', '填人數、選版本', '比較月繳與年繳', '預約專人取得正式報價'];
 // 說明區的例子直接從價格表算，價格表改了這裡會跟著變
 const jira = priceProducts.find((p) => p.key === 'jira')!;
 const m = jira.M[0];
@@ -28,19 +25,19 @@ const ex120 = (100 * m[1] + 20 * m[3]) / 100;
 const fmt = (n: number, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const maxYear = Math.max(...yearRows.map((r) => r.price));
 ---
-<Base title="Atlassian Cloud 費用試算：Jira、Confluence、JSM 月繳年繳一次算" description="選擇 Jira、Confluence、Teamwork Collection、Service Collection、Atlassian Guard 等產品，填入人數與版本，即時算出 Atlassian Cloud 月繳與年繳的預估費用，並比較年繳可以省多少。">
+<Base cta={false} title="Atlassian Cloud 費用試算：Jira、Confluence、JSM 月繳年繳一次算" description="選擇 Jira、Confluence、Teamwork Collection、Service Collection、Atlassian Guard 等產品，填入人數與版本，即時算出 Atlassian Cloud 月繳與年繳的預估費用，並比較年繳可以省多少。">
   <section class="page-hero">
-    <div class="wrap hero-split">
-      <div>
+    <div class="wrap">
+      <div class="pc-hero">
         <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/')}>產品</a><span>/</span><span>費用試算</span></nav>
         <h1>Atlassian Cloud 費用試算</h1>
-        <p>選產品、填人數，月繳和年繳的費用馬上算給你看。價格依 Atlassian 公開的美金定價整理，年繳通常比月繳划算，右側會直接算出差額。</p>
+        <p>選產品、填人數，月繳和年繳的費用馬上算給你看。價格依 Atlassian 公開的美金定價整理，年繳通常比月繳划算，試算結果會直接算出差額。</p>
+        <ol class="pc-steps" aria-label="試算步驟">{heroSteps.map((t, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{t}</li>)}</ol>
       </div>
-      <HeroPanel label="四個步驟" items={heroItems} />
     </div>
   </section>
 
-  <section class="section" id="calculator">
+  <section class="section section--tight" id="calculator">
     <div class="wrap pc">
       <div class="pc-main">
         <div class="pc-card">
@@ -50,7 +47,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
             {priceProducts.map((p) => (
               <button type="button" class="pc-chip" data-pick={p.key} aria-pressed={p.key === 'jira' ? 'true' : 'false'} data-track={`試算產品：${p.name}`} style={`--c:${p.color}`}>
                 <span class="pc-icons">{p.icons.map((ic) => <ProductIcon icon={ic} name={p.name} />)}</span>
-                <span class="pc-chip__t"><b>{p.name}</b><small>{p.note}</small></span>
+                <span class="pc-chip__t"><b>{p.name}</b>{p.badge && <em class="pc-badge">{p.badge}</em>}<small>{p.note}</small></span>
                 <span class="pc-chip__ck" aria-hidden="true"></span>
               </button>
             ))}
@@ -75,6 +72,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
                 <button type="button" class="pc-step" data-d="-1" data-notrack aria-label="減少">−</button>
                 <div class="pc-track"><span class="pc-tip"></span><div class="pc-segs"></div><input type="range" /></div>
                 <button type="button" class="pc-step" data-d="1" data-notrack aria-label="增加">＋</button>
+                <div class="pc-ticks" aria-hidden="true"><span>1</span><span></span></div>
               </div>
               <label class="pc-num"><input type="number" min="1" max="5000" inputmode="numeric" /><span></span></label>
             </div>
@@ -85,7 +83,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
         </template>
       </div>
 
-      <aside class="pc-sum" aria-live="polite">
+      <aside class="pc-sum" id="summary" aria-live="polite">
         <div class="pc-sum__top">
           <small id="sLab">預估年度費用（年繳）</small>
           <b id="sTot">$0</b>
@@ -109,6 +107,11 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
       </aside>
     </div>
   </section>
+
+  <div class="pc-dock" id="dock" hidden>
+    <div><small id="dLab">預估年度費用（年繳）</small><b id="dTot">$0</b></div>
+    <a class="btn btn--primary" href="#summary" data-track="費用試算：手機看試算明細">看明細</a>
+  </div>
 
   <section class="section section--sunken" id="pricing-rules">
     <div class="wrap">
@@ -147,12 +150,14 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
     </div>
   </section>
 
-  <script type="application/json" id="price-data" set:html={JSON.stringify({ products: priceProducts, unitLabel })}></script>
+  <CtaBand title="算好了？拿試算結果找我們要正式報價" label="預約專人報價" />
+
+  <script type="application/json" id="price-data" set:html={JSON.stringify({ products: priceProducts, unitLabel, entryNames })}></script>
 </Base>
 
 <script>
   type P = { key: string; name: string; icons: string[]; note: string; unit: string; color: string; editions: string[]; M: number[][]; A: (number[] | null)[]; minM?: number[]; hint?: string };
-  const { products, unitLabel } = JSON.parse(document.getElementById('price-data')!.textContent!) as { products: P[]; unitLabel: Record<string, string> };
+  const { products, unitLabel, entryNames } = JSON.parse(document.getElementById('price-data')!.textContent!) as { products: P[]; unitLabel: Record<string, string>; entryNames: Record<string, string> };
   const byKey = Object.fromEntries(products.map((p) => [p.key, p]));
   const ORDER = products.map((p) => p.key);
   const MAX = 5000;
@@ -200,6 +205,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
     segs.innerHTML = lin ? '' : tiers(id).map(() => '<i></i>').join('');
     r.min = lin ? '1' : '0'; r.max = lin ? '1000' : String(tiers(id).length - 1); r.step = '1';
     r.setAttribute('aria-label', `${byKey[id].name} ${lin ? '人數' : '人數級距'}`);
+    card.querySelector('.pc-ticks span:last-child')!.textContent = lin ? '1,000+' : MAX.toLocaleString();
   }
   function renderItems() {
     const box = $('items');
@@ -265,9 +271,9 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   function roll(to: number) {
     const el = $('sTot'), from = shown, t0 = performance.now(), d = 700;
     cancelAnimationFrame(rollId);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { shown = shownTarget = to; el.textContent = money(to); return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { shown = shownTarget = to; el.textContent = $('dTot').textContent = money(to); return; }
     shownTarget = to;
-    const step = (t: number) => { const k = Math.max(0, Math.min(1, (t - t0) / d)), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k); shown = from + (to - from) * e; el.textContent = money(shown); if (k < 1) rollId = requestAnimationFrame(step); };
+    const step = (t: number) => { const k = Math.max(0, Math.min(1, (t - t0) / d)), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k); shown = from + (to - from) * e; el.textContent = $('dTot').textContent = money(shown); if (k < 1) rollId = requestAnimationFrame(step); };
     rollId = requestAnimationFrame(step);
   }
   function update() {
@@ -286,7 +292,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
       const ya = r.a ?? r.my, v = S.bill === 'A' ? ya : r.my;
       tot += v; totM += r.my; totA += ya; rows.push({ p, v, e: p.editions[S.cfg[id].e] });
     }
-    $('sLab').textContent = S.bill === 'A' ? '預估年度費用（年繳）' : '預估年度費用（月繳 × 12）';
+    $('sLab').textContent = $('dLab').textContent = S.bill === 'A' ? '預估年度費用（年繳）' : '預估年度費用（月繳 × 12）';
     roll(tot);
     $('sPer').textContent = S.bill === 'M' && tot ? `約每月 ${money(tot / 12, true)}` : '';
     const mx = Math.max(1, ...rows.map((x) => x.v));
@@ -313,12 +319,46 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
     setTimeout(() => (btn.textContent = '複製試算結果'), 1800);
   });
   window.addEventListener('resize', () => update());
+  // GA：每次打開試算頁送一筆 pricing_calculator_view，click_text 記錄入口，
+  //   產品總覽頁卡片（?from=products）、產品頁：Jira（?from=jira）、站內：/某頁/、外部：網域、直接進入
+  {
+    const from = new URLSearchParams(location.search).get('from') ?? '';
+    let entry = '直接進入';
+    if (from === 'products') entry = '產品總覽頁卡片';
+    else if (entryNames[from]) entry = `產品頁：${entryNames[from]}`;
+    else if (document.referrer) {
+      try { const r = new URL(document.referrer); entry = r.host === location.host ? `站內：${r.pathname}` : `外部：${r.host}`; } catch { /* 無法解析就算直接進入 */ }
+    }
+    const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+    g?.('event', 'pricing_calculator_view', { click_text: entry, click_area: 'pricing_calculator_entry', click_url: location.href });
+  }
+  // 手機：總金額卡不在畫面上、而且已經捲到試算區時，底部固定顯示總金額
+  const dock = $('dock');
+  let sumSeen = false, calcSeen = false;
+  const paintDock = () => { dock.hidden = sumSeen || !calcSeen || !S.sel.length; };
+  new IntersectionObserver((es) => { sumSeen = es[0].isIntersecting; paintDock(); }).observe($('summary'));
+  new IntersectionObserver((es) => { calcSeen = es[0].isIntersecting; paintDock(); }).observe(document.querySelector('.pc-main')!);
+  chips.forEach((b) => b.addEventListener('click', paintDock));
   paintChips();
   renderItems();
 </script>
 
 <style is:global>
   /* 試算卡片由 script 產生，用全域樣式；class 一律 pc- / pr- 開頭避免和其他頁面撞名 */
+  .pc-hero { max-width: 46rem; }
+  .pc-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 1.75rem 0 0; }
+  .pc-steps li { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.9rem 0.4rem 0.45rem; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  .pc-steps span { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--blue-50); color: var(--blue); font-family: var(--mono); font-size: 0.75rem; }
+  .pc-badge { font-style: normal; font-size: 0.7rem; font-weight: 700; background: var(--pill); color: var(--muted); border-radius: 999px; padding: 0.1rem 0.5rem; margin: 0.1rem 0; justify-self: start; white-space: nowrap; }
+  .pc-ticks { grid-column: 2; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-top: -0.2rem; }
+  .pc-dock { position: fixed; z-index: 80; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--dark); color: #fff; border-radius: var(--radius-sm); padding: 0.7rem 0.7rem 0.7rem 1.1rem; box-shadow: 0 12px 30px rgba(16, 18, 20, 0.3); }
+  .pc-dock[hidden] { display: none; }
+  .pc-dock small { display: block; color: #b7b9be; font-size: 0.75rem; }
+  .pc-dock b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .pc-dock .btn { padding: 0.6rem 1.1rem; }
+  @media (min-width: 1001px) { .pc-dock { display: none !important; } }
+  #summary { scroll-margin-top: 90px; }
+  .pc-row > .pc-num { margin-bottom: 1.35rem; }
   .pc { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
   .pc-card { background: var(--sunken); border-radius: var(--radius); padding: clamp(1.25rem, 2.5vw, 1.75rem); }
   .pc-h { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 0 0 0.4rem; }
@@ -379,7 +419,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   .pc-ed button[aria-pressed='true'] { background: var(--c); color: #fff; }
   .pc-res { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
   .pc-res div { background: var(--sunken); border: 2px solid transparent; border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; }
-  .pc-res div.is-on { border-color: var(--ink); background: #fff; }
+  .pc-res div.is-on { border-color: var(--blue); background: var(--blue-50); }
   .pc-res small { display: block; color: var(--muted); font-size: 0.8rem; }
   .pc-res b { display: block; font-size: 1.3rem; color: var(--ink); font-variant-numeric: tabular-nums; }
   .pc-res i { display: block; font-style: normal; color: var(--muted); font-size: 0.8rem; }
@@ -424,7 +464,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   .pr-notes a { text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 1000px) { .pc { grid-template-columns: 1fr; } .pc-sum { position: static; } }
-  @media (max-width: 700px) { .pr-grid, .pr-notes { grid-template-columns: 1fr; } .pc-row { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .pr-grid, .pr-notes { grid-template-columns: 1fr; } .pc-row { grid-template-columns: 1fr; } .pc-row > .pc-num { margin-bottom: 0; } .pc-steps { display: none; } }
   @media (max-width: 480px) { .pc-res { grid-template-columns: 1fr; } .pc-bill { align-items: flex-start; flex-direction: column; } }
   @media (prefers-reduced-motion: reduce) { .pc-item { animation: none; } .pc-seg__knob { transition: none; } .pc-tip, .pc-bar__tr i { transition: none; } }
 </style>

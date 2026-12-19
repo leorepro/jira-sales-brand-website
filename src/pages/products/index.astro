@@ -23,7 +23,7 @@ const heroItems = [...products.map((p: any) => ({ icon: p.icon, title: p.name, n
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>產品</span></nav>
       <h1>產品</h1>
       <p>鈦坦科技最常協助企業導入的 Atlassian 產品。可以單獨採用，也可以搭配組合方案一起規劃。</p>
-      <a class="pp-calc" href={url('pricing-calculator/')} data-track="Atlassian Cloud 費用試算（產品頁首）">
+      <a class="pp-calc" href={`${url('pricing-calculator/')}?from=products`} data-track="Atlassian Cloud 費用試算（產品頁首）">
         <Image class="pp-calc__art" src={blocks} alt="" widths={[180, 360]} sizes="96px" />
         <span class="pp-calc__text">
           <span class="eyebrow">Pricing Calculator</span>
