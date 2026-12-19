@@ -59,7 +59,8 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
 
         <div class="pc-bill">
           <span class="pc-label">付款方式（套用到所有產品）</span>
-          <div class="pc-seg" id="bill" role="group" aria-label="付款方式">
+          <div class="pc-seg" id="bill" role="group" aria-label="付款方式" style="--k:1">
+            <span class="pc-seg__knob" aria-hidden="true"></span>
             <button type="button" data-bill="M" aria-pressed="false" data-track="付款方式：月繳">月繳</button>
             <button type="button" data-bill="A" aria-pressed="true" data-track="付款方式：年繳">年繳 <em>較划算</em></button>
           </div>
@@ -94,7 +95,8 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
           <div class="pc-bars" id="bars"></div>
           <div class="pc-save" id="save" hidden></div>
           <div class="pc-cur">
-            <div class="pc-seg pc-seg--sm" role="group" aria-label="幣別">
+            <div class="pc-seg pc-seg--sm" id="cur" role="group" aria-label="幣別" style="--k:0">
+              <span class="pc-seg__knob" aria-hidden="true"></span>
               <button type="button" data-cur="USD" aria-pressed="true" data-track="幣別：USD">USD</button>
               <button type="button" data-cur="TWD" aria-pressed="false" data-track="幣別：新台幣">新台幣</button>
             </div>
@@ -258,6 +260,16 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
     hint.textContent = h;
   }
 
+  // 總金額用同樣的指數減速跑數字（easeOutExpo）
+  let shown = 0, rollId = 0, shownTarget = 0;
+  function roll(to: number) {
+    const el = $('sTot'), from = shown, t0 = performance.now(), d = 700;
+    cancelAnimationFrame(rollId);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { shown = shownTarget = to; el.textContent = money(to); return; }
+    shownTarget = to;
+    const step = (t: number) => { const k = Math.min(1, (t - t0) / d), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k); shown = from + (to - from) * e; el.textContent = money(shown); if (k < 1) rollId = requestAnimationFrame(step); };
+    rollId = requestAnimationFrame(step);
+  }
   function update() {
     let tot = 0, totM = 0, totA = 0, over = false;
     const rows: { p: P; v: number; e: string }[] = [];
@@ -275,7 +287,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
       tot += v; totM += r.my; totA += ya; rows.push({ p, v, e: p.editions[S.cfg[id].e] });
     }
     $('sLab').textContent = S.bill === 'A' ? '預估年度費用（年繳）' : '預估年度費用（月繳 × 12）';
-    $('sTot').textContent = money(tot);
+    roll(tot);
     $('sPer').textContent = S.bill === 'M' && tot ? `約每月 ${money(tot / 12, true)}` : '';
     const mx = Math.max(1, ...rows.map((x) => x.v));
     $('bars').innerHTML = rows.length
@@ -287,15 +299,15 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   }
 
   document.querySelectorAll<HTMLButtonElement>('[data-bill]').forEach((b) => b.addEventListener('click', () => {
-    S.bill = b.dataset.bill!; document.querySelectorAll('[data-bill]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); update();
+    S.bill = b.dataset.bill!; $('bill').style.setProperty('--k', S.bill === 'A' ? '1' : '0'); document.querySelectorAll('[data-bill]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); update();
   }));
   document.querySelectorAll<HTMLButtonElement>('[data-cur]').forEach((b) => b.addEventListener('click', () => {
-    S.cur = b.dataset.cur!; document.querySelectorAll('[data-cur]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('rateBox').hidden = S.cur !== 'TWD'; update();
+    S.cur = b.dataset.cur!; $('cur').style.setProperty('--k', S.cur === 'TWD' ? '1' : '0'); document.querySelectorAll('[data-cur]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('rateBox').hidden = S.cur !== 'TWD'; update();
   }));
   ($('rate') as HTMLInputElement).addEventListener('input', (e) => { const v = parseFloat((e.target as HTMLInputElement).value); if (v > 0) { S.rate = v; update(); } });
   $('copy').addEventListener('click', async () => {
     const lines = S.sel.map((id) => { const p = byKey[id], r = calc(id); return r.over ? `${p.name}：超過 ${MAX} ${unit(id)}，請洽詢` : `${p.name} ${p.editions[S.cfg[id].e]}，${r.n} ${unit(id)}：月繳 ${money(r.m, true)}/月，${r.a === null ? '（只有月繳）' : `年繳 ${money(r.a)}/年`}`; });
-    const txt = ['Atlassian Cloud 費用試算（GO Jira｜新加坡商鈦坦科技）', ...lines, `合計（${S.bill === 'A' ? '年繳' : '月繳 × 12'}）：${$('sTot').textContent}`, '＊估算未含稅，正式價格以報價單為準', location.href].join('\n');
+    const txt = ['Atlassian Cloud 費用試算（GO Jira｜新加坡商鈦坦科技）', ...lines, `合計（${S.bill === 'A' ? '年繳' : '月繳 × 12'}）：${money(shownTarget)}`, '＊估算未含稅，正式價格以報價單為準', location.href].join('\n');
     const btn = $('copy');
     try { await navigator.clipboard.writeText(txt); btn.textContent = '已複製 ✓'; } catch { btn.textContent = '無法複製，請手動選取'; }
     setTimeout(() => (btn.textContent = '複製試算結果'), 1800);
@@ -327,9 +339,12 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   .pc-bill { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.75rem 0 1rem; }
   .pc-label { font-weight: 600; color: var(--ink); }
   .pc-seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--pill); border-radius: 999px; padding: 4px; gap: 4px; }
-  .pc-seg button { border: 0; background: transparent; border-radius: 999px; padding: 0.6rem 1.4rem; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+  .pc-seg { position: relative; isolation: isolate; }
+  /* 滑塊：指數減速（easeOutExpo），一開始很快、最後慢慢停下 */
+  .pc-seg__knob { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 12px) / 2); background: var(--ink); border-radius: 999px; transform: translateX(calc(var(--k, 0) * (100% + 4px))); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .pc-seg button { position: relative; z-index: 1; border: 0; background: transparent; border-radius: 999px; padding: 0.6rem 1.4rem; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; transition: color 0.3s; }
   .pc-seg button:hover { color: var(--ink); }
-  .pc-seg button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .pc-seg button[aria-pressed='true'] { color: #fff; }
   .pc-seg em { font-style: normal; font-size: 0.72rem; font-weight: 700; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 0.1rem 0.45rem; margin-left: 0.3rem; vertical-align: 1px; }
   .pc-seg--sm button { padding: 0.45rem 1rem; font-size: 0.9rem; }
 
@@ -411,5 +426,5 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   @media (max-width: 1000px) { .pc { grid-template-columns: 1fr; } .pc-sum { position: static; } }
   @media (max-width: 700px) { .pr-grid, .pr-notes { grid-template-columns: 1fr; } .pc-row { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .pc-res { grid-template-columns: 1fr; } .pc-bill { align-items: flex-start; flex-direction: column; } }
-  @media (prefers-reduced-motion: reduce) { .pc-item { animation: none; } .pc-tip, .pc-bar__tr i { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .pc-item { animation: none; } .pc-seg__knob { transition: none; } .pc-tip, .pc-bar__tr i { transition: none; } }
 </style>
