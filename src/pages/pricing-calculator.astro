@@ -267,7 +267,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
     cancelAnimationFrame(rollId);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { shown = shownTarget = to; el.textContent = money(to); return; }
     shownTarget = to;
-    const step = (t: number) => { const k = Math.min(1, (t - t0) / d), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k); shown = from + (to - from) * e; el.textContent = money(shown); if (k < 1) rollId = requestAnimationFrame(step); };
+    const step = (t: number) => { const k = Math.max(0, Math.min(1, (t - t0) / d)), e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k); shown = from + (to - from) * e; el.textContent = money(shown); if (k < 1) rollId = requestAnimationFrame(step); };
     rollId = requestAnimationFrame(step);
   }
   function update() {
