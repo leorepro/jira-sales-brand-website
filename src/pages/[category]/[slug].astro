@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { categories, site } from '../../data/site';
-import { url, getArticles, formatDate, type Article } from '../../data/util';
+import { url, getArticles, formatDate, relatedArticles, type Article } from '../../data/util';
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -20,7 +20,7 @@ const cat = categories[data.category];
 const { Content } = await render(article);
 // 內文若以圖片開頭（通常就是封面照），標題區就不再重複顯示封面
 const showCover = data.cover && !/^\s*!\[/.test(article.body ?? '');
-const related = (await getArticles(data.category)).filter((a) => a.id !== article.id).slice(0, 3);
+const related = relatedArticles(article, await getArticles(data.category));
 // 結構化資料：讓搜尋引擎辨識這是一篇文章，以及它在網站中的位置
 const abs = (path: string) => new URL(path, Astro.site).href;
 const pageUrl = abs(Astro.url.pathname);
@@ -83,7 +83,7 @@ const schema = [
   {related.length > 0 && (
     <section class="section section--sunken">
       <div class="wrap">
-        <div class="section-head"><h2>更多{cat.label}</h2></div>
+        <div class="section-head"><h2>相關文章</h2></div>
         <div class="grid grid--3">{related.map((a) => <ArticleCard article={a} />)}</div>
       </div>
     </section>

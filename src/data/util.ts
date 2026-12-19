@@ -27,3 +27,34 @@ export function formatDate(d: Date): string {
 // 卡片標籤用的簡稱：名稱太長的產品改用通用縮寫
 const shortTags: Record<string, string> = { 'Jira Service Management': 'JSM' };
 export const shortTag = (t: string) => shortTags[t] ?? t;
+
+// 相關文章（文章頁底部）：依「共同標籤」挑出最相關的文章（越少見的標籤分數越高；同系列文章額外加分），
+// 沒有相關的才用最新文章補滿。新文章只要標籤打好，就會自動和舊文章互相串聯。
+const genericTags = new Set(['Jira', '原廠消息', '技術傳教士', '活動報導', 'AI']);
+// 系列文：資料夾名稱去掉結尾的「-1 / -part-2 / -3-xxx」等編號後相同，就視為同一系列
+const seriesKey = (id: string) => {
+  const m = id.match(/^(.*?)-(?:part-)?\d+(?:-[a-z0-9-]+)?$/);
+  return m ? m[1] : null;
+};
+export function relatedArticles(article: Article, pool: Article[], n = 3): Article[] {
+  const others = pool.filter((a) => a.id !== article.id);
+  const df = new Map<string, number>();
+  pool.forEach((a) => a.data.tags.forEach((t) => df.set(t, (df.get(t) ?? 0) + 1)));
+  const mine = new Set(article.data.tags);
+  const t0 = article.data.date.getTime();
+  const series = seriesKey(article.id);
+  const scored = others
+    .map((a) => {
+      // 常見標籤（Jira、原廠消息…）只給很小的分數，避免每篇都互相「相關」
+      let score = a.data.tags.filter((t) => mine.has(t)).reduce((s, t) => s + (genericTags.has(t) ? 0.1 : Math.log(pool.length / (df.get(t) ?? 1))), 0);
+      if (series && seriesKey(a.id) === series) score += 100;
+      return { a, score };
+    })
+    .filter((x) => x.score > 0)
+    // 分數接近（差距小於 0.05）時，優先挑發表時間最接近的，讓連結分散、不會全部指向最新的幾篇
+    .sort((x, y) => (Math.abs(y.score - x.score) > 0.05 ? y.score - x.score : Math.abs(x.a.data.date.getTime() - t0) - Math.abs(y.a.data.date.getTime() - t0)))
+    .map((x) => x.a);
+  const picked = scored.slice(0, n);
+  for (const a of others) if (picked.length < n && !picked.includes(a)) picked.push(a);
+  return picked;
+}
