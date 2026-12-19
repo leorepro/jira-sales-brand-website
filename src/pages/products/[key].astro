@@ -48,6 +48,9 @@ const schema = [
   },
 ];
 const others = products.filter((o) => o.key !== p.key);
+// 頁首「試算費用」連結：帶 ?from=<產品>，試算頁會預先選好對應產品；Trello 不在試算範圍，不放連結
+const calcFrom: Record<string, string> = { jira: 'jira', confluence: 'conf', jsm: 'svc', csm: 'svc', guard: 'guard', jpd: 'jpd', bitbucket: 'bb', loom: 'team' };
+const calcHref = calcFrom[p.key] ? `${url('pricing-calculator/')}?from=${p.key}` : null;
 
 // 相關案例與文章：先放產品檔指定的案例，再補上 tags 符合的文章，最多三篇
 const all = await getArticles();
@@ -69,6 +72,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
           <div class="pp-hero__actions">
             <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">洽詢 {p.name}</a>
             <a class="btn btn--ghost" href="#features">看功能介紹</a>
+            {calcHref && <a class="arrow-link pp-hero__calc" href={calcHref} data-track={`費用試算（產品頁：${p.name}）`}>試算 {p.key === 'loom' ? 'Teamwork Collection' : p.key === 'jsm' || p.key === 'csm' ? 'Service Collection' : p.name} 費用</a>}
           </div>
           <ul class="pp-hero__trust">
             <li>Atlassian Gold Solution Partner</li>

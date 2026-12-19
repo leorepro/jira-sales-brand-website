@@ -157,6 +157,10 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   const GEN = [10, 15, 25, 50, 100, 200, 300, 400, 500, 600, 800, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
   const $ = (id: string) => document.getElementById(id)!;
   const S = { sel: ['jira'] as string[], cfg: { jira: { n: 50, e: 1 } } as Record<string, { n: number; e: number }>, bill: 'A', cur: 'USD', rate: 32 };
+  // 從產品頁過來（?from=jira 等）時，預先選好那個產品
+  const FROM: Record<string, string> = { jira: 'jira', confluence: 'conf', jsm: 'svc', csm: 'svc', guard: 'guard', jpd: 'jpd', bitbucket: 'bb', loom: 'team' };
+  const pre = FROM[new URLSearchParams(location.search).get('from') ?? ''];
+  if (pre && byKey[pre]) { S.sel = [pre]; S.cfg[pre] = { n: pre === 'svc' ? 10 : 50, e: byKey[pre].editions.length > 1 ? 1 : 0 }; }
 
   const monthly = (t: number[], n: number) => { let tot = 0, prev = 0; for (let i = 0; i < t.length; i += 2) { const c = t[i], hi = Math.min(c, n); if (hi > prev) tot += (hi - prev) * t[i + 1]; prev = c; if (n <= c) break; } return tot / 100; };
   const annual = (t: number[], n: number) => { let lo = 1; for (let i = 0; i < t.length; i += 2) { if (n <= t[i]) return { y: t[i + 1], lo, hi: t[i] }; lo = t[i] + 1; } return null; };
@@ -297,6 +301,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
     setTimeout(() => (btn.textContent = '複製試算結果'), 1800);
   });
   window.addEventListener('resize', () => update());
+  paintChips();
   renderItems();
 </script>
 

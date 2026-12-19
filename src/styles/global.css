@@ -669,6 +669,7 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .pp-hero__name { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 1.75rem; font-size: 1.6rem; }
 .pp-hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.9rem); line-height: 1.14; letter-spacing: -0.015em; margin: 0 0 1.25rem; text-wrap: balance; }
 .pp-hero__text > p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.85; margin: 0; max-width: 33em; color: var(--text); }
+.pp-hero__calc { font-weight: 600; }
 .pp-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1rem; margin-top: 2.1rem; }
 .pp-hero__trust { list-style: none; margin: 2.25rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; font-size: 0.9rem; color: var(--muted); }
 .pp-hero__trust li { display: flex; align-items: center; gap: 0.5rem; }
