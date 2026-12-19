@@ -1,0 +1,410 @@
+---
+// Atlassian Cloud 費用試算：選產品、填人數、選版本，即時算出月繳與年繳費用。入口只放在產品總覽頁首（/products/）。
+// 價格資料在 src/data/cloud-pricing.ts。計算全部在瀏覽器端做。
+// GA：產品方塊、付款方式、幣別、「複製試算結果」都是按鈕 → 全站的 tab_click（click_text 用 data-track，click_area 是區塊 id）；
+//     ＋／− 與版本切換帶 data-notrack 不送事件（會一直按，數字沒有參考價值）；「預約專人諮詢」→ cta_form_click。
+import Base from '../layouts/Base.astro';
+import HeroPanel from '../components/HeroPanel.astro';
+import ProductIcon from '../components/ProductIcon.astro';
+import { contact } from '../data/site';
+import { url } from '../data/util';
+import { priceProducts, unitLabel, pricingUpdated } from '../data/cloud-pricing';
+
+const formUrl = 'https://gotica.io/jira_contact';
+const heroItems = [
+  { title: '選擇產品', note: '可以複選，例如 Jira ＋ Confluence' },
+  { title: '填人數、選版本', note: 'Standard 或 Premium' },
+  { title: '比較月繳與年繳', note: '右側直接算出差額' },
+  { title: '預約專人取得正式報價', note: '多年約、大規模方案另外報價', href: formUrl, external: true },
+];
+// 說明區的例子直接從價格表算，價格表改了這裡會跟著變
+const jira = priceProducts.find((p) => p.key === 'jira')!;
+const m = jira.M[0];
+const steps = [];
+for (let i = 0, lo = 1; i < m.length; i += 2) { steps.push({ lo, hi: m[i], price: m[i + 1] / 100 }); lo = m[i] + 1; }
+const a = jira.A[1]!;
+const yearRows = [200, 300, 400].map((hi) => { const i = a.indexOf(hi); return { lo: a[i - 2] + 1, hi, price: a[i + 1] }; });
+const ex120 = (100 * m[1] + 20 * m[3]) / 100;
+const fmt = (n: number, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const maxYear = Math.max(...yearRows.map((r) => r.price));
+---
+<Base title="Atlassian Cloud 費用試算：Jira、Confluence、JSM 月繳年繳一次算" description="選擇 Jira、Confluence、Teamwork Collection、Service Collection、Atlassian Guard 等產品，填入人數與版本，即時算出 Atlassian Cloud 月繳與年繳的預估費用，並比較年繳可以省多少。">
+  <section class="page-hero">
+    <div class="wrap hero-split">
+      <div>
+        <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/')}>產品</a><span>/</span><span>費用試算</span></nav>
+        <h1>Atlassian Cloud 費用試算</h1>
+        <p>選產品、填人數，月繳和年繳的費用馬上算給你看。價格依 Atlassian 公開的美金定價整理，年繳通常比月繳划算，右側會直接算出差額。</p>
+      </div>
+      <HeroPanel label="四個步驟" items={heroItems} />
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap pc">
+      <div class="pc-main">
+        <div class="pc-card">
+          <h2 class="pc-h">選擇要試算的產品</h2>
+          <p class="pc-lead">可以複選。Service Collection（含 Jira Service Management）以服務人員（agent）計價，Jira Product Discovery 以 creator 計價，其他以使用者計價。</p>
+          <div class="pc-chips">
+            {priceProducts.map((p) => (
+              <button type="button" class="pc-chip" data-pick={p.key} aria-pressed={p.key === 'jira' ? 'true' : 'false'} data-track={`試算產品：${p.name}`} style={`--c:${p.color}`}>
+                <span class="pc-icons">{p.icons.map((ic) => <ProductIcon icon={ic} name={p.name} />)}</span>
+                <span class="pc-chip__t"><b>{p.name}</b><small>{p.note}</small></span>
+                <span class="pc-chip__ck" aria-hidden="true"></span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="pc-bill">
+          <span class="pc-label">付款方式（套用到所有產品）</span>
+          <div class="pc-seg" id="bill" role="group" aria-label="付款方式">
+            <button type="button" data-bill="M" aria-pressed="false" data-track="付款方式：月繳">月繳</button>
+            <button type="button" data-bill="A" aria-pressed="true" data-track="付款方式：年繳">年繳 <em>較划算</em></button>
+          </div>
+        </div>
+
+        <div class="pc-items" id="items" aria-live="polite"></div>
+        <template id="item-tpl">
+          <article class="pc-item">
+            <header class="pc-item__hd"><span class="pc-item__icon"></span><h3></h3><button type="button" class="pc-x" data-notrack aria-label="移除">×</button></header>
+            <div class="pc-row">
+              <div class="pc-tier">
+                <button type="button" class="pc-step" data-d="-1" data-notrack aria-label="減少">−</button>
+                <div class="pc-track"><span class="pc-tip"></span><div class="pc-segs"></div><input type="range" /></div>
+                <button type="button" class="pc-step" data-d="1" data-notrack aria-label="增加">＋</button>
+              </div>
+              <label class="pc-num"><input type="number" min="1" max="5000" inputmode="numeric" /><span></span></label>
+            </div>
+            <div class="pc-ed" role="group" aria-label="版本"></div>
+            <div class="pc-res"></div>
+            <p class="pc-hint"></p>
+          </article>
+        </template>
+      </div>
+
+      <aside class="pc-sum" aria-live="polite">
+        <div class="pc-sum__top">
+          <small id="sLab">預估年度費用（年繳）</small>
+          <b id="sTot">$0</b>
+          <span id="sPer"></span>
+        </div>
+        <div class="pc-sum__bd">
+          <div class="pc-bars" id="bars"></div>
+          <div class="pc-save" id="save" hidden></div>
+          <div class="pc-cur">
+            <div class="pc-seg pc-seg--sm" role="group" aria-label="幣別">
+              <button type="button" data-cur="USD" aria-pressed="true" data-track="幣別：USD">USD</button>
+              <button type="button" data-cur="TWD" aria-pressed="false" data-track="幣別：新台幣">新台幣</button>
+            </div>
+            <label class="pc-rate" id="rateBox" hidden>匯率 1 USD ＝ <input id="rate" type="number" step="0.1" min="1" value="32" /> TWD</label>
+          </div>
+          <a class="btn btn--primary pc-cta" href={formUrl} target="_blank" rel="noopener" data-track="費用試算：預約專人取得正式報價">預約專人諮詢，取得正式報價</a>
+          <button type="button" class="btn btn--ghost pc-copy" id="copy" data-track="費用試算：複製試算結果">複製試算結果</button>
+          <p class="pc-note">此為估算，未含稅，也不含 Marketplace app 與 Rovo 超出用量的費用，不代表最終報價。正式價格以報價單為準。也可以打 <a href={contact.phoneHref}>{contact.phone}</a> 直接問。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="pricing-rules">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How pricing works</span>
+        <h2>計價方式說明</h2>
+      </div>
+      <div class="pr-grid">
+        <div class="pr-card" style="--k:#1868db">
+          <span class="pr-tag">月繳</span>
+          <h3>用多少人，付多少錢</h3>
+          <p>人數越多，超出那一段的單價越便宜。</p>
+          <p class="pr-cap">Jira Standard 每人每月單價</p>
+          <div class="pr-stair">
+            {steps.slice(0, 4).map((s, i) => (
+              <div><span>{i === 3 ? `第 ${fmt(s.lo)} 人起` : `第 ${fmt(s.lo)}–${fmt(s.hi)} 人`}</span><b style={`width:${(s.price / steps[0].price) * 100}%`}>每人 ${fmt(s.price, 2)}</b></div>
+            ))}
+          </div>
+          <p class="pr-ex">例：Jira Standard 120 人<br />前 100 人 × ${fmt(m[1] / 100, 2)} ＋ 後 20 人 × ${fmt(m[3] / 100, 2)} ＝ <b>約 ${fmt(Math.round(ex120))} / 月</b></p>
+        </div>
+        <div class="pr-card" style="--k:#803fa5">
+          <span class="pr-tag">年繳</span>
+          <h3>一次付一年，照級距收固定價</h3>
+          <p>同一個人數級距，價格都一樣。</p>
+          <p class="pr-cap">Jira Premium 年繳價格</p>
+          <div class="pr-stair">
+            {yearRows.map((r) => <div><span>{fmt(r.lo)}–{fmt(r.hi)} 人</span><b style={`width:${(r.price / maxYear) * 100}%`}>一年 ${fmt(r.price)}</b></div>)}
+          </div>
+          <p class="pr-ex">例：Jira Premium 不管 {fmt(yearRows[1].lo)} 人還是 {fmt(yearRows[1].hi)} 人，一年都是 <b>${fmt(yearRows[1].price)}</b>。人數接近級距上限時最划算。</p>
+        </div>
+      </div>
+      <div class="pr-notes">
+        <div><b>價格來源</b><span>依 Atlassian 公開的美金定價整理（{pricingUpdated}），可以到 <a href="https://www.atlassian.com/software/pricing-calculator" target="_blank" rel="noopener">Atlassian 官方費用試算</a> 對照。Atlassian 調整價格時，以官方與報價單為準。</span></div>
+        <div><b>超過 5,000 人或要 Enterprise 版？</b><span>多年合約或大規模方案，請 <a href={formUrl} target="_blank" rel="noopener">預約專人諮詢</a>，我們另外幫你報價。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="price-data" set:html={JSON.stringify({ products: priceProducts, unitLabel })}></script>
+</Base>
+
+<script>
+  type P = { key: string; name: string; icons: string[]; note: string; unit: string; color: string; editions: string[]; M: number[][]; A: (number[] | null)[]; minM?: number[]; hint?: string };
+  const { products, unitLabel } = JSON.parse(document.getElementById('price-data')!.textContent!) as { products: P[]; unitLabel: Record<string, string> };
+  const byKey = Object.fromEntries(products.map((p) => [p.key, p]));
+  const ORDER = products.map((p) => p.key);
+  const MAX = 5000;
+  const GEN = [10, 15, 25, 50, 100, 200, 300, 400, 500, 600, 800, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
+  const $ = (id: string) => document.getElementById(id)!;
+  const S = { sel: ['jira'] as string[], cfg: { jira: { n: 50, e: 1 } } as Record<string, { n: number; e: number }>, bill: 'A', cur: 'USD', rate: 32 };
+
+  const monthly = (t: number[], n: number) => { let tot = 0, prev = 0; for (let i = 0; i < t.length; i += 2) { const c = t[i], hi = Math.min(c, n); if (hi > prev) tot += (hi - prev) * t[i + 1]; prev = c; if (n <= c) break; } return tot / 100; };
+  const annual = (t: number[], n: number) => { let lo = 1; for (let i = 0; i < t.length; i += 2) { if (n <= t[i]) return { y: t[i + 1], lo, hi: t[i] }; lo = t[i] + 1; } return null; };
+  const hasA = (id: string) => !!byKey[id].A[S.cfg[id].e];
+  const tiers = (id: string) => { const a = byKey[id].A[S.cfg[id].e]; return a ? a.filter((_, i) => i % 2 === 0) : GEN; };
+  const tierIdx = (id: string, n: number) => { const t = tiers(id); const i = t.findIndex((x) => n <= x); return i < 0 ? t.length - 1 : i; };
+  const unit = (id: string) => unitLabel[byKey[id].unit];
+  function calc(id: string) {
+    const p = byKey[id], c = S.cfg[id], n = Math.max(1, c.n | 0);
+    if (n > MAX) return { over: true as const, n };
+    const m = p.minM && n <= 10 ? p.minM[c.e] / 100 : monthly(p.M[c.e], n);
+    const a = p.A[c.e] ? annual(p.A[c.e]!, n) : null;
+    return { over: false as const, n, m, my: m * 12, a: a?.y ?? null, lo: a?.lo ?? 0, hi: a?.hi ?? 0 };
+  }
+  const money = (usd: number, dec = false) => {
+    const v = S.cur === 'USD' ? usd : usd * S.rate, d = S.cur === 'USD' && dec ? 2 : 0;
+    return (S.cur === 'USD' ? '$' : 'NT$') + v.toLocaleString('en-US', { minimumFractionDigits: d && usd % 1 ? 2 : 0, maximumFractionDigits: d });
+  };
+
+  // 產品方塊：選了就在下面多一張設定卡
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+  const paintChips = () => chips.forEach((b) => b.setAttribute('aria-pressed', String(S.sel.includes(b.dataset.pick!))));
+  chips.forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.pick!;
+    if (S.sel.includes(id)) S.sel = S.sel.filter((x) => x !== id);
+    else { S.sel.push(id); S.sel.sort((x, y) => ORDER.indexOf(x) - ORDER.indexOf(y)); S.cfg[id] ??= { n: id === 'svc' ? 10 : 50, e: byKey[id].editions.length > 1 ? 1 : 0 }; }
+    paintChips(); renderItems();
+  }));
+
+  const tpl = $('item-tpl') as HTMLTemplateElement;
+  function buildTier(card: HTMLElement, id: string) {
+    const segs = card.querySelector<HTMLElement>('.pc-segs')!, r = card.querySelector<HTMLInputElement>('input[type=range]')!, track = card.querySelector<HTMLElement>('.pc-track')!;
+    const lin = !hasA(id);
+    track.classList.toggle('is-lin', lin);
+    segs.innerHTML = lin ? '' : tiers(id).map(() => '<i></i>').join('');
+    r.min = lin ? '1' : '0'; r.max = lin ? '1000' : String(tiers(id).length - 1); r.step = '1';
+    r.setAttribute('aria-label', `${byKey[id].name} ${lin ? '人數' : '人數級距'}`);
+  }
+  function renderItems() {
+    const box = $('items');
+    box.innerHTML = '';
+    if (!S.sel.length) { box.innerHTML = '<p class="pc-empty">先在上方選一個產品，就能開始試算。</p>'; update(); return; }
+    for (const id of S.sel) {
+      const p = byKey[id], c = S.cfg[id];
+      const card = (tpl.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+      card.dataset.id = id; card.style.setProperty('--c', p.color);
+      const chipIcon = document.querySelector(`[data-pick="${id}"] .pc-icons`);
+      if (chipIcon) card.querySelector('.pc-item__icon')!.append(chipIcon.cloneNode(true));
+      card.querySelector('h3')!.textContent = p.name;
+      card.querySelector('.pc-x')!.setAttribute('aria-label', `移除 ${p.name}`);
+      const num = card.querySelector<HTMLInputElement>('.pc-num input')!; num.value = String(c.n); num.setAttribute('aria-label', `${p.name} 人數`);
+      card.querySelector('.pc-num span')!.textContent = unitLabel[p.unit];
+      card.querySelector('.pc-ed')!.innerHTML = p.editions.map((e, i) => `<button type="button" data-ed="${i}" data-notrack aria-pressed="${c.e === i}">${e}</button>`).join('');
+      buildTier(card, id);
+      box.append(card);
+    }
+    update();
+  }
+  function setN(id: string, v: number) { S.cfg[id].n = Math.max(1, Math.min(MAX, v)); const n = document.querySelector<HTMLInputElement>(`.pc-item[data-id="${id}"] .pc-num input`); if (n) n.value = String(S.cfg[id].n); update(); }
+
+  $('items').addEventListener('click', (e) => {
+    const t = e.target as Element, card = t.closest<HTMLElement>('.pc-item'); if (!card) return;
+    const id = card.dataset.id!;
+    if (t.closest('.pc-x')) { S.sel = S.sel.filter((x) => x !== id); paintChips(); renderItems(); return; }
+    const st = t.closest<HTMLElement>('.pc-step');
+    if (st) { const d = +st.dataset.d!; if (hasA(id)) { const ts = tiers(id); setN(id, ts[Math.max(0, Math.min(ts.length - 1, tierIdx(id, S.cfg[id].n) + d))]); } else setN(id, S.cfg[id].n + d); return; }
+    const ed = t.closest<HTMLElement>('[data-ed]');
+    if (ed) { S.cfg[id].e = +ed.dataset.ed!; card.querySelectorAll('[data-ed]').forEach((b) => b.setAttribute('aria-pressed', String(b === ed))); buildTier(card, id); update(); }
+  });
+  $('items').addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement, card = t.closest<HTMLElement>('.pc-item'); if (!card) return;
+    const id = card.dataset.id!, v = parseInt(t.value, 10);
+    if (t.type === 'range') { if (hasA(id)) setN(id, tiers(id)[v]); else setN(id, v); return; }
+    if (v > 0) { S.cfg[id].n = Math.min(v, MAX + 1); update(); }
+  });
+
+  function paintTier(card: HTMLElement, id: string) {
+    const n = S.cfg[id].n, tip = card.querySelector<HTMLElement>('.pc-tip')!, r = card.querySelector<HTMLInputElement>('input[type=range]')!, track = card.querySelector<HTMLElement>('.pc-track')!, hint = card.querySelector<HTMLElement>('.pc-hint')!;
+    const W = track.clientWidth;
+    if (!hasA(id)) {
+      tip.textContent = `${n.toLocaleString()} ${unit(id)}`;
+      r.value = String(Math.min(n, 1000));
+      const w = tip.offsetWidth / 2; tip.style.left = Math.max(w, Math.min(W - w, (Math.min(n, 1000) / 1000) * W)) + 'px';
+      hint.textContent = byKey[id].hint ?? '這個版本只有月繳，人數不分級距，按 ＋／− 每次調整 1 人';
+      return;
+    }
+    const t = tiers(id), k = tierIdx(id, n), lo = k ? t[k - 1] + 1 : 1, hi = t[k];
+    card.querySelectorAll('.pc-segs i').forEach((x, i) => { x.className = i < k ? 'is-past' : i === k ? 'is-now' : ''; });
+    tip.textContent = n > MAX ? `超過 ${MAX.toLocaleString()}` : `${lo.toLocaleString()}–${hi.toLocaleString()} ${unit(id)}`;
+    const w = tip.offsetWidth / 2; tip.style.left = Math.max(w, Math.min(W - w, ((k + 0.5) / t.length) * W)) + 'px';
+    r.value = String(k);
+    let h = n <= MAX && hi > n ? `同一級距內還能再加 ${(hi - n).toLocaleString()} ${unit(id)}，年費不變` : '';
+    if (id === 'team' && S.cfg.team.e === 1) h += (h ? '；' : '') + 'Premium 已含 Atlassian Guard Standard';
+    if (id === 'guard' && S.sel.includes('team') && S.cfg.team.e === 1 && S.cfg.guard.e === 0) h = 'Teamwork Collection Premium 已含 Guard Standard，通常不需要另外購買';
+    hint.textContent = h;
+  }
+
+  function update() {
+    let tot = 0, totM = 0, totA = 0, over = false;
+    const rows: { p: P; v: number; e: string }[] = [];
+    for (const id of S.sel) {
+      const card = document.querySelector<HTMLElement>(`.pc-item[data-id="${id}"]`); if (!card) continue;
+      const p = byKey[id], r = calc(id), box = card.querySelector<HTMLElement>('.pc-res')!;
+      paintTier(card, id);
+      if (r.over) { over = true; box.innerHTML = `<div class="is-on" style="grid-column:1/-1"><small>超過 ${MAX.toLocaleString()} ${unit(id)}</small><b>請聯絡我們</b><i>大規模方案需另行報價</i></div>`; continue; }
+      const per = unit(id).replace(/^位 /, '');
+      const aOn = S.bill === 'A' && r.a !== null;
+      box.innerHTML = `<div class="${aOn ? '' : 'is-on'}"><small>月繳</small><b>${money(r.m, true)}</b><i>每月｜平均每${per} ${money(r.m / r.n, true)}</i></div>` +
+        (r.a === null ? `<div><small>年繳</small><b>—</b><i>這個版本只有月繳，年度合計以月繳 × 12 計</i></div>`
+          : `<div class="${aOn ? 'is-on' : ''}"><small>年繳</small><b>${money(r.a)}</b><i>每年｜級距 ${r.lo.toLocaleString()}–${r.hi.toLocaleString()} ${unit(id)}</i></div>`);
+      const ya = r.a ?? r.my, v = S.bill === 'A' ? ya : r.my;
+      tot += v; totM += r.my; totA += ya; rows.push({ p, v, e: p.editions[S.cfg[id].e] });
+    }
+    $('sLab').textContent = S.bill === 'A' ? '預估年度費用（年繳）' : '預估年度費用（月繳 × 12）';
+    $('sTot').textContent = money(tot);
+    $('sPer').textContent = S.bill === 'M' && tot ? `約每月 ${money(tot / 12, true)}` : '';
+    const mx = Math.max(1, ...rows.map((x) => x.v));
+    $('bars').innerHTML = rows.length
+      ? rows.map((x) => `<div class="pc-bar" style="--c:${x.p.color}"><div><span>${x.p.name} · ${x.e}</span><b>${money(x.v)}</b></div><span class="pc-bar__tr"><i style="width:${((x.v / mx) * 100).toFixed(1)}%"></i></span></div>`).join('')
+      : over ? '' : '<p class="pc-muted">尚未選擇產品</p>';
+    const sv = totM - totA, sb = $('save');
+    if (rows.length && sv > 0) { sb.hidden = false; sb.innerHTML = `${S.bill === 'A' ? '年繳比月繳每年省下' : '改成年繳，每年可以省下'}<b>${money(sv)}</b><span>約 ${Math.round((sv / totM) * 100)}%</span>`; }
+    else sb.hidden = true;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-bill]').forEach((b) => b.addEventListener('click', () => {
+    S.bill = b.dataset.bill!; document.querySelectorAll('[data-bill]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); update();
+  }));
+  document.querySelectorAll<HTMLButtonElement>('[data-cur]').forEach((b) => b.addEventListener('click', () => {
+    S.cur = b.dataset.cur!; document.querySelectorAll('[data-cur]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('rateBox').hidden = S.cur !== 'TWD'; update();
+  }));
+  ($('rate') as HTMLInputElement).addEventListener('input', (e) => { const v = parseFloat((e.target as HTMLInputElement).value); if (v > 0) { S.rate = v; update(); } });
+  $('copy').addEventListener('click', async () => {
+    const lines = S.sel.map((id) => { const p = byKey[id], r = calc(id); return r.over ? `${p.name}：超過 ${MAX} ${unit(id)}，請洽詢` : `${p.name} ${p.editions[S.cfg[id].e]}，${r.n} ${unit(id)}：月繳 ${money(r.m, true)}/月，${r.a === null ? '（只有月繳）' : `年繳 ${money(r.a)}/年`}`; });
+    const txt = ['Atlassian Cloud 費用試算（GO Jira｜新加坡商鈦坦科技）', ...lines, `合計（${S.bill === 'A' ? '年繳' : '月繳 × 12'}）：${$('sTot').textContent}`, '＊估算未含稅，正式價格以報價單為準', location.href].join('\n');
+    const btn = $('copy');
+    try { await navigator.clipboard.writeText(txt); btn.textContent = '已複製 ✓'; } catch { btn.textContent = '無法複製，請手動選取'; }
+    setTimeout(() => (btn.textContent = '複製試算結果'), 1800);
+  });
+  window.addEventListener('resize', () => update());
+  renderItems();
+</script>
+
+<style is:global>
+  /* 試算卡片由 script 產生，用全域樣式；class 一律 pc- / pr- 開頭避免和其他頁面撞名 */
+  .pc { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+  .pc-card { background: var(--sunken); border-radius: var(--radius); padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+  .pc-h { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 0 0 0.4rem; }
+  .pc-lead { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.25rem; }
+  .pc-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.7rem; }
+  .pc-chip { position: relative; display: grid; align-content: start; gap: 0.6rem; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: var(--radius-sm); padding: 0.9rem 1rem; cursor: pointer; font: inherit; color: var(--ink); transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+  .pc-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 18, 20, 0.06); }
+  .pc-chip[aria-pressed='true'] { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+  .pc-icons { display: flex; gap: 4px; }
+  .pc-item__icon { display: inline-flex; }
+  .pc-chip__t { display: grid; gap: 0.15rem; line-height: 1.35; padding-right: 1.5rem; }
+  .pc-chip__t b { font-size: 0.98rem; }
+  .pc-chip__t small { color: var(--muted); font-size: 0.8rem; }
+  .pc-chip__ck { position: absolute; top: 0.9rem; right: 0.9rem; width: 22px; height: 22px; border: 2px solid #b7b9be; border-radius: 7px; display: grid; place-items: center; transition: background 0.15s, border-color 0.15s; }
+  .pc-chip[aria-pressed='true'] .pc-chip__ck { background: var(--c); border-color: var(--c); }
+  .pc-chip[aria-pressed='true'] .pc-chip__ck::after { content: ''; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+
+  .pc-bill { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.75rem 0 1rem; }
+  .pc-label { font-weight: 600; color: var(--ink); }
+  .pc-seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--pill); border-radius: 999px; padding: 4px; gap: 4px; }
+  .pc-seg button { border: 0; background: transparent; border-radius: 999px; padding: 0.6rem 1.4rem; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+  .pc-seg button:hover { color: var(--ink); }
+  .pc-seg button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .pc-seg em { font-style: normal; font-size: 0.72rem; font-weight: 700; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 0.1rem 0.45rem; margin-left: 0.3rem; vertical-align: 1px; }
+  .pc-seg--sm button { padding: 0.45rem 1rem; font-size: 0.9rem; }
+
+  .pc-items { display: grid; gap: 1rem; }
+  .pc-empty { border: 2px dashed var(--line); border-radius: var(--radius); padding: 2rem; text-align: center; color: var(--muted); margin: 0; }
+  .pc-item { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: var(--radius); padding: clamp(1.1rem, 2.5vw, 1.5rem); animation: pc-in 0.35s ease-out; }
+  @keyframes pc-in { from { opacity: 0; transform: translateY(10px); } }
+  .pc-item__hd { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.75rem; }
+  .pc-item__hd h3 { margin: 0; font-size: 1.25rem; }
+  .pc-x { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--pill); cursor: pointer; font-size: 1.2rem; line-height: 1; color: var(--ink); }
+  .pc-x:hover { background: var(--line); }
+  .pc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: end; }
+  .pc-tier { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0.5rem; align-items: end; }
+  .pc-step { width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font: inherit; font-size: 1.3rem; font-weight: 700; color: var(--ink); cursor: pointer; transition: border-color 0.15s; }
+  .pc-step:hover { border-color: var(--c); }
+  .pc-track { position: relative; padding-top: 34px; }
+  .pc-tip { position: absolute; top: 0; left: 0; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 6px; white-space: nowrap; transition: left 0.2s ease-out; }
+  .pc-tip::after { content: ''; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
+  .pc-segs { display: flex; gap: 2px; height: 44px; align-items: center; }
+  .pc-segs i { flex: 1; height: 24px; background: var(--pill); border-radius: 3px; transition: background 0.2s, height 0.2s; }
+  .pc-segs i.is-past { background: color-mix(in srgb, var(--c) 40%, #fff); }
+  .pc-segs i.is-now { background: var(--c); height: 44px; }
+  .pc-track input[type='range'] { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56px; margin: 0; opacity: 0; cursor: pointer; }
+  .pc-track.is-lin input[type='range'] { position: static; opacity: 1; height: 44px; accent-color: var(--c); }
+  .pc-track:focus-within .pc-segs { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+  .pc-num { display: flex; align-items: center; gap: 0.5rem; }
+  .pc-num input { width: 92px; border: 2px solid var(--line); border-radius: 10px; padding: 0.5rem 0.6rem; font: inherit; font-weight: 700; text-align: right; color: var(--ink); }
+  .pc-num input:focus { outline: none; border-color: var(--blue); }
+  .pc-num span { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+  .pc-ed { display: inline-grid; grid-auto-flow: column; background: var(--pill); border-radius: 999px; padding: 4px; gap: 4px; margin-top: 1rem; }
+  .pc-ed button { border: 0; background: transparent; border-radius: 999px; padding: 0.45rem 1.1rem; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .pc-ed button[aria-pressed='true'] { background: var(--c); color: #fff; }
+  .pc-res { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
+  .pc-res div { background: var(--sunken); border: 2px solid transparent; border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; }
+  .pc-res div.is-on { border-color: var(--ink); background: #fff; }
+  .pc-res small { display: block; color: var(--muted); font-size: 0.8rem; }
+  .pc-res b { display: block; font-size: 1.3rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pc-res i { display: block; font-style: normal; color: var(--muted); font-size: 0.8rem; }
+  .pc-hint { margin: 0.7rem 0 0; font-size: 0.88rem; color: var(--green); font-weight: 500; }
+  .pc-hint:empty { display: none; }
+
+  .pc-sum { position: sticky; top: 96px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; }
+  .pc-sum__top { background: var(--dark); color: #fff; padding: 1.25rem 1.4rem; }
+  .pc-sum__top small { display: block; color: #b7b9be; font-size: 0.85rem; }
+  .pc-sum__top b { display: block; font-size: clamp(2rem, 3.6vw, 2.5rem); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .pc-sum__top span { color: #b7b9be; font-size: 0.85rem; }
+  .pc-sum__bd { padding: 1.25rem 1.4rem 1.4rem; display: grid; gap: 1rem; }
+  .pc-bars { display: grid; gap: 0.75rem; }
+  .pc-bar > div { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.85rem; }
+  .pc-bar b { font-variant-numeric: tabular-nums; color: var(--ink); }
+  .pc-bar__tr { display: block; height: 8px; background: var(--pill); border-radius: 6px; overflow: hidden; margin-top: 0.3rem; }
+  .pc-bar__tr i { display: block; height: 100%; background: var(--c); border-radius: 6px; transition: width 0.4s ease-out; }
+  .pc-muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .pc-save { background: #fff5db; border-radius: var(--radius-sm); padding: 0.8rem 1rem; font-size: 0.88rem; color: var(--ink); }
+  .pc-save b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .pc-save span { color: var(--muted); font-size: 0.8rem; }
+  .pc-cur { display: grid; gap: 0.6rem; justify-items: start; }
+  .pc-rate { font-size: 0.88rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
+  .pc-rate input { width: 70px; border: 2px solid var(--line); border-radius: 8px; padding: 0.3rem 0.5rem; font: inherit; color: var(--ink); }
+  .pc-cta, .pc-copy { width: 100%; white-space: normal; text-align: center; }
+  .pc-note { font-size: 0.8rem; color: var(--muted); margin: 0; line-height: 1.6; }
+
+  .pr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .pr-card { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--k); border-radius: var(--radius); padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+  .pr-tag { display: inline-block; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--k); font-weight: 500; }
+  .pr-card h3 { margin: 0.4rem 0 0.4rem; }
+  .pr-card > p { margin: 0 0 0.8rem; color: var(--muted); }
+  .pr-card .pr-cap { font-size: 0.85rem; font-weight: 600; color: var(--ink); margin: 1rem 0 0.5rem; }
+  .pr-stair { display: grid; gap: 0.45rem; margin-bottom: 1rem; }
+  .pr-stair div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 0.6rem; align-items: center; font-size: 0.9rem; }
+  .pr-stair b { background: var(--k); color: #fff; border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.88rem; white-space: nowrap; }
+  .pr-ex { background: var(--sunken); border-radius: var(--radius-sm); padding: 0.8rem 1rem; font-size: 0.92rem; color: var(--ink) !important; margin: 0 !important; }
+  .pr-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+  .pr-notes div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.3rem; font-size: 0.92rem; }
+  .pr-notes b { display: block; color: var(--ink); margin-bottom: 0.25rem; }
+  .pr-notes span { color: var(--muted); }
+  .pr-notes a { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 1000px) { .pc { grid-template-columns: 1fr; } .pc-sum { position: static; } }
+  @media (max-width: 700px) { .pr-grid, .pr-notes { grid-template-columns: 1fr; } .pc-row { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .pc-res { grid-template-columns: 1fr; } .pc-bill { align-items: flex-start; flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { .pc-item { animation: none; } .pc-tip, .pc-bar__tr i { transition: none; } }
+</style>

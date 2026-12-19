@@ -24,6 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
     link('產品總覽', abs(url('products/')), '鈦坦科技代理與導入的 Atlassian 產品'),
     link('解決方案', abs(url('solutions/')), 'Jira 導入、授權、教育訓練與雲端搬遷'),
     link('Atlassian AI', abs(url('ai/')), 'Rovo、Teamwork Graph、AMP 與 AI 安全信任'),
+    link('Atlassian Cloud 費用試算', abs(url('pricing-calculator/')), '選產品、填人數，估算 Jira、Confluence、Collection、Guard 等月繳與年繳費用'),
     link('Atlassian 雲端產品路線圖 2026–2027', abs(url('cloud-roadmap/')), 'Jira、Confluence、JSM、Rovo 等產品已發布與即將推出的重點功能時間軸'),
     link('Atlassian Data Center（DC）停售與雲端遷移指南', abs(url('data-center/')), '2029 終止時程、受影響產品、因應方式與原廠遷移優惠'),
     link('Atlassian Trust Center 重點說明', abs(url('trust/')), '安全、合規、隱私與 AI 的原廠資源整理'),

@@ -12,6 +12,7 @@ const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/produc
 const hero = (p: any) => (p.media.hero ? images[`../../assets/product-media/${p.key}/${p.media.hero}`]?.default : undefined);
 import HeroPanel from '../../components/HeroPanel.astro';
 import roadmapHero from '../../assets/illustrations/roadmap-hero.png';
+import blocks from '../../assets/illustrations/blocks.png';
 // 頁首右側面板：列出全部產品，點了進產品頁
 const heroItems = [...products.map((p: any) => ({ icon: p.icon, title: p.name, note: p.category, href: url(`products/${p.key}/`) })), { icon: 'roadmap', title: '雲端產品路線圖', note: '2026–2027 重點功能', href: url('cloud-roadmap/') }];
 ---
@@ -22,6 +23,15 @@ const heroItems = [...products.map((p: any) => ({ icon: p.icon, title: p.name, n
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>產品</span></nav>
       <h1>產品</h1>
       <p>鈦坦科技最常協助企業導入的 Atlassian 產品。可以單獨採用，也可以搭配組合方案一起規劃。</p>
+      <a class="pp-calc" href={url('pricing-calculator/')} data-track="Atlassian Cloud 費用試算（產品頁首）">
+        <Image class="pp-calc__art" src={blocks} alt="" widths={[180, 360]} sizes="96px" />
+        <span class="pp-calc__text">
+          <span class="eyebrow">Pricing Calculator</span>
+          <strong>Atlassian Cloud 費用試算</strong>
+          <span>選產品、填人數，月繳和年繳的費用馬上算出來。</span>
+          <span class="arrow-link">開始試算</span>
+        </span>
+      </a>
       </div>
       <HeroPanel label="全部產品" items={heroItems} tiles />
     </div>
@@ -79,6 +89,15 @@ const heroItems = [...products.map((p: any) => ({ icon: p.icon, title: p.name, n
 </Base>
 
 <style>
+  .pp-calc { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.25rem; align-items: center; max-width: 34rem; margin-top: 2rem; background: #e9f2ff; border-radius: var(--radius); padding: 1.1rem 1.5rem 1.1rem 1.1rem; color: inherit; transition: box-shadow 0.2s, transform 0.2s; }
+  .pp-calc:hover { text-decoration: none; box-shadow: var(--shadow); transform: translateY(-2px); }
+  .pp-calc:hover .arrow-link::after { transform: translateX(3px); }
+  .pp-calc__art { width: 96px; height: auto; display: block; }
+  .pp-calc__text { display: grid; gap: 0.25rem; }
+  .pp-calc__text .eyebrow { margin: 0; }
+  .pp-calc__text strong { font-size: 1.3rem; color: var(--ink); line-height: 1.3; }
+  .pp-calc__text > span:not(.eyebrow):not(.arrow-link) { color: var(--text); font-size: 0.95rem; }
+  @media (max-width: 480px) { .pp-calc { grid-template-columns: 64px minmax(0, 1fr); gap: 0.9rem; } .pp-calc__art { width: 64px; } }
   .pp-roadmap { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; background: #e9f2ff; border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2.25rem); color: inherit; transition: box-shadow 0.2s, transform 0.2s; }
   .pp-roadmap:hover { text-decoration: none; box-shadow: var(--shadow); transform: translateY(-2px); }
   .pp-roadmap img { width: 100%; height: auto; }
