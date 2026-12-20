@@ -92,6 +92,11 @@ main > section.section--sunken { background: linear-gradient(180deg, transparent
 .btn--yellow { background: var(--yellow); color: var(--ink); font-weight: 700; }
 .btn--yellow:hover { background: #ffbd33; }
 .btn--sm { padding: 0.6rem 1.15rem; font-size: 0.95rem; }
+/* 立體橘色下載按鈕（文章內的 PDF 下載）：底下一條深橘色厚邊做出立體感，按下去會往下沉 */
+.btn--dl3d, .prose a.btn--dl3d { background: linear-gradient(180deg, #ff8f1f 0%, #e06c00 100%); color: #fff; font-weight: 800; font-size: 1.12rem; padding: 1rem 1.9rem; border: 0; text-decoration: none; text-shadow: 0 1px 0 rgba(120, 50, 0, 0.45); box-shadow: 0 6px 0 #9c4a00, 0 14px 24px -6px rgba(224, 108, 0, 0.55); white-space: normal; text-align: center; transition: transform 0.12s, box-shadow 0.12s, filter 0.12s; }
+.btn--dl3d:hover, .prose a.btn--dl3d:hover { color: #fff; filter: brightness(1.06); transform: translateY(-2px); box-shadow: 0 8px 0 #9c4a00, 0 18px 28px -6px rgba(224, 108, 0, 0.6); }
+.btn--dl3d:active, .prose a.btn--dl3d:active { transform: translateY(5px); box-shadow: 0 1px 0 #9c4a00, 0 4px 10px -4px rgba(224, 108, 0, 0.5); }
+.btn--dl3d svg { flex: none; }
 .arrow-link { font-weight: 500; color: var(--link); display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1.05rem; }
 .arrow-link::after { content: '→'; transition: transform 0.15s; }
 .arrow-link:hover { text-decoration: none; }

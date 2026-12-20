@@ -10,6 +10,8 @@ author: "Leo Chiang"
 sourceUrl: "https://www.atlassian.com/system-of-work"
 ---
 
+<p style="margin: 0.25rem 0 2.25rem"><a class="btn btn--dl3d" href="/downloads/state-of-teams-2025.pdf" download data-track="下載 State of Teams 2025 報告 PDF（System of Work 文章）"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>下載《State of Teams 2025》完整報告（PDF，英文，12 MB）</a></p>
+
 多數企業並不缺工具。Jira 裡有工作單、Confluence 裡有文件、聊天群組裡有討論、試算表裡有目標，但當主管問「這個專案現在進行到哪、和公司今年的目標有什麼關係」時，往往還是要開一場會、找三個人、翻五個系統才拼得出答案。
 
 Atlassian 在 2024 年 10 月的 Team '24 Europe 創辦人主題演講中，正式提出 System of Work，試圖回答這個問題：科技團隊與業務團隊，究竟要怎麼用同一套方式一起工作？
@@ -34,8 +36,6 @@ Atlassian《State of Teams 2025》調查了 12,000 名知識工作者（分布�
 
 ![State of Teams 2025 報告封面](./state-of-teams-2025.webp)
 <em>《State of Teams 2025》報告（圖片來源：Atlassian）</em>
-
-<p><a class="btn btn--primary" href="/downloads/state-of-teams-2025.pdf" download data-track="下載 State of Teams 2025 報告 PDF（System of Work 文章）">下載《State of Teams 2025》完整報告（PDF，英文，12 MB）</a></p>
 
 報告裡有幾個值得主管注意的數字：
 
