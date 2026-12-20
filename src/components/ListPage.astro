@@ -9,6 +9,10 @@ import { url, getArticles, articleUrl, formatDate } from '../data/util';
 const { category } = Astro.props as { category: Category };
 const meta = categories[category];
 const articles = await getArticles(category);
+// 頁首篇數：全站總數，下面列出各分類篇數（連到各分類頁，目前這一頁標示出來）
+const catOrder: Category[] = ['blog', 'cases', 'news', 'press'];
+const catCounts = await Promise.all(catOrder.map(async (c) => ({ key: c, label: categories[c].label, path: categories[c].path, n: (await getArticles(c)).length })));
+const totalCount = catCounts.reduce((n, c) => n + c.n, 0);
 // 最新的文章用「一大四小」的雜誌式版面呈現；下方可篩選的清單則列出「全部」文章
 // （包含上面那幾篇精選），這樣「全部」的數字＝頁首的總篇數，每個主題也都篩得到最新文章。
 const featured = articles.length >= 3 ? articles.slice(0, 5) : [];
@@ -53,7 +57,14 @@ if (hotCount > 0) filters.unshift({ key: 'hot', label: '熱門文章', value: HO
         <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>{meta.label}</span></nav>
         <h1>{meta.label}</h1>
         <p>{meta.intro}</p>
-        <p class="hero-count"><b>{articles.length}</b> 篇{meta.label}</p>
+        <div class="hero-stats">
+          <p class="hero-count"><b>{totalCount}</b> 篇文章</p>
+          <ul class="hero-cats" aria-label="各分類篇數">
+            {catCounts.map((c) => (
+              <li><a href={url(`${c.path}/`)} aria-current={c.key === category ? 'page' : undefined} data-track={`文章分類：${c.label}`}>{c.label}<b>{c.n}</b></a></li>
+            ))}
+          </ul>
+        </div>
       </div>
       {heroItems.length > 0 && <HeroPanel label={`最新${meta.label}`} items={heroItems} />}
     </div>

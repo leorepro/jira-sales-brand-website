@@ -1016,6 +1016,13 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
 @media (max-width: 1000px) { .hero-split { grid-template-columns: 1fr; gap: 2rem; } .hero-panel { max-width: 560px; } }
 .hero-count { margin-top: 1.5rem !important; font-family: var(--mono); font-size: 0.9rem !important; color: var(--muted); }
 .hero-count b { font-size: 1.6rem; color: var(--ink); font-family: var(--font, inherit); margin-right: 0.35rem; }
+.hero-stats .hero-count { margin-bottom: 0.75rem !important; }
+.hero-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.hero-cats a { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.38rem 0.45rem 0.38rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: border-color 0.15s, color 0.15s, background 0.15s; }
+.hero-cats a:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+.hero-cats b { min-width: 1.7rem; padding: 0.08rem 0.45rem; border-radius: 999px; background: var(--pill); color: var(--ink); font-size: 0.85rem; text-align: center; font-variant-numeric: tabular-nums; }
+.hero-cats a[aria-current='page'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.hero-cats a[aria-current='page'] b { background: rgba(255, 255, 255, 0.18); color: #fff; }
 /* 文章內文裡的按鈕連結（例如導向教材頁）：維持按鈕的白字，不套用內文連結的顏色與底線 */
 .prose a.btn--primary, .prose a.btn--primary:hover { color: #fff; text-decoration: none; }
 
