@@ -1,5 +1,5 @@
 ---
-title: "[Atlassian 方法論] System of Work 完整介紹：讓所有團隊對齊目標、共用知識，並與 AI 一起工作"
+title: "[Atlassian 協作方法論] System of Work 完整介紹：讓所有團隊對齊目標、共用知識，並與 AI 一起工作"
 seoTitle: "Atlassian System of Work 是什麼？四大原則、平台架構與導入步驟"
 description: "Atlassian System of Work 是讓科技與業務團隊一起工作的藍圖。本文整理原廠官方頁面、原廠部落格與《State of Teams 2025》報告：四大原則與 12 個實踐、Collections、Rovo 與 Teamwork Graph 如何支撐、原廠公布的成效，以及企業可以從哪裡開始。"
 category: blog
@@ -34,6 +34,8 @@ Atlassian《State of Teams 2025》調查了 12,000 名知識工作者（分布�
 
 ![State of Teams 2025 報告封面](./state-of-teams-2025.webp)
 <em>《State of Teams 2025》報告（圖片來源：Atlassian）</em>
+
+<p><a class="btn btn--primary" href="/downloads/state-of-teams-2025.pdf" download data-track="下載 State of Teams 2025 報告 PDF（System of Work 文章）">下載《State of Teams 2025》完整報告（PDF，英文，12 MB）</a></p>
 
 報告裡有幾個值得主管注意的數字：
 
@@ -203,6 +205,6 @@ System of Work 的核心並不複雜：讓所有團隊對齊目標、在同一�
 - [Atlassian System of Work 官方頁面](https://www.atlassian.com/system-of-work)
 - [Put the System of Work into Practice](https://www.atlassian.com/system-of-work/practices)
 - [How executives can accelerate time to value through Atlassian's System of Work](https://www.atlassian.com/blog/work-management/how-executives-can-accelerate-time-to-value-through-atlassians-system-of-work)
-- [State of Teams 2025](https://www.atlassian.com/blog/state-of-teams-2025)
+- [State of Teams 2025](https://www.atlassian.com/blog/state-of-teams-2025)（[下載完整報告 PDF](/downloads/state-of-teams-2025.pdf)）
 - [Team '24 Europe Founder's Keynote（YouTube）](https://www.youtube.com/live/7kOCbsGumNM?t=1905s)
 - [Atlassian Marketplace](https://marketplace.atlassian.com/)
