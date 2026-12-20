@@ -1,0 +1,128 @@
+/* Jira 依團隊／範本／產業頁（/products/jira/teams|templates|industries/）共用樣式，沿用產品頁的 pp- 元件 */
+
+.js-hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); }
+.js-hero .eyebrow { margin: 0 0 1rem; color: var(--accent-text, var(--muted)); }
+.js-hero .pp-stage img { background: #fff; }
+.js-shot--dark img { background: #1d2125 !important; }
+
+/* 快速資訊：適合對象／主要功能 */
+.js-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 22px; background: #fff; }
+.js-facts > div { padding: 1.4rem 1.6rem 1.5rem; border-left: 1px solid var(--line); display: grid; gap: 0.75rem; align-content: start; }
+.js-facts > div:first-child { border-left: 0; }
+.js-facts h2 { font-family: var(--mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.js-facts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.js-facts li { padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--tint); color: var(--accent-text, var(--ink)); font-weight: 600; font-size: 0.92rem; }
+.js-facts a { font-weight: 600; }
+
+/* 「什麼是」段落 */
+.js-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.js-about h2 { margin-top: 0; }
+.js-about > div > p { font-size: 1.1rem; line-height: 1.9; }
+.js-points { display: grid; gap: 1rem; }
+.js-point { background: var(--tint); border-radius: 20px; padding: 1.4rem 1.5rem; }
+.js-point h3 { font-size: 1.12rem; margin: 0 0 0.4rem; }
+.js-point p { margin: 0; line-height: 1.8; }
+
+/* 怎麼開始：編號步驟 */
+.js-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; counter-reset: step; }
+.js-steps li { counter-increment: step; background: #fff; border-radius: 22px; padding: 1.6rem 1.6rem 1.8rem; display: grid; gap: 0.55rem; align-content: start; box-shadow: 0 1px 2px rgba(16,18,20,0.05); }
+.js-steps li::before { content: counter(step, decimal-leading-zero); font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--accent-text, var(--accent)); margin-bottom: 0.4rem; font-variant-numeric: tabular-nums; }
+.js-steps b { font-size: 1.12rem; color: var(--ink); line-height: 1.45; }
+.js-steps span { line-height: 1.8; }
+
+/* 三欄小卡（為什麼用、這個產業在意的事、常用功能） */
+.js-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.js-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.js-tile { border: 1px solid var(--line); border-radius: 22px; padding: 1.5rem 1.5rem 1.6rem; display: grid; gap: 0.5rem; align-content: start; background: #fff; }
+.js-tile h3 { font-size: 1.15rem; margin: 0; line-height: 1.45; }
+.js-tile p { margin: 0; line-height: 1.8; }
+.js-tile__mark { width: 38px; height: 38px; border-radius: 12px; background: var(--tint); display: grid; place-items: center; margin-bottom: 0.4rem; }
+.js-tile__mark svg { width: 20px; height: 20px; fill: none; stroke: var(--accent-text, var(--ink)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 範本卡片 */
+.js-tcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.4rem; }
+.js-tcards--hub { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.js-tcard { display: grid; grid-template-rows: auto 1fr; border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--line); text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.js-tcard:hover { transform: translateY(-5px); box-shadow: 0 22px 44px -18px rgba(16,18,20,0.28); border-color: transparent; text-decoration: none; }
+.js-tcard__media { aspect-ratio: 16 / 9.5; background: var(--tint); padding: 1.1rem 1.1rem 0; overflow: hidden; }
+.js-tcard__media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 10px 10px 0 0; box-shadow: 0 10px 26px -10px rgba(16,18,20,0.3); background: #fff; transition: transform 0.3s; }
+.js-tcard:hover .js-tcard__media img { transform: translateY(-4px); }
+.js-tcard__body { display: grid; gap: 0.5rem; padding: 1.25rem 1.4rem 1.5rem; align-content: start; }
+.js-tcard__tag { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; color: var(--accent-text, var(--muted)); text-transform: uppercase; }
+.js-tcard__body b { font-size: 1.15rem; color: var(--ink); line-height: 1.4; }
+.js-tcard__body span:last-child { font-size: 0.95rem; line-height: 1.75; color: var(--text); }
+.js-tcard__go { font-weight: 600; color: var(--purple); font-size: 0.95rem; margin-top: 0.2rem; }
+
+/* 角色卡：做什麼＋使用範例 */
+.js-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.js-role { background: #fff; border-radius: 24px; padding: 1.8rem 1.7rem; display: grid; gap: 0.7rem; align-content: start; box-shadow: 0 1px 2px rgba(16,18,20,0.05); }
+.js-role h3 { font-size: 1.3rem; margin: 0; }
+.js-role > p { margin: 0; line-height: 1.85; }
+.js-role__ex { margin-top: 0.5rem; padding: 1rem 1.1rem 1.1rem; border-radius: 16px; background: var(--tint); display: grid; gap: 0.35rem; }
+.js-role__ex small { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--accent-text, var(--muted)); text-transform: uppercase; }
+.js-role__ex span { line-height: 1.8; font-size: 0.97rem; color: var(--ink); }
+
+/* 情境卡（團隊頁、產業頁） */
+.js-scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.js-scene { background: #fff; border-radius: 24px; padding: 1.8rem 1.8rem 1.9rem; display: grid; gap: 0.7rem; align-content: start; border: 1px solid var(--line); }
+.js-scene header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.js-scene__team { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; }
+.js-scene__team:hover { color: var(--ink); }
+.js-scene h3 { font-size: 1.3rem; margin: 0; line-height: 1.45; }
+.js-scene p { margin: 0; line-height: 1.85; }
+.js-scene .arrow-link { margin-top: 0.3rem; }
+.js-flow { list-style: none; margin: 0.4rem 0 0.2rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.js-flow li { display: flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; font-weight: 600; color: var(--ink); }
+.js-flow li span { padding: 0.3rem 0.7rem; border-radius: 8px; background: var(--sunken); border: 1px solid var(--line); }
+.js-flow li:last-child span { background: var(--tint); border-color: transparent; color: var(--accent-text, var(--ink)); }
+.js-flow li + li::before { content: '→'; color: var(--muted); font-weight: 400; }
+
+/* 深色 Rovo AI 帶 */
+.js-ai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.js-ai h2 { color: #fff; margin-top: 0; }
+.js-ai p { color: #c7cad1; font-size: 1.1rem; line-height: 1.9; margin: 0; }
+.js-ai figure { margin: 0; }
+.js-ai img { display: block; width: 100%; height: auto; border-radius: 18px; }
+
+/* 連結列：其他團隊／產業 */
+.js-links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.js-link { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.js-link:hover { background: var(--tint); border-color: transparent; transform: translateY(-2px); text-decoration: none; }
+.js-link small { font-weight: 400; color: var(--muted); }
+
+/* 範本總覽篩選 */
+.js-filter { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 2rem; }
+.js-filter button { font: inherit; font-weight: 600; font-size: 0.95rem; padding: 0.55rem 1.05rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--text); cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.js-filter button:hover { border-color: var(--ink); }
+.js-filter button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.js-filter small { font-weight: 400; opacity: 0.7; margin-left: 0.25rem; }
+.js-tcard[hidden] { display: none; }
+
+/* Jira 產品頁：依團隊／範本／產業的入口 */
+.js-entry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.js-entry__col { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 1.8rem 1.7rem 1.9rem; display: grid; gap: 1rem; align-content: start; box-shadow: 0 1px 2px rgba(16,18,20,0.05); }
+.js-entry__col h3 { font-size: 1.35rem; margin: 0; }
+.js-entry__col > p { margin: 0; line-height: 1.8; }
+.js-entry__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.js-entry__list a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+.js-entry__list a::after { content: '→'; color: var(--muted); transition: transform 0.15s, color 0.15s; }
+.js-entry__list a:hover { color: var(--blue); text-decoration: none; }
+.js-entry__list a:hover::after { transform: translateX(3px); color: var(--blue); }
+.js-entry__list small { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
+
+.js-source { margin-top: 2.5rem; color: var(--muted); font-size: 0.92rem; }
+
+@media (max-width: 1000px) {
+  .js-steps, .js-grid, .js-roles, .js-entry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .js-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .js-about, .js-ai { grid-template-columns: minmax(0, 1fr); }
+  .js-facts { grid-template-columns: minmax(0, 1fr); }
+  .js-facts > div { border-left: 0; border-top: 1px solid var(--line); }
+  .js-facts > div:first-child { border-top: 0; }
+}
+@media (max-width: 700px) {
+  .js-steps, .js-grid, .js-grid--4, .js-roles, .js-scenes, .js-entry { grid-template-columns: minmax(0, 1fr); }
+}
+.js-ai--solo { grid-template-columns: minmax(0, 1fr); max-width: 820px; }

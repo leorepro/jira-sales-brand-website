@@ -14,6 +14,8 @@ export default {
       { title: '自動化規則', text: '把指派、通知、狀態更新交給規則處理。' },
       { title: '報表與儀表板', text: '即時掌握進度、速率與瓶頸。' },
     ],
+    // 在「使用範例」之後加上「依團隊／範本／產業」入口（/products/jira/teams|templates|industries/）
+    solutions: true,
     link: { label: '鈦坦科技如何用 Jira 實踐敏捷', path: 'cases/titansoft-jira-agile-transformation/' },
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──

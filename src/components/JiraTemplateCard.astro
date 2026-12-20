@@ -1,0 +1,17 @@
+---
+// Jira 範本卡片：範本總覽、團隊頁、產業頁、範本頁的「相關範本」共用
+import { Image } from 'astro:assets';
+import { teamByKey, teamTone, solutionImage, paths, type JiraTemplate } from '../data/jira-solutions';
+import { url } from '../data/util';
+interface Props { t: JiraTemplate; area: string }
+const { t, area } = Astro.props;
+const team = teamByKey.get(t.team)!;
+---
+<a class={`js-tcard tone-${teamTone[t.team]}`} href={url(paths.template(t.slug))} data-team={t.team} data-track={`${area}：${t.name}`}>
+  <span class="js-tcard__media"><Image src={solutionImage(`templates/${t.slug}-hero`)} alt={`${t.name}畫面`} widths={[480, 720]} sizes="(max-width: 700px) 90vw, 360px" /></span>
+  <span class="js-tcard__body">
+    <span class="js-tcard__tag">{team.short}{t.product === 'jsm' ? '・Jira Service Management' : ''}</span>
+    <b>{t.name}</b>
+    <span>{t.summary}</span>
+  </span>
+</a>

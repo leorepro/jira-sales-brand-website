@@ -1,0 +1,163 @@
+---
+// Jira 單一範本頁：/products/jira/templates/<slug>/。版面參考 Atlassian 範本頁：頁首 → 適合對象與主要功能 → 範本介紹 → 功能展示 → 怎麼開始 → 為什麼用 → 相關範本。
+import Base from '../../../../layouts/Base.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+import JiraTemplateCard from '../../../../components/JiraTemplateCard.astro';
+import { Image } from 'astro:assets';
+import { templates, templateBySlug, teamByKey, teamTone, solutionImage, darkImages, paths, type JiraTemplate } from '../../../../data/jira-solutions';
+import { contact, site } from '../../../../data/site';
+import { url } from '../../../../data/util';
+import '../../../../styles/jira-solutions.css';
+// 中文接英文開頭的名稱時補一個半形空格
+const sp = (s: string) => (/^[A-Za-z]/.test(s) ? ` ${s}` : s);
+
+export function getStaticPaths() {
+  return templates.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: JiraTemplate };
+const team = teamByKey.get(t.team)!;
+const tone = teamTone[t.team];
+const productName = t.product === 'jsm' ? 'Jira Service Management' : 'Jira';
+const productHref = url(`products/${t.product}/`);
+const heroKey = `templates/${t.slug}-hero`;
+const hero = solutionImage(heroKey);
+const related = t.related.map((s) => templateBySlug.get(s)!);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+    { '@type': 'ListItem', position: 2, name: '產品', item: abs(url('products/')) },
+    { '@type': 'ListItem', position: 3, name: 'Jira', item: abs(url('products/jira/')) },
+    { '@type': 'ListItem', position: 4, name: 'Jira 範本', item: abs(url(paths.templates)) },
+    { '@type': 'ListItem', position: 5, name: t.name, item: abs(Astro.url.pathname) },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'HowTo', name: `如何開始使用 ${t.name}`,
+  step: t.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+}];
+const shot = (key: string) => `${darkImages.has(key) ? 'js-shot--dark ' : ''}`;
+---
+<Base cta={false} title={`${t.name}：${t.summary}`} exactTitle={`${t.name}｜${productName} 範本使用教學｜GO Jira`} description={`${t.name}（${t.en}）：${t.what.text}`.slice(0, 160)} image={hero.src} schema={schema}>
+  <section class={`pp-hero js-hero tone-${tone}`}>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/jira/')}>Jira</a><span>/</span><a href={url(paths.templates)}>範本</a><span>/</span><span>{t.name}</span></nav>
+      <div class="pp-hero__grid">
+        <div class="pp-hero__text">
+          <span class="eyebrow">{productName} 範本・{team.short}</span>
+          <h1>{t.name}</h1>
+          <p>{t.summary}</p>
+          <div class="pp-hero__actions">
+            <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener" data-track={`範本：請顧問建立 ${t.name}`}>請顧問幫你建好這個範本</a>
+            <a class="btn btn--ghost" href="#steps">看怎麼開始</a>
+          </div>
+          <ul class="pp-hero__trust">
+            <li>Atlassian 黃金級合作夥伴</li>
+            <li>依你的流程調整欄位與工作流程</li>
+          </ul>
+        </div>
+        <figure class={`pp-stage pp-stage--hero ${shot(heroKey)}`}>
+          <Image src={hero} alt={`${t.name}在 ${productName} 中的畫面`} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 640px" loading="eager" fetchpriority="high" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class={`section section--tight tone-${tone}`} id="facts">
+    <div class="wrap">
+      <div class="js-facts reveal">
+        <div><h2>適合對象</h2><ul>{t.bestFor.map((b) => <li>{b}</li>)}</ul></div>
+        <div><h2>主要功能</h2><ul>{t.keyFeatures.map((k) => <li>{k}</li>)}</ul></div>
+        <div><h2>使用產品與團隊</h2><ul><li><a href={productHref}>{productName}</a></li><li><a href={url(paths.team(team.key))}>{team.name}</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class={`section tone-${tone}`} id="about">
+    <div class="wrap js-about">
+      <div class="reveal">
+        <span class="eyebrow">About this template</span>
+        <h2>{t.what.title}</h2>
+        <p>{t.what.text}</p>
+      </div>
+      {t.what.points && t.what.points.length > 0 && (
+        <div class="js-points reveal">
+          {t.what.points.map((p) => <div class="js-point"><h3>{p.title}</h3><p>{p.text}</p></div>)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class={`section tone-${tone}`} id="features" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What's included</span>
+        <h2>{t.name}包含什麼</h2>
+      </div>
+      <div class="pp-rows">
+        {t.features.map((f, i) => {
+          const key = `templates/${t.slug}-${f.img}`;
+          return (
+            <article class={`pp-row ${i % 2 ? 'pp-row--flip' : ''} reveal`}>
+              <div class="pp-row__text">
+                <span class="pp-row__step"><b>0{i + 1}</b>{productName}</span>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
+              <figure class={`pp-stage ${i % 2 ? 'pp-stage--flip' : ''} ${shot(key)}`}>
+                <Image src={solutionImage(key)} alt={`${t.name}：${f.title}`} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 600px" />
+              </figure>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class={`section section--sunken tone-${tone}`} id="steps">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How to get started</span>
+        <h2>怎麼開始使用{sp(t.name)}</h2>
+        <p>照著下面的步驟，就能在 {productName} 裡把這個範本用起來。需要依公司流程調整，鈦坦科技顧問可以協助設定。</p>
+      </div>
+      <ol class="js-steps">
+        {t.steps.map((s) => <li class="reveal"><b>{s.title}</b><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class={`section tone-${tone}`} id="benefits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why use it</span>
+        <h2>為什麼用這個範本</h2>
+      </div>
+      <div class="js-grid">
+        {t.benefits.map((b) => (
+          <article class="js-tile reveal">
+            <span class="js-tile__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg></span>
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="js-source">範本內容依 <a href={t.source} target="_blank" rel="noopener">Atlassian 官方範本頁（英文）</a>整理，畫面取自原廠，實際可用功能依方案而異。</p>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="related">
+    <div class="wrap">
+      <div class="section-head section-head--row reveal">
+        <div>
+          <span class="eyebrow">Related templates</span>
+          <h2>相關範本</h2>
+        </div>
+        <a class="arrow-link" href={url(paths.templates)}>看全部 Jira 範本</a>
+      </div>
+      <div class="js-tcards">{related.map((r) => <JiraTemplateCard t={r} area="相關範本" />)}</div>
+    </div>
+  </section>
+
+  <CtaBand title={`想直接用${sp(t.name)}開始？`} label="請顧問協助建立" />
+</Base>

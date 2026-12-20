@@ -1,0 +1,82 @@
+---
+// Jira 範本總覽：/products/jira/templates/。可依團隊篩選（?team=marketing 會預先選好）。
+import Base from '../../../../layouts/Base.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+import JiraTemplateCard from '../../../../components/JiraTemplateCard.astro';
+import { templates, teams, industries, paths } from '../../../../data/jira-solutions';
+import { url } from '../../../../data/util';
+import '../../../../styles/jira-solutions.css';
+
+const count = (k: string) => templates.filter((t) => t.team === k).length;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+    { '@type': 'ListItem', position: 2, name: '產品', item: abs(url('products/')) },
+    { '@type': 'ListItem', position: 3, name: 'Jira', item: abs(url('products/jira/')) },
+    { '@type': 'ListItem', position: 4, name: 'Jira 範本', item: abs(Astro.url.pathname) },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Jira 範本',
+  itemListElement: templates.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: abs(url(paths.template(t.slug))) })),
+}];
+---
+<Base title="Jira 範本總覽：依團隊找到適合的專案範本" description="軟體開發、行銷、設計、營運、IT 團隊常用的 Jira 範本：Scrum、Sprint Backlog、行銷活動管理、內容行事曆、採購、IT 服務管理等，附繁體中文說明與使用步驟。" schema={schema} cta={false}>
+  <section class="page-hero" id="templates-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/jira/')}>Jira</a><span>/</span><span>範本</span></nav>
+      <span class="eyebrow">Jira templates</span>
+      <h1>Jira 範本總覽</h1>
+      <p>依團隊挑一個範本開始：每個範本都整理了適合對象、包含的功能與上手步驟。不確定從哪個開始，也可以請鈦坦科技顧問依你的流程建議。</p>
+    </div>
+  </section>
+
+  <section class="section" id="templates">
+    <div class="wrap">
+      <div class="js-filter" role="group" aria-label="依團隊篩選">
+        <button type="button" aria-pressed="true" data-filter="all" data-track="範本篩選：全部">全部<small>{templates.length}</small></button>
+        {teams.map((tm) => <button type="button" aria-pressed="false" data-filter={tm.key} data-track={`範本篩選：${tm.short}`}>{tm.short}<small>{count(tm.key)}</small></button>)}
+      </div>
+      <div class="js-tcards js-tcards--hub" id="template-list">
+        {templates.map((t) => <JiraTemplateCard t={t} area="範本總覽" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="by-team">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">By team & industry</span>
+        <h2>想看更完整的使用範例？</h2>
+        <p>團隊頁整理了各角色的工作方式與實際範例，產業頁則從產業常見的情境出發。</p>
+      </div>
+      <div class="js-links reveal" style="margin-bottom:1rem">
+        {teams.map((tm) => <a class="js-link" href={url(paths.team(tm.key))} data-track={`範本總覽：${tm.name}`}>{tm.name}</a>)}
+      </div>
+      <div class="js-links reveal">
+        {industries.map((i) => <a class="js-link" href={url(paths.industry(i.key))} data-track={`範本總覽：${i.name}`}>{i.name}<small>產業</small></a>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="需要我們幫你挑範本、建好專案？" label="預約顧問" />
+</Base>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.js-filter button'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#template-list .js-tcard'));
+  const apply = (key: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+    cards.forEach((c) => { c.hidden = key !== 'all' && c.dataset.team !== key; });
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const key = b.dataset.filter!;
+    apply(key);
+    const u = new URL(location.href);
+    if (key === 'all') u.searchParams.delete('team'); else u.searchParams.set('team', key);
+    history.replaceState(null, '', u);
+  }));
+  const pre = new URLSearchParams(location.search).get('team');
+  if (pre && buttons.some((b) => b.dataset.filter === pre)) apply(pre);
+</script>

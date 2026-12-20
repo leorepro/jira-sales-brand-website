@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { site as siteInfo, collections, categories, liveResources, contact } from '../data/site';
 import { products } from '../data/products';
 import { aiLinks } from '../data/ai-pages';
+import { teams as jTeams, templates as jTemplates, industries as jIndustries, paths as jPaths } from '../data/jira-solutions';
 import { getArticles, articleUrl, url } from '../data/util';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -32,6 +33,12 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## 產品',
     ...products.map((p: any) => link(p.name, abs(url(`products/${p.key}/`)), p.tagline ?? p.category)),
+    '',
+    '## Jira 依團隊、範本與產業',
+    ...jTeams.map((t) => link(`${t.name}怎麼用 Jira`, abs(url(jPaths.team(t.key))), t.headline)),
+    link('Jira 範本總覽', abs(url(jPaths.templates)), '依團隊分類的 Jira 範本，附繁體中文說明與上手步驟'),
+    ...jTemplates.map((t) => link(t.name, abs(url(jPaths.template(t.slug))), t.summary)),
+    ...jIndustries.map((i) => link(`${i.name}產業的 Jira 應用`, abs(url(jPaths.industry(i.key))), i.headline)),
     '',
     '## 組合方案（Collections）',
     ...collections.map((c) => link(c.name, abs(url(`collections/${c.key}/`)), `${c.headline}。包含 ${c.products.map((x) => x.name).join('、')}`)),

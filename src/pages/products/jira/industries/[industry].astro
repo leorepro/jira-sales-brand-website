@@ -1,0 +1,171 @@
+---
+// Jira 依產業頁：/products/jira/industries/<key>/。結構：頁首 → 產業在意的事 → 常見情境（含工作流程狀態）→ 推薦範本 → 相關團隊與產品 → 成功案例 → 常見問題。
+import Base from '../../../../layouts/Base.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+import ProductIcon from '../../../../components/ProductIcon.astro';
+import ArticleCard from '../../../../components/ArticleCard.astro';
+import JiraTemplateCard from '../../../../components/JiraTemplateCard.astro';
+import { Image } from 'astro:assets';
+import { industries, teamByKey, templateBySlug, solutionImage, darkImages, paths, type JiraIndustry } from '../../../../data/jira-solutions';
+import { products } from '../../../../data/products';
+import { contact } from '../../../../data/site';
+import { url, getArticles } from '../../../../data/util';
+import '../../../../styles/jira-solutions.css';
+// 中文接英文開頭的名稱時補一個半形空格
+const sp = (s: string) => (/^[A-Za-z]/.test(s) ? ` ${s}` : s);
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { industry: i.key }, props: { ind: i } }));
+}
+const { ind } = Astro.props as { ind: JiraIndustry };
+const heroKey = `templates/${ind.heroTemplate}-hero`;
+const hero = solutionImage(heroKey);
+// 推薦範本最多四個，桌機剛好排成一列
+const recommended = ind.templates.slice(0, 4).map((s) => templateBySlug.get(s)!);
+const related = ind.products.map((k) => products.find((p) => p.key === k)!).filter(Boolean);
+const teamList = ind.teams.map((k) => teamByKey.get(k)!);
+const others = industries.filter((o) => o.key !== ind.key);
+const all = await getArticles();
+const cases = (ind.cases ?? []).map((id) => all.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => !!a);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+    { '@type': 'ListItem', position: 2, name: '產品', item: abs(url('products/')) },
+    { '@type': 'ListItem', position: 3, name: 'Jira', item: abs(url('products/jira/')) },
+    { '@type': 'ListItem', position: 4, name: `${ind.name}產業`, item: abs(Astro.url.pathname) },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: ind.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+const marks = ['M4 10h12M10 4v12', 'M4 6h12M4 10h12M4 14h7', 'M5 9V6a5 5 0 0 1 10 0v3M4 9h12v8H4z', 'M4 15l4-5 3 3 5-7'];
+---
+<Base cta={false} title={`${ind.name}產業的 Jira 應用：${ind.headline}`} exactTitle={`${ind.name}產業怎麼用 Jira｜常見情境、工作流程與範本｜GO Jira`} description={`${ind.name}產業的 Jira 使用情境：${ind.lead}`.slice(0, 160)} image={hero.src} schema={schema}>
+  <section class="pp-hero js-hero tone-teamwork">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/jira/')}>Jira</a><span>/</span><a href={`${url('products/jira/')}#solutions`}>依產業</a><span>/</span><span>{ind.name}</span></nav>
+      <div class="pp-hero__grid">
+        <div class="pp-hero__text">
+          <span class="eyebrow">Jira for {ind.en}</span>
+          <h1>{ind.headline}</h1>
+          <p>{ind.lead}</p>
+          <div class="pp-hero__actions">
+            <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener" data-track={`產業頁：洽詢（${ind.name}）`}>和顧問聊聊你的情境</a>
+            <a class="btn btn--ghost" href="#scenarios">看常見情境</a>
+          </div>
+          <ul class="pp-hero__trust">
+            <li>Atlassian 黃金級合作夥伴</li>
+            <li>依產業流程規劃工作流程與權限</li>
+          </ul>
+        </div>
+        <figure class={`pp-stage pp-stage--hero ${darkImages.has(heroKey) ? 'js-shot--dark' : ''}`}>
+          <Image src={hero} alt={`${ind.name}產業可參考的 Jira 範本畫面`} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 640px" loading="eager" fetchpriority="high" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken tone-teamwork" id="concerns">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What matters</span>
+        <h2>{ind.name}產業最在意的事</h2>
+      </div>
+      <div class="js-grid js-grid--4">
+        {ind.concerns.map((c, i) => (
+          <article class="js-tile reveal">
+            <span class="js-tile__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={marks[i % marks.length]} /></svg></span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tone-teamwork" id="scenarios">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Scenarios</span>
+        <h2>{ind.name}產業的常見情境</h2>
+        <p>每個情境都附上一組可參考的工作流程狀態，實際導入時會依你的組織與簽核層級調整。</p>
+      </div>
+      <div class="js-scenes">
+        {ind.scenarios.map((s) => {
+          const tm = teamByKey.get(s.team)!;
+          const t = s.template ? templateBySlug.get(s.template) : undefined;
+          return (
+            <article class="js-scene reveal">
+              <header><a class="js-scene__team" href={url(paths.team(tm.key))} data-track={`產業情境團隊：${tm.name}`}>{tm.name}</a></header>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <ol class="js-flow" aria-label="工作流程狀態">{s.flow.map((f) => <li><span>{f}</span></li>)}</ol>
+              {t && <a class="arrow-link" href={url(paths.template(t.slug))} data-track={`產業情境：${t.name}`}>參考{sp(t.name)}</a>}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken tone-teamwork" id="templates">
+    <div class="wrap">
+      <div class="section-head section-head--row reveal">
+        <div>
+          <span class="eyebrow">Templates</span>
+          <h2>適合{ind.name}產業的範本</h2>
+        </div>
+        <a class="arrow-link" href={url(paths.templates)}>看全部範本</a>
+      </div>
+      <div class="js-tcards">{recommended.map((t) => <JiraTemplateCard t={t} area={`${ind.name}產業推薦範本`} />)}</div>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="section" id="cases">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Stories</span>
+          <h2>相關成功案例</h2>
+        </div>
+        <div class="pp-related">{cases.map((a) => <ArticleCard article={a} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class={`section ${cases.length ? 'section--sunken' : ''}`} id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>常見問題</h2>
+      </div>
+      <div class="faq reveal">
+        {ind.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <p class="js-source">本頁情境為產業常見做法的整理，實際流程、權限與簽核設計請依貴公司的規範規劃；畫面取自 Atlassian 官方範本頁。</p>
+    </div>
+  </section>
+
+  <section class={`section ${cases.length ? '' : 'section--sunken'}`} id="more">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Teams & products</span>
+        <h2>相關團隊與產品</h2>
+      </div>
+      <div class="js-links reveal" style="margin-bottom:1.5rem">
+        {teamList.map((t) => <a class="js-link" href={url(paths.team(t.key))} data-track={`產業頁團隊：${t.name}`}>{t.name}</a>)}
+      </div>
+      <div class="pp-others reveal" style="margin-bottom:3rem">
+        {related.map((o) => <a class={`pp-other tone-${o.tone}`} data-track={`產業頁產品：${o.name}`} href={url(`products/${o.key}/`)}><ProductIcon icon={o.icon} name={o.name} /><span><b>{o.name}</b><small>{o.category}</small></span></a>)}
+      </div>
+      <h3 class="reveal" style="margin-bottom:1rem">其他產業</h3>
+      <div class="js-links reveal">
+        {others.map((o) => <a class="js-link" href={url(paths.industry(o.key))} data-track={`其他產業：${o.name}`}>{o.name}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`想在${ind.name}產業的流程導入 Jira？`} label="預約顧問" />
+</Base>
