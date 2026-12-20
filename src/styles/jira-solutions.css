@@ -101,10 +101,18 @@
 /* Jira 產品頁：依團隊／範本／產業的入口 */
 .js-entry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .js-entry__col { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 1.8rem 1.7rem 1.9rem; display: grid; gap: 1rem; align-content: start; box-shadow: 0 1px 2px rgba(16,18,20,0.05); }
+/* 三欄的標題、說明、清單各自對齊同一列，說明長短不同時清單的分隔線仍在同一高度 */
+@supports (grid-template-rows: subgrid) {
+  .js-entry { grid-template-rows: auto auto auto; }
+  .js-entry__col { grid-row: span 3; grid-template-rows: subgrid; row-gap: 1rem; }
+}
 .js-entry__col h3 { font-size: 1.35rem; margin: 0; }
 .js-entry__col > p { margin: 0; line-height: 1.8; }
-.js-entry__list { list-style: none; margin: 0; padding: 0; display: grid; }
-.js-entry__list a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+.js-entry__list { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+.js-entry__list a { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 0; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+.js-entry__list a > span { flex: 1; min-width: 0; }
+.js-entry__list .line-icon { flex: none; width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: var(--tint); color: var(--accent-text, var(--accent)); transition: background 0.15s, color 0.15s; }
+.js-entry__list a:hover .line-icon { background: var(--accent); color: var(--on-accent); }
 .js-entry__list a::after { content: '→'; color: var(--muted); transition: transform 0.15s, color 0.15s; }
 .js-entry__list a:hover { color: var(--blue); text-decoration: none; }
 .js-entry__list a:hover::after { transform: translateX(3px); color: var(--blue); }
