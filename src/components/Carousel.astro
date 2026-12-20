@@ -20,19 +20,29 @@ const { eyebrow, title, intro } = Astro.props as { eyebrow?: string; title: stri
   <div class="wrap"><slot name="after" /></div>
 </div>
 <script>
+  // 左右按鈕是否可按：用 IntersectionObserver 看第一張與最後一張卡片有沒有完整露出，
+  // 不在載入時讀取版面尺寸（讀 scrollWidth 之類的屬性會強制瀏覽器重排，拖慢首頁載入）。
   document.querySelectorAll('[data-carousel]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]')!;
     const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
     const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
-    const step = () => (track.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? 320;
-    const update = () => {
-      prev.disabled = track.scrollLeft < 8;
-      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
-    };
-    prev.addEventListener('click', () => track.scrollBy({ left: -(step() + 24), behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: step() + 24, behavior: 'smooth' }));
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    const first = track.firstElementChild;
+    const last = track.lastElementChild;
+    if (!first || !last) return;
+    prev.disabled = true;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        const shown = e.intersectionRatio > 0.9;
+        if (e.target === first) prev.disabled = shown;
+        if (e.target === last) next.disabled = shown;
+      }),
+      { root: track, threshold: [0, 0.9, 1] },
+    );
+    io.observe(first);
+    io.observe(last);
+    // 每次捲動一張卡片的寬度：點按鈕時才量，不影響載入
+    const step = () => (first as HTMLElement).getBoundingClientRect().width + 24;
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
   });
 </script>
