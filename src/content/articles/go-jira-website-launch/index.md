@@ -2,6 +2,7 @@
 title: "GO Jira 官方網站全新上線"
 description: "鈦坦科技 Atlassian 代理服務的官方網站上線：產品介紹、Atlassian AI、組合方案、成功案例、技術文章、Data Center 遷移指南與雲端產品路線圖，都整理在這裡。"
 category: news
+cover: ./cover.webp
 date: 2026-12-08
 tags: ["鈦坦科技"]
 author: "新加坡商鈦坦科技"
