@@ -99,14 +99,6 @@ const schema = [
         {roles.map((r, i) => (
           <span class={`cursor-tag ${r.flip ? 'cursor-tag--flip' : ''} ${r.desktopOnly ? 'cursor-tag--wide' : ''}`} style={`--c:${r.color};--t:${r.text};${r.pos};animation-delay:${-i * 1.1}s`} aria-hidden="true">{r.label}</span>
         ))}
-        <div class="float float--board" aria-hidden="true">
-          <span class="tag">團隊痛點 BOARD</span>
-          <ul>
-            <li class="stuck">跨部門進度對不上 <code>卡關</code></li>
-            <li class="stuck">需求散在 Email 和 LINE <code>卡關</code></li>
-            <li>導入 Jira，一個看板看全部 <code>解法</code></li>
-          </ul>
-        </div>
       </div>
     </div>
     <div class="wrap" style="padding-bottom: clamp(2.5rem, 5vw, 4rem);">
