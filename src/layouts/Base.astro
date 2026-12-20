@@ -164,7 +164,7 @@ if (!noindex && segs.length) {
       // 點擊以外的事件（寫在這段最下面）：
       //   scroll_depth     捲動到頁面的 25 / 50 / 75 / 100%（percent_scrolled），每頁每個門檻只送一次
       //   scroll_50        捲動到一半時額外送出（GA4 後台「官網轉換漏斗」與目標對象用這個當條件）
-      //   page_read        讀完：捲動到 75% 時送出，每頁一次。content_type 是 article（文章、案例、公告、媒體報導的內頁）或 page，
+      //   page_read        讀完：讀到 75% 時送出，每頁一次（文章內頁看內文的 75%，其他頁看整頁的 75%）。content_type 是 article（文章、案例、公告、媒體報導的內頁）或 page，
       //                    article_category 是 blog / cases / news / press；GA4 會自動帶 page_title、page_location
       //   contact_copy     訪客複製了電話號碼（很多人在電腦上是複製號碼而不是點它）
       //   page_not_found   進到 404 頁，page_path 是打不開的網址，page_referrer 是從哪裡連過來
@@ -235,15 +235,32 @@ if (!noindex && segs.length) {
           w.gtag('event', 'scroll_depth', { percent_scrolled: mark, page_path: location.pathname });
           // 讀到一半另外送一個不帶參數的事件，GA4 的漏斗與目標對象可以直接用事件名稱當條件
           if (mark === 50) w.gtag('event', 'scroll_50', { page_path: location.pathname });
-          // 讀完的定義：捲動到 75%。文章內頁另外標出類別，GA4 裡可以只看文章、比較哪篇被讀完最多
-          if (mark === 75) {
-            const art = location.pathname.match(/^\/(blog|cases|news|press)\/[^/]+\/?$/);
-            w.gtag('event', 'page_read', { page_path: location.pathname, content_type: art ? 'article' : 'page', article_category: art ? art[1] : '(not article)' });
-          }
         }
         if (!marks.length) removeEventListener('scroll', onScroll);
       };
       addEventListener('scroll', onScroll, { passive: true });
+
+      // ── 讀完（page_read）：讀到 75% ──
+      // 一般頁面：整頁捲到 75%。文章內頁（技術文章、案例、公告、媒體報導）：改看「內文」讀到 75%
+      // （視窗底部超過內文 75% 的位置），不算底下的相關文章與頁尾；那兩塊大約固定 3000px，
+      // 用整頁比例的話，短文章要捲過相關文章才算讀完，長文章則還沒讀到結尾就算讀完。
+      const art = location.pathname.match(/^\/(blog|cases|news|press)\/[^/]+\/?$/);
+      const readInfo = { page_path: location.pathname, content_type: art ? 'article' : 'page', article_category: art ? art[1] : '(not article)' };
+      const onRead = () => {
+        const body = art ? document.querySelector<HTMLElement>('.article-body') : null;
+        let done: boolean;
+        if (body) {
+          const r = body.getBoundingClientRect();
+          done = innerHeight - r.top >= r.height * 0.75;
+        } else {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          done = max <= 0 || scrollY / max >= 0.74;
+        }
+        if (!done) return;
+        w.gtag('event', 'page_read', readInfo);
+        removeEventListener('scroll', onRead);
+      };
+      addEventListener('scroll', onRead, { passive: true });
 
       // ── 複製電話號碼 ──
       document.addEventListener('copy', () => {
