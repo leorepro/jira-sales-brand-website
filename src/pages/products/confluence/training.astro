@@ -1,0 +1,394 @@
+---
+// Confluence Best Practices 2 小時實戰課：/products/confluence/training/。
+// 給「要在公司內上 Confluence 教育訓練的人」的課程頁：大綱、流程、9 個單元、10 個必學 Macro、回家作業，
+// 加上可下載的講師簡報（public/downloads/confluence-best-practices-slides.pdf，90 頁）。
+// 截圖放在 src/assets/confluence-training/（示範空間，人名已遮蔽）。
+// 點擊追蹤沿用 Base.astro 的全站事件：下載 PDF 會送 file_download，其他按鈕用 data-track 指定名稱。
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import LinkCard from '../../../components/LinkCard.astro';
+import { contact } from '../../../data/site';
+import { url } from '../../../data/util';
+import decisions from '../../../assets/confluence-training/decisions.webp';
+import tracking from '../../../assets/confluence-training/tracking.webp';
+
+const pdf = '/downloads/confluence-best-practices-slides.pdf';
+
+const facts = [
+  { k: '課程長度', v: '120 分鐘', d: '含中場休息 5 分鐘，可以排在半天的上午或下午。' },
+  { k: '單元', v: '9 個單元', d: '每個單元都是官方最佳實務、真實畫面、課堂練習三段。' },
+  { k: '本日重點', v: '10 個必學 Macro', d: '@提及、日期、待辦、狀態、決策等，套用在三種情境。' },
+  { k: '適合誰', v: '所有 Confluence 使用者', d: '新導入的團隊、想把頁面寫得更好用的人，以及空間管理員。' },
+];
+
+// 課程大綱：[編號, 單元, 重點, 分鐘, 是否為重點單元]
+const agenda: [string, string, string, number, boolean?][] = [
+  ['00', '開場與 Confluence 全貌', '講者介紹、為什麼需要單一知識來源', 8],
+  ['01', '基礎與空間架構', '空間、頁面樹、Create 選單、範本、標籤、權限', 12],
+  ['02', '頁面寫作與表格', 'Slash 指令、版面、表格、Blog、團隊海報', 10],
+  ['03', '必學 10 個 Macro', '專案管理、會議記錄、工作追蹤三大情境', 25, true],
+  ['—', '休息', '', 5],
+  ['04', '白板 Whiteboards', '發想、排優先、流程圖、接 Jira、回顧', 13],
+  ['05', '資料庫 Databases', '欄位、檢視、內容庫與研究庫', 10],
+  ['06', '知識管理與知識庫', '分享文化、知識庫空間、搜尋、清理', 10],
+  ['07', '專案協作', '團隊對齊、專案中心、利害關係人', 7],
+  ['08', 'Rovo AI 與自動化', 'Create、Ask、Remix、Prompt 原則、Agents', 12],
+  ['09', '總結、回家作業與 Q&A', '', 8],
+];
+const clock = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const agendaRows = agenda.map((a, i) => ({ no: a[0], t: a[1], d: a[2], m: a[3], key: !!a[4], brk: a[0] === '—', at: clock(agenda.slice(0, i).reduce((n, x) => n + x[3], 0)) }));
+const total = agenda.reduce((n, a) => n + a[3], 0);
+
+const flow = [
+  { t: '打地基', d: '空間、頁面樹、範本與權限', u: '01', c: 'p' },
+  { t: '寫好頁面', d: '版面、表格與 10 個 Macro', u: '02–03', c: 'b' },
+  { t: '視覺化', d: '白板與資料庫', u: '04–05', c: 'g' },
+  { t: '讓知識流動', d: '知識管理、專案協作、Rovo', u: '06–08', c: 'y' },
+];
+
+const modules: { no: string; t: string; m: number; items: string[]; key?: boolean }[] = [
+  { no: '01', t: '基礎與空間架構', m: 12, items: ['六種團隊的使用情境', '團隊、專案、個人、知識庫空間', '頁面樹、資料夾與 Create 選單', 'Page、Live Doc、Blog 怎麼選', '範本、標籤與權限'] },
+  { no: '02', t: '頁面寫作與表格', m: 10, items: ['好頁面的 5 個元素', '輸入 / 插入所有元素', '表格快捷鍵、圖表、排序、嵌入', 'Blog 與團隊海報'] },
+  { no: '03', t: '必學 10 個 Macro', m: 25, key: true, items: ['@提及、日期、待辦、狀態、決策', '面板、展開、目錄', '頁面屬性報表與 Jira 工作項目', '任務報表等加碼 Macro', '課堂練習：寫一頁週會紀錄'] },
+  { no: '04', t: '白板 Whiteboards', m: 13, items: ['範本與快捷鍵（H、V、/）', 'Brainwriting 等發想範本', 'Follow me、投票、計時、私人模式', '白板轉 Jira、Smart connectors', '嵌入頁面與回顧範本'] },
+  { no: '05', t: '資料庫 Databases', m: 10, items: ['介面 7 個元素', 'Page link、Jira 等專屬欄位', 'Table、Card、Board 與儲存檢視', '內容庫與研究庫實例'] },
+  { no: '06', t: '知識管理與知識庫', m: 10, items: ['預設開放的分享文化', '個人空間與團隊首頁', '知識庫空間 4 步驟', '搜尋、分析與定期清理', 'Company Hub'] },
+  { no: '07', t: '專案協作', m: 7, items: ['團隊對齊的 7 個做法', '專案中心的組成', 'Share、Watch、Star 與分析', '結案回顧與行銷活動'] },
+  { no: '08', t: 'Rovo AI 與自動化', m: 12, items: ['Create、Ask、Remix、Chat', 'Prompt 撰寫 6 原則', 'Rovo Agents 與 Rovo Studio', 'Automation 規則範例'] },
+  { no: '09', t: '總結與回家作業', m: 8, items: ['8 個重點回顧', '回家作業說明', 'Q&A'] },
+];
+const tones = ['p', 'b', 'g', 'y'];
+
+const macros = [
+  ['01', '@提及 Mention', '@', '通知並指派給某人'],
+  ['02', '日期 Date', '//', '里程碑、截止日，逾期變紅'],
+  ['03', '待辦事項 Action item', '[] 或 /action', '可勾選的任務，含負責人與到期日'],
+  ['04', '狀態 Status', '/status', '彩色標籤：進行中、完成、卡住'],
+  ['05', '決策 Decision', '/decision', '把決定留下紀錄'],
+  ['06', '面板 Panel', '/panel', '資訊、提醒、警告、成功、錯誤'],
+  ['07', '展開 Expand', '/expand', '收合細節'],
+  ['08', '目錄 Table of contents', '/toc', '長頁面導覽'],
+  ['09', '頁面屬性＋報表', '/page properties', '每頁一張摘要表，再彙整成總表'],
+  ['10', 'Jira 工作項目', '/jira 或貼上連結', '即時顯示 Jira 進度'],
+];
+const scenarios = [
+  { t: '情境 A｜專案管理', d: '進度追蹤表：負責人用 @、截止日用 //、狀態用 /status、完成用 [] 勾選框。', c: 'p' },
+  { t: '情境 B｜會議記錄', d: '議程 → 決策 /decision → 行動項目 [] ＋ @ ＋ //，頁面加上 meeting-notes 標籤。', c: 'b' },
+  { t: '情境 C｜工作追蹤', d: 'Task report 彙整所有未完成的待辦，頁面屬性報表做成專案總覽。', c: 'g' },
+];
+
+const homework = [
+  { t: '建立「專案首頁」', use: '/toc、/page properties、/status、/panel', ok: '有目錄、4 個屬性欄位、1 個風險面板' },
+  { t: '寫兩次週會紀錄', use: 'Meeting notes 範本、@、//、[]、/decision', ok: '每頁至少 2 個待辦（含負責人與到期日）、1 個決策，標籤 meeting-notes' },
+  { t: '首頁加上彙整報表', use: 'Task report、Child items', ok: '首頁自動列出所有未完成待辦' },
+  { t: '辦一場白板發想', use: 'Brainwriting 範本、Stamp 投票', ok: '至少 6 張便利貼，投票選出前 3 名' },
+  { t: '建一個資料庫', use: '/database、Page link 欄位', ok: '至少 5 筆資料、2 個儲存檢視' },
+  { t: '請 Rovo 幫忙', use: 'Ask Rovo、Find action items', ok: '附上 Prompt 與你修改後的結果' },
+];
+
+const faq = [
+  { q: '這堂課適合誰？', a: '適合所有 Confluence 使用者：剛導入 Confluence 的團隊、想把頁面寫得更清楚好追蹤的人，以及負責規劃空間與權限的管理員。不需要事先會用 Confluence，但最好每位學員都有一個可以練習的帳號。' },
+  { q: '可以用這份簡報在公司內自己上課嗎？', a: '可以。簡報共 90 頁，照課程大綱的順序排好，講者介紹頁與參考資源頁留白，講師可以自行填寫。建議講師先照著回家作業自己做一次，上課時會更順。' },
+  { q: '課程內容需要哪個 Confluence 方案？', a: '大部分內容在 Confluence Cloud 的各方案都能操作。部分功能依方案而異，例如詳細的頁面與空間分析、Company Hub 需要 Premium 或 Enterprise，Rovo 需要 Standard 以上的方案，簡報上都有標註。實際可用功能請以 Atlassian 官方說明與自己組織的管理後台為準。' },
+  { q: '可以請鈦坦科技到公司上這堂課嗎？', a: '可以。鈦坦科技是 Atlassian 黃金級解決方案夥伴，可以依團隊的使用情境調整內容，例如加重專案管理、知識庫或 Jira 整合的比例，也可以安排實機練習與課後諮詢。歡迎透過「預約教育訓練」與我們聯絡。' },
+];
+
+const abs = (p: string) => new URL(p, Astro.site).href;
+const desc = 'Confluence Best Practices 2 小時實戰課：從空間架構、頁面寫作、10 個必學 Macro、白板、資料庫、知識管理到 Rovo AI，附完整課程大綱、回家作業與可下載的 90 頁講師簡報 PDF。';
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+    { '@type': 'ListItem', position: 2, name: '產品', item: abs(url('products/')) },
+    { '@type': 'ListItem', position: 3, name: 'Confluence', item: abs(url('products/confluence/')) },
+    { '@type': 'ListItem', position: 4, name: 'Confluence 教育訓練', item: abs(Astro.url.pathname) },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'Course',
+  name: 'Confluence Best Practices 2 小時實戰課', description: desc, inLanguage: 'zh-TW',
+  provider: { '@type': 'Organization', name: '新加坡商鈦坦科技', url: abs(url('')) },
+  timeRequired: `PT${total}M`,
+  syllabusSections: modules.map((m) => ({ '@type': 'Syllabus', name: `${m.no} ${m.t}`, description: m.items.join('、'), timeRequired: `PT${m.m}M` })),
+}, {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+
+const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+---
+<Base title="Confluence 教育訓練：Best Practices 2 小時實戰課" exactTitle="Confluence 教育訓練｜Best Practices 2 小時實戰課與講師簡報下載｜GO Jira" description={desc} image={decisions.src} schema={schema} cta={false}>
+  <div class="cft tone-teamwork">
+  <section class="page-hero" id="hero">
+    <div class="wrap cft-hero">
+      <div class="cft-hero__text">
+        <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/confluence/')}>Confluence</a><span>/</span><span>教育訓練</span></nav>
+        <span class="eyebrow">Confluence training</span>
+        <h1>Confluence Best Practices<br /><span class="cft-h1b">2 小時實戰課</span></h1>
+        <p>整理 Atlassian 官方 Confluence 最佳實務，從空間架構、頁面寫作、白板、資料庫、知識管理到 Rovo AI。另外加開官方沒有專章的 Macro 單元，2 小時學會把團隊知識變成可以追蹤、可以重複使用的工作流程。</p>
+        <p class="cft-cta">
+          <a class="btn cft-dl" href={pdf} download data-track="下載 Confluence 課程簡報 PDF（頁首）"><Fragment set:html={dlIcon} />下載講師簡報 PDF（3 MB）</a>
+          <a class="btn btn--ghost" href="#agenda" data-track="看課程大綱">看課程大綱</a>
+        </p>
+        <a class="arrow-link cft-ask" href={contact.formUrl} target="_blank" rel="noopener" data-track="預約 Confluence 教育訓練（頁首）">請講師到公司上課</a>
+      </div>
+      <figure class="cft-hero__shot">
+        <div class="cft-hero__frame">
+          <Image src={decisions} alt="Confluence 會議紀錄頁面上的決策、待辦事項與警告面板" widths={[640, 1000]} sizes="(max-width: 900px) 92vw, 560px" loading="eager" />
+        </div>
+        <figcaption>Confluence 畫面：會議紀錄裡的決策與待辦（示範內容，人名已遮蔽）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="grid grid--4 cft-facts">
+        {facts.map((f) => <div class="card reveal"><span class="cft-k">{f.k}</span><h3>{f.v}</h3><p>{f.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="agenda">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Agenda</span>
+        <h2>課程大綱（共 {total} 分鐘）</h2>
+        <p>由上到下依上課順序排列，左側是開場後經過的時間。Macro 單元最長，因為每天寫頁面都用得到。</p>
+      </div>
+      <div class="cft-prop reveal" aria-hidden="true">
+        {agendaRows.map((a, i) => <span class={a.brk ? 'r' : tones[i % 4]} style={`flex:${a.m}`}></span>)}
+      </div>
+      <ol class="cft-agenda reveal">
+        {agendaRows.map((a, i) => (
+          <li class={`${a.brk ? 'is-break' : tones[i % 4]}${a.key ? ' is-key' : ''}`}>
+            <i>{a.at}</i>
+            <span class="cft-agenda__no">{a.no}</span>
+            <div><b>{a.t}</b>{a.d && <span>{a.d}</span>}</div>
+            <em>{a.m} 分</em>
+          </li>
+        ))}
+      </ol>
+      <h3 class="cft-h reveal">課程流程：先打地基，再請 AI 幫忙</h3>
+      <div class="cft-flow reveal">
+        {flow.map((f) => <div class={f.c}><b>{f.t}</b><span>{f.d}</span><em>單元 {f.u}</em></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modules">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Modules</span>
+        <h2>9 個單元在學什麼</h2>
+        <p>內容涵蓋 Atlassian 官方 Confluence Best Practices 指南的重點，加上一個 Macro 加開單元。</p>
+      </div>
+      <div class="cft-mods">
+        {modules.map((m, i) => (
+          <article class={`cft-mod ${tones[i % 4]}${m.key ? ' is-key' : ''} reveal`}>
+            <div class="cft-mod__top"><span class="cft-mod__no">{m.no}</span><span class="cft-mod__tm">{m.m} 分鐘</span></div>
+            <h3>{m.t}</h3>
+            <ul>{m.items.map((x) => <li>{x}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="macros">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Must-know macros</span>
+        <h2>必學 10 個 Macro</h2>
+        <p>官方指南沒有 Macro 專章，這堂課特別加開。先記住三個快速符號：<code>@</code> 提及、<code>//</code> 日期、<code>[]</code> 待辦。</p>
+      </div>
+      <div class="cft-mac">
+        <div class="cft-table reveal">
+          <table>
+            <thead><tr><th>#</th><th>Macro</th><th>插入方式</th><th>用途</th></tr></thead>
+            <tbody>{macros.map((m) => <tr><td>{m[0]}</td><td><b>{m[1]}</b></td><td><code>{m[2]}</code></td><td>{m[3]}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <div class="cft-scen reveal">
+          <figure>
+            <Image src={tracking} alt="Confluence 表格中有負責人、截止日、狀態與勾選框的進度追蹤表" widths={[560, 1000]} sizes="(max-width: 900px) 92vw, 460px" />
+            <figcaption>一張表同時用到 @提及、日期、狀態、勾選框（示範內容）</figcaption>
+          </figure>
+          {scenarios.map((s) => <div class={`cft-sc ${s.c}`}><b>{s.t}</b><span>{s.d}</span></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="homework">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Homework</span>
+        <h2>回家作業：打造團隊專案中心</h2>
+        <p>以課堂上寫的週會紀錄為起點，建議一週內完成 6 個任務，放在自己的個人空間或團隊的練習空間。</p>
+      </div>
+      <ol class="cft-hw">
+        {homework.map((h, i) => (
+          <li class="reveal">
+            <span class="cft-hw__n">{i + 1}</span>
+            <div><b>{h.t}</b><span class="cft-hw__use">要用到：{h.use}</span><span>驗收標準：{h.ok}</span></div>
+          </li>
+        ))}
+      </ol>
+      <p class="cft-bonus reveal"><b>加分題：</b>反白一個待辦建立成 Jira 工作項目，再用 <code>/jira</code> 嵌回頁面；或用 Copy link to object 把白板的一區嵌入專案首頁。</p>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="slides">
+    <div class="wrap">
+      <div class="cft-deck reveal">
+        <div>
+          <span class="eyebrow">Slides</span>
+          <h2>講師簡報下載</h2>
+          <p>90 頁，16:9，照課程大綱的順序排好：開場與學習目標、9 個單元的重點與真實畫面、10 個 Macro 的三種情境用法、課堂練習、名稱變更提醒、回家作業。講者介紹頁與參考資源頁留白，講師可以自行填寫。</p>
+        </div>
+        <a class="btn cft-dl" href={pdf} download data-track="下載 Confluence 課程簡報 PDF（簡報區）"><Fragment set:html={dlIcon} />下載講師簡報 PDF（3 MB）</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>常見問題</h2>
+      </div>
+      <div class="faq reveal">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <p class="cft-source reveal">畫面取自原廠，實際可用功能依方案而異。</p>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="more">
+    <div class="wrap">
+      <h2 class="linkcards-head">延伸閱讀</h2>
+      <div class="linkcards">
+        <LinkCard title="Confluence 能做什麼？功能指南" label="看功能指南" path="products/confluence/guides/" />
+        <LinkCard title="Confluence 範本：附繁體中文說明" label="看範本" path="products/confluence/templates/" />
+        <LinkCard title="Rovo agent 工作坊教材" label="看工作坊" path="ai/rovo-agent-workshop/" />
+        <LinkCard title="Confluence 產品介紹" label="回到產品頁" path="products/confluence/" />
+      </div>
+    </div>
+  </section>
+  </div>
+  <CtaBand title="想請講師到公司上這堂課？" label="預約教育訓練" />
+</Base>
+
+<style is:global>
+  /* 這一頁的樣式都收在 .cft 底下，不影響其他頁面 */
+  .cft { --cft-p: #f5e9fc; --cft-b: #e9f2fe; --cft-g: #e9fccf; --cft-y: #fdf2cc; --cft-pd: #964ac0; --cft-bd: #1868db; --cft-gd: #5b7f24; --cft-yd: #b38600; }
+  .cft section[id] { scroll-margin-top: 84px; }
+  .cft code { background: var(--cft-b); color: var(--cft-bd); padding: 0.05em 0.45em; border-radius: 5px; font-family: inherit; font-weight: 600; font-size: 0.92em; white-space: nowrap; }
+  .cft-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .cft-h1b { color: var(--accent-text); }
+  .cft-cta { margin-top: 1.75rem !important; display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+  .cft-ask { display: inline-block; margin-top: 1.1rem; font-weight: 600; }
+  .cft .cft-dl { background: var(--yellow); border-color: var(--yellow); color: var(--ink); display: inline-flex; align-items: center; gap: 0.5rem; }
+  .cft .cft-dl:hover { background: #ffb928; border-color: #ffb928; color: var(--ink); }
+  .cft-hero__shot { margin: 0; position: relative; padding: 0 0 0 4%; }
+  .cft-hero__frame { position: relative; }
+  .cft-hero__frame::before { content: ''; position: absolute; inset: 12% -3% -8% -4%; background: var(--accent); border-radius: 22px; transform: rotate(-2.5deg); z-index: 0; }
+  .cft-hero__shot img { position: relative; z-index: 1; width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 40px -22px rgba(9, 30, 66, 0.45); }
+  .cft-hero__shot figcaption { position: relative; z-index: 1; margin-top: 2.4rem; font-size: 0.85rem; color: var(--muted); }
+  .cft-k { display: block; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; color: var(--accent-text); margin-bottom: 0.6rem; }
+  .cft-facts .card { padding: 1.5rem; }
+  .cft-facts h3 { font-size: 1.2rem; }
+  .cft-facts p { font-size: 0.97rem; color: var(--ink-2); margin: 0; }
+  .cft-source { max-width: 860px; margin: 2rem auto 0; color: var(--muted); font-size: 0.92rem; }
+  .cft-h { font-size: 1.3rem; margin: clamp(2.25rem, 4vw, 3rem) 0 1rem; }
+
+  /* 大綱：上方比例條＋逐列 */
+  .cft-prop { display: flex; gap: 3px; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 1rem; }
+  .cft-prop .p { background: #d7a6f5; } .cft-prop .b { background: #8fb8f2; } .cft-prop .g { background: #b3df72; } .cft-prop .y { background: #fbd25e; } .cft-prop .r { background: var(--line); }
+  .cft-agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .cft-agenda li { display: grid; grid-template-columns: 3.4rem 2.6rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.85rem 1.1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); border-left: 6px solid; }
+  .cft-agenda li.p { border-left-color: #c97cf4; } .cft-agenda li.b { border-left-color: #1868db; } .cft-agenda li.g { border-left-color: #82b536; } .cft-agenda li.y { border-left-color: #fca700; }
+  .cft-agenda li.is-break { background: repeating-linear-gradient(45deg, #f7f8f9, #f7f8f9 8px, #eef0f2 8px, #eef0f2 16px); border-left-color: var(--line); }
+  .cft-agenda li.is-key { background: var(--cft-y); border-color: #fca700; border-left-color: #fca700; }
+  .cft-agenda i { font-style: normal; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cft-agenda__no { font-weight: 800; font-size: 1.05rem; }
+  .cft-agenda b { display: block; font-size: 1.05rem; }
+  .cft-agenda div span { display: block; font-size: 0.92rem; color: var(--text); margin-top: 0.15rem; }
+  .cft-agenda em { font-style: normal; font-weight: 700; font-size: 0.92rem; white-space: nowrap; }
+  .cft-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; counter-reset: f; }
+  .cft-flow > div { position: relative; border-radius: 14px; padding: 1.1rem 1.2rem 1.15rem; }
+  .cft-flow > div.p { background: var(--cft-p); } .cft-flow > div.b { background: var(--cft-b); } .cft-flow > div.g { background: var(--cft-g); } .cft-flow > div.y { background: var(--cft-y); }
+  .cft-flow > div:not(:last-child)::after { content: ''; position: absolute; right: -0.62rem; top: 50%; width: 0.5rem; height: 0.5rem; border-top: 2px solid var(--ink-2); border-right: 2px solid var(--ink-2); transform: translateY(-50%) rotate(45deg); }
+  .cft-flow b { display: block; font-size: 1.1rem; }
+  .cft-flow span { display: block; font-size: 0.93rem; margin-top: 0.3rem; color: var(--text); }
+  .cft-flow em { display: block; font-style: normal; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; }
+
+  /* 單元卡 */
+  .cft-mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .cft-mod { background: #fff; border: 1px solid var(--line); border-top: 6px solid; border-radius: 16px; padding: 1.25rem 1.3rem 1.4rem; }
+  .cft-mod.p { border-top-color: #c97cf4; } .cft-mod.b { border-top-color: #1868db; } .cft-mod.g { border-top-color: #82b536; } .cft-mod.y { border-top-color: #fca700; }
+  .cft-mod.is-key { background: var(--cft-y); border-color: #fca700; }
+  .cft-mod__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+  .cft-mod__no { font-weight: 800; font-size: 1.6rem; line-height: 1; }
+  .cft-mod.p .cft-mod__no { color: var(--cft-pd); } .cft-mod.b .cft-mod__no { color: var(--cft-bd); } .cft-mod.g .cft-mod__no { color: var(--cft-gd); } .cft-mod.y .cft-mod__no { color: var(--cft-yd); }
+  .cft-mod__tm { background: var(--ink); color: #fff; font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .cft-mod h3 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+  .cft-mod ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--text); line-height: 1.75; }
+
+  /* Macro 表與情境 */
+  .cft-mac { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .cft-table { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0.4rem 1rem 0.6rem; }
+  .cft-table table { width: 100%; border-collapse: collapse; }
+  .cft-table th { text-align: left; font-size: 0.82rem; color: var(--muted); font-weight: 700; padding: 0.75rem 0.6rem; border-bottom: 2px solid var(--accent); white-space: nowrap; }
+  .cft-table td { padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; vertical-align: top; }
+  .cft-table tr:last-child td { border-bottom: 0; }
+  .cft-table td:first-child { font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+  .cft-scen { display: grid; gap: 0.8rem; }
+  .cft-scen figure { margin: 0 0 0.4rem; }
+  .cft-scen img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .cft-scen figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+  .cft-sc { background: #fff; border: 1px solid var(--line); border-left: 5px solid; border-radius: 12px; padding: 0.9rem 1.1rem; }
+  .cft-sc.p { border-left-color: #c97cf4; } .cft-sc.b { border-left-color: #1868db; } .cft-sc.g { border-left-color: #82b536; }
+  .cft-sc b { display: block; margin-bottom: 0.2rem; }
+  .cft-sc span { font-size: 0.95rem; color: var(--text); }
+
+  /* 回家作業 */
+  .cft-hw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .cft-hw li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+  .cft-hw__n { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tint); color: var(--accent-text); font-weight: 800; display: grid; place-items: center; }
+  .cft-hw b { display: block; font-size: 1.08rem; }
+  .cft-hw li > div span { display: block; font-size: 0.93rem; color: var(--text); margin-top: 0.25rem; }
+  .cft-hw .cft-hw__use { color: var(--accent-text); font-weight: 600; }
+  .cft-bonus { margin: 1.25rem 0 0; background: var(--cft-y); border: 1px solid #fca700; border-radius: 12px; padding: 0.9rem 1.1rem; font-size: 0.97rem; }
+
+  /* 簡報下載 */
+  .cft-deck { border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; flex-wrap: wrap; background: #fff; }
+  .cft-deck > div { flex: 1 1 28rem; }
+  .cft-deck h2 { margin: 0.3rem 0 0.6rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .cft-deck p { margin: 0; line-height: 1.8; color: var(--text); }
+
+  @media (max-width: 1000px) {
+    .cft-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cft-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cft-flow > div:nth-child(2)::after { display: none; }
+  }
+  @media (max-width: 900px) {
+    .cft-hero, .cft-mac { grid-template-columns: 1fr; }
+    .cft-hero__shot { margin: 0.5rem 4% 1rem 0; }
+  }
+  @media (max-width: 700px) {
+    .cft-mods, .cft-hw, .cft-flow { grid-template-columns: 1fr; }
+    .cft-flow > div::after { display: none; }
+    .cft-agenda li { grid-template-columns: 2.9rem minmax(0, 1fr) auto; gap: 0.6rem; padding: 0.75rem 0.85rem; }
+    .cft-agenda__no { display: none; }
+    .cft-deck .btn { width: 100%; justify-content: center; }
+    .cft-table { padding: 0.25rem 0.9rem; }
+    .cft-table thead { display: none; }
+    .cft-table tr { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 0.4rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+    .cft-table tr:last-child { border-bottom: 0; }
+    .cft-table td { border: 0; padding: 0.1rem 0; }
+    .cft-table td:first-child { grid-row: span 3; }
+    .cft-table td:nth-child(3), .cft-table td:nth-child(4) { grid-column: 2; }
+  }
+</style>

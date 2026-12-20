@@ -47,3 +47,4 @@
   .cf-inside, .cf-ghero__grid { grid-template-columns: minmax(0, 1fr); }
   .cf-preview { position: relative; top: 0; max-height: 70vh; }
 }
+.cf-train-link { margin-top: 1.25rem !important; font-size: 1rem !important; }
