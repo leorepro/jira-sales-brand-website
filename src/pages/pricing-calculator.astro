@@ -413,6 +413,9 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   .pc-track input[type='range'] { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56px; margin: 0; opacity: 0; cursor: pointer; }
   .pc-track.is-lin input[type='range'] { position: static; opacity: 1; height: 44px; accent-color: var(--c); }
   .pc-track:focus-within .pc-segs { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+  /* 不分級距的產品（Trello、Rovo Dev）只用一般滑桿：隱藏空的級距列，聚焦外框改只在鍵盤操作時畫在滑桿上 */
+  .pc-track.is-lin .pc-segs { display: none; }
+  .pc-track.is-lin input[type='range']:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
   .pc-num { display: flex; align-items: center; gap: 0.5rem; }
   .pc-num input { width: 92px; border: 2px solid var(--line); border-radius: 10px; padding: 0.5rem 0.6rem; font: inherit; font-weight: 700; text-align: right; color: var(--ink); }
   .pc-num input:focus { outline: none; border-color: var(--blue); }
