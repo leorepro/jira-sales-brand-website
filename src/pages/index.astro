@@ -119,7 +119,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section--tight" aria-label="合作客戶">
+  <section class="section--tight" id="client_logos" aria-label="合作客戶">
     <p class="marquee-label">他們都和鈦坦科技一起導入 Atlassian</p>
     <div class="marquee" style="--gap: 4.5rem; --speed: 38s;">
       <div class="marquee__track">
@@ -139,7 +139,7 @@ const schema = [
         </div>
         <div class="news reveal">
           {news.map((n) => (
-            <a href={articleUrl(n)}><time datetime={n.data.date.toISOString()}>{formatDate(n.data.date)}</time><b>{n.data.title}</b><span aria-hidden="true">→</span></a>
+            <a href={articleUrl(n)} data-track={n.data.title}><time datetime={n.data.date.toISOString()}>{formatDate(n.data.date)}</time><b>{n.data.title}</b><span aria-hidden="true">→</span></a>
           ))}
         </div>
       </div>

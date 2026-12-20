@@ -23,9 +23,9 @@ const heroItems = [
       <HeroPanel label="聯絡方式" items={heroItems} />
     </div>
   </section>
-  <section class="section">
+  <section class="section" id="contact_options">
     <div class="wrap grid grid--2">
-      <a class="card card--tint tint-blue" href={contact.formUrl} target="_blank" rel="noopener">
+      <a class="card card--tint tint-blue" href={contact.formUrl} data-track="填寫表單（聯絡頁卡片）" target="_blank" rel="noopener">
         <span class="chip chip--blue" style="align-self:flex-start">線上表單</span>
         <h2 style="margin-top:1rem">填寫表單</h2>
         <p>表單提供兩種需求類型：</p>
@@ -35,7 +35,7 @@ const heroItems = [
         </ul>
         <span class="btn btn--primary" style="align-self:flex-start;margin-top:auto">前往填寫表單 ↗</span>
       </a>
-      <a class="card card--tint tint-lime" href={contact.phoneHref}>
+      <a class="card card--tint tint-lime" href={contact.phoneHref} data-track="撥打電話（聯絡頁卡片）">
         <span class="chip chip--lime" style="align-self:flex-start">電話洽詢</span>
         <h2 style="margin-top:1rem">{contact.phone}</h2>
         <p>想直接和我們聊聊團隊現況與需求，歡迎來電。</p>
@@ -43,7 +43,7 @@ const heroItems = [
       </a>
     </div>
   </section>
-  <section class="section section--sunken">
+  <section class="section section--sunken" id="more">
     <div class="wrap">
       <h2 class="linkcards-head">還想先多了解一點？</h2>
       <div class="linkcards">

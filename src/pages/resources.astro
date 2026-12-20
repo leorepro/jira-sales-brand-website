@@ -20,13 +20,13 @@ const heroItems = resources.filter((r) => r.status !== 'coming-soon').slice(0, 5
       <HeroPanel label="專題一覽" items={heroItems} />
     </div>
   </section>
-  <section class="section">
+  <section class="section" id="topic_sites">
     <div class="wrap">
       <h2 class="sr-only">專題網站</h2>
       <div class="grid grid--3">{resources.map((r) => <ResourceCard resource={r} />)}</div>
     </div>
   </section>
-  <section class="section section--sunken">
+  <section class="section section--sunken" id="follow">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">延伸閱讀</span>

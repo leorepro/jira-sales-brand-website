@@ -81,7 +81,7 @@ const schema = [
     </div>
   </article>
   {related.length > 0 && (
-    <section class="section section--sunken">
+    <section class="section section--sunken" id="related">
       <div class="wrap">
         <div class="section-head"><h2>相關文章</h2></div>
         <div class="grid grid--3">{related.map((a) => <ArticleCard article={a} />)}</div>

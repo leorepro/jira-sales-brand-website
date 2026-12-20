@@ -16,7 +16,7 @@ import { socials } from '../data/site';
 </svg>
 <div class="social-grid">
   {socials.map((s) => (
-    <a class="card social-card reveal" href={s.url} target="_blank" rel="noopener">
+    <a class="card social-card reveal" href={s.url} target="_blank" rel="noopener" data-track={s.label}>
       <SocialIcon name={s.key} />
       <span><b>{s.label}</b><small>{s.blurb}</small></span>
     </a>

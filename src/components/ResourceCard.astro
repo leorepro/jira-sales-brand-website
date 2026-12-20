@@ -11,7 +11,7 @@ const soon = r.status === 'coming-soon';
     <p>{r.description}</p>
   </div>
 ) : (
-  <a class={`card card--tint resource tint-${r.accent} reveal`} href={r.path ? url(r.path) : r.url} target={r.path ? undefined : '_blank'} rel={r.path ? undefined : 'noopener'}>
+  <a class={`card card--tint resource tint-${r.accent} reveal`} href={r.path ? url(r.path) : r.url} target={r.path ? undefined : '_blank'} rel={r.path ? undefined : 'noopener'} data-track={r.title}>
     <span class={`chip chip--${r.accent}`}>{r.topic}</span>
     <h3>{r.title}</h3>
     <p>{r.description}</p>

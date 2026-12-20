@@ -59,7 +59,7 @@ if (hotCount > 0) filters.unshift({ key: 'hot', label: '熱門文章', value: HO
     </div>
   </section>
   {featured.length > 0 && (
-    <section class="section" style={listed.length ? 'padding-bottom:0' : ''}>
+    <section class="section" id="featured" style={listed.length ? 'padding-bottom:0' : ''}>
       <h2 class="sr-only">精選{meta.label}</h2>
       <div class="wrap mag">
         <MagCard article={featured[0]} lead />

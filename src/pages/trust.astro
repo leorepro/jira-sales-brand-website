@@ -52,7 +52,7 @@ const heroItems = pillars.map((p: any) => ({ title: p.title.split('：')[0], not
       </div>
       <div class="grid grid--2">
         {pillars.map((p) => (
-          <a class={`card card--tint tint-${p.accent} reveal`} href={p.href} target="_blank" rel="noopener">
+          <a class={`card card--tint tint-${p.accent} reveal`} href={p.href} target="_blank" rel="noopener" data-track={p.title}>
             <span class={`chip chip--${p.accent}`} style="align-self:flex-start">{p.topic}</span>
             <h3 style="margin-top:1rem">{p.title}</h3>
             <p>{p.text}</p>
@@ -80,7 +80,7 @@ const heroItems = pillars.map((p: any) => ({ title: p.title.split('：')[0], not
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="docs">
     <div class="wrap">
       <h2 class="linkcards-head">常用的原廠文件與資源</h2>
       <div class="linkcards">

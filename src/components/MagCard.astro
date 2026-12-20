@@ -19,7 +19,7 @@ const productTone = (t: string) => {
   return 'teamwork';
 };
 ---
-<a class:list={['mcard', lead && 'mcard--lead', `mcard--${tone}`, 'reveal']} href={articleUrl(article)}>
+<a class:list={['mcard', lead && 'mcard--lead', `mcard--${tone}`, 'reveal']} href={articleUrl(article)} data-track={data.title}>
   <div class="mcard__img">
     {data.cover
       ? <Image src={data.cover} alt="" widths={lead ? [640, 1280] : [400, 800]} sizes={lead ? '(max-width: 900px) 92vw, 640px' : '(max-width: 640px) 92vw, 320px'} loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : 'auto'} />

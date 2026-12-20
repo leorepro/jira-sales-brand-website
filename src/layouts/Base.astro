@@ -173,6 +173,13 @@ if (!noindex && segs.length) {
         if (el.closest('footer')) return 'footer';
         if (el.closest('.cta-band')) return 'cta_band';
         if (el.closest('.hero, .page-hero, .pp-hero, .article-head')) return 'hero';
+        // 文章內文（不在 section 裡）：內文連結、文章目錄、原始出處分開記
+        if (el.closest('.source-note')) return 'article_source';
+        if (el.closest('.prose, .article-body')) return 'article_body';
+        // 產品頁標題下方的分頁導覽（功能介紹／使用範例…）
+        if (el.closest('.pp-tabs')) return 'product_tabs';
+        if (el.closest('.ws-bar')) return 'workshop_steps';
+        if (el.closest('.pc-dock')) return 'pricing_dock';
         const sec = el.closest('section');
         // 區塊有 id 就用 id，否則用區塊的小標（eyebrow，例如 CUSTOMER STORIES）
         return sec?.id || sec?.querySelector('.eyebrow')?.textContent?.trim().toLowerCase().replace(/\s+/g, '_') || 'main';
@@ -245,7 +252,7 @@ if (!noindex && segs.length) {
   </head>
   <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8G6MFMT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-    <a class="sr-only" href="#main">跳到主要內容</a>
+    <a class="sr-only" href="#main" data-notrack>跳到主要內容</a>
     <Header />
     <main id="main"><slot /></main>
     {cta && <CtaBand />}
