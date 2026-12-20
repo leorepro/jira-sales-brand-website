@@ -63,8 +63,8 @@ const schema = [
   },
 ];
 const others = products.filter((o) => o.key !== p.key);
-// 頁首「試算費用」連結：帶 ?from=<產品>，試算頁會預先選好對應產品；Trello 不在試算範圍，不放連結
-const calcFrom: Record<string, string> = { jira: 'jira', confluence: 'conf', jsm: 'svc', csm: 'svc', guard: 'guard', jpd: 'jpd', bitbucket: 'bb', loom: 'team' };
+// 頁首「試算費用」連結：帶 ?from=<產品>，試算頁會預先選好對應產品
+const calcFrom: Record<string, string> = { jira: 'jira', confluence: 'conf', jsm: 'svc', csm: 'svc', guard: 'guard', jpd: 'jpd', bitbucket: 'bb', loom: 'team', trello: 'trello' };
 // 頁首「教育訓練」連結：目前只有 Confluence 有課程頁
 const trainingHref = p.key === 'confluence' ? url('products/confluence/training/') : null;
 const calcHref = calcFrom[p.key] ? `${url('pricing-calculator/')}?from=${p.key}` : null;

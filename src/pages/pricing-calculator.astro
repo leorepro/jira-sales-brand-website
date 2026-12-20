@@ -25,7 +25,7 @@ const ex120 = (100 * m[1] + 20 * m[3]) / 100;
 const fmt = (n: number, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const maxYear = Math.max(...yearRows.map((r) => r.price));
 ---
-<Base cta={false} title="Atlassian Cloud 費用試算：Jira、Confluence、JSM 月繳年繳一次算" description="選擇 Jira、Confluence、Teamwork Collection、Service Collection、Atlassian Guard 等產品，填入人數與版本，即時算出 Atlassian Cloud 月繳與年繳的預估費用，並比較年繳可以省多少。">
+<Base cta={false} title="Atlassian Cloud 費用試算：Jira、Confluence、JSM 月繳年繳一次算" description="選擇 Jira、Confluence、Trello、Teamwork Collection、Service Collection、Atlassian Guard 等產品，填入人數與版本，即時算出 Atlassian Cloud 月繳與年繳的預估費用，並比較年繳可以省多少。">
   <section class="page-hero">
     <div class="wrap">
       <div class="pc-hero">
@@ -156,7 +156,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
 </Base>
 
 <script>
-  type P = { key: string; name: string; icons: string[]; note: string; unit: string; color: string; editions: string[]; M: number[][]; A: (number[] | null)[]; minM?: number[]; hint?: string };
+  type P = { key: string; name: string; icons: string[]; note: string; unit: string; color: string; editions: string[]; M: number[][]; A: (number[] | null)[]; AU?: number[]; minM?: number[]; hint?: string };
   const { products, unitLabel, entryNames } = JSON.parse(document.getElementById('price-data')!.textContent!) as { products: P[]; unitLabel: Record<string, string>; entryNames: Record<string, string> };
   const byKey = Object.fromEntries(products.map((p) => [p.key, p]));
   const ORDER = products.map((p) => p.key);
@@ -165,7 +165,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
   const $ = (id: string) => document.getElementById(id)!;
   const S = { sel: ['jira'] as string[], cfg: { jira: { n: 50, e: 1 } } as Record<string, { n: number; e: number }>, bill: 'A', cur: 'USD', rate: 32 };
   // 從產品頁過來（?from=jira 等）時，預先選好那個產品
-  const FROM: Record<string, string> = { jira: 'jira', confluence: 'conf', jsm: 'svc', csm: 'svc', guard: 'guard', jpd: 'jpd', bitbucket: 'bb', loom: 'team' };
+  const FROM: Record<string, string> = { jira: 'jira', confluence: 'conf', jsm: 'svc', csm: 'svc', guard: 'guard', jpd: 'jpd', bitbucket: 'bb', loom: 'team', trello: 'trello' };
   const pre = FROM[new URLSearchParams(location.search).get('from') ?? ''];
   if (pre && byKey[pre]) { S.sel = [pre]; S.cfg[pre] = { n: pre === 'svc' ? 10 : 50, e: byKey[pre].editions.length > 1 ? 1 : 0 }; }
 
@@ -180,7 +180,10 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
     if (n > MAX) return { over: true as const, n };
     const m = p.minM && n <= 10 ? p.minM[c.e] / 100 : monthly(p.M[c.e], n);
     const a = p.A[c.e] ? annual(p.A[c.e]!, n) : null;
-    return { over: false as const, n, m, my: m * 12, a: a?.y ?? null, lo: a?.lo ?? 0, hi: a?.hi ?? 0 };
+    // 不分級距、每人固定單價的年繳（Trello）
+    const au = !a && p.AU ? p.AU[c.e] : 0;
+    if (au) return { over: false as const, n, m, my: m * 12, a: (n * au * 12) / 100, lo: 0, hi: 0, au: au / 100 };
+    return { over: false as const, n, m, my: m * 12, a: a?.y ?? null, lo: a?.lo ?? 0, hi: a?.hi ?? 0, au: 0 };
   }
   const money = (usd: number, dec = false) => {
     const v = S.cur === 'USD' ? usd : usd * S.rate, d = S.cur === 'USD' && dec ? 2 : 0;
@@ -288,7 +291,7 @@ const maxYear = Math.max(...yearRows.map((r) => r.price));
       const aOn = S.bill === 'A' && r.a !== null;
       box.innerHTML = `<div class="${aOn ? '' : 'is-on'}"><small>月繳</small><b>${money(r.m, true)}</b><i>每月｜平均每${per} ${money(r.m / r.n, true)}</i></div>` +
         (r.a === null ? `<div><small>年繳</small><b>—</b><i>這個版本只有月繳，年度合計以月繳 × 12 計</i></div>`
-          : `<div class="${aOn ? 'is-on' : ''}"><small>年繳</small><b>${money(r.a)}</b><i>每年｜級距 ${r.lo.toLocaleString()}–${r.hi.toLocaleString()} ${unit(id)}</i></div>`);
+          : `<div class="${aOn ? 'is-on' : ''}"><small>年繳</small><b>${money(r.a)}</b><i>${r.au ? `每年｜每${per}每月 ${money(r.au, true)}` : `每年｜級距 ${r.lo.toLocaleString()}–${r.hi.toLocaleString()} ${unit(id)}`}</i></div>`);
       const ya = r.a ?? r.my, v = S.bill === 'A' ? ya : r.my;
       tot += v; totM += r.my; totA += ya; rows.push({ p, v, e: p.editions[S.cfg[id].e] });
     }
