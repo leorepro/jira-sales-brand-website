@@ -12,6 +12,8 @@ export default {
       { title: '與 Jira 雙向連結', text: '文件裡直接看到工作項目的最新狀態。' },
       { title: '空間權限與治理', text: '依部門與專案管理存取範圍與內容生命週期。' },
     ],
+    // 在「使用範例」之後加上「功能指南與範本」入口（/products/confluence/guides|templates/）
+    guides: true,
     link: { label: 'Confluence 空間治理實戰', path: 'blog/confluence-space-governance/' },
 
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
@@ -75,8 +77,8 @@ export default {
 
   // ── 使用範例：who 是對象、title 是情境、text 是怎麼用 ──
   examples: [
-    { who: "產品與研發團隊", title: "需求文件與會議記錄", text: "用範本寫需求規格，會議記錄直接連到 Jira 工作項目，決策的來龍去脈之後都查得到。" },
-    { who: "人資與行政", title: "員工手冊與新人報到", text: "把制度、流程與常見問題整理成一個空間，新人第一天就知道去哪裡找答案。" },
-    { who: "全公司", title: "跨部門知識庫", text: "各團隊的文件集中在同一個地方，搭配 Rovo 搜尋，用問的就能找到散落在各空間的內容。" },
+    { who: "產品與研發團隊", title: "需求文件與會議記錄", text: "用範本寫需求規格，會議記錄直接連到 Jira 工作項目，決策的來龍去脈之後都查得到。", link: { path: 'products/confluence/templates/product-requirements/', label: '看產品需求文件範本' } },
+    { who: "人資與行政", title: "員工手冊與新人報到", text: "把制度、流程與常見問題整理成一個空間，新人第一天就知道去哪裡找答案。", link: { path: 'products/confluence/templates/employee-handbook/', label: '看員工手冊範本' } },
+    { who: "全公司", title: "跨部門知識庫", text: "各團隊的文件集中在同一個地方，搭配 Rovo 搜尋，用問的就能找到散落在各空間的內容。", link: { path: 'products/confluence/guides/navigate/', label: '看怎麼找到內容' } },
   ],
 };

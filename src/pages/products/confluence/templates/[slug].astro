@@ -1,0 +1,180 @@
+---
+// Confluence 單一範本頁：/products/confluence/templates/<slug>/。
+// 版面：頁首 → 適合對象與主要功能 → 範本介紹 → 範本裡有什麼（段落＋完整預覽）→ 怎麼使用 → 好處 → 搭配 Jira → 相關範本與功能指南。
+import Base from '../../../../layouts/Base.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+import ConfluenceTemplateCard from '../../../../components/ConfluenceTemplateCard.astro';
+import JiraTemplateCard from '../../../../components/JiraTemplateCard.astro';
+import { Image } from 'astro:assets';
+import { cfTemplates, cfTemplateBySlug, categoryByKey, templateImage, guides, cfPaths, type CfTemplate } from '../../../../data/confluence-solutions';
+import { templateBySlug as jiraTemplateBySlug } from '../../../../data/jira-solutions';
+import { contact } from '../../../../data/site';
+import { url } from '../../../../data/util';
+import '../../../../styles/jira-solutions.css';
+import '../../../../styles/confluence-solutions.css';
+const sp = (s: string) => (/^[A-Za-z]/.test(s) ? ` ${s}` : s);
+
+export function getStaticPaths() {
+  return cfTemplates.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: CfTemplate };
+const cat = categoryByKey.get(t.category)!;
+const tone = cat.tone;
+const related = t.related.map((s) => cfTemplateBySlug.get(s)!);
+const jiraTemplates = (t.jira?.templates ?? []).map((s) => jiraTemplateBySlug.get(s)!);
+const guideLinks = guides.filter((g) => g.templates?.includes(t.slug));
+const hero = templateImage(t.slug);
+const full = templateImage(t.slug, 'full');
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+    { '@type': 'ListItem', position: 2, name: '產品', item: abs(url('products/')) },
+    { '@type': 'ListItem', position: 3, name: 'Confluence', item: abs(url('products/confluence/')) },
+    { '@type': 'ListItem', position: 4, name: 'Confluence 範本', item: abs(url(cfPaths.templates)) },
+    { '@type': 'ListItem', position: 5, name: t.name, item: abs(Astro.url.pathname) },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'HowTo', name: `如何使用 ${t.name}`,
+  step: t.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+}];
+---
+<Base cta={false} title={`${t.name}：${t.summary}`} exactTitle={`${t.name}｜Confluence 範本使用教學｜GO Jira`} description={`${t.name}（${t.en}）：${t.what.text}`.slice(0, 160)} image={hero.src} schema={schema}>
+  <section class={`pp-hero js-hero tone-${tone}`}>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/confluence/')}>Confluence</a><span>/</span><a href={url(cfPaths.templates)}>範本</a><span>/</span><span>{t.name}</span></nav>
+      <div class="pp-hero__grid">
+        <div class="pp-hero__text">
+          <span class="eyebrow">Confluence 範本・{cat.name}</span>
+          <h1>{t.name}</h1>
+          <p>{t.summary}</p>
+          <div class="pp-hero__actions">
+            <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener" data-track={`Confluence 範本：請顧問協助 ${t.name}`}>請顧問協助導入 Confluence</a>
+            <a class="btn btn--ghost" href="#inside">看範本內容</a>
+          </div>
+          <ul class="pp-hero__trust">
+            <li>Atlassian 黃金級合作夥伴</li>
+            <li>可依公司格式調整範本</li>
+          </ul>
+        </div>
+        <figure class="pp-stage pp-stage--hero cf-hero-shot">
+          <Image src={hero} alt={`${t.name}在 Confluence 中的畫面`} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 640px" loading="eager" fetchpriority="high" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class={`section section--tight tone-${tone}`} id="facts">
+    <div class="wrap">
+      <div class="js-facts reveal">
+        <div><h2>適合對象</h2><ul>{t.bestFor.map((b) => <li>{b}</li>)}</ul></div>
+        <div><h2>主要功能</h2><ul>{t.keyFeatures.map((k) => <li>{k}</li>)}</ul></div>
+        <div><h2>使用產品與分類</h2><ul><li><a href={url('products/confluence/')}>Confluence</a></li><li><a href={`${url(cfPaths.templates)}?cat=${t.category}`} data-track={`Confluence 範本分類：${cat.name}`}>{cat.name}</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class={`section tone-${tone}`} id="about">
+    <div class="wrap js-about">
+      <div class="reveal">
+        <span class="eyebrow">About this template</span>
+        <h2>{t.what.title}</h2>
+        <p>{t.what.text}</p>
+      </div>
+      {t.what.points && t.what.points.length > 0 && (
+        <div class="js-points reveal">
+          {t.what.points.map((p) => <div class="js-point"><h3>{p.title}</h3><p>{p.text}</p></div>)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class={`section section--sunken tone-${tone}`} id="inside">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What's inside</span>
+        <h2>{t.name}裡有什麼</h2>
+        <p>範本已經排好段落，照著填就能完成一份格式一致的頁面。</p>
+      </div>
+      <div class="cf-inside">
+        <ol class="cf-sections reveal">
+          {t.sections.map((s) => <li><b>{s.title}</b><span>{s.text}</span></li>)}
+        </ol>
+        <figure class="cf-preview reveal" tabindex="0" aria-label={`${t.name}完整預覽，可捲動`}>
+          <Image src={full} alt={`${t.name}完整預覽`} widths={[720, 1100]} sizes="(max-width: 900px) 92vw, 560px" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class={`section tone-${tone}`} id="steps">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How to use it</span>
+        <h2>怎麼使用{sp(t.name)}</h2>
+        <p>在 Confluence 建立頁面時選擇這個範本，再依下面的順序填寫。</p>
+      </div>
+      <ol class="js-steps">
+        {t.steps.map((s) => <li class="reveal"><b>{s.title}</b><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {t.benefits && t.benefits.length > 0 && (
+    <section class={`section section--sunken tone-${tone}`} id="benefits">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why use it</span>
+          <h2>為什麼用這個範本</h2>
+        </div>
+        <div class="js-grid">
+          {t.benefits.map((b) => (
+            <article class="js-tile reveal">
+              <span class="js-tile__mark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg></span>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {t.jira && (
+    <section class="section" id="with-jira">
+      <div class="wrap">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="eyebrow">With Jira</span>
+            <h2>搭配 Jira 一起用</h2>
+            <p>{t.jira.text}</p>
+          </div>
+          <a class="arrow-link" href={url(cfPaths.guide('confluence-jira'))} data-track={`Confluence 範本 ${t.name}：Confluence 與 Jira 指南`}>Confluence 與 Jira 怎麼一起用</a>
+        </div>
+        {jiraTemplates.length > 0 && <div class="js-tcards">{jiraTemplates.map((j) => <JiraTemplateCard t={j} area={`Confluence 範本 ${t.name} 搭配 Jira`} />)}</div>}
+      </div>
+    </section>
+  )}
+
+  <section class="section section--sunken" id="related">
+    <div class="wrap">
+      <div class="section-head section-head--row reveal">
+        <div>
+          <span class="eyebrow">Related templates</span>
+          <h2>相關範本</h2>
+        </div>
+        <a class="arrow-link" href={url(cfPaths.templates)} data-track="Confluence 範本：看全部範本">看全部 Confluence 範本</a>
+      </div>
+      <div class="js-tcards">{related.map((r) => <ConfluenceTemplateCard t={r} area="Confluence 相關範本" />)}</div>
+      {guideLinks.length > 0 && (
+        <div class="js-links reveal" style="margin-top:2rem">
+          {guideLinks.map((g) => <a class="js-link" href={url(cfPaths.guide(g.slug))} data-track={`Confluence 範本 ${t.name}：指南 ${g.short}`}>{g.short}<small>功能指南</small></a>)}
+        </div>
+      )}
+      <p class="js-source">畫面取自原廠，實際可用功能依方案而異。</p>
+    </div>
+  </section>
+
+  <CtaBand title={`想讓團隊用${sp(t.name)}統一格式？`} label="請顧問協助導入" />
+</Base>

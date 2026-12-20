@@ -11,6 +11,7 @@ import { products } from '../../data/products';
 import { contact, site } from '../../data/site';
 import { url, getArticles } from '../../data/util';
 import { teams as jTeams, templates as jTemplates, industries as jIndustries, paths as jPaths } from '../../data/jira-solutions';
+import { guides as cGuides, guideGroups as cGroups, cfTemplates, cfTemplateBySlug, cfPaths } from '../../data/confluence-solutions';
 import '../../styles/jira-solutions.css';
 
 export function getStaticPaths() {
@@ -97,6 +98,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
       <a href="#features">功能介紹</a>
       <a href="#examples">使用範例</a>
       {p.solutions && <a href="#solutions">依團隊與產業</a>}
+      {p.guides && <a href="#guides">功能指南與範本</a>}
       {related.length > 0 && <a href="#related">案例與文章</a>}
       <a href="#demo">預約 Demo</a>
     </div>
@@ -173,11 +175,20 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
       </div>
       <div class="pp-examples">
         {p.examples.map((e: any, n: number) => (
-          <article class="pp-example reveal">
-            <header><span class="pp-example__n">{n + 1}</span><span class="pp-example__who">{e.who}</span></header>
-            <h3>{e.title}</h3>
-            <p>{e.text}</p>
-          </article>
+          e.link ? (
+            <a class="pp-example pp-example--link reveal" href={url(e.link.path)} data-track={`${p.name} 使用範例：${e.who}`}>
+              <header><span class="pp-example__n">{n + 1}</span><span class="pp-example__who">{e.who}</span></header>
+              <h3>{e.title}</h3>
+              <p>{e.text}</p>
+              <span class="pp-example__more">{e.link.label}</span>
+            </a>
+          ) : (
+            <article class="pp-example reveal">
+              <header><span class="pp-example__n">{n + 1}</span><span class="pp-example__who">{e.who}</span></header>
+              <h3>{e.title}</h3>
+              <p>{e.text}</p>
+            </article>
+          )
         ))}
       </div>
     </div>
@@ -210,6 +221,35 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
             <h3>依產業</h3>
             <p>從產業常見的情境出發，看工作流程怎麼設計。</p>
             <ul class="js-entry__list">{jIndustries.map((i) => <li><a href={url(jPaths.industry(i.key))} data-track={`Jira 依產業：${i.name}`}>{i.name}</a></li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.guides && (
+    <section class={`section tone-${p.tone}`} id="guides">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Guides & templates</span>
+          <h2>Confluence 能做什麼？</h2>
+          <p>從頁面、白板、資料庫到和 Jira、Loom 的整合，一篇一個主題；也可以直接從範本開始。</p>
+        </div>
+        <div class="js-entry">
+          {cGroups.map((gr) => (
+            <div class="js-entry__col reveal">
+              <h3>{gr.name}</h3>
+              <p>{gr.text}</p>
+              <ul class="js-entry__list">{cGuides.filter((g) => g.group === gr.key).map((g) => <li><a href={url(cfPaths.guide(g.slug))} data-track={`Confluence ${gr.name}：${g.short}`}>{g.short}</a></li>)}</ul>
+            </div>
+          ))}
+          <div class="js-entry__col reveal">
+            <h3>常用範本</h3>
+            <p>附繁體中文說明與使用方式的 Confluence 範本。</p>
+            <ul class="js-entry__list">
+              {['meeting-notes', 'decision', 'project-plan', 'product-requirements', 'sop'].map((s) => cfTemplateBySlug.get(s)).filter(Boolean).map((t) => <li><a href={url(cfPaths.template(t!.slug))} data-track={`Confluence 範本：${t!.name}`}>{t!.name}</a></li>)}
+              <li><a href={url(cfPaths.templates)} data-track="Confluence 範本：全部範本">全部 {cfTemplates.length} 個範本</a></li>
+            </ul>
           </div>
         </div>
       </div>

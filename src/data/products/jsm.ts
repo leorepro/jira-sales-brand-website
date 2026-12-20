@@ -81,8 +81,8 @@ export default {
 
   // ── 使用範例：who 是對象、title 是情境、text 是怎麼用 ──
   examples: [
-    { who: "IT 服務台", title: "員工的 IT 請求入口", text: "帳號申請、設備報修都從同一個入口進來，依類型自動分派，SLA 快到期時會提醒。" },
-    { who: "維運與開發", title: "事件處理與變更管理", text: "告警進來後自動建立事件、通知值班人員，事後的檢討與變更都連回同一張單。" },
+    { who: "IT 服務台", title: "員工的 IT 請求入口", text: "帳號申請、設備報修都從同一個入口進來，依類型自動分派，SLA 快到期時會提醒。", link: { path: 'products/jira/templates/it-service-management/', label: '看 IT 服務管理範本' } },
+    { who: "維運與開發", title: "事件處理與變更管理", text: "告警進來後自動建立事件、通知值班人員，事後的檢討與變更都連回同一張單。", link: { path: 'products/confluence/templates/incident-postmortem/', label: '看事件檢討範本' } },
     { who: "人資、總務、法務", title: "非 IT 部門的服務櫃台", text: "用表單收請假、採購、合約審閱等請求，各部門有自己的佇列與流程，員工只要記得一個入口。" },
   ],
 };

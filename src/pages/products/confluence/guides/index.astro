@@ -1,0 +1,67 @@
+---
+// Confluence 功能指南總覽：/products/confluence/guides/。分「Confluence 基礎」與「延伸應用與整合」兩組。
+import Base from '../../../../layouts/Base.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+import ConfluenceGuideCard from '../../../../components/ConfluenceGuideCard.astro';
+import ConfluenceTemplateCard from '../../../../components/ConfluenceTemplateCard.astro';
+import { guides, guideGroups, cfTemplateBySlug, cfTemplates, cfPaths } from '../../../../data/confluence-solutions';
+import { url } from '../../../../data/util';
+import '../../../../styles/jira-solutions.css';
+import '../../../../styles/confluence-solutions.css';
+
+const picks = ['meeting-notes', 'decision', 'project-plan', 'product-requirements'].map((s) => cfTemplateBySlug.get(s)).filter(Boolean) as typeof cfTemplates;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+    { '@type': 'ListItem', position: 2, name: '產品', item: abs(url('products/')) },
+    { '@type': 'ListItem', position: 3, name: 'Confluence', item: abs(url('products/confluence/')) },
+    { '@type': 'ListItem', position: 4, name: 'Confluence 功能指南', item: abs(Astro.url.pathname) },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Confluence 功能指南',
+  itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: abs(url(cfPaths.guide(g.slug))) })),
+}];
+---
+<Base title="Confluence 功能指南：頁面、白板、資料庫與 Jira、Loom 整合" exactTitle="Confluence 功能指南｜Confluence 能做什麼？頁面、白板、資料庫與整合教學｜GO Jira" description="Confluence 能做什麼？從搜尋、建立頁面、排版、多人協作、白板、資料庫，到和 Jira、Jira Service Management、Loom、Slack、Microsoft Teams 整合，用繁體中文一篇一個主題說明。" schema={schema} cta={false}>
+  <section class="page-hero" id="cf-guides-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/confluence/')}>Confluence</a><span>/</span><span>功能指南</span></nav>
+      <span class="eyebrow">Confluence guides</span>
+      <h1>Confluence 能做什麼？</h1>
+      <p>Confluence 不只是寫文件的地方。這裡把頁面、白板、資料庫、多人協作，以及和 Jira、Loom 等工具的整合，整理成一篇一個主題的繁體中文指南，附原廠畫面與操作影片。</p>
+    </div>
+  </section>
+
+  {guideGroups.map((gr, i) => (
+    <section class={`section ${i % 2 ? 'section--sunken' : ''}`} id={`guides-${gr.key}`}>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">{gr.en}</span>
+          <h2>{gr.name}</h2>
+          <p>{gr.text}</p>
+        </div>
+        <div class="js-tcards js-tcards--hub">
+          {guides.filter((g) => g.group === gr.key).map((g) => <ConfluenceGuideCard g={g} area={`Confluence 功能指南：${gr.name}`} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" id="templates">
+    <div class="wrap">
+      <div class="section-head section-head--row reveal">
+        <div>
+          <span class="eyebrow">Templates</span>
+          <h2>從範本開始寫第一頁</h2>
+          <p>會議紀錄、決策紀錄、專案計畫、產品需求，挑一個範本就能開始。</p>
+        </div>
+        <a class="arrow-link" href={url(cfPaths.templates)} data-track="Confluence 功能指南：全部範本">看全部 {cfTemplates.length} 個範本</a>
+      </div>
+      <div class="js-tcards">{picks.map((t) => <ConfluenceTemplateCard t={t} area="Confluence 功能指南 範本" />)}</div>
+    </div>
+  </section>
+
+  <CtaBand title="想讓團隊更快上手 Confluence？" label="預約教育訓練" />
+</Base>

@@ -5,6 +5,7 @@ import { site as siteInfo, collections, categories, liveResources, contact } fro
 import { products } from '../data/products';
 import { aiLinks } from '../data/ai-pages';
 import { teams as jTeams, templates as jTemplates, industries as jIndustries, paths as jPaths } from '../data/jira-solutions';
+import { guides as cGuides, cfTemplates, cfPaths } from '../data/confluence-solutions';
 import { getArticles, articleUrl, url } from '../data/util';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -39,6 +40,12 @@ export const GET: APIRoute = async ({ site }) => {
     link('Jira 範本總覽', abs(url(jPaths.templates)), '依團隊分類的 Jira 範本，附繁體中文說明與上手步驟'),
     ...jTemplates.map((t) => link(t.name, abs(url(jPaths.template(t.slug))), t.summary)),
     ...jIndustries.map((i) => link(`${i.name}產業的 Jira 應用`, abs(url(jPaths.industry(i.key))), i.headline)),
+    '',
+    '## Confluence 功能指南與範本',
+    link('Confluence 功能指南', abs(url(cfPaths.guides)), 'Confluence 能做什麼：頁面、白板、資料庫與 Jira、Loom 等整合'),
+    ...cGuides.map((g) => link(g.name, abs(url(cfPaths.guide(g.slug))), g.summary)),
+    link('Confluence 範本總覽', abs(url(cfPaths.templates)), '會議紀錄、專案計畫、PRD、SOP 等範本，附繁體中文說明與使用方式'),
+    ...cfTemplates.map((t) => link(t.name, abs(url(cfPaths.template(t.slug))), t.summary)),
     '',
     '## 組合方案（Collections）',
     ...collections.map((c) => link(c.name, abs(url(`collections/${c.key}/`)), `${c.headline}。包含 ${c.products.map((x) => x.name).join('、')}`)),

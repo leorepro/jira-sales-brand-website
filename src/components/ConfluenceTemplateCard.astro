@@ -1,0 +1,17 @@
+---
+// Confluence 範本卡片：範本總覽、範本頁「相關範本」、指南頁「相關範本」與 Confluence 產品頁共用
+import { Image } from 'astro:assets';
+import { categoryByKey, templateImage, cfPaths, type CfTemplate } from '../data/confluence-solutions';
+import { url } from '../data/util';
+interface Props { t: CfTemplate; area: string }
+const { t, area } = Astro.props;
+const cat = categoryByKey.get(t.category)!;
+---
+<a class={`js-tcard cf-tcard tone-${cat.tone}`} href={url(cfPaths.template(t.slug))} data-team={t.category} data-track={`${area}：${t.name}`}>
+  <span class="js-tcard__media"><Image src={templateImage(t.slug)} alt={`${t.name}預覽`} widths={[480, 720]} sizes="(max-width: 700px) 90vw, 360px" /></span>
+  <span class="js-tcard__body">
+    <span class="js-tcard__tag">{cat.name}</span>
+    <b>{t.name}</b>
+    <span>{t.summary}</span>
+  </span>
+</a>

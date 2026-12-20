@@ -1,0 +1,49 @@
+/* Confluence 範本與功能指南頁（建立在 jira-solutions.css 之上） */
+
+/* 範本頁首：長圖只露出上方，避免整張長圖撐開頁首 */
+.cf-hero-shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; }
+
+/* 範本裡有什麼：左邊段落清單、右邊可捲動的完整預覽 */
+.cf-inside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.75rem, 5vw, 4rem); align-items: start; }
+.cf-sections { list-style: none; margin: 0; padding: 0; counter-reset: cfsec; display: grid; gap: 0.75rem; }
+.cf-sections li { counter-increment: cfsec; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 0.9rem; row-gap: 0.3rem; padding: 1.1rem 1.25rem; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+.cf-sections li::before { content: counter(cfsec, decimal-leading-zero); grid-row: span 2; font-family: var(--mono); font-weight: 600; font-size: 0.82rem; color: var(--accent-text, var(--muted)); background: var(--tint); border-radius: 10px; height: 2rem; display: grid; place-items: center; }
+.cf-sections b { color: var(--ink); font-size: 1.05rem; }
+.cf-sections span { color: var(--muted); line-height: 1.7; font-size: 0.96rem; }
+.cf-preview { position: sticky; top: 96px; margin: 0; max-height: min(78vh, 760px); overflow-y: auto; border-radius: 22px; border: 1px solid var(--line); background: #fff; box-shadow: 0 30px 60px -32px rgba(16,18,20,0.35); overscroll-behavior: contain; }
+.cf-preview img { display: block; width: 100%; height: auto; }
+.cf-preview:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* 指南頁首：說明＋本篇重點目錄 */
+.cf-ghero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; margin-top: 1.5rem; }
+.cf-ghero__products { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+.cf-ghero__products a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem 0.45rem 0.55rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.cf-ghero__products a:hover { border-color: var(--accent); text-decoration: none; }
+.cf-ghero__products .picon { width: 22px; height: 22px; }
+.cf-toc { padding: 1.4rem 1.5rem; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -34px rgba(16,18,20,0.35); }
+.cf-toc > b { display: block; font-family: var(--mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+.cf-toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; display: grid; }
+.cf-toc li { counter-increment: toc; border-top: 1px solid var(--line); }
+.cf-toc li:first-child { border-top: 0; }
+.cf-toc a { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.4rem; padding: 0.6rem 0; color: var(--ink); font-weight: 600; line-height: 1.5; text-decoration: none; }
+.cf-toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 0.8rem; color: var(--accent-text, var(--muted)); padding-top: 0.15rem; }
+.cf-toc a:hover { color: var(--accent-text, var(--accent)); }
+
+/* 指南內容段落 */
+.cf-grows .pp-row { scroll-margin-top: 110px; }
+.cf-row__title { font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.25; letter-spacing: -0.01em; margin: 1rem 0 0.9rem; }
+.cf-row--text .pp-row__text { max-width: 760px; }
+.cf-row--text .pp-row__text > p { max-width: none; }
+.cf-shot img, .cf-shot video { display: block; width: 100%; height: auto; background: #fff; }
+.cf-video { aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* 指南卡片：沒有圖時顯示產品圖示 */
+.cf-gcard__media { display: grid; }
+.cf-gcard__media > img { object-position: top center; }
+.cf-gcard__icons { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-bottom: 1.1rem; }
+.cf-gcard__icons .picon { width: 56px; height: 56px; }
+
+@media (max-width: 900px) {
+  .cf-inside, .cf-ghero__grid { grid-template-columns: minmax(0, 1fr); }
+  .cf-preview { position: relative; top: 0; max-height: 70vh; }
+}

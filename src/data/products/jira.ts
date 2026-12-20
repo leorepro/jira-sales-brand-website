@@ -87,8 +87,8 @@ export default {
 
   // ── 使用範例：who 是對象、title 是情境、text 是怎麼用 ──
   examples: [
-    { who: "軟體開發團隊", title: "兩週一個 Sprint 的產品開發", text: "用 Backlog 排優先順序、看板追蹤每日進度，Sprint 結束時用燃盡圖與速率報表回顧，下一輪的規劃就有依據。" },
-    { who: "行銷與營運團隊", title: "跨部門的活動上線專案", text: "把活動拆成設計、文案、投放等工作項目，用時程表對齊各部門的交期，相依的工作卡住時第一時間看得到。" },
-    { who: "主管與 PMO", title: "多個專案的整體進度", text: "用儀表板與目標把分散在各團隊的專案收在同一個畫面，不必等週會才知道哪裡落後。" },
+    { who: "軟體開發團隊", title: "兩週一個 Sprint 的產品開發", text: "用 Backlog 排優先順序、看板追蹤每日進度，Sprint 結束時用燃盡圖與速率報表回顧，下一輪的規劃就有依據。", link: { path: 'products/jira/teams/software/', label: '看軟體開發團隊範例' } },
+    { who: "行銷與營運團隊", title: "跨部門的活動上線專案", text: "把活動拆成設計、文案、投放等工作項目，用時程表對齊各部門的交期，相依的工作卡住時第一時間看得到。", link: { path: 'products/jira/teams/marketing/', label: '看行銷團隊範例' } },
+    { who: "主管與 PMO", title: "多個專案的整體進度", text: "用儀表板與目標把分散在各團隊的專案收在同一個畫面，不必等週會才知道哪裡落後。", link: { path: 'products/jira/teams/operations/', label: '看營運團隊範例' } },
   ],
 };

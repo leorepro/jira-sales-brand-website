@@ -1,0 +1,25 @@
+---
+// Confluence 功能指南卡片：指南總覽、指南頁「其他指南」、Confluence 產品頁共用
+import { Image } from 'astro:assets';
+import ProductIcon from './ProductIcon.astro';
+import { guideCover, guideGroups, cfPaths, type CfGuide } from '../data/confluence-solutions';
+import { products } from '../data/products';
+import { url } from '../data/util';
+interface Props { g: CfGuide; area: string }
+const { g, area } = Astro.props;
+const cover = guideCover(g);
+const group = guideGroups.find((x) => x.key === g.group)!;
+const icons = g.products.map((k) => products.find((p) => p.key === k)).filter(Boolean).slice(0, 3);
+---
+<a class="js-tcard cf-gcard tone-teamwork" href={url(cfPaths.guide(g.slug))} data-track={`${area}：${g.short}`}>
+  <span class="js-tcard__media cf-gcard__media">
+    {cover?.image && <Image src={cover.image} alt={cover.alt} widths={[480, 720]} sizes="(max-width: 700px) 90vw, 360px" />}
+    {!cover?.image && cover?.poster && <img src={url(cover.poster)} alt={cover.alt} loading="lazy" decoding="async" />}
+    {!cover && <span class="cf-gcard__icons">{icons.map((p) => <ProductIcon icon={(p as any).icon} name={(p as any).name} large />)}</span>}
+  </span>
+  <span class="js-tcard__body">
+    <span class="js-tcard__tag">{group.name}</span>
+    <b>{g.short}</b>
+    <span>{g.summary}</span>
+  </span>
+</a>
