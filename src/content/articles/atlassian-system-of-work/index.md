@@ -1,5 +1,5 @@
 ---
-title: "[原廠方法論] Atlassian System of Work 完整介紹：讓所有團隊對齊目標、共用知識，並與 AI 一起工作"
+title: "[Atlassian 方法論] System of Work 完整介紹：讓所有團隊對齊目標、共用知識，並與 AI 一起工作"
 seoTitle: "Atlassian System of Work 是什麼？四大原則、平台架構與導入步驟"
 description: "Atlassian System of Work 是讓科技與業務團隊一起工作的藍圖。本文整理原廠官方頁面、原廠部落格與《State of Teams 2025》報告：四大原則與 12 個實踐、Collections、Rovo 與 Teamwork Graph 如何支撐、原廠公布的成效，以及企業可以從哪裡開始。"
 category: blog
