@@ -90,7 +90,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
             <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">洽詢 {p.name}</a>
             <a class="btn btn--ghost" href="#features">看功能介紹</a>
             {calcHref && <a class="arrow-link pp-hero__calc" href={calcHref} data-track={`費用試算（產品頁：${p.name}）`}>試算 {p.key === 'loom' ? 'Teamwork Collection' : p.key === 'jsm' || p.key === 'csm' ? 'Service Collection' : p.name} 費用</a>}
-            {trainingHref && <a class="arrow-link pp-hero__calc" href={trainingHref} data-track={`教育訓練課程（產品頁：${p.name}）`}>{p.name} 教育訓練課程</a>}
+            {trainingHref && <a class="arrow-link pp-hero__calc" href={trainingHref} data-track={`教育訓練課程（產品頁：${p.name}）`}>免費 {p.name} 教育訓練簡報</a>}
           </div>
           <ul class="pp-hero__trust">
             <li>Atlassian Gold Solution Partner</li>

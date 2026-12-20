@@ -17,7 +17,7 @@ const pdf = '/downloads/confluence-best-practices-slides.pdf';
 
 const facts = [
   { k: '課程長度', v: '120 分鐘', d: '含中場休息 5 分鐘，可以排在半天的上午或下午。' },
-  { k: '單元', v: '9 個單元', d: '每個單元都是官方最佳實務、真實畫面、課堂練習三段。' },
+  { k: '單元', v: '9 個單元', d: '每個單元都有重點說明、真實畫面與課堂練習。' },
   { k: '本日重點', v: '10 個必學 Macro', d: '@提及、日期、待辦、狀態、決策等，套用在三種情境。' },
   { k: '適合誰', v: '所有 Confluence 使用者', d: '新導入的團隊、想把頁面寫得更好用的人，以及空間管理員。' },
 ];
@@ -89,13 +89,13 @@ const homework = [
 
 const faq = [
   { q: '這堂課適合誰？', a: '適合所有 Confluence 使用者：剛導入 Confluence 的團隊、想把頁面寫得更清楚好追蹤的人，以及負責規劃空間與權限的管理員。不需要事先會用 Confluence，但最好每位學員都有一個可以練習的帳號。' },
-  { q: '可以用這份簡報在公司內自己上課嗎？', a: '可以。簡報共 90 頁，照課程大綱的順序排好，講者介紹頁與參考資源頁留白，講師可以自行填寫。建議講師先照著回家作業自己做一次，上課時會更順。' },
+  { q: '可以用這份簡報在公司內自己上課嗎？', a: '可以，這份簡報由鈦坦科技免費提供，歡迎在公司內自行上課。簡報共 90 頁，照課程大綱的順序排好，講者介紹頁與參考資源頁留白，講師可以自行填寫。建議講師先照著回家作業自己做一次，上課時會更順。' },
   { q: '課程內容需要哪個 Confluence 方案？', a: '大部分內容在 Confluence Cloud 的各方案都能操作。部分功能依方案而異，例如詳細的頁面與空間分析、Company Hub 需要 Premium 或 Enterprise，Rovo 需要 Standard 以上的方案，簡報上都有標註。實際可用功能請以 Atlassian 官方說明與自己組織的管理後台為準。' },
   { q: '可以請鈦坦科技到公司上這堂課嗎？', a: '可以。鈦坦科技是 Atlassian 黃金級解決方案夥伴，可以依團隊的使用情境調整內容，例如加重專案管理、知識庫或 Jira 整合的比例，也可以安排實機練習與課後諮詢。歡迎透過「預約教育訓練」與我們聯絡。' },
 ];
 
 const abs = (p: string) => new URL(p, Astro.site).href;
-const desc = 'Confluence Best Practices 2 小時實戰課：從空間架構、頁面寫作、10 個必學 Macro、白板、資料庫、知識管理到 Rovo AI，附完整課程大綱、回家作業與可下載的 90 頁講師簡報 PDF。';
+const desc = '鈦坦科技免費提供的 Confluence 教育訓練簡報：2 小時實戰課，從空間架構、頁面寫作、10 個必學 Macro、白板、資料庫、知識管理到 Rovo AI，附課程大綱與回家作業，90 頁簡報 PDF 免費下載。';
 const schema = [{
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: [
@@ -108,6 +108,7 @@ const schema = [{
   '@context': 'https://schema.org', '@type': 'Course',
   name: 'Confluence Best Practices 2 小時實戰課', description: desc, inLanguage: 'zh-TW',
   provider: { '@type': 'Organization', name: '新加坡商鈦坦科技', url: abs(url('')) },
+  isAccessibleForFree: true,
   timeRequired: `PT${total}M`,
   syllabusSections: modules.map((m) => ({ '@type': 'Syllabus', name: `${m.no} ${m.t}`, description: m.items.join('、'), timeRequired: `PT${m.m}M` })),
 }, {
@@ -117,17 +118,17 @@ const schema = [{
 
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
 ---
-<Base title="Confluence 教育訓練：Best Practices 2 小時實戰課" exactTitle="Confluence 教育訓練｜Best Practices 2 小時實戰課與講師簡報下載｜GO Jira" description={desc} image={decisions.src} schema={schema} cta={false}>
+<Base title="Confluence 教育訓練：Best Practices 2 小時實戰課" exactTitle="Confluence 教育訓練｜免費下載 2 小時實戰課簡報｜GO Jira" description={desc} image={decisions.src} schema={schema} cta={false}>
   <div class="cft tone-teamwork">
   <section class="page-hero" id="hero">
     <div class="wrap cft-hero">
       <div class="cft-hero__text">
         <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/confluence/')}>Confluence</a><span>/</span><span>教育訓練</span></nav>
-        <span class="eyebrow">Confluence training</span>
+        <span class="eyebrow">Free training kit</span>
         <h1>Confluence Best Practices<br /><span class="cft-h1b">2 小時實戰課</span></h1>
-        <p>整理 Atlassian 官方 Confluence 最佳實務，從空間架構、頁面寫作、白板、資料庫、知識管理到 Rovo AI。另外加開官方沒有專章的 Macro 單元，2 小時學會把團隊知識變成可以追蹤、可以重複使用的工作流程。</p>
+        <p>鈦坦科技免費提供的 Confluence 教育訓練簡報，下載後就能在公司內上課。2 小時從空間架構、頁面寫作、10 個必學 Macro、白板、資料庫、知識管理到 Rovo AI，帶團隊把知識變成可以追蹤、可以重複使用的工作流程。</p>
         <p class="cft-cta">
-          <a class="btn cft-dl" href={pdf} download data-track="下載 Confluence 課程簡報 PDF（頁首）"><Fragment set:html={dlIcon} />下載講師簡報 PDF（3 MB）</a>
+          <a class="btn cft-dl" href={pdf} download data-track="下載 Confluence 課程簡報 PDF（頁首）"><Fragment set:html={dlIcon} />免費下載教育訓練簡報（PDF，3 MB）</a>
           <a class="btn btn--ghost" href="#agenda" data-track="看課程大綱">看課程大綱</a>
         </p>
         <a class="arrow-link cft-ask" href={contact.formUrl} target="_blank" rel="noopener" data-track="預約 Confluence 教育訓練（頁首）">請講師到公司上課</a>
@@ -181,7 +182,7 @@ const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
       <div class="section-head reveal">
         <span class="eyebrow">Modules</span>
         <h2>9 個單元在學什麼</h2>
-        <p>內容涵蓋 Atlassian 官方 Confluence Best Practices 指南的重點，加上一個 Macro 加開單元。</p>
+        <p>從打地基到請 AI 幫忙，每個單元都有重點說明、真實畫面與課堂練習。</p>
       </div>
       <div class="cft-mods">
         {modules.map((m, i) => (
@@ -200,7 +201,7 @@ const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
       <div class="section-head reveal">
         <span class="eyebrow">Must-know macros</span>
         <h2>必學 10 個 Macro</h2>
-        <p>官方指南沒有 Macro 專章，這堂課特別加開。先記住三個快速符號：<code>@</code> 提及、<code>//</code> 日期、<code>[]</code> 待辦。</p>
+        <p>每天寫頁面都用得到，也是這堂課花最多時間的單元。先記住三個快速符號：<code>@</code> 提及、<code>//</code> 日期、<code>[]</code> 待辦。</p>
       </div>
       <div class="cft-mac">
         <div class="cft-table reveal">
@@ -244,10 +245,10 @@ const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
       <div class="cft-deck reveal">
         <div>
           <span class="eyebrow">Slides</span>
-          <h2>講師簡報下載</h2>
-          <p>90 頁，16:9，照課程大綱的順序排好：開場與學習目標、9 個單元的重點與真實畫面、10 個 Macro 的三種情境用法、課堂練習、名稱變更提醒、回家作業。講者介紹頁與參考資源頁留白，講師可以自行填寫。</p>
+          <h2>免費下載教育訓練簡報</h2>
+          <p>由鈦坦科技免費提供，歡迎下載後在公司內自行上課。共 90 頁，16:9，照課程大綱的順序排好：開場與學習目標、9 個單元的重點與真實畫面、10 個 Macro 的三種情境用法、課堂練習、名稱變更提醒、回家作業。講者介紹頁與參考資源頁留白，講師可以自行填寫。</p>
         </div>
-        <a class="btn cft-dl" href={pdf} download data-track="下載 Confluence 課程簡報 PDF（簡報區）"><Fragment set:html={dlIcon} />下載講師簡報 PDF（3 MB）</a>
+        <a class="btn cft-dl" href={pdf} download data-track="下載 Confluence 課程簡報 PDF（簡報區）"><Fragment set:html={dlIcon} />免費下載教育訓練簡報（PDF，3 MB）</a>
       </div>
     </div>
   </section>
