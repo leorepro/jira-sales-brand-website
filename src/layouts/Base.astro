@@ -215,6 +215,8 @@ if (!noindex && segs.length) {
         else if (el.closest('[data-menu-btn], [data-dropdown]')) event = 'menu_click';
         else if (el.closest('[data-carousel]')) event = 'carousel_click';
         // 用 gtag 送出：GA4 直接收到；GTM 也會把它當成同名的自訂事件，參數在 eventModel 底下（例如 eventModel.click_url）
+        // 下載檔案多帶 file_name（例如 jira-premium-slides.pdf），GA4 的「檔案名稱」維度可以直接依檔案分開計數
+        if (event === 'file_download' && /\.pdf$/i.test(data.click_url || '')) { data.file_name = new URL(data.click_url).pathname.split('/').pop() || ''; data.file_extension = 'pdf'; }
         w.gtag('event', event, data);
         // 工作坊簡報另外送一筆專屬事件，GA4 裡可以直接看到單一數字（不設成重要事件，避免和 file_download 重複計算）
         if (event === 'file_download' && /rovo-agent-workshop-slides/.test(data.click_url || '')) w.gtag('event', 'workshop_pdf_download', data);
