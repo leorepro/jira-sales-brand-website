@@ -12,6 +12,7 @@ import workshopImg from '../assets/rovo-workshop/editor.webp';
 import confluenceImg from '../assets/confluence-training/decisions.webp';
 import jiraImg from '../assets/jira-training/cover.webp';
 import premImg from '../assets/jira-premium-training/cover.webp';
+import jxcImg from '../assets/jira-confluence-training/card.webp';
 import sowImg from '../content/articles/atlassian-system-of-work/cover.webp';
 
 const kits = [
@@ -60,6 +61,17 @@ const kits = [
     img: confluenceImg, alt: 'Confluence 頁面上的決策與待辦 Macro',
   },
   {
+    key: 'jira-confluence',
+    chip: 'Jira × Confluence', accent: 'magenta',
+    title: 'Jira × Confluence 搭配使用 2 小時實戰課',
+    text: '只講兩個產品一起用才有的功能：在頁面上顯示 Jira 工作、從文件直接建立工作、Jira 裡的 Docs 分頁、不用手動更新的報表，以及自動化與 Rovo，共 12 個整合點。',
+    facts: [['適合誰', '兩個產品都在用的專案經理、開發團隊與空間管理員'], ['課程長度', '120 分鐘，8 個單元'], ['簡報', '83 頁 PDF，約 4 MB']],
+    pdf: '/downloads/jira-confluence-slides.pdf',
+    dlTrack: '下載 Jira × Confluence 實戰課簡報 PDF（教育訓練資源）',
+    page: 'products/jira/confluence-training/', pageLabel: '看課程大綱與單元', article: '',
+    img: jxcImg, alt: 'Jira × Confluence 搭配使用實戰簡報封面',
+  },
+  {
     key: 'system-of-work',
     chip: '協作方法論', accent: 'teal',
     title: 'Atlassian System of Work 簡介簡報',
@@ -72,7 +84,7 @@ const kits = [
   },
 ];
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira Standard、Jira Premium 與 Confluence 2 小時實戰課、System of Work 簡介，PDF 可直接下載，在公司內部上課使用。';
+const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira Standard、Jira Premium、Confluence、Jira × Confluence 2 小時實戰課與 System of Work 簡介，PDF 可直接下載，在公司內部上課使用。';
 ---
 <Base title="教育訓練資源下載：Rovo agent 工作坊、Jira 與 Confluence 實戰課簡報" description={desc} cta={false}>
   <section class="page-hero">
@@ -132,6 +144,7 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
   .trn-c-blue { --c: #1558bc; --bg: #e9f2fe; --bd: #8fb8f2; }
   .trn-c-orange { --c: #9a5300; --bg: #ffefd6; --bd: #fbc571; }
   .trn-c-lime { --c: #4c6b1f; --bg: #eff8e0; --bd: #b3df72; }
+  .trn-c-magenta { --c: #a3246f; --bg: #fde8f3; --bd: #f3a3cd; }
   .trn-c-teal { --c: #1f6b63; --bg: #e0f6f2; --bd: #8fd6cb; }
   .trn-jump a { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.95rem 0.4rem 0.4rem; border: 1.5px solid var(--bd); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 0.92rem; font-weight: 600; box-shadow: 0 2px 0 var(--bd); transition: transform 0.15s, box-shadow 0.15s; }
   .trn-jump a b { background: var(--c); color: #fff; padding: 0.22rem 0.7rem; border-radius: 999px; font-size: 0.85rem; white-space: nowrap; }
