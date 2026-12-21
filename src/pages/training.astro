@@ -39,7 +39,7 @@ const kits = [
   },
   {
     key: 'jira-premium',
-    chip: 'Jira Premium', accent: 'blue',
+    chip: 'Jira Premium', accent: 'orange',
     title: 'Jira Premium 2 小時實戰課',
     text: '只講 Premium 才有的功能：Plans 跨團隊規劃、相依性與容量、情境模擬、核准流程、自訂入職，以及 Sandbox、Release tracks、IP 允許清單等六個管理員工具。',
     facts: [['適合誰', '要協調多個團隊的主管、Jira 與組織管理員'], ['課程長度', '120 分鐘，8 個單元'], ['簡報', '74 頁 PDF，約 4 MB']],
@@ -50,7 +50,7 @@ const kits = [
   },
   {
     key: 'confluence-best-practices',
-    chip: 'Confluence', accent: 'blue',
+    chip: 'Confluence', accent: 'lime',
     title: 'Confluence Best Practices 2 小時實戰課',
     text: '給所有 Confluence 使用者的入門到進階課程：空間架構、頁面寫作、10 個必學 Macro、白板、資料庫、知識管理與 Rovo AI，每個單元都有真實畫面與課堂練習。',
     facts: [['適合誰', '新導入的團隊、想把頁面寫得更好用的人、空間管理員'], ['課程長度', '120 分鐘，9 個單元'], ['簡報', '90 頁 PDF，約 3 MB']],
@@ -81,7 +81,7 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
       <h1>教育訓練資源下載</h1>
       <p>想在公司內部辦一場 Atlassian 教育訓練，可以直接使用這些教材。每一份都附簡報 PDF，以及說明課程流程的頁面。</p>
       <ul class="trn-jump">
-        {kits.map((k) => <li><a href={`#${k.key}`}>{k.chip}<span>{k.title}</span></a></li>)}
+        {kits.map((k) => <li><a class={`trn-c-${k.accent}`} href={`#${k.key}`} data-track={`跳到教材：${k.title}`}><b>{k.chip}</b><span>{k.title}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></li>)}
       </ul>
     </div>
   </section>
@@ -93,7 +93,7 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
             <Image src={k.img} alt="" widths={[480, 960]} sizes="(max-width: 860px) 100vw, 420px" />
           </a>
           <div class="trn__body">
-            <span class={`chip chip--${k.accent}`}>{k.chip}</span>
+            <span class={`trn__chip trn-c-${k.accent}`}>{k.chip}</span>
             <h2>{k.title}</h2>
             <p>{k.text}</p>
             <dl class="trn__facts">
@@ -128,9 +128,17 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
 
 <style>
   .trn-jump { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.75rem 0 0; padding: 0; }
-  .trn-jump a { display: inline-flex; align-items: baseline; gap: 0.6rem; padding: 0.5rem 0.95rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.92rem; font-weight: 600; }
-  .trn-jump a span { font-weight: 400; color: var(--muted); }
-  .trn-jump a:hover { border-color: var(--blue); text-decoration: none; }
+  .trn-c-purple { --c: #803fa5; --bg: #f5e9fc; --bd: #d7a6f5; }
+  .trn-c-blue { --c: #1558bc; --bg: #e9f2fe; --bd: #8fb8f2; }
+  .trn-c-orange { --c: #9a5300; --bg: #ffefd6; --bd: #fbc571; }
+  .trn-c-lime { --c: #4c6b1f; --bg: #eff8e0; --bd: #b3df72; }
+  .trn-c-teal { --c: #1f6b63; --bg: #e0f6f2; --bd: #8fd6cb; }
+  .trn-jump a { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.95rem 0.4rem 0.4rem; border: 1.5px solid var(--bd); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 0.92rem; font-weight: 600; box-shadow: 0 2px 0 var(--bd); transition: transform 0.15s, box-shadow 0.15s; }
+  .trn-jump a b { background: var(--c); color: #fff; padding: 0.22rem 0.7rem; border-radius: 999px; font-size: 0.85rem; white-space: nowrap; }
+  .trn-jump a svg { color: var(--c); flex: none; }
+  .trn-jump a:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 4px 0 var(--bd); }
+  .trn-jump a:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--bd); }
+  .trn__chip { display: inline-block; background: var(--bg); color: var(--c); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.25rem 0.7rem; border-radius: 6px; }
   .trn-list { display: grid; gap: 1.5rem; }
   .trn { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 6rem; }
   .trn__img { display: block; background: var(--sunken); border-right: 1px solid var(--line); }
@@ -151,5 +159,6 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
     .trn__img :global(img) { min-height: 0; aspect-ratio: 16 / 9; }
     .trn__facts { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
     .trn-jump a span { display: none; }
+    .trn-jump a { padding-right: 0.7rem; }
   }
 </style>
