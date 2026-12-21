@@ -99,7 +99,7 @@ export const resources: Resource[] = [
   {
     title: '教育訓練資源下載',
     topic: '教育訓練',
-    description: '免費下載 Rovo agent 工作坊、Jira 與 Confluence 2 小時實戰課、System of Work 簡介的簡報 PDF，在公司內部上課使用。',
+    description: '免費下載 Rovo agent 工作坊、Jira Standard、Jira Premium、Confluence 2 小時實戰課與 System of Work 簡介的簡報 PDF，在公司內部上課使用。',
     path: 'training/',
     accent: 'purple',
     cta: '查看並下載教材',

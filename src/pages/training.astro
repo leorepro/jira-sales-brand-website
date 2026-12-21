@@ -11,6 +11,7 @@ import { url } from '../data/util';
 import workshopImg from '../assets/rovo-workshop/editor.webp';
 import confluenceImg from '../assets/confluence-training/decisions.webp';
 import jiraImg from '../assets/jira-training/cover.webp';
+import premImg from '../assets/jira-premium-training/cover.webp';
 import sowImg from '../content/articles/atlassian-system-of-work/cover.webp';
 
 const kits = [
@@ -37,6 +38,17 @@ const kits = [
     img: jiraImg, alt: 'Jira Best Practices 簡報封面',
   },
   {
+    key: 'jira-premium',
+    chip: 'Jira Premium', accent: 'blue',
+    title: 'Jira Premium 2 小時實戰課',
+    text: '只講 Premium 才有的功能：Plans 跨團隊規劃、相依性與容量、情境模擬、核准流程、自訂入職，以及 Sandbox、Release tracks、IP 允許清單等六個管理員工具。',
+    facts: [['適合誰', '要協調多個團隊的主管、Jira 與組織管理員'], ['課程長度', '120 分鐘，8 個單元'], ['簡報', '74 頁 PDF，約 4 MB']],
+    pdf: '/downloads/jira-premium-slides.pdf',
+    dlTrack: '下載 Jira Premium 實戰課簡報 PDF（教育訓練資源）',
+    page: 'products/jira/premium-training/', pageLabel: '看課程大綱與單元', article: '',
+    img: premImg, alt: 'Jira Premium 實戰教育訓練簡報封面',
+  },
+  {
     key: 'confluence-best-practices',
     chip: 'Confluence', accent: 'blue',
     title: 'Confluence Best Practices 2 小時實戰課',
@@ -60,7 +72,7 @@ const kits = [
   },
 ];
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira 與 Confluence Best Practices 2 小時實戰課、System of Work 簡介，PDF 可直接下載，在公司內部上課使用。';
+const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira Standard、Jira Premium 與 Confluence 2 小時實戰課、System of Work 簡介，PDF 可直接下載，在公司內部上課使用。';
 ---
 <Base title="教育訓練資源下載：Rovo agent 工作坊、Jira 與 Confluence 實戰課簡報" description={desc} cta={false}>
   <section class="page-hero">
