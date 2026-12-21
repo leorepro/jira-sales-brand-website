@@ -1,0 +1,395 @@
+---
+// Jira Best Practices 2 小時實戰課：/products/jira/training/。
+// 給「要在公司內上 Jira 教育訓練的人」的課程頁：大綱、流程、9 個單元、10 個每天都用的技巧、回家作業，
+// 加上可下載的講師簡報（public/downloads/jira-best-practices-slides.pdf，91 頁）。
+// 版面與樣式沿用 Confluence 課程頁（.cft）；圖片是簡報頁面的輸出，放在 src/assets/jira-training/。
+// 點擊追蹤沿用 Base.astro 的全站事件：下載 PDF 會送 file_download，其他按鈕用 data-track 指定名稱。
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import LinkCard from '../../../components/LinkCard.astro';
+import { contact } from '../../../data/site';
+import { url } from '../../../data/util';
+import cover from '../../../assets/jira-training/cover.webp';
+import workflow from '../../../assets/jira-training/workflow.webp';
+
+const pdf = '/downloads/jira-best-practices-slides.pdf';
+
+const facts = [
+  { k: '課程長度', v: '120 分鐘', d: '含中場休息 5 分鐘，可以排在半天的上午或下午。' },
+  { k: '單元', v: '9 個單元', d: '每個單元都是「官方最佳實務、真實畫面、課堂練習」三段式。' },
+  { k: '本日重點', v: '10 個每天都用的技巧', d: '@提及、留言快捷鍵、觀察者、日期、優先度、標籤等，每個都附實際畫面。' },
+  { k: '適用方案', v: 'Jira Standard', d: '只教 Standard 方案就能用的功能，Premium 以上的功能簡報上有對照表。' },
+];
+
+// 課程大綱：[編號, 單元, 重點, 分鐘, 是否為重點單元]
+const agenda: [string, string, string, number, boolean?][] = [
+  ['00', '開場與課程範圍', '講者介紹、Jira Standard 能做什麼', 8],
+  ['01', 'Jira 全貌與導覽', '空間、階層、兩種空間類型、介面導覽', 12],
+  ['02', '工作項目 Work items', '建立、欄位、子項目、連結、批次修改', 13],
+  ['03', '看板與工作流程', '欄位、WIP、泳道、狀態與轉換', 15, true],
+  ['—', '休息', '', 5],
+  ['04', '搜尋、JQL 與篩選器', '基本搜尋、JQL、儲存篩選器、Ask AI', 15],
+  ['05', '規劃與追蹤', 'Backlog、Sprint、Timeline、Calendar、版本', 12],
+  ['06', '報表與儀表板', 'Summary、Reports、Dashboard 小工具', 10],
+  ['07', '自動化 Automation', '規則三段式、常用範例、稽核日誌', 15],
+  ['08', '整合與 Rovo AI', 'Slack、開發工具、Rovo 搜尋', 8],
+  ['09', '總結、回家作業與 Q&A', '', 7],
+];
+const clock = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const agendaRows = agenda.map((a, i) => ({ no: a[0], t: a[1], d: a[2], m: a[3], key: !!a[4], brk: a[0] === '—', at: clock(agenda.slice(0, i).reduce((n, x) => n + x[3], 0)) }));
+const total = agenda.reduce((n, a) => n + a[3], 0);
+
+const flow = [
+  { t: '建立工作', d: '空間、工作項目與欄位', u: '01–02', c: 'p' },
+  { t: '推進工作', d: '看板與工作流程', u: '03', c: 'b' },
+  { t: '找到與規劃', d: 'JQL、篩選器、Sprint、Timeline', u: '04–05', c: 'g' },
+  { t: '看見與自動化', d: '報表、自動化、AI', u: '06–08', c: 'y' },
+];
+
+const modules: { no: string; t: string; m: number; items: string[]; key?: boolean }[] = [
+  { no: '01', t: 'Jira 全貌與導覽', m: 12, items: ['名詞更新：Work item、Space', 'Epic、Story／Task／Bug、Subtask 三層階層', '團隊管理與公司管理空間', '介面四個區域與鍵盤快捷鍵', '每天的起點 For you'] },
+  { no: '02', t: '工作項目 Work items', m: 13, items: ['按 C 建立工作項目', '好的標題、描述與驗收條件', '系統欄位與自訂欄位', '子項目與連結的差別', 'Bulk change 批次修改', '課堂練習：建立第一個 Epic'] },
+  { no: '03', t: '看板與工作流程', m: 15, key: true, items: ['Scrum 與 Kanban 看板', '欄位對應狀態、WIP 上限、泳道', '工作流程 = 狀態 + 轉換', '十個狀態的軟體交付流程範例', '轉換規則與流程設計原則', '課堂練習：讓工作動起來'] },
+  { no: '04', t: '搜尋、JQL 與篩選器', m: 15, items: ['三種搜尋方式', 'JQL 的四個組成元素', '每天都用得到的 10 句 JQL', '儲存篩選器，寫一次到處用', 'Ask AI 用中文找工作', '課堂練習：做出三個篩選器'] },
+  { no: '05', t: '規劃與追蹤', m: 12, items: ['Sprint 循環與 Backlog 整理', 'Timeline 時間軸與五個習慣', 'Calendar 與 List 檢視', '版本 Releases'] },
+  { no: '06', t: '報表與儀表板', m: 10, items: ['Summary 空間總覽', 'Reports 開箱即用的圖表', '常用敏捷報表怎麼讀', 'Dashboard 與推薦的 6 個 Gadget'] },
+  { no: '07', t: '自動化 Automation', m: 15, items: ['Trigger、Condition、Action 三段式', '五個馬上可以用的規則', '分支與智慧值', '稽核日誌與用量', '課堂練習：做第一條規則'] },
+  { no: '08', t: '整合與 Rovo AI', m: 8, items: ['Jira Cloud for Slack', 'GitHub、Bitbucket、GitLab 開發工具', 'Rovo 搜尋、Chat 與 Agents', '在 Jira 用 AI 的四個原則'] },
+  { no: '09', t: '總結與回家作業', m: 7, items: ['8 個重點回顧', '回家作業說明', 'Q&A 與課後聯絡方式'] },
+];
+const tones = ['p', 'b', 'g', 'y'];
+
+// 10 個每天都用的技巧：[編號, 技巧, 怎麼做, 用途]
+const tips = [
+  ['01', '@提及同事', '在留言或描述輸入 @ 再打名字', '被提及的人收到通知，討論留在工作項目上'],
+  ['02', '留言快捷鍵', '在工作項目畫面按 M', '直接跳到留言框，記錄討論與決定'],
+  ['03', '觀察者 Watchers', '點工作項目右上角的眼睛圖示', '不是負責人也能收到狀態與留言通知'],
+  ['04', '到期日與開始日', '在 Details 設定 Due date、Start date', '有日期才會出現在 Calendar 與 Timeline'],
+  ['05', '優先度 Priority', '在 Details 的 Priority 欄位選擇', '讓大家對「先做什麼」有共識'],
+  ['06', '標籤 Labels', '在 Details 的 Labels 輸入', '跨空間的輕量分類，不需要管理員'],
+  ['07', '清單檢視直接編輯', '空間分頁切到 List，點儲存格修改', '像試算表一樣一次整理很多工作'],
+  ['08', '分組與篩選', 'Board 或 List 上方的 Filter 與 Group', '依負責人、Epic、狀態看出工作分布'],
+  ['09', '分享連結', '工作項目右上角 ⋯ → Share', '把連結分享給同事或貼到 Slack'],
+  ['10', '工作紀錄 Work log', '工作項目右上角 ⋯ → Log work，或按 Q', '記錄實際花費時間，對照原始估計'],
+];
+const scenarios = [
+  { t: '完整的軟體交付流程', d: '從 Backlog、Design、In Development、Code Review、QA、Staging、UAT 到 Production，十個狀態加上三條退回路徑，示範有方向的工作流程。', c: 'p' },
+  { t: '10 句常用 JQL', d: '指派給我且未完成、逾期清單、本週新增等查詢，存成篩選器後可以用在看板、儀表板與自動化。', c: 'b' },
+  { t: '5 條自動化規則', d: '例如子任務都完成時父項目自動完成，每條都拆成 Trigger、Condition、Action 說明。', c: 'g' },
+];
+
+const homework = [
+  { t: '建立一個練習空間', use: 'Kanban 或 Scrum 範本', ok: '空間有清楚的名稱與代碼' },
+  { t: '建立一個 Epic 與子工作', use: 'Epic、Story／Task、Subtask、Link', ok: '1 個 Epic、至少 5 張工作、至少 2 個子任務、1 條 blocks 連結' },
+  { t: '設定看板', use: 'Columns、WIP、快速篩選', ok: '4 到 6 欄、1 個 WIP 上限、1 個快速篩選' },
+  { t: '儲存三個篩選器', use: 'JQL、Save filter、訂閱', ok: '我的待辦、逾期清單、本週新增' },
+  { t: '做一個儀表板', use: 'Dashboard、Gadget', ok: '至少 3 個 Gadget，資料來自自己的篩選器' },
+  { t: '建立一條自動化規則', use: 'Trigger、Condition、Action', ok: 'Audit log 有成功執行紀錄' },
+];
+
+const faq = [
+  { q: '這堂課適合誰？', a: '適合所有 Jira 使用者：剛導入 Jira 的團隊、想把工作項目寫清楚並用看板追蹤進度的人，以及負責設定空間、看板與工作流程的管理員。不需要事先會用 Jira，但最好每位學員都有一個可以練習的帳號與練習空間。' },
+  { q: '可以用這份簡報在公司內自己上課嗎？', a: '可以，這份簡報由鈦坦科技免費提供，歡迎在公司內自行上課。簡報共 91 頁，照課程大綱的順序排好，講者介紹頁與最後的講師聯絡方式留白，講師可以自行填寫。建議講師先照著回家作業自己做一次，上課時會更順。' },
+  { q: '課程內容需要哪個 Jira 方案？', a: '這堂課只教 Jira Standard 方案可以使用的功能。Plans 進階規劃、跨空間相依性、原生核准步驟、容量管理等 Premium 以上的功能不在課程範圍內，簡報上有一頁對照表。實際可用功能請以 Atlassian 官方說明與自己組織的管理後台為準。' },
+  { q: '可以請鈦坦科技到公司上這堂課嗎？', a: '可以。鈦坦科技是 Atlassian 黃金級解決方案夥伴，可以依團隊的使用情境調整內容，例如加重工作流程設計、JQL 或自動化的比例，也可以安排實機練習與課後諮詢。歡迎透過「預約教育訓練」與我們聯絡。' },
+];
+
+const abs = (p: string) => new URL(p, Astro.site).href;
+const desc = '鈦坦科技免費提供的 Jira 教育訓練簡報：Jira Standard 2 小時實戰課，從工作項目、看板、工作流程、JQL、報表到自動化，加上 10 個每天都用的技巧，附課程大綱與回家作業，91 頁簡報 PDF 免費下載。';
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+    { '@type': 'ListItem', position: 2, name: '產品', item: abs(url('products/')) },
+    { '@type': 'ListItem', position: 3, name: 'Jira', item: abs(url('products/jira/')) },
+    { '@type': 'ListItem', position: 4, name: 'Jira 教育訓練', item: abs(Astro.url.pathname) },
+  ],
+}, {
+  '@context': 'https://schema.org', '@type': 'Course',
+  name: 'Jira Best Practices 2 小時實戰課', description: desc, inLanguage: 'zh-TW',
+  provider: { '@type': 'Organization', name: '新加坡商鈦坦科技', url: abs(url('')) },
+  isAccessibleForFree: true,
+  timeRequired: `PT${total}M`,
+  syllabusSections: modules.map((m) => ({ '@type': 'Syllabus', name: `${m.no} ${m.t}`, description: m.items.join('、'), timeRequired: `PT${m.m}M` })),
+}, {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+
+const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+---
+<Base title="Jira 教育訓練：Best Practices 2 小時實戰課" exactTitle="Jira 教育訓練｜免費下載 2 小時實戰課簡報｜GO Jira" description={desc} image={cover.src} schema={schema} cta={false}>
+  <div class="cft tone-teamwork">
+  <section class="page-hero" id="hero">
+    <div class="wrap cft-hero">
+      <div class="cft-hero__text">
+        <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/jira/')}>Jira</a><span>/</span><span>教育訓練</span></nav>
+        <span class="eyebrow">Free training kit</span>
+        <h1>Jira Best Practices<br /><span class="cft-h1b">2 小時實戰課</span></h1>
+        <p>鈦坦科技免費提供的 Jira 教育訓練簡報，下載後就能在公司內自行進行教育訓練課程。2 小時從工作項目、看板、工作流程、JQL、報表到自動化，加上 10 個每天都用的技巧，帶團隊讓工作看得見、追得到、少做重複的事。</p>
+        <p class="cft-cta">
+          <a class="btn cft-dl" href={pdf} download data-track="下載 Jira 課程簡報 PDF（頁首）"><Fragment set:html={dlIcon} />免費下載教育訓練簡報（PDF，8 MB）</a>
+          <a class="btn btn--ghost" href="#agenda" data-track="看課程大綱">看課程大綱</a>
+        </p>
+        <a class="arrow-link cft-ask" href={contact.formUrl} target="_blank" rel="noopener" data-track="預約 Jira 教育訓練（頁首）">請講師到公司上課</a>
+      </div>
+      <figure class="cft-hero__shot">
+        <div class="cft-hero__frame">
+          <Image src={cover} alt="Jira Best Practices 2 小時實戰課簡報封面" widths={[640, 1000]} sizes="(max-width: 900px) 92vw, 560px" loading="eager" />
+        </div>
+        <figcaption>簡報封面：官方最佳實務 × 10 個日常技巧</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="grid grid--4 cft-facts">
+        {facts.map((f) => <div class="card reveal"><span class="cft-k">{f.k}</span><h3>{f.v}</h3><p>{f.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="agenda">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Agenda</span>
+        <h2>課程大綱（共 {total} 分鐘）</h2>
+        <p>由上到下依上課順序排列，左側是開場後經過的時間。看板與工作流程、JQL、自動化三個單元各 15 分鐘，是這堂課的重心。</p>
+      </div>
+      <div class="cft-prop reveal" aria-hidden="true">
+        {agendaRows.map((a, i) => <span class={a.brk ? 'r' : tones[i % 4]} style={`flex:${a.m}`}></span>)}
+      </div>
+      <ol class="cft-agenda reveal">
+        {agendaRows.map((a, i) => (
+          <li class={`${a.brk ? 'is-break' : tones[i % 4]}${a.key ? ' is-key' : ''}`}>
+            <i>{a.at}</i>
+            <span class="cft-agenda__no">{a.no}</span>
+            <div><b>{a.t}</b>{a.d && <span>{a.d}</span>}</div>
+            <em>{a.m} 分</em>
+          </li>
+        ))}
+      </ol>
+      <h3 class="cft-h reveal">課程流程：從一張工作項目開始</h3>
+      <div class="cft-flow reveal">
+        {flow.map((f) => <div class={f.c}><b>{f.t}</b><span>{f.d}</span><em>單元 {f.u}</em></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modules">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Modules</span>
+        <h2>9 個單元在學什麼</h2>
+        <p>示範都在同一個練習空間完成，每個單元都有官方最佳實務、真實畫面與課堂練習。</p>
+      </div>
+      <div class="cft-mods">
+        {modules.map((m, i) => (
+          <article class={`cft-mod ${tones[i % 4]}${m.key ? ' is-key' : ''} reveal`}>
+            <div class="cft-mod__top"><span class="cft-mod__no">{m.no}</span><span class="cft-mod__tm">{m.m} 分鐘</span></div>
+            <h3>{m.t}</h3>
+            <ul>{m.items.map((x) => <li>{x}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="tips">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">10 everyday tips</span>
+        <h2>10 個每天都用的技巧</h2>
+        <p>穿插在工作項目、看板與搜尋單元之間。簡報裡每個技巧一頁，附實際操作畫面，以及專案、會議、追蹤三種使用情境。</p>
+      </div>
+      <div class="cft-mac">
+        <div class="cft-table reveal">
+          <table>
+            <thead><tr><th>#</th><th>技巧</th><th>怎麼做</th><th>用途</th></tr></thead>
+            <tbody>{tips.map((m) => <tr><td>{m[0]}</td><td><b>{m[1]}</b></td><td>{m[2]}</td><td>{m[3]}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <div class="cft-scen reveal">
+          <figure>
+            <Image src={workflow} alt="簡報中的軟體交付工作流程：從 Backlog 到 Production 的十個狀態與轉換" widths={[560, 1000]} sizes="(max-width: 900px) 92vw, 460px" />
+            <figcaption>簡報第 45 頁：十個狀態的軟體交付流程範例</figcaption>
+          </figure>
+          {scenarios.map((s) => <div class={`cft-sc ${s.c}`}><b>{s.t}</b><span>{s.d}</span></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="homework">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Homework</span>
+        <h2>回家作業：打造你的團隊工作空間</h2>
+        <p>建議一週內完成 6 個任務，可以延續課堂上使用的練習空間。</p>
+      </div>
+      <ol class="cft-hw">
+        {homework.map((h, i) => (
+          <li class="reveal">
+            <span class="cft-hw__n">{i + 1}</span>
+            <div><b>{h.t}</b><span class="cft-hw__use">要用到：{h.use}</span><span>驗收標準：{h.ok}</span></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="slides">
+    <div class="wrap">
+      <div class="cft-deck reveal">
+        <div>
+          <span class="eyebrow">Slides</span>
+          <h2>免費下載教育訓練簡報</h2>
+          <p>由鈦坦科技免費提供，歡迎下載後在公司內自行上課。共 91 頁，16:9，照課程大綱的順序排好：開場與學習目標、Standard 與 Premium 的範圍對照、9 個單元的重點與真實畫面、10 個技巧的操作畫面、四次課堂練習、回家作業。講者介紹頁與講師聯絡方式留白，講師可以自行填寫。</p>
+        </div>
+        <a class="btn cft-dl" href={pdf} download data-track="下載 Jira 課程簡報 PDF（簡報區）"><Fragment set:html={dlIcon} />免費下載教育訓練簡報（PDF，8 MB）</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>常見問題</h2>
+      </div>
+      <div class="faq reveal">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <p class="cft-source reveal">畫面取自原廠，實際可用功能依方案而異。</p>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="more">
+    <div class="wrap">
+      <h2 class="linkcards-head">延伸閱讀</h2>
+      <div class="linkcards">
+        <LinkCard title="Jira 範本：附繁體中文說明" label="看範本" path="products/jira/templates/" />
+        <LinkCard title="Confluence 2 小時實戰課" label="看課程" path="products/confluence/training/" />
+        <LinkCard title="全部教育訓練資源" label="看教材清單" path="training/" />
+        <LinkCard title="Jira 產品介紹" label="回到產品頁" path="products/jira/" />
+      </div>
+    </div>
+  </section>
+  </div>
+  <CtaBand title="想請講師到公司上這堂課？" label="預約教育訓練" />
+</Base>
+
+<style is:global>
+  /* 這一頁的樣式都收在 .cft 底下，不影響其他頁面 */
+  .cft { --cft-p: #f5e9fc; --cft-b: #e9f2fe; --cft-g: #e9fccf; --cft-y: #fdf2cc; --cft-pd: #964ac0; --cft-bd: #1868db; --cft-gd: #5b7f24; --cft-yd: #b38600; }
+  .cft section[id] { scroll-margin-top: 84px; }
+  .cft code { background: var(--cft-b); color: var(--cft-bd); padding: 0.05em 0.45em; border-radius: 5px; font-family: inherit; font-weight: 600; font-size: 0.92em; white-space: nowrap; }
+  .cft-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .cft-h1b { color: var(--accent-text); }
+  .cft-cta { margin-top: 1.75rem !important; display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+  .cft-ask { display: inline-block; margin-top: 1.1rem; font-weight: 600; }
+  .cft .cft-dl { background: var(--yellow); border-color: var(--yellow); color: var(--ink); display: inline-flex; align-items: center; gap: 0.5rem; }
+  .cft .cft-dl:hover { background: #ffb928; border-color: #ffb928; color: var(--ink); }
+  .cft-hero__shot { margin: 0; position: relative; padding: 0 0 0 4%; }
+  .cft-hero__frame { position: relative; }
+  .cft-hero__frame::before { content: ''; position: absolute; inset: 12% -3% -8% -4%; background: var(--accent); border-radius: 22px; transform: rotate(-2.5deg); z-index: 0; }
+  .cft-hero__shot img { position: relative; z-index: 1; width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 40px -22px rgba(9, 30, 66, 0.45); }
+  .cft-hero__shot figcaption { position: relative; z-index: 1; margin-top: 2.4rem; font-size: 0.85rem; color: var(--muted); }
+  .cft-k { display: block; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; color: var(--accent-text); margin-bottom: 0.6rem; }
+  .cft-facts .card { padding: 1.5rem; }
+  .cft-facts h3 { font-size: 1.2rem; }
+  .cft-facts p { font-size: 0.97rem; color: var(--ink-2); margin: 0; }
+  .cft-source { max-width: 860px; margin: 2rem auto 0; color: var(--muted); font-size: 0.92rem; }
+  .cft-h { font-size: 1.3rem; margin: clamp(2.25rem, 4vw, 3rem) 0 1rem; }
+
+  /* 大綱：上方比例條＋逐列 */
+  .cft-prop { display: flex; gap: 3px; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 1rem; }
+  .cft-prop .p { background: #d7a6f5; } .cft-prop .b { background: #8fb8f2; } .cft-prop .g { background: #b3df72; } .cft-prop .y { background: #fbd25e; } .cft-prop .r { background: var(--line); }
+  .cft-agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .cft-agenda li { display: grid; grid-template-columns: 3.4rem 2.6rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.85rem 1.1rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); border-left: 6px solid; }
+  .cft-agenda li.p { border-left-color: #c97cf4; } .cft-agenda li.b { border-left-color: #1868db; } .cft-agenda li.g { border-left-color: #82b536; } .cft-agenda li.y { border-left-color: #fca700; }
+  .cft-agenda li.is-break { background: repeating-linear-gradient(45deg, #f7f8f9, #f7f8f9 8px, #eef0f2 8px, #eef0f2 16px); border-left-color: var(--line); }
+  .cft-agenda li.is-key { background: var(--cft-y); border-color: #fca700; border-left-color: #fca700; }
+  .cft-agenda i { font-style: normal; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cft-agenda__no { font-weight: 800; font-size: 1.05rem; }
+  .cft-agenda b { display: block; font-size: 1.05rem; }
+  .cft-agenda div span { display: block; font-size: 0.92rem; color: var(--text); margin-top: 0.15rem; }
+  .cft-agenda em { font-style: normal; font-weight: 700; font-size: 0.92rem; white-space: nowrap; }
+  .cft-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; counter-reset: f; }
+  .cft-flow > div { position: relative; border-radius: 14px; padding: 1.1rem 1.2rem 1.15rem; }
+  .cft-flow > div.p { background: var(--cft-p); } .cft-flow > div.b { background: var(--cft-b); } .cft-flow > div.g { background: var(--cft-g); } .cft-flow > div.y { background: var(--cft-y); }
+  .cft-flow > div:not(:last-child)::after { content: ''; position: absolute; right: -0.62rem; top: 50%; width: 0.5rem; height: 0.5rem; border-top: 2px solid var(--ink-2); border-right: 2px solid var(--ink-2); transform: translateY(-50%) rotate(45deg); }
+  .cft-flow b { display: block; font-size: 1.1rem; }
+  .cft-flow span { display: block; font-size: 0.93rem; margin-top: 0.3rem; color: var(--text); }
+  .cft-flow em { display: block; font-style: normal; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; }
+
+  /* 單元卡 */
+  .cft-mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .cft-mod { background: #fff; border: 1px solid var(--line); border-top: 6px solid; border-radius: 16px; padding: 1.25rem 1.3rem 1.4rem; }
+  .cft-mod.p { border-top-color: #c97cf4; } .cft-mod.b { border-top-color: #1868db; } .cft-mod.g { border-top-color: #82b536; } .cft-mod.y { border-top-color: #fca700; }
+  .cft-mod.is-key { background: var(--cft-y); border-color: #fca700; }
+  .cft-mod__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+  .cft-mod__no { font-weight: 800; font-size: 1.6rem; line-height: 1; }
+  .cft-mod.p .cft-mod__no { color: var(--cft-pd); } .cft-mod.b .cft-mod__no { color: var(--cft-bd); } .cft-mod.g .cft-mod__no { color: var(--cft-gd); } .cft-mod.y .cft-mod__no { color: var(--cft-yd); }
+  .cft-mod__tm { background: var(--ink); color: #fff; font-weight: 700; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .cft-mod h3 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+  .cft-mod ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; color: var(--text); line-height: 1.75; }
+
+  /* Macro 表與情境 */
+  .cft-mac { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .cft-table { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0.4rem 1rem 0.6rem; }
+  .cft-table table { width: 100%; border-collapse: collapse; }
+  .cft-table th { text-align: left; font-size: 0.82rem; color: var(--muted); font-weight: 700; padding: 0.75rem 0.6rem; border-bottom: 2px solid var(--accent); white-space: nowrap; }
+  .cft-table td { padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; vertical-align: top; }
+  .cft-table tr:last-child td { border-bottom: 0; }
+  .cft-table td:first-child { font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+  .cft-scen { display: grid; gap: 0.8rem; }
+  .cft-scen figure { margin: 0 0 0.4rem; }
+  .cft-scen img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .cft-scen figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+  .cft-sc { background: #fff; border: 1px solid var(--line); border-left: 5px solid; border-radius: 12px; padding: 0.9rem 1.1rem; }
+  .cft-sc.p { border-left-color: #c97cf4; } .cft-sc.b { border-left-color: #1868db; } .cft-sc.g { border-left-color: #82b536; }
+  .cft-sc b { display: block; margin-bottom: 0.2rem; }
+  .cft-sc span { font-size: 0.95rem; color: var(--text); }
+
+  /* 回家作業 */
+  .cft-hw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .cft-hw li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+  .cft-hw__n { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tint); color: var(--accent-text); font-weight: 800; display: grid; place-items: center; }
+  .cft-hw b { display: block; font-size: 1.08rem; }
+  .cft-hw li > div span { display: block; font-size: 0.93rem; color: var(--text); margin-top: 0.25rem; }
+  .cft-hw .cft-hw__use { color: var(--accent-text); font-weight: 600; }
+  .cft-bonus { margin: 1.25rem 0 0; background: var(--cft-y); border: 1px solid #fca700; border-radius: 12px; padding: 0.9rem 1.1rem; font-size: 0.97rem; }
+
+  /* 簡報下載 */
+  .cft-deck { border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; flex-wrap: wrap; background: #fff; }
+  .cft-deck > div { flex: 1 1 28rem; }
+  .cft-deck h2 { margin: 0.3rem 0 0.6rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .cft-deck p { margin: 0; line-height: 1.8; color: var(--text); }
+
+  @media (max-width: 1000px) {
+    .cft-mods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cft-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cft-flow > div:nth-child(2)::after { display: none; }
+  }
+  @media (max-width: 900px) {
+    .cft-hero, .cft-mac { grid-template-columns: 1fr; }
+    .cft-hero__shot { margin: 0.5rem 4% 1rem 0; }
+  }
+  @media (max-width: 700px) {
+    .cft-mods, .cft-hw, .cft-flow { grid-template-columns: 1fr; }
+    .cft-flow > div::after { display: none; }
+    .cft-agenda li { grid-template-columns: 2.9rem minmax(0, 1fr) auto; gap: 0.6rem; padding: 0.75rem 0.85rem; }
+    .cft-agenda__no { display: none; }
+    .cft-deck .btn { width: 100%; justify-content: center; }
+    .cft-table { padding: 0.25rem 0.9rem; }
+    .cft-table thead { display: none; }
+    .cft-table tr { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 0.4rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+    .cft-table tr:last-child { border-bottom: 0; }
+    .cft-table td { border: 0; padding: 0.1rem 0; }
+    .cft-table td:first-child { grid-row: span 3; }
+    .cft-table td:nth-child(3), .cft-table td:nth-child(4) { grid-column: 2; }
+  }
+</style>
