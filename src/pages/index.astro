@@ -112,13 +112,17 @@ const schema = [
   </section>
 
   <section class="section--tight" id="client_logos" aria-label="合作客戶">
-    <p class="marquee-label">他們都和鈦坦科技一起導入 Atlassian</p>
-    <div class="marquee" style="--gap: 4.5rem; --speed: 38s;">
-      <div class="marquee__track">
-        {[0, 1].map((dup) => customers.map((c) => (
-          <a class="logo-mark" href={url(c.href)} aria-hidden={dup ? 'true' : undefined} tabindex={dup ? -1 : undefined}><img src={customerLogo(c.logo).src} alt={c.name} width={customerLogo(c.logo).width} height={customerLogo(c.logo).height} loading="lazy" /></a>
-        )))}
+    <div class="wrap">
+      <p class="marquee-label">他們都和鈦坦科技一起導入 Atlassian</p>
+      <div class="client-grid">
+        {customers.filter((c) => !c.hidden).map((c) => (
+          <a class="client-card" href={url(c.href)} data-track={c.name}>
+            <span class="client-card__logo"><img src={customerLogo(c.logo).src} alt={c.name} width={customerLogo(c.logo).width} height={customerLogo(c.logo).height} loading="lazy" /></span>
+            <span class="client-card__note">{c.note}<span aria-hidden="true"> →</span></span>
+          </a>
+        ))}
       </div>
+      <p class="client-more"><a href={url('cases/')}>看所有成功案例 →</a></p>
     </div>
   </section>
 

@@ -211,15 +211,15 @@ export const collections: Collection[] = [
   },
 ];
 
-// 客戶跑馬燈：目前以文字呈現。取得客戶商標授權後，可在這裡加上 logo 欄位改為圖片。
-// 客戶標誌：logo 對應 src/assets/customers/<logo>（取自各客戶官網）
-export const customers = [
-  { name: '104 資訊科技', logo: '104.svg', href: 'cases/104-jira-cloud-migration/' },
-  { name: 'CoCo 都可', logo: 'coco.png', href: 'cases/coco-jira-service-management/' },
-  { name: 'Appier 沛星', logo: 'appier.svg', href: 'cases/appier-jira-global-collaboration/' },
-  { name: '域動行銷', logo: 'clickforce.png', href: 'cases/clickforce-jira-jsm/' },
-  { name: '慈濟基金會', logo: 'tzuchi.svg', href: 'cases/tzuchi-jira-adoption/' },
-  { name: '奧義賽博 CyCraft', logo: 'cycraft.svg', href: 'cases/cycraft-rovo-ai-agent/' },
+// 首頁客戶區：logo 對應 src/assets/customers/<logo>（取自各客戶官網），note 是卡片上的案例重點。
+// hidden: true 的客戶暫不顯示在首頁（logo 檔保留在 repo，之後要放回來只要拿掉 hidden）。
+export const customers: { name: string; logo: string; href: string; note: string; hidden?: boolean }[] = [
+  { name: '104 資訊科技', logo: '104.svg', href: 'cases/104-jira-cloud-migration/', note: 'Jira 無痛轉雲端' },
+  { name: 'CoCo 都可', logo: 'coco.png', href: 'cases/coco-jira-service-management/', note: 'Jira Service Management', hidden: true },
+  { name: 'Appier 沛星', logo: 'appier.svg', href: 'cases/appier-jira-global-collaboration/', note: 'Jira 跨國協作', hidden: true },
+  { name: '域動行銷', logo: 'clickforce.png', href: 'cases/clickforce-jira-jsm/', note: 'Jira × JSM 導入' },
+  { name: '慈濟基金會', logo: 'tzuchi.svg', href: 'cases/tzuchi-jira-adoption/', note: 'Jira 導入，敏捷落地' },
+  { name: '奧義賽博 CyCraft', logo: 'cycraft.svg', href: 'cases/cycraft-rovo-ai-agent/', note: 'Rovo AI Agent' },
 ];
 
 // 活動資訊：image 對應 src/assets/events/<image>.webp
