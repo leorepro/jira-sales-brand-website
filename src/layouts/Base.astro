@@ -35,7 +35,7 @@ const schemas: Record<string, unknown>[] = schema ? (Array.isArray(schema) ? sch
 const home = new URL(url(''), Astro.site).href;
 const segLabels: Record<string, [string, string?]> = {
   products: ['產品'], ai: ['AI'], solutions: ['解決方案'], cases: ['成功案例'], press: ['媒體報導'], blog: ['技術文章'], news: ['最新公告'],
-  resources: ['專題資源'], contact: ['聯絡我們'], trust: ['Atlassian Trust Center'], collections: ['組合方案', 'solutions/'],
+  resources: ['專題資源'], contact: ['聯絡我們'], trust: ['Atlassian Trust Center'], training: ['教育訓練資源下載'], collections: ['組合方案', 'solutions/'],
 };
 const segs = Astro.url.pathname.replace(import.meta.env.BASE_URL, '/').split('/').filter(Boolean);
 if (!noindex && segs.length) {

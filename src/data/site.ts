@@ -41,6 +41,8 @@ export type Resource = {
   // 站內說明頁的路徑（例如 'trust/'）。有填 path 時卡片會連到站內頁，不另開新分頁。
   path?: string;
   accent: 'blue' | 'purple' | 'teal' | 'lime' | 'yellow' | 'orange';
+  // 卡片底部的連結文字；沒填時站內頁顯示「看重點說明」、站外顯示「前往專題網站」。
+  cta?: string;
   status?: 'live' | 'coming-soon';
 };
 
@@ -93,6 +95,14 @@ export const resources: Resource[] = [
     description: '一個 CLI 串起所有 Atlassian 產品，專為 AI Agent 而生的工作資料關係連結圖層，由鈦坦科技打造。',
     url: 'https://twgcli.com/',
     accent: 'lime',
+  },
+  {
+    title: '教育訓練資源下載',
+    topic: '教育訓練',
+    description: '免費下載 Rovo agent 工作坊、Confluence 2 小時實戰課與 System of Work 簡介的簡報 PDF，在公司內部上課使用。',
+    path: 'training/',
+    accent: 'purple',
+    cta: '查看並下載教材',
   },
   {
     title: '服務方案檔案下載',

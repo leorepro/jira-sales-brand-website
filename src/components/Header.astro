@@ -19,13 +19,15 @@ const isCurrent = (path: string) => current.startsWith(url(path));
         'dropdown' in item ? (
           <div class="nav__item" data-dropdown>
             <button class="nav__toggle" type="button" aria-expanded="false" aria-haspopup="true">{item.label}</button>
-            <div class="dropdown">
+            <div class="dropdown dropdown--resources">
+              <div class="dropdown__grid">
               {liveResources.map((r) => (
                 <a href={r.path ? url(r.path) : r.url} target={r.path ? undefined : '_blank'} rel={r.path ? undefined : 'noopener'}>
-                  <strong class="ext">{r.title}</strong>
+                  <strong class={r.path ? undefined : 'ext'}>{r.title}</strong>
                   <span class="desc">{r.description}</span>
                 </a>
               ))}
+              </div>
               <div class="dropdown__all"><a href={url(item.path)}>查看全部專題資源 →</a></div>
             </div>
           </div>

@@ -45,6 +45,7 @@ export const GET: APIRoute = async ({ site }) => {
     link('Confluence 功能指南', abs(url(cfPaths.guides)), 'Confluence 能做什麼：頁面、白板、資料庫與 Jira、Loom 等整合'),
     ...cGuides.map((g) => link(g.name, abs(url(cfPaths.guide(g.slug))), g.summary)),
     link('Confluence 教育訓練：免費 2 小時實戰課簡報', abs(url('products/confluence/training/')), '鈦坦科技免費提供的教育訓練簡報：課程大綱、9 個單元、10 個必學 Macro、回家作業，90 頁簡報 PDF 免費下載'),
+    link('教育訓練資源下載', abs(url('training/')), '鈦坦科技免費提供的教育訓練簡報下載：Rovo agent 工作坊、Confluence Best Practices 2 小時實戰課、Atlassian System of Work 簡介'),
     link('Confluence 範本總覽', abs(url(cfPaths.templates)), '會議紀錄、專案計畫、PRD、SOP 等範本，附繁體中文說明與使用方式'),
     ...cfTemplates.map((t) => link(t.name, abs(url(cfPaths.template(t.slug))), t.summary)),
     '',

@@ -15,6 +15,6 @@ const soon = r.status === 'coming-soon';
     <span class={`chip chip--${r.accent}`}>{r.topic}</span>
     <h3>{r.title}</h3>
     <p>{r.description}</p>
-    <span class="arrow-link">{r.path ? '看重點說明' : '前往專題網站'}</span>
+    <span class="arrow-link">{r.cta ?? (r.path ? '看重點說明' : '前往專題網站')}</span>
   </a>
 )}
