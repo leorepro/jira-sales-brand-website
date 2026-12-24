@@ -39,6 +39,9 @@ Confluence 的儲存空間用滿時，多數管理員會先刪一批大附件，
 
 ## 二、這本書在說什麼
 
+![《高品質軟體文件：持續分享技術與知識》（Living Documentation）繁體中文版書封，Cyrille Martraire 著、楊尊一譯，碁峰出版](./book.webp)
+<em>《高品質軟體文件：持續分享技術與知識》，Cyrille Martraire 著、楊尊一譯，碁峰出版，ISBN 986502487X。</em>
+
 《Living Documentation》最核心的觀察是：團隊需要的知識大多已經存在，分散在程式碼、測試、工具設定與日常對話裡。另外再手寫一份，等於製造一個需要長期同步的複本。
 
 複本一旦沒人維護就會過期。過期的文件比沒有文件更糟，因為仍然有人會相信它。
@@ -182,6 +185,6 @@ Confluence 的儲存空間用滿時，多數管理員會先刪一批大附件，
 
 ### 參考資料
 
-- Cyrille Martraire，《Living Documentation: Continuous Knowledge Sharing by Design》；繁中版《高品質軟體文件：持續分享技術與知識》，楊尊一譯，碁峰出版。
+- Cyrille Martraire，《Living Documentation: Continuous Knowledge Sharing by Design》；繁中版《高品質軟體文件：持續分享技術與知識》，楊尊一譯，碁峰出版，ISBN 986502487X。
 - Atlassian Support，[Manage your storage usage](https://support.atlassian.com/confluence-cloud/docs/manage-your-storage-usage)（方案儲存上限、計入項目、封存與刪除的差異）。
 - Atlassian，[Confluence pricing](https://www.atlassian.com/software/confluence/pricing)（各方案功能比較）。
