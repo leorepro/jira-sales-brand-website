@@ -86,7 +86,7 @@ const kits = [
     chip: '白皮書', accent: 'orange', btn: '免費索取白皮書 PDF',
     title: 'Atlassian Automation 步數計費管理員指南',
     text: 'Automation 的用量單位從執行次數改為步數之後，管理員要知道的三件事：步數怎麼算、怎麼用原廠內建的四個畫面找出高用量與有問題的流程，以及 8 組在實際站台測過的寫法對照。',
-    points: ["步數計算規則：觸發、條件、動作、分支各算幾步，哪五種元件不計步", "各產品、各方案的每月步數額度對照表，以及超額後的兩種結果", "實測才知道的四件事，例如沒有執行動作的流程是 0 步", "管理員的盤點流程：用原廠內建的四個畫面找出用量最高與壞掉的流程，附實際站台截圖", "8 組「錯誤／正確」寫法逐組對照，單次執行可少 1 到 5 步", "分三階段的導入建議，以及管理員與流程擁有者各一份檢查清單"],
+    points: ["流程越長不一定越貴：哪些元件算步數、哪些完全不計步", "官方文件沒寫、我們在實際站台測出來的四件事", "不用寫 API，用原廠內建的四個畫面找出最花步數的流程", "8 組「錯誤／正確」寫法對照：同樣的功能，步數可以差一倍以上"],
     facts: [['適合誰', 'Jira 與組織管理員、Automation 流程擁有者'], ['用途', '盤點步數用量、改寫高用量流程'], ['檔案', '15 頁 PDF，約 3 MB']],
     pdf: '/downloads/atlassian-automation-steps-admin-guide.pdf',
     dlTrack: '索取 Automation 步數計費管理員指南 PDF（教育訓練資源）',
@@ -98,7 +98,7 @@ const kits = [
     chip: '白皮書', accent: 'purple', btn: '免費索取白皮書 PDF',
     title: 'Atlassian MCP v2 管理員指南',
     text: 'Atlassian MCP server 從 v1 升級到 v2 的管理員指南：兩個版本的差異、組織層級的四個管理分頁怎麼設定，以及 Claude、Codex、VS Code 等用戶端各自的升級步驟與檢查清單。',
-    points: ["三個關鍵時間點：2027 年 3 月 1 日起，v1 連線會自動改用 v2 的工具", "v1 與 v2 的總覽對照表：端點、工具範圍、Context 占用、OAuth 授權", "各產品新增的 MCP 工具數，以及 Jira Service Management、Bitbucket、Focus、Jira Align 的變化", "組織層級的四個管理分頁：Domains、Access、Permissions、Authentication 各自控制什麼", "Claude、Claude Code、Codex、VS Code、Cursor、Windsurf 的升級步驟與可直接複製的指令", "常見問題的處理方式，以及管理員與工程師各一份檢查清單"],
+    points: ["為什麼不建議等原廠自動轉換：四個會讓流程在當天失效的原因", "管理員最需要明確決定的一個開關，沒設好新工具會自動開放", "v2 可操作的產品變多，AI 工具的 context 用量反而下降的原因", "Claude、Codex、VS Code、Cursor 等用戶端的升級步驟，可直接轉給工程師"],
     facts: [['適合誰', '組織與站台管理員、使用 AI 工具連接 Jira 的工程師'], ['用途', '規劃 v2 升級、決定 AI 工具的開放範圍'], ['檔案', '16 頁 PDF，約 5 MB']],
     pdf: '/downloads/atlassian-mcp-v2-admin-guide.pdf',
     dlTrack: '索取 Atlassian MCP v2 管理員指南 PDF（教育訓練資源）',
@@ -142,7 +142,7 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
             <span class={`trn__chip trn-c-${k.accent}`}>{k.chip}</span>
             <h2>{k.title}</h2>
             <p>{k.text}</p>
-            {k.points && (<div class={`trn__points trn-c-${k.accent}`}><b>白皮書內容</b><ul>{k.points.map((t) => <li>{t}</li>)}</ul></div>)}
+            {k.points && (<div class={`trn__points trn-c-${k.accent}`}><b>看完你會知道</b><ul>{k.points.map((t) => <li>{t}</li>)}</ul></div>)}
             <dl class="trn__facts">
               {k.facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
             </dl>

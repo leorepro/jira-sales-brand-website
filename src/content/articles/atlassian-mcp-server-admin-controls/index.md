@@ -11,14 +11,12 @@ sourceUrl: "https://www.linkedin.com/pulse/%E5%AF%A6%E5%8B%99%E6%8C%87%E5%8D%97-
 ---
 
 <p style="margin: 0.25rem 0 0.6rem"><a class="btn btn--dl3d" href="https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464?summary=Atlassian%20MCP%20v2%20%E7%AE%A1%E7%90%86%E5%93%A1%E6%8C%87%E5%8D%97" target="_blank" rel="noopener" data-download-form="Atlassian MCP v2 管理員指南" data-track="索取 Atlassian MCP v2 管理員指南 PDF（MCP 管理設定文章）"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>免費索取 Atlassian MCP v2 管理員指南（PDF，16 頁，5 MB）</a></p>
-<p style="margin: 0 0 0.5rem; font-size: 0.95rem"><strong>這份 16 頁的白皮書整理了：</strong></p>
+<p style="margin: 0 0 0.5rem; font-size: 0.95rem"><strong>這份 16 頁的白皮書，看完你會知道：</strong></p>
 <ul style="margin: 0 0 1rem; font-size: 0.95rem">
-<li>三個關鍵時間點：2027 年 3 月 1 日起，v1 連線會自動改用 v2 的工具</li>
-<li>v1 與 v2 的總覽對照表：端點、工具範圍、Context 占用、OAuth 授權</li>
-<li>各產品新增的 MCP 工具數，以及 Jira Service Management、Bitbucket、Focus、Jira Align 的變化</li>
-<li>組織層級的四個管理分頁：Domains、Access、Permissions、Authentication 各自控制什麼</li>
-<li>Claude、Claude Code、Codex、VS Code、Cursor、Windsurf 的升級步驟與可直接複製的指令</li>
-<li>常見問題的處理方式，以及管理員與工程師各一份檢查清單</li>
+<li>為什麼不建議等原廠自動轉換：四個會讓流程在當天失效的原因</li>
+<li>管理員最需要明確決定的一個開關，沒設好新工具會自動開放</li>
+<li>v2 可操作的產品變多，AI 工具的 context 用量反而下降的原因</li>
+<li>Claude、Codex、VS Code、Cursor 等用戶端的升級步驟，可直接轉給工程師</li>
 </ul>
 <p style="margin: 0 0 2.25rem; font-size: 0.9rem; color: var(--muted)">填寫公司信箱後，下載連結會寄到您的信箱。Gmail、Yahoo 等免費信箱不會收到。</p>
 
