@@ -431,16 +431,19 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .filters { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 2.5rem; background: var(--pill); padding: 6px; border-radius: 28px; }
 .filter { border: 0; background: none; border-radius: 999px; padding: 0.5rem 1.1rem; font: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; color: var(--ink); }
 .filter:hover { background: #e2e3e6; }
-/* 技術文章：產品與主題兩組篩選，各一列，左邊是小標 */
-.filter-row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
-.filter-row:last-of-type { margin-bottom: 2.5rem; }
-.filter-row .filters { margin-bottom: 0; justify-self: start; }
-.filter-row__label { margin: 0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); }
+/* 技術文章：主題列最後一顆「依產品」按下才展開產品列 */
+.filter-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-bottom: 2.5rem; }
+.filter-stack .filters { margin-bottom: 0; }
+.filters--product[hidden] { display: none; }
 .filters--product .filter { padding-inline: 0.8rem; }
-.filter-row { align-items: start; } .filter-row__label { padding-top: 1rem; }
+.filter--toggle { background: #fff; box-shadow: inset 0 0 0 1px rgba(16, 18, 20, 0.16); color: var(--ink); font-weight: 600; }
+.filter--toggle:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+.filter--toggle.is-active { box-shadow: inset 0 0 0 1.5px var(--link); }
+.filter--toggle svg { transition: transform 0.2s; }
+.filter--toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.filter--toggle.is-active { color: var(--link); }
 .filter--prod .picon { width: 20px; height: 20px; flex: none; border-radius: 5px; font-size: 0.6rem; }
 .filter--prod .picon svg { width: 100%; height: 100%; display: block; }
-@media (max-width: 640px) { .filter-row { grid-template-columns: 1fr; gap: 0.4rem; } }
 .filter[aria-pressed='true'] { background: var(--ink); color: #fff; }
 .filter { display: inline-flex; align-items: center; gap: 0.45rem; }
 .filter__count { min-width: 1.5em; padding: 0.05em 0.45em; border-radius: 999px; background: rgba(16, 18, 20, 0.08); font-family: var(--mono); font-size: 0.72rem; font-weight: 600; line-height: 1.5; text-align: center; color: var(--muted); }

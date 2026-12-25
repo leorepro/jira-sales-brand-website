@@ -157,7 +157,7 @@ if (!noindex && segs.length) {
       //   social_click     點 Facebook / Instagram / YouTube / Medium 等社群連結
       //   outbound_click   其他站外連結（專題網站、原廠頁、文章來源）
       //   nav_click        頁首、頁尾的站內連結　　internal_click  內文與卡片的站內連結
-      //   faq_open         展開 FAQ 題目　　pagination_click  文章列表換頁　　filter_click  文章主題篩選
+      //   faq_open         展開 FAQ 題目　　pagination_click  文章列表換頁　　filter_click  文章主題與產品篩選（含「依產品」展開鈕）
       //   menu_click       頁首下拉選單與手機選單按鈕
       //   article_source_click  文章底部的「原始出處」連結　　carousel_click  輪播的上一組／下一組
       //   tab_click        其餘按鈕（Collection 分頁等）
@@ -211,7 +211,7 @@ if (!noindex && segs.length) {
           if ((el.parentElement as HTMLDetailsElement | null)?.open) return;
           event = 'faq_open';
         } else if (el.closest('[data-pager]')) event = 'pagination_click';
-        else if (el.matches('[data-filter], [data-product]')) event = 'filter_click';
+        else if (el.matches('[data-filter], [data-product], [data-product-toggle]')) event = 'filter_click';
         else if (el.closest('[data-menu-btn], [data-dropdown]')) event = 'menu_click';
         else if (el.closest('[data-carousel]')) event = 'carousel_click';
         // 用 gtag 送出：GA4 直接收到；GTM 也會把它當成同名的自訂事件，參數在 eventModel 底下（例如 eventModel.click_url）

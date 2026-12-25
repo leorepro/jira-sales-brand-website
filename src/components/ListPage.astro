@@ -97,22 +97,21 @@ const productFilters = blogProducts.map((p) => ({ ...p, count: listed.filter((a)
     <section class="section" id="article_list">
       <div class="wrap">
         {featured.length > 0 ? <div class="section-head reveal"><h2>所有{meta.label}</h2></div> : <h2 class="sr-only">所有{meta.label}</h2>}
-        {productFilters.length > 1 && (
-          <div class="filter-row">
-            <p class="filter-row__label" id="filter-product-label">產品</p>
-            <div class="filters filters--product" role="group" aria-labelledby="filter-product-label">
-              <button class="filter" type="button" aria-pressed="true" data-product="" data-track="產品：全部">全部產品</button>
-              {productFilters.map((p) => <button class="filter filter--prod" type="button" aria-pressed="false" data-product={p.key} data-track={`產品：${p.full ?? p.label}`} title={p.full} aria-label={p.full ? `${p.full}（${p.count} 篇）` : undefined}><ProductIcon icon={p.icon} name={p.label} />{p.label}<span class="filter__count">{p.count}</span></button>)}
-            </div>
-          </div>
-        )}
         {filters.length > 1 && (
-          <div class={productFilters.length > 1 ? 'filter-row' : undefined}>
-          {productFilters.length > 1 && <p class="filter-row__label">主題</p>}
-          <div class="filters" role="group" aria-label="依主題篩選">
-            <button class="filter" type="button" aria-pressed="true" data-filter="" data-track="全部">全部<span class="filter__count">{listed.length}</span></button>
-            {filters.map((f) => <button class={`filter ${f.key ? `filter--${f.key}` : ''}`} type="button" aria-pressed="false" data-filter={f.value} data-track={f.label}>{f.label}<span class="filter__count">{f.count}</span></button>)}
-          </div>
+          <div class="filter-stack">
+            <div class="filters" role="group" aria-label="依主題篩選">
+              <button class="filter" type="button" aria-pressed="true" data-filter="" data-track="全部">全部<span class="filter__count">{listed.length}</span></button>
+              {filters.map((f) => <button class={`filter ${f.key ? `filter--${f.key}` : ''}`} type="button" aria-pressed="false" data-filter={f.value} data-track={f.label}>{f.label}<span class="filter__count">{f.count}</span></button>)}
+              {productFilters.length > 1 && (
+                <button class="filter filter--toggle" type="button" aria-expanded="false" aria-controls="product-filters" data-product-toggle data-track="依產品分類"><span data-product-toggle-label>依產品</span><svg viewBox="0 0 12 12" width="12" height="12" style="flex:none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              )}
+            </div>
+            {productFilters.length > 1 && (
+              <div class="filters filters--product" id="product-filters" role="group" aria-label="依產品篩選" hidden>
+              <button class="filter" type="button" aria-pressed="true" data-product="" data-track="產品：全部">全部產品</button>
+                {productFilters.map((p) => <button class="filter filter--prod" type="button" aria-pressed="false" data-product={p.key} data-track={`產品：${p.full ?? p.label}`} title={p.full} aria-label={p.full ? `${p.full}（${p.count} 篇）` : undefined}><ProductIcon icon={p.icon} name={p.label} />{p.label}<span class="filter__count">{p.count}</span></button>)}
+              </div>
+            )}
           </div>
         )}
         <div class="grid grid--3" data-list>{listed.map((a) => <ArticleCard article={a} extraTags={[...(isHot(a) ? [HOT] : []), ...(isOther(a) ? [OTHER] : []), ...productsOf(a).map((k) => `__p_${k}`)]} />)}</div>
@@ -189,5 +188,28 @@ const productFilters = blogProducts.map((p) => ({ ...p, count: listed.filter((a)
       render();
     })
   );
+  // 「依產品」：按下才展開產品列；收合時清掉產品條件。選了產品後，按鈕上顯示產品名稱。
+  const toggle = document.querySelector<HTMLButtonElement>('[data-product-toggle]');
+  const toggleLabel = document.querySelector<HTMLElement>('[data-product-toggle-label]');
+  const panel = document.getElementById('product-filters');
+  const syncToggle = () => {
+    const current = [...productButtons].find((b) => b.dataset.product === product && product);
+    if (toggleLabel) toggleLabel.textContent = current ? `產品：${current.dataset.track?.replace('產品：', '')}` : '依產品';
+    toggle?.classList.toggle('is-active', !!current);
+  };
+  toggle?.addEventListener('click', () => {
+    if (!panel) return;
+    const open = panel.hidden;
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open && product) {
+      product = '';
+      page = 1;
+      productButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.product === '')));
+      render();
+    }
+    syncToggle();
+  });
+  productButtons.forEach((btn) => btn.addEventListener('click', syncToggle));
   if (cards.length) render();
 </script>
