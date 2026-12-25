@@ -17,7 +17,7 @@ export const contact = {
   phone: '02-7723-6686',
   phoneHref: 'tel:+886277236686',
   formUrl: 'https://gotica.io/jira_contact',
-  // 資料索取表單（JSM「聯絡鈦坦」入口網站的請求類型「索取資料下載」）。填完後由 JSM Automation 把下載中心 /download-center/ 的連結寄到對方信箱。
+  // 資料索取表單（JSM「聯絡鈦坦」入口網站的請求類型「索取資料下載」）。填完後由 JSM Automation 把 /download-center/?m=資料名稱 的連結寄到對方信箱，再轉到那份資料自己的下載頁。
   downloadFormUrl: 'https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464',
 };
 

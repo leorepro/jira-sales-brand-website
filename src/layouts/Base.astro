@@ -153,8 +153,8 @@ if (!noindex && segs.length) {
       //   cta_form_click   點「專人諮詢」等導向聯絡表單（gotica.io/jira_contact）的連結 → 潛在客戶
       //   cta_phone_click  點電話　　cta_email_click  點 Email
       //   download_form_click  點「索取簡報」類的按鈕前往 JSM 索取表單（連結帶 data-download-form，值是資料名稱，會放進 material 參數）→ 潛在客戶
-      //   file_download    點站內可下載的檔案：PDF 或 PowerPoint（填表後信件連到的下載中心 /download-center/，以及舊信件連結的 /sales-kit/download/）；舊的 gotica.io/jira_saleskit 連結也算
-      //   workshop_pdf_download  在下載中心下載 Rovo agent 工作坊簡報；和 file_download 同時送出，方便單獨計數
+      //   file_download    點站內可下載的檔案：PDF 或 PowerPoint（填表後信件連到的各資料下載頁 /download-center/<key>/，以及舊信件連結的 /sales-kit/download/）；舊的 gotica.io/jira_saleskit 連結也算
+      //   workshop_pdf_download  在下載頁下載 Rovo agent 工作坊簡報；和 file_download 同時送出，方便單獨計數
       //   social_click     點 Facebook / Instagram / YouTube / Medium 等社群連結
       //   outbound_click   其他站外連結（專題網站、原廠頁、文章來源）
       //   nav_click        頁首、頁尾的站內連結　　internal_click  內文與卡片的站內連結
@@ -221,7 +221,7 @@ if (!noindex && segs.length) {
         if (event === 'file_download' && /\.(pdf|pptx)$/i.test(data.click_url || '')) { data.file_name = new URL(data.click_url).pathname.split('/').pop() || ''; data.file_extension = (data.file_name.split('.').pop() || '').toLowerCase(); }
         w.gtag('event', event, data);
         // 工作坊簡報另外送一筆專屬事件，GA4 裡可以直接看到單一數字（不設成重要事件，避免和 file_download 重複計算）
-        // 註：簡報改成填表索取後，file_download 與 workshop_pdf_download 只會從下載中心 /download-center/ 送出；各頁的索取按鈕送的是 download_form_click
+        // 註：簡報改成填表索取後，file_download 與 workshop_pdf_download 只會從各資料的下載頁 /download-center/<key>/ 送出；各頁的索取按鈕送的是 download_form_click
         if (event === 'file_download' && /rovo-agent-workshop-slides/.test(data.click_url || '')) w.gtag('event', 'workshop_pdf_download', data);
       };
       // 用 capture 階段接：有些按鈕（例如分頁）點了之後會被重新產生，等到冒泡階段就找不到它原本的位置了

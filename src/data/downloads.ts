@@ -1,6 +1,6 @@
 // 需要先填表才能下載的資料清單。
 // name：帶進 JSM 索取表單「想索取的資料」欄位的名稱，也會出現在工單標題（例如「【Jira Premium 實戰課簡報下載】公司名稱」）。
-// files：下載中心 /download-center/ 上的檔案，放在 public/downloads/。
+// key：這份資料自己的下載頁 /download-center/<key>/。files：那一頁上的檔案，放在 public/downloads/。
 // 新增資料：在這裡加一筆，再到該資料的頁面放一顆用 downloadForm(name) 當連結、帶 data-download-form={name} 的按鈕即可。
 export interface DownloadFile { label: string; href: string; size: string }
 export interface DownloadItem { key: string; name: string; title: string; chip: string; accent: string; meta: string; page: string; files: DownloadFile[] }

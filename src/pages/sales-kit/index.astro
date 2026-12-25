@@ -1,7 +1,7 @@
 ---
 // 服務方案簡報索取：/sales-kit/。
 // 這一頁只介紹簡報內容，按鈕連到 JSM「聯絡鈦坦」入口網站的索取表單（downloadForm，會把資料名稱帶進表單）。
-// 對方填完公司信箱後，JSM Automation 會把下載中心 /download-center/ 的連結寄過去，檔案在那一頁下載。
+// 對方填完公司信箱後，JSM Automation 會把這份資料的下載頁連結寄過去（/download-center/?m=資料名稱，再轉到 /download-center/sales-kit/），檔案在那一頁下載。
 // 追蹤：按鈕帶 data-download-form（資料名稱），Base.astro 會送 download_form_click。
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';

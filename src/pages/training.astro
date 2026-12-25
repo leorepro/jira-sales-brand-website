@@ -1,7 +1,7 @@
 ---
 // 教育訓練資源下載：/training/。
 // 把站內的教育訓練簡報集中在一頁：每份教材一張橫向卡片（封面圖、適用對象、長度、索取按鈕、課程頁連結）。
-// 新增教材時在下面的 kits 加一筆，並在 src/data/downloads.ts 加同一個 key（表單帶入的名稱與下載中心的檔案）；PDF 放在 public/downloads/。
+// 新增教材時在下面的 kits 加一筆，並在 src/data/downloads.ts 加同一個 key（表單帶入的名稱與那份資料下載頁的檔案）；PDF 放在 public/downloads/。
 // 簡報要先填表才能下載：按鈕連到 JSM 索取表單（downloadForm），下載連結由信件寄出，檔案在 /download-center/。
 // 點擊追蹤沿用 Base.astro 的全站事件：索取按鈕帶 data-download-form，會送 download_form_click（material 是資料名稱），按鈕名稱用 data-track 指定。
 import { Image } from 'astro:assets';

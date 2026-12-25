@@ -1,0 +1,43 @@
+---
+// 下載頁的轉址入口：/download-center/?m=資料名稱。
+// JSM 寄出的信只知道訪客索取的資料名稱（工單標題），所以信裡的連結先到這一頁，
+// 再由下面的程式比對名稱（src/data/downloads.ts 的 name），轉到那一份資料自己的下載頁 /download-center/<key>/。
+// 比對用「包含」：工單標題是「【資料名稱下載】公司名稱」也對得上。對不上（沒帶名稱、名稱被改過）就留在這一頁，請對方回到官網重新索取。
+// 這一頁不列出任何檔案。不放進導覽、sitemap 與 llms.txt，並設 noindex。
+import Base from '../../layouts/Base.astro';
+import { url } from '../../data/util';
+import { downloads } from '../../data/downloads';
+
+const map = downloads.map((d) => ({ name: d.name, to: url(`download-center/${d.key}/`) }));
+---
+<Base title="資料下載" description="鈦坦科技 GO Jira 的資料下載頁。" cta={false} noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><span>資料下載</span></nav>
+      <h1 data-dl-title>正在前往下載頁</h1>
+      <p data-dl-text>請稍候，馬上帶您到檔案的下載頁。</p>
+      <p class="dlr" data-dl-fallback hidden>
+        <a class="btn btn--primary" href={url('training/')} data-track="教育訓練資源（下載入口）">教育訓練資源</a>
+        <a class="btn btn--ghost" href={url('sales-kit/')} data-track="服務方案簡介（下載入口）">服務方案簡介</a>
+      </p>
+    </div>
+  </section>
+  <div id="dl-map" data-map={JSON.stringify(map)} hidden></div>
+  <script>
+    // 不能用 is:inline：全站 CSP 只放行 Astro 產生雜湊的 script。
+    const m = new URLSearchParams(location.search).get('m') || '';
+    const list: { name: string; to: string }[] = JSON.parse(document.getElementById('dl-map')?.dataset.map || '[]');
+    const hit = m ? list.find((d) => m === d.name) || list.find((d) => m.includes(d.name)) : undefined;
+    if (hit) {
+      location.replace(hit.to);
+    } else {
+      document.querySelector('[data-dl-title]')!.textContent = '找不到對應的檔案';
+      document.querySelector('[data-dl-text]')!.textContent = '這個連結沒有對應到任何資料。請回到資料的介紹頁重新索取，或直接回覆我們寄給您的信。';
+      document.querySelector<HTMLElement>('[data-dl-fallback]')!.hidden = false;
+    }
+  </script>
+</Base>
+
+<style>
+  .dlr { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+</style>
