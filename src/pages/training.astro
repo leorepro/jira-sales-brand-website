@@ -1,13 +1,16 @@
 ---
 // 教育訓練資源下載：/training/。
-// 把站內可以直接下載的教育訓練簡報集中在一頁：每份教材一張橫向卡片（封面圖、適用對象、長度、下載按鈕、課程頁連結）。
-// 新增教材時在下面的 kits 加一筆即可；PDF 放在 public/downloads/。
-// 點擊追蹤沿用 Base.astro 的全站事件：下載 PDF 會送 file_download（工作坊簡報另外多送 workshop_pdf_download），按鈕名稱用 data-track 指定。
+// 把站內的教育訓練簡報集中在一頁：每份教材一張橫向卡片（封面圖、適用對象、長度、索取按鈕、課程頁連結）。
+// 新增教材時在下面的 kits 加一筆，並在 src/data/downloads.ts 加同一個 key（表單帶入的名稱與下載中心的檔案）；PDF 放在 public/downloads/。
+// 簡報要先填表才能下載：按鈕連到 JSM 索取表單（downloadForm），下載連結由信件寄出，檔案在 /download-center/。
+// 點擊追蹤沿用 Base.astro 的全站事件：索取按鈕帶 data-download-form，會送 download_form_click（material 是資料名稱），按鈕名稱用 data-track 指定。
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LinkCard from '../components/LinkCard.astro';
 import { url } from '../data/util';
+import { downloadForm } from '../data/site';
+import { downloadName } from '../data/downloads';
 import workshopImg from '../assets/rovo-workshop/editor.webp';
 import confluenceImg from '../assets/confluence-training/decisions.webp';
 import jiraImg from '../assets/jira-training/cover.webp';
@@ -22,8 +25,7 @@ const kits = [
     title: 'Rovo agent 工作坊：from zero to hero',
     text: '可以直接在公司內舉辦的工作坊教材。每個小組從一個重複的工作出發，照著八個步驟設計出自己的第一個 Rovo agent，最後帶走可以貼進 Rovo Studio 的 agent 藍圖。',
     facts: [['適合誰', 'Jira／Confluence 管理員、部門主管、內部推廣 AI 的負責人'], ['建議時間', '半天，約 3.5 小時'], ['簡報', '78 頁 PDF，約 8 MB']],
-    pdf: '/downloads/rovo-agent-workshop-slides.pdf',
-    dlTrack: '下載工作坊簡報 PDF（教育訓練資源）',
+    dlTrack: '索取工作坊簡報 PDF（教育訓練資源）',
     page: 'ai/rovo-agent-workshop/', pageLabel: '看工作坊完整教材', article: 'blog/rovo-agent-workshop-kit/',
     img: workshopImg, alt: 'Rovo Studio 的 agent 編輯畫面',
   },
@@ -32,9 +34,8 @@ const kits = [
     chip: 'Jira', accent: 'blue',
     title: 'Jira Best Practices 2 小時實戰課',
     text: '只教 Jira Standard 就能用的功能：工作項目、看板、工作流程、JQL、報表與自動化，加上 10 個每天都用的技巧，每個單元都有真實畫面與課堂練習。',
-    facts: [['適合誰', '新導入的團隊、想把進度追清楚的人、空間與看板管理員'], ['課程長度', '120 分鐘，9 個單元'], ['簡報', '91 頁 PDF，約 10 MB']],
-    pdf: '/downloads/jira-best-practices-slides.pdf',
-    dlTrack: '下載 Jira 實戰課簡報 PDF（教育訓練資源）',
+    facts: [['適合誰', '新導入的團隊、想把進度追清楚的人、空間與看板管理員'], ['課程長度', '120 分鐘，9 個單元'], ['簡報', '91 頁 PDF，約 8 MB']],
+    dlTrack: '索取 Jira 實戰課簡報 PDF（教育訓練資源）',
     page: 'products/jira/training/', pageLabel: '看課程大綱與單元', article: '',
     img: jiraImg, alt: 'Jira Best Practices 簡報封面',
   },
@@ -44,8 +45,7 @@ const kits = [
     title: 'Jira Premium 2 小時實戰課',
     text: '只講 Premium 才有的功能：Plans 跨團隊規劃、相依性與容量、情境模擬、核准流程、自訂入職，以及 Sandbox、Release tracks、IP 允許清單等六個管理員工具。',
     facts: [['適合誰', '要協調多個團隊的主管、Jira 與組織管理員'], ['課程長度', '120 分鐘，8 個單元'], ['簡報', '74 頁 PDF，約 4 MB']],
-    pdf: '/downloads/jira-premium-slides.pdf',
-    dlTrack: '下載 Jira Premium 實戰課簡報 PDF（教育訓練資源）',
+    dlTrack: '索取 Jira Premium 實戰課簡報 PDF（教育訓練資源）',
     page: 'products/jira/premium-training/', pageLabel: '看課程大綱與單元', article: '',
     img: premImg, alt: 'Jira Premium 實戰教育訓練簡報封面',
   },
@@ -55,8 +55,7 @@ const kits = [
     title: 'Confluence Best Practices 2 小時實戰課',
     text: '給所有 Confluence 使用者的入門到進階課程：空間架構、頁面寫作、10 個必學 Macro、白板、資料庫、知識管理與 Rovo AI，每個單元都有真實畫面與課堂練習。',
     facts: [['適合誰', '新導入的團隊、想把頁面寫得更好用的人、空間管理員'], ['課程長度', '120 分鐘，9 個單元'], ['簡報', '90 頁 PDF，約 3 MB']],
-    pdf: '/downloads/confluence-best-practices-slides.pdf',
-    dlTrack: '下載 Confluence 實戰課簡報 PDF（教育訓練資源）',
+    dlTrack: '索取 Confluence 實戰課簡報 PDF（教育訓練資源）',
     page: 'products/confluence/training/', pageLabel: '看課程大綱與單元', article: 'blog/confluence-best-practices-training/',
     img: confluenceImg, alt: 'Confluence 頁面上的決策與待辦 Macro',
   },
@@ -66,8 +65,7 @@ const kits = [
     title: 'Jira × Confluence 搭配使用 2 小時實戰課',
     text: '只講兩個產品一起用才有的功能：在頁面上顯示 Jira 工作、從文件直接建立工作、Jira 裡的 Docs 分頁、不用手動更新的報表，以及自動化與 Rovo，共 12 個整合點。',
     facts: [['適合誰', '兩個產品都在用的專案經理、開發團隊與空間管理員'], ['課程長度', '120 分鐘，8 個單元'], ['簡報', '83 頁 PDF，約 4 MB']],
-    pdf: '/downloads/jira-confluence-slides.pdf',
-    dlTrack: '下載 Jira × Confluence 實戰課簡報 PDF（教育訓練資源）',
+    dlTrack: '索取 Jira × Confluence 實戰課簡報 PDF（教育訓練資源）',
     page: 'products/jira/confluence-training/', pageLabel: '看課程大綱與單元', article: '',
     img: jxcImg, alt: 'Jira × Confluence 搭配使用實戰簡報封面',
   },
@@ -77,21 +75,20 @@ const kits = [
     title: 'Atlassian System of Work 簡介簡報',
     text: '向主管與跨部門團隊說明 Atlassian 協作方法論時使用：System of Work 是什麼、四大原則，以及 Atlassian 平台、Rovo 與 Teamwork Graph 如何支撐。',
     facts: [['適合誰', '要在內部介紹 Atlassian 協作方式的主管與推動者'], ['用途', '內部簡報、導入前的共識會議'], ['簡報', '15 頁 PDF，約 5 MB']],
-    pdf: '/downloads/atlassian-system-of-work-slides.pdf',
-    dlTrack: '下載 System of Work 簡介簡報 PDF（教育訓練資源）',
+    dlTrack: '索取 System of Work 簡介簡報 PDF（教育訓練資源）',
     page: 'blog/atlassian-system-of-work/', pageLabel: '讀完整介紹文章', article: '',
     img: sowImg, alt: 'Atlassian System of Work 文章封面',
   },
 ];
-const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira Standard、Jira Premium、Confluence、Jira × Confluence 2 小時實戰課與 System of Work 簡介，PDF 可直接下載，在公司內部上課使用。';
+const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>';
+const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira Standard、Jira Premium、Confluence、Jira × Confluence 2 小時實戰課與 System of Work 簡介，填寫公司信箱後寄送 PDF 下載連結，在公司內部上課使用。';
 ---
 <Base title="教育訓練資源下載：Rovo agent 工作坊、Jira 與 Confluence 實戰課簡報" description={desc} cta={false}>
   <section class="page-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>教育訓練資源下載</span></nav>
       <h1>教育訓練資源下載</h1>
-      <p>想在公司內部辦一場 Atlassian 教育訓練，可以直接使用這些教材。每一份都附簡報 PDF，以及說明課程流程的頁面。</p>
+      <p>想在公司內部辦一場 Atlassian 教育訓練，可以直接使用這些教材。每一份都附簡報 PDF，以及說明課程流程的頁面。簡報請填寫公司信箱索取，下載連結會寄到您的信箱，Gmail、Yahoo 等免費信箱不會收到。</p>
       <ul class="trn-jump">
         {kits.map((k) => (
           <li>
@@ -123,7 +120,7 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
               {k.facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
             </dl>
             <p class="trn__cta">
-              <a class="btn btn--primary" href={k.pdf} download data-track={k.dlTrack}><Fragment set:html={dlIcon} />下載簡報 PDF</a>
+              <a class="btn btn--primary" href={downloadForm(downloadName(k.key))} target="_blank" rel="noopener" data-download-form={downloadName(k.key)} data-track={k.dlTrack}><Fragment set:html={dlIcon} />索取簡報 PDF</a>
               <a class="btn btn--ghost" href={url(k.page)} data-track={`${k.pageLabel}（教育訓練資源）`}>{k.pageLabel}</a>
               {k.article && <a class="arrow-link trn__more" href={url(k.article)} data-track={`${k.title}：讀介紹文章（教育訓練資源）`}>讀介紹文章</a>}
             </p>

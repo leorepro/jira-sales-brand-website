@@ -1,16 +1,18 @@
 ---
 // 服務方案簡報索取：/sales-kit/。
-// 這一頁只介紹簡報內容，按鈕連到 JSM「聯絡鈦坦」入口網站的索取表單（contact.salesKitFormUrl）。
-// 對方填完公司信箱後，JSM Automation 會把 /sales-kit/download/ 的連結寄過去，檔案在那一頁下載。
-// 追蹤：按鈕帶 data-sales-kit-form，Base.astro 會送 sales_kit_form_click。
+// 這一頁只介紹簡報內容，按鈕連到 JSM「聯絡鈦坦」入口網站的索取表單（downloadForm，會把資料名稱帶進表單）。
+// 對方填完公司信箱後，JSM Automation 會把下載中心 /download-center/ 的連結寄過去，檔案在那一頁下載。
+// 追蹤：按鈕帶 data-download-form（資料名稱），Base.astro 會送 download_form_click。
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import LinkCard from '../../components/LinkCard.astro';
 import { url } from '../../data/util';
-import { contact } from '../../data/site';
+import { downloadForm } from '../../data/site';
+import { downloadName } from '../../data/downloads';
 import coverImg from '../../assets/sales-kit/cover.webp';
 
+const material = downloadName('sales-kit');
 const steps = [
   ['填寫表單', '留下姓名、公司名稱、職稱與公司信箱。'],
   ['收信', '我們會把下載連結寄到您填寫的信箱。'],
@@ -45,7 +47,7 @@ const desc = '索取鈦坦科技 Atlassian 一站式服務方案簡介：認識�
           <ol class="sk__steps">
             {steps.map(([t, d]) => (<li><b>{t}</b><span>{d}</span></li>))}
           </ol>
-          <a class="btn btn--dl3d" href={contact.salesKitFormUrl} target="_blank" rel="noopener" data-sales-kit-form data-track="填寫資料，索取簡報（服務方案檔案下載）">填寫資料，索取簡報</a>
+          <a class="btn btn--dl3d" href={downloadForm(material)} target="_blank" rel="noopener" data-download-form={material} data-track="填寫資料，索取簡報（服務方案檔案下載）">填寫資料，索取簡報</a>
           <small class="sk__note">請填寫公司信箱，Gmail、Yahoo 等免費信箱不會收到下載連結。您填寫的資料只用於寄送簡報與後續聯繫。</small>
         </div>
       </article>

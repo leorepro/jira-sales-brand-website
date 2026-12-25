@@ -17,9 +17,13 @@ export const contact = {
   phone: '02-7723-6686',
   phoneHref: 'tel:+886277236686',
   formUrl: 'https://gotica.io/jira_contact',
-  // 服務方案簡報索取表單（JSM「聯絡鈦坦」入口網站的請求類型）。填完後由 JSM Automation 把 /sales-kit/download/ 的連結寄到對方信箱。
-  salesKitFormUrl: 'https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464',
+  // 資料索取表單（JSM「聯絡鈦坦」入口網站的請求類型「索取資料下載」）。填完後由 JSM Automation 把下載中心 /download-center/ 的連結寄到對方信箱。
+  downloadFormUrl: 'https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464',
 };
+
+// 索取表單的連結：把資料名稱帶進表單的「想索取的資料」欄位（JSM 的 summary），工單標題就看得出 lead 是從哪份資料來的。
+// 新增可下載的資料時，名稱加在 src/data/downloads.ts，JSM 那邊不用再動。
+export const downloadForm = (material: string) => `${contact.downloadFormUrl}?summary=${encodeURIComponent(material)}`;
 
 export const categories = {
   cases: { label: '成功案例', path: 'cases', intro: '看看各產業的團隊，如何與鈦坦科技一起用 Atlassian 產品落實敏捷。', seoTitle: 'Jira 導入成功案例', seoDescription: '104 資訊科技、Appier、CoCo 都可、慈濟基金會、奧義賽博等企業，如何與鈦坦科技一起導入 Jira、Jira Service Management 與 Rovo，落實敏捷並提升協作效率。' },
@@ -101,10 +105,10 @@ export const resources: Resource[] = [
   {
     title: '教育訓練資源下載',
     topic: '教育訓練',
-    description: '免費下載 Rovo agent 工作坊、Jira、Confluence 四堂 2 小時實戰課與 System of Work 簡介的簡報 PDF，在公司內部上課使用。',
+    description: '免費索取 Rovo agent 工作坊、Jira、Confluence 四堂 2 小時實戰課與 System of Work 簡介的簡報 PDF，在公司內部上課使用。',
     path: 'training/',
     accent: 'purple',
-    cta: '查看並下載教材',
+    cta: '查看並索取教材',
   },
   {
     title: '服務方案檔案下載',

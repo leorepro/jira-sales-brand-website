@@ -112,7 +112,7 @@ Macro 單元排了 25 分鐘，是整堂課最長的一段，因為每天寫頁�
 
 ## 開始準備
 
-完整的課程大綱、每個單元的重點、10 個 Macro 的情境用法與回家作業，都在課程頁裡，簡報也可以直接下載：
+完整的課程大綱、每個單元的重點、10 個 Macro 的情境用法與回家作業，都在課程頁裡，簡報也可以在課程頁索取：
 
 <p><a class="btn btn--primary" href="/products/confluence/training/">打開 Confluence Best Practices 2 小時實戰課</a></p>
 

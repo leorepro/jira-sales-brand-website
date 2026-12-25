@@ -58,7 +58,7 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'always',
   // 404 頁與服務方案簡報的下載頁（只給信件裡的連結使用）不放進 sitemap
-  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) && !/\/sales-kit\/download\/?$/.test(page), serialize: sitemapItem })],
+  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) && !/\/(sales-kit\/download|download-center)\/?$/.test(page), serialize: sitemapItem })],
   markdown: { processor: satteri({ hastPlugins: [headingOrder] }) },
   // 小圖不要內嵌成 base64（跑馬燈會重複很多次，內嵌會讓 HTML 暴增）
   vite: { build: { assetsInlineLimit: 0 } },

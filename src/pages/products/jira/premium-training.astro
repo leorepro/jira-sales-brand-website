@@ -3,17 +3,20 @@
 // 給已經在用 Jira、想把 Premium 功能用起來的團隊與管理員：大綱、流程、8 個單元、六個管理員工具、回家作業，
 // 加上可下載的講師簡報（public/downloads/jira-premium-slides.pdf，74 頁）。
 // 版面與樣式沿用 Confluence／Jira 課程頁（.cft）；圖片是簡報頁面的輸出，放在 src/assets/jira-premium-training/。
-// 點擊追蹤沿用 Base.astro 的全站事件：下載 PDF 會送 file_download，其他按鈕用 data-track 指定名稱。
+// 點擊追蹤沿用 Base.astro 的全站事件：索取按鈕帶 data-download-form，會送 download_form_click，其他按鈕用 data-track 指定名稱。
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import LinkCard from '../../../components/LinkCard.astro';
-import { contact } from '../../../data/site';
+import { contact, downloadForm } from '../../../data/site';
+import { downloadName } from '../../../data/downloads';
 import { url } from '../../../data/util';
 import cover from '../../../assets/jira-premium-training/cover.webp';
 import workflow from '../../../assets/jira-premium-training/stage-gate.webp';
 
-const pdf = '/downloads/jira-premium-slides.pdf';
+// 簡報要先填表才能下載：按鈕連到 JSM 索取表單，下載連結由信件寄出（檔案在 /download-center/）。
+const material = downloadName('jira-premium');
+const formHref = downloadForm(material);
 
 const facts = [
   { k: '課程長度', v: '120 分鐘', d: '含中場休息 5 分鐘，可以排在半天的上午或下午。' },
@@ -111,7 +114,7 @@ const schema = [{
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 }];
 
-const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>';
 ---
 <Base title="Jira Premium 教育訓練：2 小時實戰課" exactTitle="Jira Premium 教育訓練｜免費下載 2 小時實戰課簡報｜GO Jira" description={desc} image={cover.src} schema={schema} cta={false}>
   <div class="cft tone-teamwork">
@@ -123,7 +126,7 @@ const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
         <h1>Jira Premium<br /><span class="cft-h1b">2 小時實戰課</span></h1>
         <p>鈦坦科技免費提供的 Jira Premium 教育訓練簡報，下載後就能在公司內自行進行教育訓練課程。2 小時只講 Premium 才有的功能：Plans 跨團隊規劃、相依性與容量、核准流程、自訂入職，以及 Sandbox、Release tracks、IP 允許清單等管理員工具。</p>
         <p class="cft-cta">
-          <a class="btn cft-dl" href={pdf} download data-track="下載 Jira Premium 課程簡報 PDF（頁首）"><Fragment set:html={dlIcon} />免費下載教育訓練簡報（PDF，4 MB）</a>
+          <a class="btn cft-dl" href={formHref} target="_blank" rel="noopener" data-download-form={material} data-track="索取 Jira Premium 課程簡報 PDF（頁首）"><Fragment set:html={dlIcon} />免費索取簡報（PDF，4 MB）</a>
           <a class="btn btn--ghost" href="#agenda" data-track="看課程大綱">看課程大綱</a>
         </p>
         <a class="arrow-link cft-ask" href={contact.formUrl} target="_blank" rel="noopener" data-track="預約 Jira Premium 教育訓練（頁首）">請講師到公司上課</a>
@@ -239,10 +242,10 @@ const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
       <div class="cft-deck reveal">
         <div>
           <span class="eyebrow">Slides</span>
-          <h2>免費下載教育訓練簡報</h2>
-          <p>由鈦坦科技免費提供，歡迎下載後在公司內自行上課。共 74 頁，16:9，照課程大綱的順序排好：開場與學習目標、Standard 與 Premium 的差異對照、8 個單元的重點與真實畫面、兩次課堂練習、導入 Premium 的建議順序、回家作業。講者介紹頁與講師聯絡方式留白，講師可以自行填寫。</p>
+          <h2>免費索取教育訓練簡報</h2>
+          <p>由鈦坦科技免費提供，填寫公司信箱後，下載連結會寄到您的信箱（Gmail、Yahoo 等免費信箱不會收到），歡迎下載後在公司內自行上課。共 74 頁，16:9，照課程大綱的順序排好：開場與學習目標、Standard 與 Premium 的差異對照、8 個單元的重點與真實畫面、兩次課堂練習、導入 Premium 的建議順序、回家作業。講者介紹頁與講師聯絡方式留白，講師可以自行填寫。</p>
         </div>
-        <a class="btn cft-dl" href={pdf} download data-track="下載 Jira Premium 課程簡報 PDF（簡報區）"><Fragment set:html={dlIcon} />免費下載教育訓練簡報（PDF，4 MB）</a>
+        <a class="btn cft-dl" href={formHref} target="_blank" rel="noopener" data-download-form={material} data-track="索取 Jira Premium 課程簡報 PDF（簡報區）"><Fragment set:html={dlIcon} />免費索取簡報（PDF，4 MB）</a>
       </div>
     </div>
   </section>
