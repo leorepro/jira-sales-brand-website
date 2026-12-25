@@ -141,6 +141,7 @@ draft: true               # 選填，true 時不會上架
 | `social_click`、`outbound_click` | 點社群連結、其他站外連結 |
 | `nav_click`、`internal_click` | 點頁首頁尾、內文與卡片的站內連結 |
 | `faq_open`、`filter_click`、`pagination_click`、`carousel_click`、`menu_click`、`tab_click` | 各種互動元件 |
+| `search` | Scope 字典頁（`/blog/atlassian-api-token-scopes/`）的搜尋框，停止輸入 1.2 秒後送出，參數 `search_term`（GA4 的建議事件，`search_term` 對應報表裡的「搜尋字詞」維度） |
 | `scroll_depth`、`scroll_50` | 捲動到 25 / 50 / 75 / 100% |
 | `page_read` | 讀完：捲到 75%（文章內頁看內文的 75%） |
 | `contact_copy`、`page_not_found` | 複製電話號碼、進到 404 頁 |

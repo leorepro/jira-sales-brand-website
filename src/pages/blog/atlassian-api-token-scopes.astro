@@ -1,0 +1,332 @@
+---
+// Scope 字典：Jira 與 Confluence 的 API token scope 中文對照，屬於「API 憑證系列」的參考頁。
+// 資料在 src/data/api-scopes.json（p 產品、t 類型、s scope 名稱、a 動作、c 分類、z 中文說明）。
+// 表格在建置時全部輸出，篩選與搜尋只切換顯示。
+// GA：篩選按鈕帶 data-filter → 全站的 filter_click；分類下拉選單另外送 filter_click；搜尋送 GA4 內建的 search（search_term）。
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { url } from '../../data/util';
+import scopes from '../../data/api-scopes.json';
+
+type Scope = { p: 'jira' | 'confluence'; t: string; s: string; a: string; c: string; z: string };
+const all = scopes as Scope[];
+const productName = { jira: 'Jira', confluence: 'Confluence' } as const;
+const actionName: Record<string, string> = { read: '檢視', write: '建立與更新', delete: '刪除', manage: '管理', import: '匯入', validate: '驗證', send: '發送', search: '搜尋', readonly: '唯讀下載' };
+const mainActions = ['read', 'write', 'delete', 'manage'];
+const count = (p: string) => all.filter((x) => x.p === p).length;
+
+// 依「產品｜分類」分組，Classic 常用排在各產品最前面
+const groups: { key: string; p: Scope['p']; c: string; rows: Scope[] }[] = [];
+for (const x of all) {
+  const key = `${x.p}|${x.c}`;
+  let g = groups.find((y) => y.key === key);
+  if (!g) groups.push((g = { key, p: x.p, c: x.c, rows: [] }));
+  g.rows.push(x);
+}
+const rank = (g: (typeof groups)[number]) => (g.p === 'jira' ? 0 : 2) + (g.c.startsWith('Classic') ? 0 : 1);
+groups.sort((a, b) => rank(a) - rank(b));
+const cats = [...new Set(groups.map((g) => g.c))];
+
+const series = [
+  { n: '1', label: '總覽篇', title: '三種 API 憑證怎麼選', slug: 'atlassian-api-credentials-1-overview' },
+  { n: '2', label: '使用者篇', title: '建立有 scope 的 API token 並呼叫 Jira REST API', slug: 'atlassian-api-credentials-2-user-api-token' },
+  { n: '3', label: '服務帳號篇', title: '用服務帳號取代綁定個人帳號的整合', slug: 'atlassian-api-credentials-3-service-account' },
+  { n: '4', label: '管理員篇', title: '組織 API key、Admin API 與全組織的 token 管控', slug: 'atlassian-api-credentials-4-admin-api-key' },
+];
+const title = 'Scope 字典：Jira 與 Confluence API token scope 中文對照';
+const description = `建立有 scope 的 Atlassian API token 時，Jira 有 ${count('jira')} 個 scope、Confluence 有 ${count('confluence')} 個。本頁依分類整理並附中文說明，可以搜尋或依產品、類型、動作篩選。`;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: abs(url('')) },
+      { '@type': 'ListItem', position: 2, name: '技術文章', item: abs(url('blog/')) },
+      { '@type': 'ListItem', position: 3, name: 'Scope 字典', item: abs(Astro.url.pathname) },
+    ],
+  },
+];
+---
+<Base title="Atlassian API token scope 中文對照：Jira 與 Confluence Scope 字典" description={description} schema={schema}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('blog/')}>技術文章</a><span>/</span><span>Scope 字典</span></nav>
+      <h1>{title}</h1>
+      <p>建立有 scope 的 API token 時，Jira 有 {count('jira')} 個 scope 可以選，Confluence 有 {count('confluence')} 個。這一頁把全部選項依分類整理，並附上中文說明，可以用搜尋或篩選找到需要的項目。</p>
+      <p class="sd-src">Scope 名稱取自 2026 年 12 月 25 日的「Create API token with scopes」畫面。中文說明由{site.company}整理；原廠可能隨時新增或調整 scope，請以實際畫面為準。</p>
+    </div>
+  </section>
+
+  <section class="section section--plain" id="scope-terms">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>先看懂畫面上的三個名詞</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card sd-term">
+          <span class="chip chip--purple">Scope</span>
+          <h3>這組 token 可以做的事</h3>
+          <p>每個 scope 是一項許可，例如「可以檢視工作項目」。token 只能執行已勾選的 scope 涵蓋的動作，一組 token 最多可以選 50 個。</p>
+        </div>
+        <div class="card sd-term">
+          <span class="chip chip--blue">Scope type</span>
+          <h3>許可的粗細</h3>
+          <p><strong>Classic</strong>：一個 scope 涵蓋一大類動作，數量少，原廠建議優先使用。</p>
+          <p><strong>Granular</strong>：一個 scope 只對應一種物件的一種動作。</p>
+        </div>
+        <div class="card sd-term">
+          <span class="chip chip--lime">Scope actions</span>
+          <h3>動作的種類</h3>
+          <p>Read 檢視、Write 建立與更新、Delete 刪除、Manage 管理設定、Import 匯入、Validate 驗證、Send 發送、Search 搜尋。</p>
+        </div>
+      </div>
+      <div class="sd-howto">
+        <div>
+          <h3>如何讀懂一個 scope 名稱</h3>
+          <p class="sd-name" aria-label="read:issue:jira 的讀法"><span><b>read</b><small>動作：檢視</small></span><i>:</i><span><b>issue</b><small>資源：工作項目</small></span><i>:</i><span><b>jira</b><small>產品：Jira</small></span></p>
+          <ul>
+            <li>Granular scope 的格式是「動作:資源:產品」，<code>read:issue:jira</code> 就是「檢視 Jira 的工作項目」。</li>
+            <li>資源名稱中有句點時，句點後面是子項目，例如 <code>issue.property</code> 是工作項目的屬性。</li>
+            <li>產品是 <code>jira-software</code> 的與看板、衝刺有關，<code>jira-service-management</code> 的與客服、維運有關。</li>
+            <li>Classic scope 的格式比較短，例如 <code>read:jira-work</code>。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>不知道從哪裡選起時</h3>
+          <ol>
+            <li>在 Scope type 篩選 Classic，先從 Classic 的讀取 scope 開始。</li>
+            <li>需要寫入時，再加上對應的 write scope。</li>
+            <li>Classic 無法涵蓋，或想把權限縮到最小時，才改用 Granular。</li>
+            <li>呼叫 API 遇到權限錯誤時，到原廠 REST API 文件查該端點需要的 scope 再補上。</li>
+          </ol>
+          <p>建立 token 的完整步驟見 <a href={url(`blog/${series[1].slug}/`)} data-track="Scope 字典：看使用者篇的建立步驟">使用者篇：{series[1].title}</a>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="scope-dict">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Scope 對照表</h2>
+      </div>
+      <div class="sd-filter" data-sd>
+        <label class="sd-search">
+          <span class="sr-only">搜尋 scope</span>
+          <input type="search" data-sd-q placeholder="搜尋 scope 名稱或中文說明，例如 留言、sprint、webhook" autocomplete="off" />
+        </label>
+        <div class="sd-row">
+          <span class="sd-label">產品</span>
+          <div class="sd-seg" role="group" aria-label="依產品篩選">
+            <button type="button" class="is-on" data-filter data-g="p" data-v="" data-track="產品：全部">全部</button>
+            <button type="button" data-filter data-g="p" data-v="jira" data-track="產品：Jira">Jira</button>
+            <button type="button" data-filter data-g="p" data-v="confluence" data-track="產品：Confluence">Confluence</button>
+          </div>
+          <span class="sd-label">類型</span>
+          <div class="sd-seg" role="group" aria-label="依類型篩選">
+            <button type="button" class="is-on" data-filter data-g="t" data-v="" data-track="類型：全部">全部</button>
+            <button type="button" data-filter data-g="t" data-v="Classic" data-track="類型：Classic">Classic</button>
+            <button type="button" data-filter data-g="t" data-v="Granular" data-track="類型：Granular">Granular</button>
+          </div>
+        </div>
+        <div class="sd-row">
+          <span class="sd-label">動作</span>
+          <div class="sd-seg" role="group" aria-label="依動作篩選">
+            <button type="button" class="is-on" data-filter data-g="a" data-v="" data-track="動作：全部">全部</button>
+            <button type="button" data-filter data-g="a" data-v="read" data-track="動作：檢視">檢視 read</button>
+            <button type="button" data-filter data-g="a" data-v="write" data-track="動作：建立與更新">建立與更新 write</button>
+            <button type="button" data-filter data-g="a" data-v="delete" data-track="動作：刪除">刪除 delete</button>
+            <button type="button" data-filter data-g="a" data-v="manage" data-track="動作：管理">管理 manage</button>
+            <button type="button" data-filter data-g="a" data-v="other" data-track="動作：其他">其他</button>
+          </div>
+        </div>
+        <div class="sd-row">
+          <label class="sd-label" for="sd-cat">分類</label>
+          <select id="sd-cat" data-sd-cat>
+            <option value="">全部分類</option>
+            {cats.map((c) => <option value={c}>{c}</option>)}
+          </select>
+          <span class="sd-count" aria-live="polite">顯示 <strong data-sd-count>{all.length}</strong> 個，共 {all.length} 個</span>
+          <button type="button" class="sd-clear" data-filter data-sd-clear data-track="清除篩選" hidden>清除篩選</button>
+        </div>
+      </div>
+
+      <p class="sd-empty" data-sd-empty hidden>找不到符合條件的 scope，請調整搜尋文字或篩選條件。</p>
+
+      {groups.map((g) => (
+        <div class="sd-group" data-sd-group data-p={g.p} data-c={g.c}>
+          <h3>{productName[g.p]}｜{g.c}<small><span data-sd-gcount>{g.rows.length}</span> 個</small></h3>
+          <div class="sd-tw">
+            <table>
+              <thead><tr><th>Scope</th><th>類型</th><th>動作</th><th>中文說明</th></tr></thead>
+              <tbody>
+                {g.rows.map((x) => (
+                  <tr data-t={x.t} data-a={mainActions.includes(x.a) ? x.a : 'other'} data-q={`${x.s} ${x.z} ${x.c}`.toLowerCase()}>
+                    <td><code>{x.s}</code></td>
+                    <td><span class={`sd-ty sd-ty--${x.t.toLowerCase()}`}>{x.t === 'Other' ? '其他' : x.t}</span></td>
+                    <td>{actionName[x.a] ?? x.a}</td>
+                    <td>{x.z}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--plain" id="scope-series">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>API 憑證系列文章</h2>
+        <p>這一頁是系列的參考資料。四篇文章分別說明三種憑證的選擇方式、建立步驟與管理做法。</p>
+      </div>
+      <div class="grid grid--2">
+        {series.map((a) => (
+          <a class="card sd-post" href={url(`blog/${a.slug}/`)} data-track={`API 憑證系列：${a.n} ${a.label}`}>
+            <span class="chip">{a.n}　{a.label}</span>
+            <h3>{a.title}</h3>
+            <span class="arrow-link" style="margin-top:auto">閱讀文章</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sd-src { font-size: 0.92rem !important; color: var(--muted); margin-top: 1.25rem !important; }
+  .sd-term { gap: 0.4rem; }
+  .sd-term .chip { align-self: flex-start; }
+  .sd-term h3 { font-size: 1.2rem; margin: 0.9rem 0 0.3rem; }
+  .sd-term p { margin: 0 0 0.5rem; font-size: 0.98rem; }
+  .sd-howto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+  .sd-howto h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+  .sd-howto ul, .sd-howto ol { padding-left: 1.3em; }
+  .sd-howto li { margin-bottom: 0.55em; }
+  .sd-howto a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .sd-howto code, .sd-tw code { font-family: var(--mono); background: var(--pill); padding: 0.1em 0.4em; border-radius: 5px; font-size: 0.88em; }
+  .sd-name { display: flex; align-items: stretch; gap: 0.5rem; margin: 0 0 1.25rem; }
+  .sd-name span { flex: 1; border: 2px solid var(--blue); border-radius: 12px; padding: 0.6rem 0.8rem; background: #fff; display: flex; flex-direction: column; }
+  .sd-name b { font-family: var(--mono); font-size: 1.05rem; }
+  .sd-name small { color: var(--muted); font-size: 0.82rem; }
+  .sd-name i { align-self: center; font-style: normal; font-weight: 800; color: var(--blue); }
+
+  .sd-filter { position: sticky; top: var(--sd-top, 72px); z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.25rem; display: grid; gap: 0.75rem; box-shadow: 0 8px 24px -18px rgba(16, 18, 20, 0.35); margin-bottom: 1.5rem; }
+  .sd-search input { width: 100%; font: inherit; font-size: 1rem; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+  .sd-search input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .sd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+  .sd-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  .sd-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; background: var(--pill); padding: 4px; border-radius: 999px; margin-right: 0.5rem; }
+  .sd-seg button { border: 0; background: none; border-radius: 999px; padding: 0.35rem 0.85rem; font: inherit; font-size: 0.9rem; font-weight: 500; color: var(--ink); cursor: pointer; }
+  .sd-seg button:hover { background: #e2e3e6; }
+  .sd-seg button.is-on { background: var(--ink); color: #fff; }
+  .sd-filter select { font: inherit; font-size: 0.92rem; padding: 0.4rem 0.7rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); max-width: 100%; }
+  .sd-count { margin-left: auto; font-size: 0.9rem; color: var(--muted); }
+  .sd-clear { border: 0; background: none; font: inherit; font-size: 0.9rem; color: var(--link); text-decoration: underline; cursor: pointer; padding: 0; }
+  .sd-clear[hidden], .sd-group[hidden], .sd-empty[hidden] { display: none; }
+  .sd-empty { background: #fff; border: 1px dashed var(--line); border-radius: 14px; padding: 2rem; text-align: center; }
+
+  .sd-group { margin-top: 2rem; }
+  .sd-group h3 { font-size: 1.2rem; display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.7rem; }
+  .sd-group h3 small { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+  .sd-tw { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+  .sd-tw table { width: 100%; border-collapse: collapse; font-size: 0.94rem; table-layout: fixed; min-width: 640px; }
+  .sd-tw th, .sd-tw td { padding: 0.6rem 0.9rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  .sd-tw th { font-size: 0.8rem; color: var(--muted); font-weight: 600; background: var(--sunken); }
+  .sd-tw th:nth-child(1) { width: 38%; }
+  .sd-tw th:nth-child(2) { width: 12%; }
+  .sd-tw th:nth-child(3) { width: 14%; }
+  .sd-tw tbody tr:last-child td { border-bottom: 0; }
+  .sd-ty { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--pill); color: var(--ink-2); }
+  .sd-ty--classic { background: #e9f2ff; color: #0c44a8; }
+
+  .sd-post { gap: 0.6rem; text-decoration: none; color: inherit; }
+  .sd-post .chip { align-self: flex-start; }
+  .sd-post h3 { font-size: 1.2rem; margin: 0.4rem 0 1rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    .sd-howto { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .sd-filter { position: static; }
+    .sd-count { margin-left: 0; width: 100%; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-sd]');
+  if (root) {
+    const state: Record<'p' | 't' | 'a' | 'c' | 'q', string> = { p: '', t: '', a: '', c: '', q: '' };
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-sd-group]')];
+    const countEl = root.querySelector<HTMLElement>('[data-sd-count]')!;
+    const clearBtn = root.querySelector<HTMLElement>('[data-sd-clear]')!;
+    const emptyEl = document.querySelector<HTMLElement>('[data-sd-empty]')!;
+    const cat = root.querySelector<HTMLSelectElement>('[data-sd-cat]')!;
+    const input = root.querySelector<HTMLInputElement>('[data-sd-q]')!;
+    const send = (event: string, data: Record<string, string>) => (window as any).gtag?.('event', event, { ...data, page_path: location.pathname });
+
+    const apply = () => {
+      let shown = 0;
+      for (const g of groups) {
+        const groupOk = (!state.p || g.dataset.p === state.p) && (!state.c || g.dataset.c === state.c);
+        let n = 0;
+        g.querySelectorAll<HTMLElement>('tbody tr').forEach((r) => {
+          const ok = groupOk && (!state.t || r.dataset.t === state.t) && (!state.a || r.dataset.a === state.a) && (!state.q || (r.dataset.q || '').includes(state.q));
+          r.hidden = !ok;
+          if (ok) n++;
+        });
+        g.hidden = n === 0;
+        g.querySelector('[data-sd-gcount]')!.textContent = String(n);
+        shown += n;
+      }
+      countEl.textContent = String(shown);
+      emptyEl.hidden = shown > 0;
+      clearBtn.hidden = !(state.p || state.t || state.a || state.c || state.q);
+      root.querySelectorAll<HTMLElement>('[data-g]').forEach((b) => b.classList.toggle('is-on', state[b.dataset.g as 'p' | 't' | 'a'] === (b.dataset.v || '')));
+      // 分類選單只留下目前產品有的分類
+      const has = new Set(groups.filter((g) => !state.p || g.dataset.p === state.p).map((g) => g.dataset.c));
+      [...cat.options].forEach((o) => { o.hidden = o.disabled = !!o.value && !has.has(o.value); });
+    };
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('button');
+      if (!b) return;
+      if (b.hasAttribute('data-sd-clear')) {
+        state.p = state.t = state.a = state.c = state.q = '';
+        cat.value = '';
+        input.value = '';
+      } else if (b.dataset.g) {
+        state[b.dataset.g as 'p' | 't' | 'a'] = b.dataset.v || '';
+        // 換產品後，原本選的分類如果不在新產品裡就清掉
+        if (b.dataset.g === 'p' && state.c && !groups.some((g) => g.dataset.c === state.c && (!state.p || g.dataset.p === state.p))) { state.c = ''; cat.value = ''; }
+      }
+      apply();
+    });
+    cat.addEventListener('change', () => {
+      state.c = cat.value;
+      apply();
+      send('filter_click', { click_text: `分類：${cat.value || '全部'}`, click_area: 'scope-dict' });
+    });
+    // 搜尋：停止輸入 1.2 秒後送一次 GA4 內建的 search 事件（同一個字不重複送）
+    let timer = 0;
+    let lastSent = '';
+    input.addEventListener('input', () => {
+      state.q = input.value.trim().toLowerCase();
+      apply();
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (state.q.length < 2 || state.q === lastSent) return;
+        lastSent = state.q;
+        send('search', { search_term: state.q, click_area: 'scope-dict' });
+      }, 1200);
+    });
+
+    // 篩選列黏在頁首下方
+    const header = document.querySelector<HTMLElement>('.header');
+    const setTop = () => document.documentElement.style.setProperty('--sd-top', `${(header?.offsetHeight || 64) + 8}px`);
+    setTop();
+    addEventListener('resize', setTop);
+  }
+</script>
