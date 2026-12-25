@@ -1,0 +1,109 @@
+---
+// 服務方案檔案下載：/sales-kit/。
+// 提供「Atlassian x Titansoft Sales Kit」簡報的 PDF 與 PowerPoint 兩種格式，檔案放在 public/downloads/，不再連到外部雲端硬碟。
+// 點擊追蹤沿用 Base.astro 的全站事件：下載 PDF 或 PPTX 都會送 file_download（帶 file_name、file_extension），按鈕名稱用 data-track 指定。
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { url } from '../data/util';
+import coverImg from '../assets/sales-kit/cover.webp';
+
+const files = [
+  { ext: 'PDF', href: '/downloads/atlassian-titansoft-sales-kit.pdf', label: '下載 PDF', note: '適合直接閱讀與轉寄', size: '約 17 MB', track: '下載服務方案簡報 PDF（服務方案檔案下載）', primary: true },
+  { ext: 'PowerPoint', href: '/downloads/atlassian-titansoft-sales-kit.pptx', label: '下載 PowerPoint', note: '每頁為圖片，適合在會議中播放', size: '約 18 MB', track: '下載服務方案簡報 PowerPoint（服務方案檔案下載）', primary: false },
+];
+const parts = [
+  ['認識鈦坦科技', '我們是誰、團隊有哪些人。'],
+  ['Atlassian 平台與產品', 'System of Work、五組 Collection，以及 Jira、Confluence、Rovo 等產品各自能做的事。'],
+  ['服務內容與客戶案例', '授權訂購與專家服務、Data Center 與 Opsgenie 遷移服務，以及客戶實際的使用方式。'],
+  ['下一步', '從需求訪談開始的合作流程與聯絡方式。'],
+];
+const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+const desc = '下載鈦坦科技 Atlassian 一站式服務方案簡介：認識鈦坦科技、Atlassian 平台與產品、服務內容與客戶案例，提供 PDF 與 PowerPoint 兩種格式，方便帶回團隊內部討論。';
+---
+<Base title="服務方案檔案下載：鈦坦科技 Atlassian 一站式服務方案簡介" description={desc} cta={false}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>服務方案檔案下載</span></nav>
+      <h1>服務方案檔案下載</h1>
+      <p>鈦坦科技 Atlassian 一站式服務方案簡介，共 34 頁。提供 PDF 與 PowerPoint 兩種格式，可以直接下載，帶回團隊內部討論。</p>
+    </div>
+  </section>
+  <section class="section" id="sales_kit">
+    <div class="wrap">
+      <article class="sk reveal">
+        <div class="sk__img">
+          <Image src={coverImg} alt="Atlassian × 鈦坦科技服務方案簡報封面" widths={[640, 1280]} sizes="(max-width: 860px) 100vw, 560px" />
+        </div>
+        <div class="sk__body">
+          <span class="sk__chip">銷售資料</span>
+          <h2>Atlassian × 鈦坦科技 服務方案簡介</h2>
+          <p>第一次了解鈦坦科技與 Atlassian 產品時使用的簡報。每個產品一頁，並附上官網對應頁面的連結，方便會後查閱。</p>
+          <ul class="sk__files">
+            {files.map((f) => (
+              <li>
+                <a class={`btn ${f.primary ? 'btn--primary' : 'btn--ghost'}`} href={f.href} download data-track={f.track}><Fragment set:html={dlIcon} />{f.label}</a>
+                <small>{f.note}・{f.size}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section section--sunken">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">簡報內容</span>
+        <h2>這份簡報有什麼</h2>
+      </div>
+      <ol class="sk-parts">
+        {parts.map(([t, d], i) => (
+          <li class="reveal"><b>{String(i + 1).padStart(2, '0')}</b><h3>{t}</h3><p>{d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">延伸閱讀</span>
+        <h2>看完簡報之後</h2>
+        <p>想了解更多細節，可以從這些內容接著看。</p>
+      </div>
+      <div class="linkcards">
+        <LinkCard title="客戶案例" path="cases/" label="看客戶案例" />
+        <LinkCard title="價格試算" path="pricing-calculator/" label="試算授權費用" />
+        <LinkCard title="教育訓練資源下載" path="training/" label="查看並下載教材" />
+      </div>
+    </div>
+  </section>
+  <CtaBand title="想進一步討論導入需求？" />
+</Base>
+
+<style>
+  .sk { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .sk__img { background: #fff; border-right: 1px solid var(--line); display: flex; align-items: center; }
+  .sk__img :global(img) { width: 100%; height: auto; display: block; }
+  .sk__body { padding: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .sk__chip { display: inline-block; background: #e9f2fe; color: #1558bc; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.25rem 0.7rem; border-radius: 6px; }
+  .sk__body h2 { font-size: clamp(1.35rem, 2.3vw, 1.7rem); margin: 0.8rem 0 0.6rem; }
+  .sk__body > p { margin: 0; }
+  .sk__files { list-style: none; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); width: 100%; display: grid; gap: 0.9rem; }
+  .sk__files li { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1rem; }
+  .sk__files .btn { min-width: 13.5rem; justify-content: center; padding: 0.75rem 1.3rem; font-size: 0.98rem; }
+  .sk__files small { font-size: 0.88rem; color: var(--muted); }
+  .sk-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .sk-parts li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.5rem; }
+  .sk-parts b { display: block; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; color: #1868db; }
+  .sk-parts h3 { font-size: 1.1rem; margin: 0.5rem 0 0.4rem; }
+  .sk-parts p { margin: 0; font-size: 0.95rem; color: var(--ink-2, var(--ink)); }
+  @media (max-width: 960px) { .sk-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .sk { grid-template-columns: minmax(0, 1fr); }
+    .sk__img { border-right: 0; border-bottom: 1px solid var(--line); }
+    .sk__files .btn { width: 100%; }
+  }
+  @media (max-width: 520px) { .sk-parts { grid-template-columns: minmax(0, 1fr); } }
+</style>

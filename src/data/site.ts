@@ -107,8 +107,9 @@ export const resources: Resource[] = [
   {
     title: '服務方案檔案下載',
     topic: '銷售資料',
-    description: '下載鈦坦科技 Atlassian 一站式服務方案簡介，帶回團隊內部討論。',
-    url: 'https://gotica.io/jira_saleskit',
+    description: '下載鈦坦科技 Atlassian 一站式服務方案簡介，提供 PDF 與 PowerPoint 兩種格式，帶回團隊內部討論。',
+    path: 'sales-kit/',
+    cta: '查看並下載簡報',
     accent: 'yellow',
   },
   // ↓ 預留位置：有新的專題網站時，把 status 拿掉並補上 url 即可。

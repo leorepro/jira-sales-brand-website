@@ -49,6 +49,7 @@ export const GET: APIRoute = async ({ site }) => {
     link('Jira Premium 教育訓練：免費 2 小時實戰課簡報', abs(url('products/jira/premium-training/')), '鈦坦科技免費提供的 Jira Premium 教育訓練簡報：Plans 跨團隊規劃、相依性、容量與情境、核准流程、自訂入職與六個管理員工具，74 頁簡報 PDF 免費下載'),
     link('Jira × Confluence 教育訓練：免費 2 小時實戰課簡報', abs(url('products/jira/confluence-training/')), '鈦坦科技免費提供的 Jira × Confluence 搭配使用教育訓練簡報：Jira 巨集、從文件建立工作、Docs 分頁、即時進度報告、自動化與 Rovo，共 12 個整合點，83 頁簡報 PDF 免費下載'),
     link('教育訓練資源下載', abs(url('training/')), '鈦坦科技免費提供的教育訓練簡報下載：Rovo agent 工作坊、Jira Standard、Jira Premium、Confluence、Jira × Confluence 2 小時實戰課、Atlassian System of Work 簡介'),
+    link('服務方案檔案下載', abs(url('sales-kit/')), '鈦坦科技 Atlassian 一站式服務方案簡介，提供 PDF 與 PowerPoint 兩種格式下載：認識鈦坦科技、Atlassian 平台與產品、服務內容與客戶案例。'),
     link('Confluence 範本總覽', abs(url(cfPaths.templates)), '會議紀錄、專案計畫、PRD、SOP 等範本，附繁體中文說明與使用方式'),
     ...cfTemplates.map((t) => link(t.name, abs(url(cfPaths.template(t.slug))), t.summary)),
     '',

@@ -30,7 +30,7 @@ author: "新加坡商鈦坦科技"
 
 ## 延伸資源
 
-- [專題資源](../../resources/)：Rovo 企業 AI、Rovo 實戰課程、Opsgenie 遷移指南、Atlassian Guard 資安指南、Teamwork Graph CLI 等專題網站，以及服務方案檔案下載
+- [專題資源](../../resources/)：Rovo 企業 AI、Rovo 實戰課程、Opsgenie 遷移指南、Atlassian Guard 資安指南、Teamwork Graph CLI 等專題網站，以及[服務方案檔案下載](../../sales-kit/)
 - 頁尾的「Atlassian 服務狀態」連結：想確認 Jira、Confluence 等雲端服務現在是否正常，可以直接到 Atlassian 官方的 [Status 頁面](https://status.atlassian.com/) 查詢
 
 ## 接下來
