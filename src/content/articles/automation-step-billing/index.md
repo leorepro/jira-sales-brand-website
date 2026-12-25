@@ -10,6 +10,15 @@ author: "Leo Chiang"
 ---
 
 <p style="margin: 0.25rem 0 0.6rem"><a class="btn btn--dl3d" href="https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464?summary=Automation%20%E6%AD%A5%E6%95%B8%E8%A8%88%E8%B2%BB%E7%AE%A1%E7%90%86%E5%93%A1%E6%8C%87%E5%8D%97" target="_blank" rel="noopener" data-download-form="Automation 步數計費管理員指南" data-track="索取 Automation 步數計費管理員指南 PDF（計費新制文章）"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>免費索取 Automation 步數計費管理員指南（PDF，15 頁，3 MB）</a></p>
+<p style="margin: 0 0 0.5rem; font-size: 0.95rem"><strong>這份 15 頁的白皮書整理了：</strong></p>
+<ul style="margin: 0 0 1rem; font-size: 0.95rem">
+<li>步數計算規則：觸發、條件、動作、分支各算幾步，哪五種元件不計步</li>
+<li>各產品、各方案的每月步數額度對照表，以及超額後的兩種結果</li>
+<li>實測才知道的四件事，例如沒有執行動作的流程是 0 步</li>
+<li>管理員的盤點流程：用原廠內建的四個畫面找出用量最高與壞掉的流程，附實際站台截圖</li>
+<li>8 組「錯誤／正確」寫法逐組對照，單次執行可少 1 到 5 步</li>
+<li>分三階段的導入建議，以及管理員與流程擁有者各一份檢查清單</li>
+</ul>
 <p style="margin: 0 0 2.25rem; font-size: 0.9rem; color: var(--muted)">填寫公司信箱後，下載連結會寄到您的信箱。Gmail、Yahoo 等免費信箱不會收到。</p>
 
 自 2026 年 12 月 3 日起，Atlassian Cloud 的 Automation 用量改以「步驟（step）」計算，額度由整個組織共用，Enterprise 方案也不再是無限量。
