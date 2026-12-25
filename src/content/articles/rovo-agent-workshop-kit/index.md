@@ -1,7 +1,7 @@
 ---
 title: "[實務指南] Rovo agent: from zero to hero，在公司內辦一場 Rovo agent 工作坊的完整教材"
 seoTitle: "Rovo agent 工作坊教材：from zero to hero"
-description: "想讓團隊開始用 Rovo agent，最快的方法是辦一場半天的工作坊。這套教材包含行前清單、可下載的投影簡報、3.5 小時流程表、八個步驟的主持人提示、架構圖與 Rovo Studio 截圖，參加者最後帶走可貼進 Studio 的 agent 藍圖。"
+description: "想讓團隊開始用 Rovo agent，最快的方法是辦一場半天的工作坊。這套教材包含行前清單、可索取的投影簡報、3.5 小時流程表、八個步驟的主持人提示、架構圖與 Rovo Studio 截圖，參加者最後帶走可貼進 Studio 的 agent 藍圖。"
 category: blog
 date: 2026-12-18
 cover: ./cover.webp

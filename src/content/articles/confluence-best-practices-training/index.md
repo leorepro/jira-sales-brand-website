@@ -1,5 +1,5 @@
 ---
-title: "[實務指南] Confluence 教育訓練怎麼上？免費下載 2 小時實戰課簡報，10 個必學 Macro 一次學會"
+title: "[實務指南] Confluence 教育訓練怎麼上？免費索取 2 小時實戰課簡報，10 個必學 Macro 一次學會"
 seoTitle: "Confluence 教育訓練：免費 2 小時實戰課簡報與 10 個必學 Macro"
 description: "鈦坦科技免費提供 Confluence Best Practices 2 小時實戰課：9 個單元從空間架構、頁面寫作、10 個必學 Macro、白板、資料庫、知識管理到 Rovo AI，附課程大綱、課堂練習與回家作業，90 頁簡報 PDF 下載後就能在公司內自行上課。"
 category: blog
@@ -11,9 +11,9 @@ author: "鈦坦科技｜你的 Jira 神隊友"
 
 很多團隊導入 Confluence 之後，會遇到同樣的情況：頁面越來越多，卻越來越難找；會議紀錄寫了，待辦事項還是沒人追；每個人寫頁面的方式都不一樣。問題通常不在工具，而在於大家沒有一起學過「怎麼用才好用」。
 
-所以我們把一堂 2 小時的 Confluence 實戰課整理成一份完整的教育訓練簡報，免費提供下載。公司內負責推動 Confluence 的人，照著簡報就能自己帶一堂課。
+所以我們把一堂 2 小時的 Confluence 實戰課整理成一份完整的教育訓練簡報，免費提供索取。公司內負責推動 Confluence 的人，照著簡報就能自己帶一堂課。
 
-<p><a class="btn btn--primary" href="/products/confluence/training/">看課程大綱與下載簡報</a></p>
+<p><a class="btn btn--primary" href="/products/confluence/training/">看課程大綱與索取簡報</a></p>
 
 ## 這份教材包含什麼
 
