@@ -1,0 +1,67 @@
+---
+// 服務方案簡報下載：/sales-kit/download/。
+// 只給 JSM 寄出的信件連結使用：不放進導覽、sitemap 與 llms.txt，並設 noindex。
+// 檔案放在 public/downloads/；下載 PDF 或 PPTX 會送 file_download（帶 file_name、file_extension），按鈕名稱用 data-track 指定。
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { url } from '../../data/util';
+import coverImg from '../../assets/sales-kit/cover.webp';
+
+const files = [
+  { ext: 'PDF', href: '/downloads/atlassian-titansoft-sales-kit.pdf', label: '下載 PDF', note: '適合直接閱讀與轉寄', size: '約 17 MB', track: '下載服務方案簡報 PDF（服務方案檔案下載）', primary: true },
+  { ext: 'PowerPoint', href: '/downloads/atlassian-titansoft-sales-kit.pptx', label: '下載 PowerPoint', note: '每頁為圖片，適合在會議中播放', size: '約 18 MB', track: '下載服務方案簡報 PowerPoint（服務方案檔案下載）', primary: false },
+];
+const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+---
+<Base title="下載服務方案簡報" description="鈦坦科技 Atlassian 一站式服務方案簡介的下載頁。" cta={false} noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('sales-kit/')}>服務方案檔案下載</a><span>/</span><span>下載</span></nav>
+      <h1>感謝您的索取，簡報在這裡</h1>
+      <p>Atlassian × 鈦坦科技服務方案簡介，共 34 頁。請選擇需要的格式下載。</p>
+    </div>
+  </section>
+  <section class="section" id="sales_kit_download">
+    <div class="wrap">
+      <article class="sk reveal">
+        <div class="sk__img">
+          <Image src={coverImg} alt="Atlassian × 鈦坦科技服務方案簡報封面" widths={[640, 1280]} sizes="(max-width: 860px) 100vw, 560px" />
+        </div>
+        <div class="sk__body">
+          <span class="sk__chip">銷售資料</span>
+          <h2>Atlassian × 鈦坦科技 服務方案簡介</h2>
+          <p>第一次了解鈦坦科技與 Atlassian 產品時使用的簡報。每個產品一頁，並附上官網對應頁面的連結，方便會後查閱。</p>
+          <ul class="sk__files">
+            {files.map((f) => (
+              <li>
+                <a class={`btn ${f.primary ? 'btn--primary' : 'btn--ghost'}`} href={f.href} download data-track={f.track}><Fragment set:html={dlIcon} />{f.label}</a>
+                <small>{f.note}・{f.size}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+  <CtaBand title="看完簡報，想進一步討論導入需求？" />
+</Base>
+
+<style>
+  .sk { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .sk__img { background: #fff; border-right: 1px solid var(--line); display: flex; align-items: center; }
+  .sk__img :global(img) { width: 100%; height: auto; display: block; }
+  .sk__body { padding: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .sk__chip { display: inline-block; background: #e9f2fe; color: #1558bc; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.25rem 0.7rem; border-radius: 6px; }
+  .sk__body h2 { font-size: clamp(1.35rem, 2.3vw, 1.7rem); margin: 0.8rem 0 0.6rem; }
+  .sk__body > p { margin: 0; }
+  .sk__files { list-style: none; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); width: 100%; display: grid; gap: 0.9rem; }
+  .sk__files li { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1rem; }
+  .sk__files .btn { min-width: 13.5rem; justify-content: center; padding: 0.75rem 1.3rem; font-size: 0.98rem; }
+  .sk__files small { font-size: 0.88rem; color: var(--muted); }
+  @media (max-width: 860px) {
+    .sk { grid-template-columns: minmax(0, 1fr); }
+    .sk__img { border-right: 0; border-bottom: 1px solid var(--line); }
+    .sk__files .btn { width: 100%; }
+  }
+</style>
