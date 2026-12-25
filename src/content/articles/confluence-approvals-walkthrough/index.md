@@ -15,7 +15,7 @@ author: "Leo Chiang"
 - 有人回了「OK」之後，作者又改了內容，**被核准的到底是哪一版**沒有人說得清楚。
 - 稽核或交接時，找不到誰在什麼時間同意了什麼。
 
-這篇文章用一次實機操作，示範 Confluence Cloud 內建的 Approvals：讓「隱私權政策（官網改版 v2.0）」這份文件必須經過指定核准者同意才能發佈，並把核准紀錄留在頁面上。
+這篇文章用一次實機操作，示範 Confluence Cloud 內建的 Approvals：讓文件必須經過指定核准者同意才能發佈，並把核准紀錄留在頁面上。
 
 > 使用前提：依 Atlassian 官方文件，Approvals 提供給 Confluence Cloud **Premium 與 Enterprise** 方案，而且目前只支援頁面（Page），不支援 Blog、Live Doc 與 Whiteboard。空間設定裡如果看不到「Status and approvals」，請先確認站台的方案。
 
