@@ -452,6 +452,7 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .filter--admin { --fc: #4d7a16; }
 .filter--faq { --fc: #b65c02; }
 .filter--event { --fc: #c8326a; }
+.filter--prod { --fc: var(--ink); }
 .filter[class*='filter--'] .filter__count { background: color-mix(in srgb, var(--fc) 14%, transparent); color: var(--fc); }
 .filter[class*='filter--']:hover { background: color-mix(in srgb, var(--fc) 12%, transparent); }
 .filter[class*='filter--'][aria-pressed='true'] { background: var(--fc); color: #fff; }
