@@ -1,17 +1,20 @@
 ---
-// 服務方案檔案下載：/sales-kit/。
-// 提供「Atlassian x Titansoft Sales Kit」簡報的 PDF 與 PowerPoint 兩種格式，檔案放在 public/downloads/，不再連到外部雲端硬碟。
-// 點擊追蹤沿用 Base.astro 的全站事件：下載 PDF 或 PPTX 都會送 file_download（帶 file_name、file_extension），按鈕名稱用 data-track 指定。
+// 服務方案簡報索取：/sales-kit/。
+// 這一頁只介紹簡報內容，按鈕連到 JSM「聯絡鈦坦」入口網站的索取表單（contact.salesKitFormUrl）。
+// 對方填完公司信箱後，JSM Automation 會把 /sales-kit/download/ 的連結寄過去，檔案在那一頁下載。
+// 追蹤：按鈕帶 data-sales-kit-form，Base.astro 會送 sales_kit_form_click。
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import CtaBand from '../components/CtaBand.astro';
-import LinkCard from '../components/LinkCard.astro';
-import { url } from '../data/util';
-import coverImg from '../assets/sales-kit/cover.webp';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import LinkCard from '../../components/LinkCard.astro';
+import { url } from '../../data/util';
+import { contact } from '../../data/site';
+import coverImg from '../../assets/sales-kit/cover.webp';
 
-const files = [
-  { ext: 'PDF', href: '/downloads/atlassian-titansoft-sales-kit.pdf', label: '下載 PDF', note: '適合直接閱讀與轉寄', size: '約 17 MB', track: '下載服務方案簡報 PDF（服務方案檔案下載）', primary: true },
-  { ext: 'PowerPoint', href: '/downloads/atlassian-titansoft-sales-kit.pptx', label: '下載 PowerPoint', note: '每頁為圖片，適合在會議中播放', size: '約 18 MB', track: '下載服務方案簡報 PowerPoint（服務方案檔案下載）', primary: false },
+const steps = [
+  ['填寫表單', '留下姓名、公司名稱、職稱與公司信箱。'],
+  ['收信', '我們會把下載連結寄到您填寫的信箱。'],
+  ['下載簡報', '打開信裡的連結，選擇 PDF 或 PowerPoint。'],
 ];
 const parts = [
   ['認識鈦坦科技', '我們是誰、團隊有哪些人。'],
@@ -19,15 +22,14 @@ const parts = [
   ['服務內容與客戶案例', '授權訂購與專家服務、Data Center 與 Opsgenie 遷移服務，以及客戶實際的使用方式。'],
   ['下一步', '從需求訪談開始的合作流程與聯絡方式。'],
 ];
-const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
-const desc = '下載鈦坦科技 Atlassian 一站式服務方案簡介：認識鈦坦科技、Atlassian 平台與產品、服務內容與客戶案例，提供 PDF 與 PowerPoint 兩種格式，方便帶回團隊內部討論。';
+const desc = '索取鈦坦科技 Atlassian 一站式服務方案簡介：認識鈦坦科技、Atlassian 平台與產品、服務內容與客戶案例。填寫公司信箱後，我們會把 PDF 與 PowerPoint 的下載連結寄給您。';
 ---
 <Base title="服務方案檔案下載：鈦坦科技 Atlassian 一站式服務方案簡介" description={desc} cta={false}>
   <section class="page-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>服務方案檔案下載</span></nav>
       <h1>服務方案檔案下載</h1>
-      <p>鈦坦科技 Atlassian 一站式服務方案簡介，共 34 頁。提供 PDF 與 PowerPoint 兩種格式，可以直接下載，帶回團隊內部討論。</p>
+      <p>鈦坦科技 Atlassian 一站式服務方案簡介，共 34 頁。填寫公司信箱後，我們會把 PDF 與 PowerPoint 的下載連結寄給您，方便帶回團隊內部討論。</p>
     </div>
   </section>
   <section class="section" id="sales_kit">
@@ -40,14 +42,11 @@ const desc = '下載鈦坦科技 Atlassian 一站式服務方案簡介：認識�
           <span class="sk__chip">銷售資料</span>
           <h2>Atlassian × 鈦坦科技 服務方案簡介</h2>
           <p>第一次了解鈦坦科技與 Atlassian 產品時使用的簡報。每個產品一頁，並附上官網對應頁面的連結，方便會後查閱。</p>
-          <ul class="sk__files">
-            {files.map((f) => (
-              <li>
-                <a class={`btn ${f.primary ? 'btn--primary' : 'btn--ghost'}`} href={f.href} download data-track={f.track}><Fragment set:html={dlIcon} />{f.label}</a>
-                <small>{f.note}・{f.size}</small>
-              </li>
-            ))}
-          </ul>
+          <ol class="sk__steps">
+            {steps.map(([t, d]) => (<li><b>{t}</b><span>{d}</span></li>))}
+          </ol>
+          <a class="btn btn--dl3d" href={contact.salesKitFormUrl} target="_blank" rel="noopener" data-sales-kit-form data-track="填寫資料，索取簡報（服務方案檔案下載）">填寫資料，索取簡報</a>
+          <small class="sk__note">請填寫公司信箱，Gmail、Yahoo 等免費信箱不會收到下載連結。您填寫的資料只用於寄送簡報與後續聯繫。</small>
         </div>
       </article>
     </div>
@@ -90,10 +89,11 @@ const desc = '下載鈦坦科技 Atlassian 一站式服務方案簡介：認識�
   .sk__chip { display: inline-block; background: #e9f2fe; color: #1558bc; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; padding: 0.25rem 0.7rem; border-radius: 6px; }
   .sk__body h2 { font-size: clamp(1.35rem, 2.3vw, 1.7rem); margin: 0.8rem 0 0.6rem; }
   .sk__body > p { margin: 0; }
-  .sk__files { list-style: none; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); width: 100%; display: grid; gap: 0.9rem; }
-  .sk__files li { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1rem; }
-  .sk__files .btn { min-width: 13.5rem; justify-content: center; padding: 0.75rem 1.3rem; font-size: 0.98rem; }
-  .sk__files small { font-size: 0.88rem; color: var(--muted); }
+  .sk__steps { list-style: none; counter-reset: sk; margin: 1.5rem 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); width: 100%; display: grid; gap: 0.75rem; }
+  .sk__steps li { counter-increment: sk; display: grid; grid-template-columns: 1.9rem 5.5rem minmax(0, 1fr); align-items: baseline; gap: 0 0.6rem; font-size: 0.98rem; }
+  .sk__steps li::before { content: counter(sk, decimal-leading-zero); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; color: #1868db; }
+  .sk__steps span { color: var(--muted); }
+  .sk__note { display: block; margin-top: 1.1rem; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
   .sk-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .sk-parts li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.5rem; }
   .sk-parts b { display: block; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; color: #1868db; }
@@ -103,7 +103,9 @@ const desc = '下載鈦坦科技 Atlassian 一站式服務方案簡介：認識�
   @media (max-width: 860px) {
     .sk { grid-template-columns: minmax(0, 1fr); }
     .sk__img { border-right: 0; border-bottom: 1px solid var(--line); }
-    .sk__files .btn { width: 100%; }
+    .sk .btn--dl3d { width: 100%; }
+    .sk__steps li { grid-template-columns: 1.9rem minmax(0, 1fr); }
+    .sk__steps span { grid-column: 2; }
   }
   @media (max-width: 520px) { .sk-parts { grid-template-columns: minmax(0, 1fr); } }
 </style>

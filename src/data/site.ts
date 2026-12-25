@@ -17,6 +17,8 @@ export const contact = {
   phone: '02-7723-6686',
   phoneHref: 'tel:+886277236686',
   formUrl: 'https://gotica.io/jira_contact',
+  // 服務方案簡報索取表單（JSM「聯絡鈦坦」入口網站的請求類型）。填完後由 JSM Automation 把 /sales-kit/download/ 的連結寄到對方信箱。
+  salesKitFormUrl: 'https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464',
 };
 
 export const categories = {
@@ -107,9 +109,9 @@ export const resources: Resource[] = [
   {
     title: '服務方案檔案下載',
     topic: '銷售資料',
-    description: '下載鈦坦科技 Atlassian 一站式服務方案簡介，提供 PDF 與 PowerPoint 兩種格式，帶回團隊內部討論。',
+    description: '索取鈦坦科技 Atlassian 一站式服務方案簡介，填寫公司信箱後，我們會把 PDF 與 PowerPoint 的下載連結寄給您。',
     path: 'sales-kit/',
-    cta: '查看並下載簡報',
+    cta: '索取服務方案簡報',
     accent: 'yellow',
   },
   // ↓ 預留位置：有新的專題網站時，把 status 拿掉並補上 url 即可。
