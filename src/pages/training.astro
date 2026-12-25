@@ -80,7 +80,7 @@ const kits = [
     img: sowImg, alt: 'Atlassian System of Work 文章封面',
   },
 ];
-const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>';
+const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
 const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira Standard、Jira Premium、Confluence、Jira × Confluence 2 小時實戰課與 System of Work 簡介，填寫公司信箱後寄送 PDF 下載連結，在公司內部上課使用。';
 ---
 <Base title="教育訓練資源下載：Rovo agent 工作坊、Jira 與 Confluence 實戰課簡報" description={desc} cta={false}>
@@ -120,7 +120,7 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
               {k.facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
             </dl>
             <p class="trn__cta">
-              <a class="btn btn--primary" href={downloadForm(downloadName(k.key))} target="_blank" rel="noopener" data-download-form={downloadName(k.key)} data-track={k.dlTrack}><Fragment set:html={dlIcon} />索取簡報 PDF</a>
+              <a class="btn btn--primary" href={downloadForm(downloadName(k.key))} target="_blank" rel="noopener" data-download-form={downloadName(k.key)} data-track={k.dlTrack}><Fragment set:html={dlIcon} />免費索取簡報 PDF</a>
               <a class="btn btn--ghost" href={url(k.page)} data-track={`${k.pageLabel}（教育訓練資源）`}>{k.pageLabel}</a>
               {k.article && <a class="arrow-link trn__more" href={url(k.article)} data-track={`${k.title}：讀介紹文章（教育訓練資源）`}>讀介紹文章</a>}
             </p>

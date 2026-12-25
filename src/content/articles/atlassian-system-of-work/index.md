@@ -10,7 +10,7 @@ author: "Leo Chiang"
 sourceUrl: "https://www.atlassian.com/system-of-work"
 ---
 
-<p style="margin: 0.25rem 0 0.6rem"><a class="btn btn--dl3d" href="https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464?summary=System%20of%20Work%20%E7%B0%A1%E4%BB%8B%E7%B0%A1%E5%A0%B1" target="_blank" rel="noopener" data-download-form="System of Work 簡介簡報" data-track="索取 System of Work 簡介簡報 PDF（System of Work 文章）"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>免費索取 System of Work 中文簡介簡報（PDF，15 頁，5 MB）</a></p>
+<p style="margin: 0.25rem 0 0.6rem"><a class="btn btn--dl3d" href="https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464?summary=System%20of%20Work%20%E7%B0%A1%E4%BB%8B%E7%B0%A1%E5%A0%B1" target="_blank" rel="noopener" data-download-form="System of Work 簡介簡報" data-track="索取 System of Work 簡介簡報 PDF（System of Work 文章）"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>免費索取 System of Work 中文簡介簡報（PDF，15 頁，5 MB）</a></p>
 <p style="margin: 0 0 2.25rem; font-size: 0.9rem; color: var(--muted)">填寫公司信箱後，下載連結會寄到您的信箱。Gmail、Yahoo 等免費信箱不會收到。</p>
 
 多數企業並不缺工具。Jira 裡有工作單、Confluence 裡有文件、聊天群組裡有討論、試算表裡有目標，但當主管問「這個專案現在進行到哪、和公司今年的目標有什麼關係」時，往往還是要開一場會、找三個人、翻五個系統才拼得出答案。
