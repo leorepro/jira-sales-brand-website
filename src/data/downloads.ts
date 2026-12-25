@@ -19,6 +19,8 @@ export const downloads: DownloadItem[] = [
   { key: 'confluence-best-practices', name: 'Confluence Best Practices 實戰課簡報', title: 'Confluence Best Practices 2 小時實戰課', chip: 'Confluence', accent: 'lime', meta: '90 頁', page: 'products/confluence/training/', files: [{ label: 'PDF', href: '/downloads/confluence-best-practices-slides.pdf', size: '約 3 MB' }] },
   { key: 'jira-confluence', name: 'Jira × Confluence 實戰課簡報', title: 'Jira × Confluence 搭配使用 2 小時實戰課', chip: 'Jira × Confluence', accent: 'magenta', meta: '83 頁', page: 'products/jira/confluence-training/', files: [{ label: 'PDF', href: '/downloads/jira-confluence-slides.pdf', size: '約 4 MB' }] },
   { key: 'system-of-work', name: 'System of Work 簡介簡報', title: 'Atlassian System of Work 簡介簡報', chip: '協作方法論', accent: 'teal', meta: '15 頁', page: 'blog/atlassian-system-of-work/', files: [{ label: 'PDF', href: '/downloads/atlassian-system-of-work-slides.pdf', size: '約 5 MB' }] },
+  { key: 'automation-steps-guide', name: 'Automation 步數計費管理員指南', title: 'Atlassian Automation 步數計費管理員指南', chip: '白皮書', accent: 'orange', meta: '15 頁', page: 'blog/automation-step-billing/', files: [{ label: 'PDF', href: '/downloads/atlassian-automation-steps-admin-guide.pdf', size: '約 3 MB' }] },
+  { key: 'mcp-v2-guide', name: 'Atlassian MCP v2 管理員指南', title: 'Atlassian MCP v2 管理員指南：升級、控管與成本最佳化', chip: '白皮書', accent: 'purple', meta: '16 頁', page: 'blog/atlassian-mcp-server-admin-controls/', files: [{ label: 'PDF', href: '/downloads/atlassian-mcp-v2-admin-guide.pdf', size: '約 5 MB' }] },
 ];
 
 export const downloadName = (key: string) => {

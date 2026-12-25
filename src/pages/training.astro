@@ -17,6 +17,8 @@ import jiraImg from '../assets/jira-training/cover.webp';
 import premImg from '../assets/jira-premium-training/cover.webp';
 import jxcImg from '../assets/jira-confluence-training/card.webp';
 import sowImg from '../content/articles/atlassian-system-of-work/cover.webp';
+import autoWpImg from '../assets/whitepapers/auto-cover.webp';
+import mcpWpImg from '../assets/whitepapers/mcp-cover.webp';
 
 const kits = [
   {
@@ -79,16 +81,38 @@ const kits = [
     page: 'blog/atlassian-system-of-work/', pageLabel: '讀完整介紹文章', article: '',
     img: sowImg, alt: 'Atlassian System of Work 文章封面',
   },
+  {
+    key: 'automation-steps-guide',
+    chip: '白皮書', accent: 'orange', btn: '免費索取白皮書 PDF',
+    title: 'Atlassian Automation 步數計費管理員指南',
+    text: 'Automation 的用量單位從執行次數改為步數之後，管理員要知道的三件事：步數怎麼算、怎麼用原廠內建的四個畫面找出高用量與有問題的流程，以及 8 組在實際站台測過的寫法對照。',
+    facts: [['適合誰', 'Jira 與組織管理員、Automation 流程擁有者'], ['用途', '盤點步數用量、改寫高用量流程'], ['檔案', '15 頁 PDF，約 3 MB']],
+    pdf: '/downloads/atlassian-automation-steps-admin-guide.pdf',
+    dlTrack: '索取 Automation 步數計費管理員指南 PDF（教育訓練資源）',
+    page: 'blog/automation-step-billing/', pageLabel: '讀計費新制文章', article: '',
+    img: autoWpImg, alt: 'Atlassian Automation 步數計費管理員指南封面',
+  },
+  {
+    key: 'mcp-v2-guide',
+    chip: '白皮書', accent: 'purple', btn: '免費索取白皮書 PDF',
+    title: 'Atlassian MCP v2 管理員指南',
+    text: 'Atlassian MCP server 從 v1 升級到 v2 的管理員指南：兩個版本的差異、組織層級的四個管理分頁怎麼設定，以及 Claude、Codex、VS Code 等用戶端各自的升級步驟與檢查清單。',
+    facts: [['適合誰', '組織與站台管理員、使用 AI 工具連接 Jira 的工程師'], ['用途', '規劃 v2 升級、決定 AI 工具的開放範圍'], ['檔案', '16 頁 PDF，約 5 MB']],
+    pdf: '/downloads/atlassian-mcp-v2-admin-guide.pdf',
+    dlTrack: '索取 Atlassian MCP v2 管理員指南 PDF（教育訓練資源）',
+    page: 'blog/atlassian-mcp-server-admin-controls/', pageLabel: '讀 MCP 管理設定文章', article: '',
+    img: mcpWpImg, alt: 'Atlassian MCP v2 管理員指南封面',
+  },
 ];
 const dlIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
-const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira Standard、Jira Premium、Confluence、Jira × Confluence 2 小時實戰課與 System of Work 簡介，填寫公司信箱後寄送 PDF 下載連結，在公司內部上課使用。';
+const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo agent 工作坊、Jira Standard、Jira Premium、Confluence、Jira × Confluence 2 小時實戰課與 System of Work 簡介，以及 Automation 步數計費、Atlassian MCP v2 兩份管理員白皮書，填寫公司信箱後寄送 PDF 下載連結，在公司內部上課使用。';
 ---
 <Base title="教育訓練資源下載：Rovo agent 工作坊、Jira 與 Confluence 實戰課簡報" description={desc} cta={false}>
   <section class="page-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('resources/')}>專題資源</a><span>/</span><span>教育訓練資源下載</span></nav>
       <h1>教育訓練資源下載</h1>
-      <p>想在公司內部辦一場 Atlassian 教育訓練，可以直接使用這些教材。每一份都附簡報 PDF，以及說明課程流程的頁面。簡報請填寫公司信箱索取，下載連結會寄到您的信箱，Gmail、Yahoo 等免費信箱不會收到。</p>
+      <p>想在公司內部辦一場 Atlassian 教育訓練，可以直接使用這些教材。每一份都附簡報 PDF，以及說明課程流程的頁面。另外也提供給管理員的白皮書。簡報請填寫公司信箱索取，下載連結會寄到您的信箱，Gmail、Yahoo 等免費信箱不會收到。</p>
       <ul class="trn-jump">
         {kits.map((k) => (
           <li>
@@ -120,7 +144,7 @@ const desc = '鈦坦科技免費提供的 Atlassian 教育訓練簡報：Rovo ag
               {k.facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
             </dl>
             <p class="trn__cta">
-              <a class="btn btn--primary" href={downloadForm(downloadName(k.key))} target="_blank" rel="noopener" data-download-form={downloadName(k.key)} data-track={k.dlTrack}><Fragment set:html={dlIcon} />免費索取簡報 PDF</a>
+              <a class="btn btn--primary" href={downloadForm(downloadName(k.key))} target="_blank" rel="noopener" data-download-form={downloadName(k.key)} data-track={k.dlTrack}><Fragment set:html={dlIcon} />{k.btn ?? '免費索取簡報 PDF'}</a>
               <a class="btn btn--ghost" href={url(k.page)} data-track={`${k.pageLabel}（教育訓練資源）`}>{k.pageLabel}</a>
               {k.article && <a class="arrow-link trn__more" href={url(k.article)} data-track={`${k.title}：讀介紹文章（教育訓練資源）`}>讀介紹文章</a>}
             </p>

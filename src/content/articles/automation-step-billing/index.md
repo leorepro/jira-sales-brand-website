@@ -9,6 +9,9 @@ tags: ["Automation", "Jira 管理員", "授權與訂閱", "Atlassian Cloud"]
 author: "Leo Chiang"
 ---
 
+<p style="margin: 0.25rem 0 0.6rem"><a class="btn btn--dl3d" href="https://titansoftjira.atlassian.net/servicedesk/customer/portal/235/group/237/create/464?summary=Automation%20%E6%AD%A5%E6%95%B8%E8%A8%88%E8%B2%BB%E7%AE%A1%E7%90%86%E5%93%A1%E6%8C%87%E5%8D%97" target="_blank" rel="noopener" data-download-form="Automation 步數計費管理員指南" data-track="索取 Automation 步數計費管理員指南 PDF（計費新制文章）"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>免費索取 Automation 步數計費管理員指南（PDF，15 頁，3 MB）</a></p>
+<p style="margin: 0 0 2.25rem; font-size: 0.9rem; color: var(--muted)">填寫公司信箱後，下載連結會寄到您的信箱。Gmail、Yahoo 等免費信箱不會收到。</p>
+
 自 2026 年 12 月 3 日起，Atlassian Cloud 的 Automation 用量改以「步驟（step）」計算，額度由整個組織共用，Enterprise 方案也不再是無限量。
 
 過去，管理員只需要留意每個產品每月成功執行了幾次自動化。一條流程不論內含 3 個步驟或 30 個步驟，都只算一次執行；Jira、Confluence、Jira Service Management 各有各的上限，互不影響。
