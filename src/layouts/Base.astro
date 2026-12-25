@@ -211,7 +211,7 @@ if (!noindex && segs.length) {
           if ((el.parentElement as HTMLDetailsElement | null)?.open) return;
           event = 'faq_open';
         } else if (el.closest('[data-pager]')) event = 'pagination_click';
-        else if (el.matches('[data-filter]')) event = 'filter_click';
+        else if (el.matches('[data-filter], [data-product]')) event = 'filter_click';
         else if (el.closest('[data-menu-btn], [data-dropdown]')) event = 'menu_click';
         else if (el.closest('[data-carousel]')) event = 'carousel_click';
         // 用 gtag 送出：GA4 直接收到；GTM 也會把它當成同名的自訂事件，參數在 eventModel 底下（例如 eventModel.click_url）

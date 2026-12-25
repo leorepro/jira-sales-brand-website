@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ArticleCard from './ArticleCard.astro';
 import MagCard from './MagCard.astro';
 import HeroPanel from './HeroPanel.astro';
+import ProductIcon from './ProductIcon.astro';
 import { categories, type Category } from '../data/site';
 import { popularArticles } from '../data/popular';
 import { url, getArticles, articleUrl, formatDate } from '../data/util';
@@ -29,6 +30,19 @@ const blogTopics = [
   { key: 'faq', label: 'FAQ', tags: ['FAQ', '原廠支援'] },
   { key: 'event', label: '活動報導', tags: ['活動報導'] },
 ];
+// 技術文章的第二組篩選：依產品。文章的標籤對到 tags，或標題符合 title，就算這個產品（一篇可以屬於多個產品）。
+// 和上面的主題可以同時選：兩邊都符合的文章才會顯示。要新增產品，在這裡加一列即可（icon 是 src/assets/products 的檔名）。
+const blogProducts: { key: string; label: string; full?: string; icon: string; tags: string[]; title: RegExp }[] = [
+  { key: 'jira', label: 'Jira', icon: 'jira', tags: ['Jira', 'Jira 管理員', 'Jira Cloud'], title: /Jira(?! Service Management| Product Discovery)/i },
+  { key: 'confluence', label: 'Confluence', icon: 'confluence', tags: ['Confluence'], title: /Confluence/i },
+  { key: 'jsm', label: 'JSM', full: 'Jira Service Management', icon: 'jsm', tags: ['Jira Service Management', 'ITSM', 'Opsgenie', 'Service Collection'], title: /Jira Service Management|JSM|Opsgenie/i },
+  { key: 'rovo', label: 'Rovo', icon: 'rovo', tags: ['Rovo', 'Rovo Dev CLI', 'Rovo Skills', 'Teamwork Graph'], title: /Rovo/i },
+  { key: 'guard', label: 'Guard', icon: 'guard', tags: ['Atlassian Guard'], title: /Guard/i },
+  { key: 'loom', label: 'Loom', icon: 'loom', tags: ['Loom'], title: /Loom/i },
+  { key: 'bitbucket', label: 'Bitbucket', icon: 'bitbucket', tags: ['Bitbucket'], title: /Bitbucket/i },
+  { key: 'trello', label: 'Trello', icon: 'trello', tags: ['Trello'], title: /Trello/i },
+];
+const productsOf = (a: any) => (category === 'blog' ? blogProducts.filter((p) => a.data.tags.some((t: string) => p.tags.includes(t)) || p.title.test(a.data.title)).map((p) => p.key) : []);
 // 熱門文章（清單在 src/data/popular.ts）：卡片多帶一個不顯示的標記，篩選列多一顆按鈕
 const HOT = '__hot';
 const isHot = (a: any) => category === 'blog' && popularArticles.includes(a.id);
@@ -49,6 +63,7 @@ const filters = (category === 'blog'
 ).filter((f) => f.count > 0);
 if (others.length > 0) filters.push({ key: 'other', label: '其他', value: OTHER, count: others.length });
 if (hotCount > 0) filters.unshift({ key: 'hot', label: '熱門文章', value: HOT, count: hotCount });
+const productFilters = blogProducts.map((p) => ({ ...p, count: listed.filter((a) => productsOf(a).includes(p.key)).length })).filter((p) => p.count > 0);
 ---
 <Base title={meta.seoTitle} description={meta.seoDescription}>
   <section class="page-hero">
@@ -82,14 +97,26 @@ if (hotCount > 0) filters.unshift({ key: 'hot', label: '熱門文章', value: HO
     <section class="section" id="article_list">
       <div class="wrap">
         {featured.length > 0 ? <div class="section-head reveal"><h2>所有{meta.label}</h2></div> : <h2 class="sr-only">所有{meta.label}</h2>}
+        {productFilters.length > 1 && (
+          <div class="filter-row">
+            <p class="filter-row__label" id="filter-product-label">產品</p>
+            <div class="filters filters--product" role="group" aria-labelledby="filter-product-label">
+              <button class="filter" type="button" aria-pressed="true" data-product="" data-track="產品：全部">全部產品</button>
+              {productFilters.map((p) => <button class="filter filter--prod" type="button" aria-pressed="false" data-product={p.key} data-track={`產品：${p.full ?? p.label}`} title={p.full} aria-label={p.full ? `${p.full}（${p.count} 篇）` : undefined}><ProductIcon icon={p.icon} name={p.label} />{p.label}<span class="filter__count">{p.count}</span></button>)}
+            </div>
+          </div>
+        )}
         {filters.length > 1 && (
+          <div class={productFilters.length > 1 ? 'filter-row' : undefined}>
+          {productFilters.length > 1 && <p class="filter-row__label">主題</p>}
           <div class="filters" role="group" aria-label="依主題篩選">
             <button class="filter" type="button" aria-pressed="true" data-filter="" data-track="全部">全部<span class="filter__count">{listed.length}</span></button>
             {filters.map((f) => <button class={`filter ${f.key ? `filter--${f.key}` : ''}`} type="button" aria-pressed="false" data-filter={f.value} data-track={f.label}>{f.label}<span class="filter__count">{f.count}</span></button>)}
           </div>
+          </div>
         )}
-        <div class="grid grid--3" data-list>{listed.map((a) => <ArticleCard article={a} extraTags={[...(isHot(a) ? [HOT] : []), ...(isOther(a) ? [OTHER] : [])]} />)}</div>
-        <p data-empty hidden>目前沒有符合這個主題的文章。</p>
+        <div class="grid grid--3" data-list>{listed.map((a) => <ArticleCard article={a} extraTags={[...(isHot(a) ? [HOT] : []), ...(isOther(a) ? [OTHER] : []), ...productsOf(a).map((k) => `__p_${k}`)]} />)}</div>
+        <p data-empty hidden>目前沒有符合這組條件的文章，請換一個產品或主題。</p>
         <nav class="pager" aria-label="文章分頁" data-pager hidden></nav>
       </div>
     </section>
@@ -103,12 +130,17 @@ if (hotCount > 0) filters.unshift({ key: 'hot', label: '熱門文章', value: HO
   const cards = [...document.querySelectorAll<HTMLElement>('[data-list] [data-tags]')];
   const empty = document.querySelector<HTMLElement>('[data-empty]');
   const pager = document.querySelector<HTMLElement>('[data-pager]');
+  const productButtons = document.querySelectorAll<HTMLButtonElement>('[data-product]');
   let tag = '';
+  let product = '';
   let page = 1;
 
   const render = (scroll = false) => {
     const wanted = tag.split('|');
-    const matched = cards.filter((card) => !tag || (card.dataset.tags ?? '').split('|').some((t) => wanted.includes(t)));
+    const matched = cards.filter((card) => {
+      const tags = (card.dataset.tags ?? '').split('|');
+      return (!tag || tags.some((t) => wanted.includes(t))) && (!product || tags.includes(`__p_${product}`));
+    });
     const pages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
     page = Math.min(Math.max(1, page), pages);
     const visible = new Set(matched.slice((page - 1) * PER_PAGE, page * PER_PAGE));
@@ -146,6 +178,14 @@ if (hotCount > 0) filters.unshift({ key: 'hot', label: '熱門文章', value: HO
       tag = btn.dataset.filter ?? '';
       page = 1;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    })
+  );
+  productButtons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      product = btn.dataset.product ?? '';
+      page = 1;
+      productButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       render();
     })
   );
