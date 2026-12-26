@@ -435,7 +435,7 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .filter-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-bottom: 2.5rem; }
 .filter-stack .filters { margin-bottom: 0; }
 .filters--product[hidden] { display: none; }
-.filters--product .filter { padding-inline: 0.8rem; }
+.filters--product .filter { padding-inline: 0.6rem; }
 .filter--toggle { background: #fff; box-shadow: inset 0 0 0 1px rgba(16, 18, 20, 0.16); color: var(--ink); font-weight: 600; }
 .filter--toggle:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
 .filter--toggle.is-active { box-shadow: inset 0 0 0 1.5px var(--link); }
