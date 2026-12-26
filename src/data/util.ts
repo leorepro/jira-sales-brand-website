@@ -30,10 +30,10 @@ function loadViews(): Record<string, number> {
   }
   return viewsCache!;
 }
-/** 文章的人氣星等，1 到 5；沒有資料時回傳 0 */
+/** 文章的人氣星等，2 到 5；只有一顆星或沒有資料時回傳 0（不顯示） */
 export function articleStars(a: Article): number {
   const n = Math.round(loadViews()[`/${a.data.category}/${a.id}/`] ?? 0);
-  return Math.max(0, Math.min(5, n));
+  return n >= 2 ? Math.min(5, n) : 0;
 }
 
 export function formatDate(d: Date): string {
