@@ -4,3 +4,6 @@ dist/
 .astro/
 .env*
 .vercel
+
+# GA4 瀏覽人數，由 scripts/fetch-views.mjs 在建置前產生
+public/views.json

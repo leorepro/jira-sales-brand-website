@@ -1,9 +1,10 @@
 ---
 // 雜誌式文章卡片：圖片在上、「分類 IN [主題]」標籤、標題在下。lead 為 true 時是放大的主打文章，會顯示摘要。
 import { Image } from 'astro:assets';
-import { articleUrl, formatDate, shortTag, type Article } from '../data/util';
+import { articleUrl, formatDate, articleStars, shortTag, type Article } from '../data/util';
 const { article, lead = false } = Astro.props as { article: Article; lead?: boolean };
 const { data } = article;
+const stars = articleStars(article);
 const kinds: Record<string, string> = { cases: 'Case study', press: 'Press', blog: 'Article', news: 'News' };
 const tones = ['blue', 'purple', 'lime', 'orange'];
 const tone = tones[[...article.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % tones.length];
@@ -28,5 +29,5 @@ const productTone = (t: string) => {
   <p class="mcard__meta"><span>{kinds[data.category]} in</span><b class={`ptag ptag--${productTone(topic)}`}>{shortTag(topic)}</b></p>
   <h3>{data.title}</h3>
   {lead && <p class="mcard__desc">{data.description}</p>}
-  <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+  <p class="mcard__foot"><time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>{stars > 0 && <span class="stars" role="img" aria-label={`人氣 ${stars} 顆星，最高 5 顆星`}><span aria-hidden="true">人氣</span><b aria-hidden="true">{'★'.repeat(stars)}</b><i aria-hidden="true">{'★'.repeat(5 - stars)}</i></span>}</p>
 </a>

@@ -355,7 +355,7 @@ a.card:hover { text-decoration: none; box-shadow: var(--shadow); transform: tran
 .acard__body { padding: 1.4rem 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 0.9rem; flex: 1; }
 .acard__label { align-self: flex-start; background: var(--label-bg, rgba(255, 255, 255, 0.92)); color: var(--label-fg, var(--tone)); font-family: var(--mono); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.08em; padding: 0.15rem 0.55rem; border-radius: 5px; }
 .acard h3 { color: var(--fg, #fff); font-size: 1.22rem; line-height: 1.45; letter-spacing: -0.02em; margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.acard time { margin-top: auto; font-family: var(--mono); font-size: 0.8rem; opacity: 0.8; }
+.acard__foot { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-family: var(--mono); font-size: 0.8rem; opacity: 0.8; }
 
 /* 橫向輪播 */
 .carousel__track { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0.5rem max(1.25rem, calc((100vw - var(--wrap)) / 2)) 1.5rem; scroll-padding-inline: max(1.25rem, calc((100vw - var(--wrap)) / 2)); }
@@ -637,7 +637,11 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .mcard:hover h3 { color: var(--blue); }
 .mcard--lead h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.3; letter-spacing: -0.02em; -webkit-line-clamp: 4; }
 .mcard__desc { margin: 0.9rem 0 0; font-size: 1.05rem; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.mcard time { margin-top: 0.8rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.mcard__foot { margin: 0.8rem 0 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.stars { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.stars b, .stars i { font-family: system-ui, sans-serif; font-size: 1.3em; line-height: 1; font-style: normal; font-weight: 400; letter-spacing: 0.06em; }
+.stars b { color: #e2a400; }
+.stars i { color: #c9ccd2; margin-left: -0.3em; }
 @media (max-width: 900px) { .mag { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .mag__side { grid-template-columns: 1fr; } }
 

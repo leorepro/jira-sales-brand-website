@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Category } from './site';
+import { readFileSync } from 'node:fs';
 
 /** 產生含 base path 的站內連結，例如 url('cases/') */
 export function url(path = ''): string {
@@ -18,6 +19,21 @@ export async function getArticles(category?: Category): Promise<Article[]> {
 
 export function articleUrl(a: Article): string {
   return url(`${a.data.category}/${a.id}/`);
+}
+
+// 每篇文章的人氣星等（1 到 5），由 scripts/fetch-views.mjs 在建置前依 GA4 的瀏覽人數算好，寫到 public/views.json。
+// 沒有這個檔案時（本機、PR 檢查）回傳空物件，頁面就不顯示星等。
+let viewsCache: Record<string, number> | undefined;
+function loadViews(): Record<string, number> {
+  if (!viewsCache) {
+    try { viewsCache = JSON.parse(readFileSync('public/views.json', 'utf8')); } catch { viewsCache = {}; }
+  }
+  return viewsCache!;
+}
+/** 文章的人氣星等，1 到 5；沒有資料時回傳 0 */
+export function articleStars(a: Article): number {
+  const n = Math.round(loadViews()[`/${a.data.category}/${a.id}/`] ?? 0);
+  return Math.max(0, Math.min(5, n));
 }
 
 export function formatDate(d: Date): string {

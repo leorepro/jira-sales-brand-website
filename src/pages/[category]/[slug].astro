@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { categories, site } from '../../data/site';
-import { url, getArticles, formatDate, relatedArticles, type Article } from '../../data/util';
+import { url, getArticles, formatDate, articleStars, relatedArticles, type Article } from '../../data/util';
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -16,6 +16,7 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props as { article: Article };
 const { data } = article;
+const stars = articleStars(article);
 const cat = categories[data.category];
 const { Content } = await render(article);
 // 內文若以圖片開頭（通常就是封面照），標題區就不再重複顯示封面
@@ -62,6 +63,7 @@ const schema = [
             <span class="chip">{cat.label}</span>
             <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
             <span>{data.author}</span>
+            {stars > 0 && <span class="stars" role="img" aria-label={`人氣 ${stars} 顆星，最高 5 顆星`}><span aria-hidden="true">人氣</span><b aria-hidden="true">{'★'.repeat(stars)}</b><i aria-hidden="true">{'★'.repeat(5 - stars)}</i></span>}
           </div>
         </div>
         {showCover && data.cover && (
