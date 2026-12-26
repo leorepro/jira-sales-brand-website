@@ -822,6 +822,62 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
   .pp-hero__actions .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
 }
 
+/* 產品頁：方案比較與計費（選填區塊，目前 Guard 使用） */
+.pp-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.pp-tier { background: var(--tint); border-radius: 24px; padding: 1.8rem 1.7rem 1.9rem; display: flex; flex-direction: column; gap: 1rem; }
+.pp-tier--paid { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.pp-tier header { display: grid; gap: 0.35rem; }
+.pp-tier__role { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.12em; color: var(--muted); }
+.pp-tier h3 { font-size: 1.5rem; margin: 0; }
+.pp-tier__price { margin: 0.5rem 0 0; display: grid; gap: 0.15rem; }
+.pp-tier__price b { font-size: 1.7rem; line-height: 1.2; color: var(--ink); letter-spacing: -0.01em; }
+.pp-tier__price span { font-size: 0.86rem; color: var(--muted); }
+.pp-tier > p { margin: 0; font-size: 0.98rem; line-height: 1.8; }
+.pp-tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.pp-tier li { position: relative; padding-left: 1.1rem; font-size: 0.95rem; line-height: 1.7; }
+.pp-tier li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.pp-tier__stat { margin: auto 0 0; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.92rem; }
+.pp-tier__stat b { font-size: 1.15rem; color: var(--ink); }
+
+.pp-compare { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.pp-compare h3, .pp-billing h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0 0 1.25rem; }
+.pp-compare__scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.pp-compare table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.96rem; }
+.pp-compare thead th { text-align: left; padding: 0.95rem 1.2rem; background: var(--ink); color: #fff; font-weight: 600; }
+.pp-compare thead th:first-child { width: 46%; }
+.pp-compare thead th:not(:first-child) { width: 27%; }
+.pp-plans-note { text-align: left; margin: 2rem 0 0; max-width: none; }
+.pp-compare tbody th, .pp-compare td { text-align: left; padding: 0.85rem 1.2rem; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.7; }
+.pp-compare tbody th { font-weight: 500; color: var(--ink); }
+.pp-compare .pp-compare__group th { background: var(--tint); font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--accent-text, var(--ink)); padding-block: 0.6rem; }
+.pp-yes svg { width: 20px; height: 20px; display: block; margin-top: 0.2rem; }
+.pp-yes circle { fill: var(--accent); }
+.pp-yes path { fill: none; stroke: var(--on-accent, #fff); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.pp-no { color: #9a9da5; }
+.pp-compare__note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+.pp-billing { margin-top: clamp(2.5rem, 5vw, 4rem); background: var(--tint); border-radius: 28px; padding: clamp(1.75rem, 4vw, 3rem); }
+.pp-billing__head p { margin: 0; max-width: 46em; line-height: 1.85; }
+.pp-billing h3 { margin-bottom: 0.75rem; }
+.pp-billing__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.75rem; }
+.pp-billing__col { background: #fff; border-radius: 20px; padding: 1.5rem 1.6rem; }
+.pp-billing__col h4 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+.pp-billing__col dl { margin: 0; display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 0; }
+.pp-billing__col dt, .pp-billing__col dd { margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; line-height: 1.75; }
+.pp-billing__col dt { color: var(--muted); }
+.pp-billing__notes { margin: 1.75rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 2rem; }
+.pp-billing__notes li { position: relative; padding-left: 1.1rem; font-size: 0.95rem; line-height: 1.75; }
+.pp-billing__notes li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.pp-billing__links { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+@media (max-width: 900px) {
+  .pp-tiers, .pp-billing__cols, .pp-billing__notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .pp-billing__col dl { grid-template-columns: minmax(0, 1fr); }
+  .pp-billing__col dt { padding-bottom: 0; font-size: 0.86rem; }
+  .pp-billing__col dd { border-top: 0; padding-top: 0.2rem; }
+}
+
 /* 輪播卡片等高：height:100% 會讓 flex 項目不再拉伸，在輪播列內改回 auto */
 .carousel__track { align-items: stretch; }
 .carousel__track > * { height: auto; }

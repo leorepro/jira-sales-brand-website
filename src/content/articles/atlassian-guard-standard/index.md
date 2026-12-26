@@ -14,6 +14,8 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/用-atlassian-guar
 
 ![用 Atlassian Guard （Standard）管好帳號：從 IdP 串接到 JSM Customer 授權問題](./image-01.webp)
 
+> <strong>2026 年 12 月更新：</strong> Guard Standard 與 Premium 的計費人數算法、non-billable policy 的限制與取消訂閱後的影響，已整理在<a href="../atlassian-guard-guide-2-plans-billing/" data-track="Guard 舊文更新註記：選版與計費篇">選版與計費篇</a>。
+
 ### 為什麼帳號管理，會直接影響資安與費用？
 
 在導入 Atlassian Guard（Standard）時，許多團隊會把它當成單純的 SSO 工具，但實務上它的核心其實是「帳號治理（Identity Governance）」。

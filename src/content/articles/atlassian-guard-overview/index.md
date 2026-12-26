@@ -14,6 +14,8 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/atlassian-guard-�
 
 ![Atlassian Guard 是什麼？用 Protect / Detect / Respond 一次看懂企業級資安策略](./image-01.webp)
 
+> <strong>2026 年 12 月更新：</strong> 本文發表於 2026 年 5 月。之後 Guard Premium 陸續加入全站掃描、自動分類、Findings 與遮蔽等功能，分類等級也改由組織自訂。最新的功能歸屬見<a href="../atlassian-guard-guide-1-three-layers/" data-track="Guard 舊文更新註記：三層防護篇">三層防護篇</a>，計費方式見<a href="../atlassian-guard-guide-2-plans-billing/" data-track="Guard 舊文更新註記：選版與計費篇">選版與計費篇</a>。
+
 ### 為什麼現在需要 Atlassian Guard？
 
 隨著越來越多企業全面採用 Cloud 工具，Atlassian 生態系（像 Jira、Confluence）中的資料量正在快速成長。

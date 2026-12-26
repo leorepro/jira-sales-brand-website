@@ -14,6 +14,8 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/從異常登入到
 
 ![從異常登入到停權處理：Atlassian Guard (Premium) 的 Detect & Respond 實戰示範](./image-01.webp)
 
+> <strong>2026 年 12 月更新：</strong> 本文發表於 2026 年 5 月。之後原廠加入 Findings、批次遮蔽與 information protection policy，Guard Detect 也逐步移入 Atlassian Administration，畫面可能與文中不同。最新的功能與限制見<a href="../atlassian-guard-guide-1-three-layers/" data-track="Guard 舊文更新註記：三層防護篇">三層防護篇</a>。
+
 ### 為什麼「看到異常」還不夠？
 
 在多數企業的現況中，資安問題通常不是「沒有紀錄」，而是：

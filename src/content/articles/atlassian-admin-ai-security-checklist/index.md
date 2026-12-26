@@ -57,6 +57,8 @@ AI 改變了 Jira 管理員與站台管理員的角色。過去的重心是存�
 
 > <strong><em>注意：</em></strong><em>Rovo 連接器安全性與 Rovo 對話安全性目前在 Atlassian Cloud Roadmap（雲端產品路線圖）上都標示為 Coming soon（即將推出），目標時程為 2026 年第四季，適用於 Rovo 與 Atlassian Guard。在正式上線之前，這兩道防線需要用其他做法補足。</em>
 
+> <strong>2026 年 12 月更新：</strong> 依原廠 2026 年 12 月 11 日的社群公告，Rovo 對話安全性與 Rovo 連接器安全性已開放給 Guard Premium 客戶，設定位置在 Atlassian Administration 的 AI and Rovo 底下。各層功能的整理見<a href="../atlassian-guard-guide-1-three-layers/" data-track="AI 安全檢查清單更新註記：三層防護篇">三層防護篇</a>。
+
 > <em>過渡期間可以先做三件事。第一，用資料分類規則標示機密內容，再用資料安全政策限制匯出、公開連結與匿名存取，縮小機密資料外流的途徑。第二，只連接經過評估的第三方連接器，並把 Agent 的建立權限限縮在指定群組，避免未經審核的資料來源進入 Rovo。第三，在內部的 AI 使用規範中明訂不得把機密資料貼進提示，並定期查看稽核紀錄中與政策違規有關的活動。</em>
 
 #### 設定權限
