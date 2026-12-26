@@ -147,8 +147,3 @@ Rovo 從一台設備，查到接在上面的系統，再整理出使用這些系
 - <a href="../assets-guide-software-registry-ai/" data-track="Assets ITSM 實測：Assets 入門與實測">Atlassian Assets 入門與實測：從物件模型到用 Software Registry 提供 AI 開發上下文</a>
 - <a href="../../products/assets/" data-track="Assets ITSM 實測：Assets 產品頁">Assets 產品介紹</a>
 - <a href="../jsm-to-service-collection/" data-track="Assets ITSM 實測：JSM 進化為 Service Collection">從 JSM 進化成 Service Collection：既有用戶的轉換說明</a>
-
-## 參考資料
-
-- Your Assets data at your fingertips with Rovo（Atlassian Community，2026 年 5 月 29 日）
-- ITIL (Version 5) 常見問題（PeopleCert）
