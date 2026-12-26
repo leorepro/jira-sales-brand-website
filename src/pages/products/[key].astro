@@ -117,6 +117,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
     <div class="wrap">
       <span class="pp-tabs__name"><ProductIcon icon={p.icon} name={p.name} />{p.name}</span>
       <a href="#features">功能介紹</a>
+      {p.editions && <a href="#editions">{p.editions.tab}</a>}
       {p.caps && <a href="#capabilities">{p.caps.tab}</a>}
       {plans && <a href="#plans">{plans.tab}</a>}
       <a href="#examples">{p.examplesHead?.tab ?? '使用範例'}</a>
@@ -188,6 +189,47 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
       <p class="footnote" style="text-align:left;margin-top:2rem">功能說明依{fo.sourceLabel}整理，實際可用功能依方案而異。</p>
     </div>
   </section>
+
+  {p.editions && (
+    <section class={`section tone-${p.tone}`} id="editions">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">{p.editions.eyebrow}</span>
+          <h2>{p.editions.title}</h2>
+          <p>{p.editions.intro}</p>
+        </div>
+        <div class="pp-editions-common reveal">
+          <h3>四個方案都有的功能</h3>
+          <ul>{p.editions.common.map((x: string) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="pp-compare pp-compare--4 reveal">
+          <h3>{p.editions.compareTitle}</h3>
+          <div class="pp-compare__scroll" tabindex="0" role="region" aria-label={p.editions.compareTitle}>
+            <table>
+              <thead><tr><th scope="col">功能</th><th scope="col">Free</th><th scope="col">Standard</th><th scope="col">Premium</th><th scope="col">Enterprise</th></tr></thead>
+              {p.editions.groups.map((g: any) => (
+                <tbody>
+                  <tr class="pp-compare__group"><th scope="colgroup">{g.label}</th>{['Free', 'Standard', 'Premium', 'Enterprise'].map((n) => <td aria-hidden="true">{n}</td>)}</tr>
+                  {g.rows.map((r: any[]) => (
+                    <tr>
+                      <th scope="row">{r[0]}</th>
+                      {r.slice(1).map((v) => (
+                        <td>{v === true
+                          ? <span class="pp-yes" role="img" aria-label="有"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M5.8 10.4l2.8 2.8 5.6-6" /></svg></span>
+                          : v === false ? <span class="pp-no" role="img" aria-label="無">—</span> : v}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+          <p class="pp-compare__note">{p.editions.note}</p>
+        </div>
+        <p class="footnote" style="text-align:left;margin-top:1.5rem">{p.editions.footnote}</p>
+      </div>
+    </section>
+  )}
 
   {p.caps && (
     <section class={`section pp-caps-band tone-${p.tone}`} id="capabilities">

@@ -918,6 +918,16 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .pp-yes path { fill: none; stroke: var(--on-accent, #fff); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .pp-no { color: #9a9da5; }
 .pp-compare__note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--muted); }
+/* 四個方案的功能差異表（Jira、Confluence 產品頁） */
+.pp-compare--4 table { min-width: 900px; font-size: 0.93rem; }
+.pp-compare--4 thead th:first-child { width: 28%; }
+.pp-compare--4 thead th:not(:first-child) { width: 18%; }
+.pp-compare--4 tbody th, .pp-compare--4 td { padding-inline: 1rem; }
+.pp-compare--4 .pp-compare__group td { background: var(--tint); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; color: var(--muted); padding-block: 0.6rem; vertical-align: middle; }
+.pp-editions-common { border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+.pp-editions-common h3 { font-size: 1.1rem; margin: 0 0 0.9rem; }
+.pp-editions-common ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pp-editions-common li { background: var(--tint); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.9rem; color: var(--ink); }
 
 .pp-guide { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .pp-guide__head h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); margin: 0 0 0.5rem; }

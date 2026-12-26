@@ -28,6 +28,67 @@ export default {
   relatedTags: ["Confluence", "知識管理"],
 
   // ── 功能介紹（依原廠功能頁的架構，以繁體中文重新撰寫）──
+  editions: {
+    tab: '方案功能差異', eyebrow: 'Editions', title: 'Free、Standard、Premium、Enterprise 的功能差異',
+    intro: 'Confluence Cloud 有四個方案。頁面、空間、範本與資料庫四個方案都有，差別在人數與用量額度、權限與對外協作、分析，以及管理與安全控管。',
+    compareTitle: '四個方案的差異對照',
+    common: ['不限數量的空間與頁面', '資料庫', '巨集', '結構化的頁面樹', '頁面版本紀錄', '範本庫', 'Apps 與整合', '網域驗證與帳號認領', '密碼政策', '傳輸中與靜態資料加密'],
+    note: '下表只列出四個方案不同的項目。Atlassian Guard Premium（資料分類、威脅偵測、內容掃描）在四個方案都需要另外訂閱。',
+    footnote: '內容依 Atlassian 原廠 Confluence 方案頁整理（2026 年 12 月），實際可用功能與額度以原廠最新公告為準。',
+    groups: [
+      { label: '人數與用量額度', rows: [
+        ['每個站台的使用者上限', '10 人', '250,000 人', '250,000 人', '250,000 人'],
+        ['站台數量', '1 個', '1 個', '1 個', '最多 150 個'],
+        ['檔案儲存空間', '2 GB', '250 GB', '不限', '不限'],
+        ['Whiteboards（每人使用中的數量）', '3 個', '10 個', '不限', '不限'],
+        ['Automation 每月 step', '整個訂閱 50', '每人 100', '每人 250', '每人 500'],
+      ] },
+      { label: 'AI 與 Rovo', rows: [
+        ['Rovo credits（每人每月）', false, '25 點', '70 點', '150 點'],
+        ['Rovo 可索引的物件（每人）', false, '100 個', '250 個', '625 個'],
+      ] },
+      { label: '權限與對外協作', rows: [
+        ['空間與頁面權限', false, true, true, true],
+        ['封存與取消封存頁面', false, true, true, true],
+        ['公開連結', false, true, true, true],
+        ['訪客', false, true, true, true],
+        ['匿名存取', false, true, true, true],
+        ['檢查權限（Inspect permissions）', false, false, true, true],
+        ['複製空間權限', false, false, true, true],
+      ] },
+      { label: '分析與內部入口', rows: [
+        ['Page insights', false, true, true, true],
+        ['Data connectors', false, true, true, true],
+        ['Analytics', false, false, true, true],
+        ['Dynamic intranet', false, false, true, true],
+        ['Insights', true, true, true, '含強化的資料管理與治理'],
+        ['Atlassian Data Lake', false, false, false, true],
+      ] },
+      { label: '管理', rows: [
+        ['Admin key', false, false, true, true],
+        ['公告橫幅', false, false, true, true],
+        ['Admin insights', false, false, true, true],
+        ['Sandbox', false, false, true, true],
+        ['Release tracks', false, false, true, true],
+        ['Product requests', false, false, false, true],
+        ['User counts', false, false, false, true],
+        ['圖片浮水印', false, false, false, true],
+        ['Centralized per-user licensing', false, false, false, true],
+      ] },
+      { label: '安全與合規', rows: [
+        ['稽核紀錄', false, true, true, true],
+        ['Data residency', false, '僅 Confluence 與 Jira', '僅 Confluence 與 Jira', '僅 Confluence 與 Jira'],
+        ['IP allowlisting', false, false, true, true],
+        ['多個身分提供者（IdP）', false, false, false, true],
+        ['稽核紀錄（使用者活動）', false, false, false, true],
+        ['Atlassian Guard Standard（SSO、SCIM、行動 App 管理）', '需另購', '需另購', '需另購', '內含'],
+      ] },
+      { label: '支援', rows: [
+        ['支援服務', '社群支援', '當地上班時間', '24/7 Premium 支援', '24/7 Enterprise 支援'],
+        ['保證的 uptime SLA', false, false, '99.9%', '99.95%'],
+      ] },
+    ],
+  },
   overview: {
     tone: 'teamwork',
     id: 'confluence-features', eyebrow: 'Confluence features', title: 'Confluence 可以做到的事',
