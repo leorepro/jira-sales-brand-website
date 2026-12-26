@@ -856,6 +856,15 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .pp-no { color: #9a9da5; }
 .pp-compare__note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--muted); }
 
+.pp-guide { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.pp-guide__head h3 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); margin: 0 0 0.5rem; }
+.pp-guide__head p { margin: 0; color: var(--muted); }
+.pp-guide__list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.9rem; }
+.pp-guide__list a { display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 18px; background: #fff; text-decoration: none; color: inherit; transition: border-color 0.2s, transform 0.2s; }
+.pp-guide__list a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pp-guide__list b { font-size: 1.05rem; }
+.pp-guide__list span { font-size: 0.92rem; line-height: 1.6; color: var(--muted); flex: 1; }
+.pp-guide__list small { font-size: 0.75rem; letter-spacing: 0.06em; color: var(--accent); font-weight: 600; }
 .pp-billing { margin-top: clamp(2.5rem, 5vw, 4rem); background: var(--tint); border-radius: 28px; padding: clamp(1.75rem, 4vw, 3rem); }
 .pp-billing__head p { margin: 0; max-width: 46em; line-height: 1.85; }
 .pp-billing h3 { margin-bottom: 0.75rem; }

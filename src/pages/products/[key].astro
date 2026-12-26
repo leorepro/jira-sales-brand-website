@@ -237,6 +237,20 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
           <p class="pp-compare__note">{plans.compare.note}</p>
         </div>
 
+        {plans.guide && (
+          <div class="pp-guide reveal">
+            <div class="pp-guide__head">
+              <h3>{plans.guide.title}</h3>
+              <p>{plans.guide.intro}</p>
+            </div>
+            <ol class="pp-guide__list">
+              {plans.guide.items.map((g: any) => (
+                <li><a href={url(g.path)} data-track={g.track}><b>{g.label}</b><span>{g.desc}</span><small>{g.plan}</small></a></li>
+              ))}
+            </ol>
+          </div>
+        )}
+
         <div class="pp-billing reveal">
           <div class="pp-billing__head">
             <h3>{plans.billing.title}</h3>

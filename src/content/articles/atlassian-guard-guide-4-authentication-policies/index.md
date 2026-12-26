@@ -65,6 +65,9 @@ Guard Standard 的做法是把帳號分群，每一群套用不同的驗證政�
 ![Authentication policies 頁面並排顯示兩組政策，各自列出單一登入、兩步驟驗證、密碼、工作階段與 API token 的設定。](./shot-policies.webp)
 <em>Security 下的 Authentication policies 頁面：每組政策的成員數與各項設定一目了然（示範環境）。</em>
 
+![單一驗證政策的 Settings 分頁，依序列出 Single sign-on、Passkeys、Two-step verification、Third-party login 與 Password requirements。](./shot-policy-settings.webp)
+<em>點進單一政策的 Settings 分頁：各項登入規則由上而下排列，右上角可以一次撤銷成員的 API token、重設工作階段與密碼（示範環境）。</em>
+
 ## 多組政策怎麼分
 
 以下是鈦坦科技常見的分法，不是原廠的規定：

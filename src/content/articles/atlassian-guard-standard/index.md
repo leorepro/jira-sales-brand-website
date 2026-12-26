@@ -14,7 +14,7 @@ sourceUrl: "https://medium.com/titansoft-atlassian-consultant/用-atlassian-guar
 
 ![用 Atlassian Guard （Standard）管好帳號：從 IdP 串接到 JSM Customer 授權問題](./image-01.webp)
 
-> <strong>2026 年 12 月更新：</strong> Guard Standard 與 Premium 的計費人數算法、non-billable policy 的限制與取消訂閱後的影響，已整理在<a href="../atlassian-guard-guide-2-plans-billing/" data-track="Guard 舊文更新註記：選版與計費篇">選版與計費篇</a>。
+> <strong>2026 年 12 月更新：</strong> Guard Standard 與 Premium 的計費人數算法、non-billable policy 的限制與取消訂閱後的影響，已整理在<a href="../atlassian-guard-guide-2-plans-billing/" data-track="Guard 舊文更新註記：選版與計費篇">選版與計費篇</a>。各項功能的說明與後台畫面，見 <a href="../atlassian-guard-guide-1-three-layers/" data-track="Guard 舊文更新註記：管理員指南系列">Atlassian Guard 管理員指南</a>系列，共九篇。
 
 ### 為什麼帳號管理，會直接影響資安與費用？
 

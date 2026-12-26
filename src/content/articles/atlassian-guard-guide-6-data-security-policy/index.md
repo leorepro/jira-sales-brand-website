@@ -82,6 +82,9 @@ data security policy 是組織層的政策，專門管這些出口。
 
 這個控制項決定 Claude、ChatGPT 這類外部 AI 工具，能不能透過 Atlassian MCP server 讀取 Jira 與 Confluence 的內容。
 
+![Atlassian MCP server 控制項的頁面，上方是預設設定 Allowed 與適用的 Jira、Confluence，下方是 Overrides 清單。](./shot-mcp.webp)
+<em>點進 Atlassian MCP server 控制項：上方是預設設定，下方的 Overrides 用來對特定空間、app 或分類等級設定例外（示範環境）。</em>
+
 - Guard Standard 可以依站台或空間封鎖。
 - Guard Premium 可以依分類等級封鎖，例如機密以上的內容不讓 AI 讀取。
 - 這項政策只對 OAuth 連線生效，以 API token 連線的工具不受約束。要完整管控，還要搭配 API token 的設定。

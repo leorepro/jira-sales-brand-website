@@ -91,6 +91,9 @@ Guard Detect 做的是另一件事：持續監看使用者的活動，發現異�
 - SIEM，以 webhook 傳送，例如 Splunk。
 - Jira 與 Opsgenie。
 
+![Guard Detect 的 SIEM webhooks 頁面，說明在外部工具建立 webhook 後把網址加到這裡，並有 Add webhook URL 按鈕。](./shot-siem.webp)
+<em>Guard Detect 的 Integrations 選單有 Slack、Microsoft Teams、SIEM webhooks 與 Splunk，圖為 SIEM webhooks 頁面（示範環境）。</em>
+
 稽核紀錄另外有自己的 webhook，可以把稽核事件即時送到外部工具，每個組織最多註冊 3 個。
 
 ## 用 Automation 自動處置

@@ -72,6 +72,9 @@ Guard Premium 處理這個問題的方式分成三步：找出敏感資料、標
 - 結果是每個站台一份壓縮的 CSV，列出位置與偵測類型，不含敏感資料本身。CSV 仍然透露敏感資料的位置，檔案要妥善保管。
 - 掃描需要的時間，原廠不同文件的說法從數小時到數週都有，要預留時間。
 
+![Guard Detect 的 Content scan 頁面，顯示掃描額度 0 of 3 used、每 90 天最多 3 次，以及掃描紀錄。](./shot-scan.webp)
+<em>Guard Detect 的 Content scan 頁面：上方顯示 90 天內已用的掃描次數，下方是掃描紀錄（示範環境）。</em>
+
 <strong>附件掃描</strong>
 
 新上傳的附件會被掃描，支援的格式包含 PDF、Microsoft Office 與 OpenDocument 文件，以及圖片。
@@ -130,10 +133,16 @@ Findings 目前只有組織管理員可以使用，涵蓋 Jira 與 Confluence。
 
 規則把偵測結果對應到分類等級，例如偵測到護照號碼就標為最高等級。規則對既有與新增的內容都會套用，預設為停用，草稿頁不會套用。
 
+![Classification rules 分頁的起始畫面，說明要先在 Guard Detect 執行內容掃描，規則才有偵測結果可以對應。](./shot-rules.webp)
+<em>Classification rules 分頁：還沒建立規則時，會先提示到 Guard Detect 執行內容掃描（示範環境）。</em>
+
 <strong>重新分類控管</strong>
 
 - 誰可以手動分類：有編輯權限的人、只有空間管理員，或不開放。
 - 使用者能不能修改規則設定的等級：可以限制只能改得更高。
+
+![資料分類的 Settings 分頁，有 Organisation default、Space admin controls、Who can manually classify content 三項設定。](./shot-class-settings.webp)
+<em>Settings 分頁：組織預設等級、空間管理員的權限，以及誰可以手動分類（示範環境）。</em>
 
 自動分類規則與重新分類控管，依原廠社群公告已在 2026 年 6 月 15 日開放給所有 Guard Premium 客戶。部分支援文件的頁首仍標示為搶先體驗。
 

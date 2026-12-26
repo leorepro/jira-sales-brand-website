@@ -73,6 +73,9 @@ author: "Leo Chiang"
 
 探索是事後發現。要事先限制，可以把產品設為需要管理員審核，員工註冊時會改為送出申請。
 
+![Shadow IT controls 頁面，說明可以要求使用者註冊 app 前先取得核准，並有 Update settings 按鈕。](./shot-controls.webp)
+<em>Apps 下的 Shadow IT controls 頁面（示範環境）。</em>
+
 這項設定需要的不是 Guard，而是各產品的 Enterprise 方案（Bitbucket 為 Premium 方案）。原廠也說明，即使開啟這項設定，使用者在某些情況下仍可能自行註冊，清單還是要持續查看。
 
 ## 組織洞察

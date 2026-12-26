@@ -152,6 +152,19 @@ export default {
         ] },
       ],
     },
+    guide: {
+      title: '逐項功能說明',
+      intro: '每一項功能各有一篇管理員指南，附後台畫面、限制與常見誤解。',
+      items: [
+        { label: '帳號', desc: '網域驗證、單一登入與 SCIM', plan: 'Standard', path: 'blog/atlassian-guard-guide-3-sso-scim/', track: 'Guard 產品頁：管理員指南 帳號篇' },
+        { label: '驗證政策', desc: '不同身分套用不同的登入規則', plan: 'Standard', path: 'blog/atlassian-guard-guide-4-authentication-policies/', track: 'Guard 產品頁：管理員指南 驗證政策篇' },
+        { label: '憑證與裝置', desc: 'API token、service account 與行動裝置', plan: 'Standard', path: 'blog/atlassian-guard-guide-5-tokens-service-accounts-mobile/', track: 'Guard 產品頁：管理員指南 憑證與裝置篇' },
+        { label: '資料出口', desc: 'data security policy 的六個控制項', plan: 'Standard', path: 'blog/atlassian-guard-guide-6-data-security-policy/', track: 'Guard 產品頁：管理員指南 資料出口篇' },
+        { label: '可視性', desc: 'shadow IT 與稽核紀錄', plan: 'Standard', path: 'blog/atlassian-guard-guide-7-shadow-it-audit-log/', track: 'Guard 產品頁：管理員指南 可視性篇' },
+        { label: '資料分類與 DLP', desc: '找出、標示、遮蔽敏感資料', plan: 'Premium', path: 'blog/atlassian-guard-guide-8-classification-dlp/', track: 'Guard 產品頁：管理員指南 資料分類與 DLP篇' },
+        { label: '偵測', desc: 'Guard Detect 的異常行為偵測', plan: 'Premium', path: 'blog/atlassian-guard-guide-9-guard-detect/', track: 'Guard 產品頁：管理員指南 偵測篇' },
+      ],
+    },
     billing: {
       title: '計費人數怎麼算',
       intro: 'Guard 以整個組織為單位訂閱，採累進級距，人數越多，後段的單價越低。Standard 與 Premium 的計費人數算法不同，估價前要先分開盤點。',
