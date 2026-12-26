@@ -221,4 +221,4 @@ Zendesk 與 Service Collection 解決的問題有重疊，但重心不同。以�
 - [About chat in Customer Service Management](https://support.atlassian.com/customer-service-management/docs/about-chat-in-customer-service-management/)
 - [Get started with voice support](https://support.atlassian.com/customer-service-management/docs/get-started-with-voice-support/)
 - [Customer Service Management product guide](https://www.atlassian.com/software/customer-service-management/product-guide)
-- Zendesk 官方資料（不附連結）：客戶服務與員工服務定價頁，以及 LINE 管道、light agent、IT 資產管理、AI 專員額度的說明文件
+- Zendesk 官方資料：客戶服務與員工服務定價頁，以及 LINE 管道、light agent、IT 資產管理、AI 專員額度的說明文件
