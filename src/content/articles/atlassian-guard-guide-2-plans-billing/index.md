@@ -21,6 +21,13 @@ author: "Leo Chiang"
 
 <div class="toc"><p class="toc__title">Atlassian Guard 管理員指南</p><ol>
 <li><a href="../atlassian-guard-guide-1-three-layers/" data-track="Guard 管理員指南：三層防護篇">三層防護篇：平台內建、Standard、Premium 怎麼分</a></li>
+<li><a href="../atlassian-guard-guide-3-sso-scim/" data-track="Guard 管理員指南：帳號篇">帳號篇：網域驗證、單一登入與 SCIM</a></li>
+<li><a href="../atlassian-guard-guide-4-authentication-policies/" data-track="Guard 管理員指南：驗證政策篇">驗證政策篇：不同身分套用不同的登入規則</a></li>
+<li><a href="../atlassian-guard-guide-5-tokens-service-accounts-mobile/" data-track="Guard 管理員指南：憑證與裝置篇">憑證與裝置篇：API token、service account 與行動裝置</a></li>
+<li><a href="../atlassian-guard-guide-6-data-security-policy/" data-track="Guard 管理員指南：資料出口篇">資料出口篇：data security policy 的六個控制項</a></li>
+<li><a href="../atlassian-guard-guide-7-shadow-it-audit-log/" data-track="Guard 管理員指南：可視性篇">可視性篇：shadow IT 與稽核紀錄</a></li>
+<li><a href="../atlassian-guard-guide-8-classification-dlp/" data-track="Guard 管理員指南：資料分類與 DLP 篇">資料分類與 DLP 篇：找出、標示、遮蔽敏感資料</a></li>
+<li><a href="../atlassian-guard-guide-9-guard-detect/" data-track="Guard 管理員指南：偵測篇">偵測篇：Guard Detect 的異常行為偵測</a></li>
 <li>選版與計費篇：怎麼算人數、估費用、決定買哪一版（本篇）</li>
 <li><a href="../../products/guard/#plans" data-track="Guard 管理員指南：產品頁方案比較">功能對照表：Atlassian Guard 產品頁的方案比較</a></li>
 </ol></div>
@@ -230,7 +237,7 @@ Guard 提供 30 天試用。取消訂閱之後，各項功能的變化如下：
 
 Guard 的費用取決於計費人數，而計費人數取決於帳號的認領範圍與政策設計。先盤點受管理帳號、外部使用者與已被其他方案涵蓋的人數，就可以估出接近實際的金額。需要協助盤點或取得正式報價，可以<a href="../../contact/" data-track="Guard 選版與計費：聯絡鈦坦科技">聯絡鈦坦科技</a>。
 
-- 上一篇：<a href="../atlassian-guard-guide-1-three-layers/" data-track="Guard 管理員指南：上一篇 三層防護篇">三層防護篇：平台內建、Standard、Premium 怎麼分</a>
+- 上一篇：<a href="../atlassian-guard-guide-9-guard-detect/" data-track="Guard 管理員指南：上一篇 偵測篇">偵測篇：Guard Detect 的異常行為偵測</a>
 - 功能對照表：<a href="../../products/guard/#plans" data-track="Guard 管理員指南：產品頁方案比較（文末）">Atlassian Guard 產品頁的方案比較</a>
 - 延伸閱讀：<a href="../atlassian-guard-standard/" data-track="Guard 管理員指南：延伸 Guard Standard 管好帳號">用 Atlassian Guard（Standard）管好帳號：從 IdP 串接到 JSM Customer 授權問題</a>
 

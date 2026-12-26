@@ -40,7 +40,7 @@ export default {
         key: 'identity', label: '身分與存取', en: 'Identity & access', tone: 'blue',
         summary: 'Guard 不自行保存密碼，也不另建帳號目錄：登入交給公司的 IdP 驗證，帳號與群組由 IdP 單向同步進 Atlassian 組織。',
         items: [
-          { title: '強制單一登入（SSO）', text: '支援 SAML 與 OIDC，可串接 Okta、Microsoft Entra ID、Google Workspace，密碼原則與多因素驗證由 IdP 統一控管。' },
+          { title: '強制單一登入（SSO）', text: '支援 SAML 單一登入，可串接 Okta、Microsoft Entra ID、Google Workspace，密碼原則與多因素驗證由 IdP 統一控管。' },
           { title: 'SCIM 自動佈建與解除佈建', text: '到職時依 IdP 群組取得存取權；離職或轉調時，於 IdP 停用的同時解除所有站台的存取權。' },
           { title: '多組驗證政策', text: '對正職員工、約聘人員與外部協作者分別套用不同強度的控制，並可小範圍先行驗證。' },
           { title: '外部使用者安全政策', text: '對非公司網域的協作者要求單一登入或一次性驗證碼，並設定工作階段時間與 API token 存取。' },

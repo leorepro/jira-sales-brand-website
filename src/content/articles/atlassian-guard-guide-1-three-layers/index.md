@@ -21,6 +21,13 @@ Atlassian Cloud 的安全功能可以分成三層：所有客戶都有的平台�
 
 <div class="toc"><p class="toc__title">Atlassian Guard 管理員指南</p><ol>
 <li>三層防護篇：平台內建、Standard、Premium 怎麼分（本篇）</li>
+<li><a href="../atlassian-guard-guide-3-sso-scim/" data-track="Guard 管理員指南：帳號篇">帳號篇：網域驗證、單一登入與 SCIM</a></li>
+<li><a href="../atlassian-guard-guide-4-authentication-policies/" data-track="Guard 管理員指南：驗證政策篇">驗證政策篇：不同身分套用不同的登入規則</a></li>
+<li><a href="../atlassian-guard-guide-5-tokens-service-accounts-mobile/" data-track="Guard 管理員指南：憑證與裝置篇">憑證與裝置篇：API token、service account 與行動裝置</a></li>
+<li><a href="../atlassian-guard-guide-6-data-security-policy/" data-track="Guard 管理員指南：資料出口篇">資料出口篇：data security policy 的六個控制項</a></li>
+<li><a href="../atlassian-guard-guide-7-shadow-it-audit-log/" data-track="Guard 管理員指南：可視性篇">可視性篇：shadow IT 與稽核紀錄</a></li>
+<li><a href="../atlassian-guard-guide-8-classification-dlp/" data-track="Guard 管理員指南：資料分類與 DLP 篇">資料分類與 DLP 篇：找出、標示、遮蔽敏感資料</a></li>
+<li><a href="../atlassian-guard-guide-9-guard-detect/" data-track="Guard 管理員指南：偵測篇">偵測篇：Guard Detect 的異常行為偵測</a></li>
 <li><a href="../atlassian-guard-guide-2-plans-billing/" data-track="Guard 管理員指南：選版與計費篇">選版與計費篇：怎麼算人數、估費用、決定買哪一版</a></li>
 <li><a href="../../products/guard/#plans" data-track="Guard 管理員指南：產品頁方案比較">功能對照表：Atlassian Guard 產品頁的方案比較</a></li>
 </ol></div>
@@ -274,7 +281,7 @@ Guard Detect 監看五類使用者活動，符合條件時產生警示：
 
 向主管說明 Guard 時，可以用三層來回答：平台內建的功能保護單一帳號，Guard Standard 把帳號與資料出口收回組織層管理，Guard Premium 再處理資料本身的敏感程度與異常行為。至於要買哪一版、要付多少，下一篇有完整的算法。
 
-- 下一篇：<a href="../atlassian-guard-guide-2-plans-billing/" data-track="Guard 管理員指南：下一篇 選版與計費篇">選版與計費篇：怎麼算人數、估費用、決定買哪一版</a>
+- 下一篇：<a href="../atlassian-guard-guide-3-sso-scim/" data-track="Guard 管理員指南：下一篇 帳號篇">帳號篇：網域驗證、單一登入與 SCIM</a>
 - 功能對照表：<a href="../../products/guard/#plans" data-track="Guard 管理員指南：產品頁方案比較（文末）">Atlassian Guard 產品頁的方案比較</a>
 - 延伸閱讀：<a href="../atlassian-guard-overview/" data-track="Guard 管理員指南：延伸 Guard 是什麼">Atlassian Guard 是什麼？用 Protect / Detect / Respond 一次看懂企業級資安策略</a>
 
