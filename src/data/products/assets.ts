@@ -146,9 +146,7 @@ export default {
     eyebrow: 'Atlassian Williams F1 Team',
     title: 'F1 車隊怎麼用 Assets 管理賽車',
     intro: 'Atlassian Williams F1 Team 是一支 1,200 人的車隊，要管理設計、測試與製造賽車用到的大量零件、工具與系統。他們用 Assets 搭配 Jira Service Management，建立從車庫到賽道的單一資料來源。',
-    sourceNote: '案例內容依原廠 2026 年 8 月 5 日發表的文章整理。',
     source: 'https://www.atlassian.com/blog/jira-service-management/how-atlassian-williams-f1-team-manages-assets',
-    sourceCta: '閱讀原廠案例全文（英文）',
   },
   examples: [
     { who: "賽道現場團隊", title: "回報零件故障，資料自動帶出", text: "車隊在 Assets 追蹤超過 35 萬個零件。賽車每次上場後發現的故障，會開成 Jira Service Management 的工單；選取對應的零件後，3D 圖、組裝圖、設計者與發行紀錄等資料隨即可查，從故障發生到修復完成都能追溯。" },
