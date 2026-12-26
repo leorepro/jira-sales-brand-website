@@ -69,8 +69,6 @@ Assets 用一套物件模型來描述資料。結構簡單，可以很快開始�
 | Attributes | 描述物件的欄位 | 負責人、型號、保固到期日、狀態 |
 | References | 物件之間的關聯 | 指派給誰、依賴哪個服務、由誰支援 |
 
-原廠說明文件依這五個概念分章，需要操作步驟時可以直接查閱：<a href="https://support.atlassian.com/assets/docs/manage-object-schemas/" target="_blank" rel="noopener">管理 object schema</a>、<a href="https://support.atlassian.com/assets/docs/manage-object-types/" target="_blank" rel="noopener">管理物件類型</a>、<a href="https://support.atlassian.com/assets/docs/manage-objects/" target="_blank" rel="noopener">管理物件</a>、<a href="https://support.atlassian.com/assets/docs/manage-attributes/" target="_blank" rel="noopener">管理屬性</a>與<a href="https://support.atlassian.com/assets/docs/manage-references/" target="_blank" rel="noopener">管理關聯</a>。
-
 以上圖為例，「筆電 A-102」是一個物件，屬於「筆電」這個物件類型。它的「使用者」屬性指向另一個物件「員工 E-031」，這條連結就是關聯。有了關聯，才查得出「這位員工離職時要回收哪些設備」這類跨物件的問題。
 
 ## 三類應用
@@ -89,7 +87,7 @@ Assets 用一套物件模型來描述資料。結構簡單，可以很快開始�
 
 ## 物件的日常操作
 
-模型建好之後，團隊每天接觸的是物件本身。原廠的「Manage objects in Assets」說明文件把相關操作整理在同一處，下面依使用情境歸納，並附上各篇文件的連結。
+模型建好之後，團隊每天接觸的是物件本身。原廠的「Manage objects in Assets」說明文件把相關操作整理在同一處，下面依使用情境歸納。
 
 ### 四種檢視方式
 
@@ -102,24 +100,24 @@ Assets 有四種看資料的方式，依手上的工作選擇：
 | 沿著關聯查看物件如何相連 | Graph Explorer |
 | 不離開手上的工作就看到物件資訊 | Glance Panel |
 
-要追查相依關係時用 Graph Explorer，從一個物件往外展開，比逐筆開啟紀錄快。詳細說明見 <a href="https://support.atlassian.com/assets/docs/view-and-navigate-your-assets-data/" target="_blank" rel="noopener">View and navigate your Assets data</a>。
+要追查相依關係時用 Graph Explorer，從一個物件往外展開，比逐筆開啟紀錄快。
 
 ### 常用操作對照
 
-| 情境 | 做法與注意事項 | 原廠文件 |
-| --- | --- | --- |
-| 認識物件 | 物件是 schema 裡的一個項目，例如一台筆電、一份合約或一輛車 | <a href="https://support.atlassian.com/assets/docs/what-are-objects/" target="_blank" rel="noopener">What are objects?</a> |
-| 新增物件 | 在物件類型下逐筆建立 | <a href="https://support.atlassian.com/assets/docs/create-an-object/" target="_blank" rel="noopener">Create an object</a> |
-| 修改單一物件 | 可修改標籤、屬性與關聯 | <a href="https://support.atlassian.com/assets/docs/edit-an-object/" target="_blank" rel="noopener">Edit an object</a> |
-| 一次修改多筆 | 在清單檢視使用 Bulk actions，每個屬性可選擇保留、變更、移除，數值屬性還可以在原值上累加。儲存後無法復原 | <a href="https://support.atlassian.com/assets/docs/edit-multiple-objects/" target="_blank" rel="noopener">Edit multiple objects</a> |
-| 複製相似的物件 | 用 Clone 建立一份相同的物件，再輸入新名稱 | <a href="https://support.atlassian.com/assets/docs/clone-an-object/" target="_blank" rel="noopener">Clone an object</a> |
-| 刪除物件 | 刪除是永久的，無法復原 | <a href="https://support.atlassian.com/assets/docs/delete-an-object/" target="_blank" rel="noopener">Delete an object</a>、<a href="https://support.atlassian.com/assets/docs/delete-multiple-objects/" target="_blank" rel="noopener">Delete multiple objects</a> |
-| 搜尋 | 可從 Assets 或其他 Atlassian 產品的搜尋列尋找物件、物件類型與 schema。搜尋採完全比對，不會修正拼字 | <a href="https://support.atlassian.com/assets/docs/search-for-objects-and-object-types/" target="_blank" rel="noopener">Search for objects and object types</a> |
-| 匯出與備份 | 匯出成 CSV，可選分隔符號與編碼。之後要再匯回 Assets 時，格式選 Data consistent 才能保留關聯與日期格式 | <a href="https://support.atlassian.com/assets/docs/export-objects/" target="_blank" rel="noopener">Export objects</a> |
-| 建立物件時順手新增被參照的物件 | 由 Assets 管理員或 schema 管理者在 schema 設定中開啟 | <a href="https://support.atlassian.com/assets/docs/enable-quick-creation-of-referenced-objects/" target="_blank" rel="noopener">Enable quick creation of referenced objects</a>、<a href="https://support.atlassian.com/assets/docs/validate-object-attributes-in-quick-object-creation/" target="_blank" rel="noopener">Validate object attributes in quick object creation</a> |
-| 實體資產貼標 | 產生 QR code 列印後貼在設備上，用 Jira Cloud 行動 App 掃描即可開啟該物件 | <a href="https://support.atlassian.com/assets/docs/print-qr-codes/" target="_blank" rel="noopener">Print QR codes</a> |
-| 留下處理紀錄 | 在物件上新增、編輯或刪除留言 | <a href="https://support.atlassian.com/assets/docs/add-edit-or-delete-comments/" target="_blank" rel="noopener">Add, edit, or delete comments in objects</a> |
-| 查詢誰改了什麼 | 在物件的 Activity 區塊開啟 History 分頁 | <a href="https://support.atlassian.com/assets/docs/view-changes-made-to-an-object/" target="_blank" rel="noopener">View changes made to an object</a> |
+| 情境 | 做法與注意事項 |
+| --- | --- |
+| 認識物件 | 物件是 schema 裡的一個項目，例如一台筆電、一份合約或一輛車 |
+| 新增物件 | 在物件類型下逐筆建立 |
+| 修改單一物件 | 可修改標籤、屬性與關聯 |
+| 一次修改多筆 | 在清單檢視使用 Bulk actions，每個屬性可選擇保留、變更、移除，數值屬性還可以在原值上累加。儲存後無法復原 |
+| 複製相似的物件 | 用 Clone 建立一份相同的物件，再輸入新名稱 |
+| 刪除物件 | 刪除是永久的，無法復原 |
+| 搜尋 | 可從 Assets 或其他 Atlassian 產品的搜尋列尋找物件、物件類型與 schema。搜尋採完全比對，不會修正拼字 |
+| 匯出與備份 | 匯出成 CSV，可選分隔符號與編碼。之後要再匯回 Assets 時，格式選 Data consistent 才能保留關聯與日期格式 |
+| 建立物件時順手新增被參照的物件 | 由 Assets 管理員或 schema 管理者在 schema 設定中開啟 |
+| 實體資產貼標 | 產生 QR code 列印後貼在設備上，用 Jira Cloud 行動 App 掃描即可開啟該物件 |
+| 留下處理紀錄 | 在物件上新增、編輯或刪除留言 |
+| 查詢誰改了什麼 | 在物件的 Activity 區塊開啟 History 分頁 |
 
 有兩點值得先提醒團隊。第一，大量修改與刪除都無法復原，執行前建議先匯出一份 CSV 作為備份。第二，物件的變更歷史會保留在 History 分頁，稽核或追查資料何時被改動時可以直接查閱。
 
@@ -159,15 +157,15 @@ AI 開發工具常拿得到前兩層與程式碼，卻缺少第三層。
 
 2026 年下半年有三項更新，讓 Assets 更適合開發團隊：
 
-1. <strong>不再只屬於 IT 團隊</strong>：<a href="https://www.atlassian.com/blog/company-news/assets-jira-teamwork-collection" target="_blank" rel="noopener">Assets 已開放給 Jira 與 Teamwork Collection</a>，不一定要使用 Jira Service Management。
-2. <strong>內建 Software Registry</strong>：<a href="https://community.atlassian.com/forums/Jira-Service-Management-articles/Services-Assets-One-source-of-truth-with-two-new-purpose-built/ba-p/3255620" target="_blank" rel="noopener">新的服務資料結構</a>可記錄負責團隊、值班、程式碼庫與變更核准者。程式碼庫欄位可同時填入顯示名稱與網址，支援 GitHub、GitLab 與 Azure DevOps。
-3. <strong>AI 可以直接查詢</strong>：<a href="https://community.atlassian.com/forums/Atlassian-AI-Rovo-articles/Your-Assets-data-at-your-fingertips-with-Rovo/ba-p/3241671" target="_blank" rel="noopener">Rovo 能搜尋 Assets 資料</a>，<a href="https://support.atlassian.com/atlassian-rovo-mcp-server/docs/supported-tools/" target="_blank" rel="noopener">Atlassian MCP</a> 也提供 Assets 查詢工具，外部的 AI 開發工具同樣能使用。
+1. <strong>不再只屬於 IT 團隊</strong>：Assets 已開放給 Jira 與 Teamwork Collection，不一定要使用 Jira Service Management。
+2. <strong>內建 Software Registry</strong>：新的服務資料結構可記錄負責團隊、值班、程式碼庫與變更核准者。程式碼庫欄位可同時填入顯示名稱與網址，支援 GitHub、GitLab 與 Azure DevOps。
+3. <strong>AI 可以直接查詢</strong>：Rovo 能搜尋 Assets 資料，Atlassian MCP 也提供 Assets 查詢工具，外部的 AI 開發工具同樣能使用。
 
 有三件事要先知道：
 
 - <strong>開放範圍</strong>：Jira 與 Teamwork Collection 的 Assets 從 2026 年 9 月起，先開放給 Standard 與 Premium 的單一站台客戶，Enterprise 與多站台將陸續支援。
 - <strong>舊的 Services schema 要搬移</strong>：原本的 Services schema 已拆成 Software Registry 與 Business Portfolio 兩個 schema。原廠會自動搬移資料，但自訂欄位、儀表板、自動化與外部腳本裡的參照，需要在 2027 年 1 月 31 日前依產品內的「Complete your move」引導完成調整。
-- <strong>已使用 Compass 的團隊不必重複建檔</strong>：兩個產品連線後，<a href="https://support.atlassian.com/jira-service-management-cloud/docs/how-services-work-across-jira-service-management-and-compass/" target="_blank" rel="noopener">Software Registry 的服務會同步為 Compass 元件</a>，但僅適用於 2024 年 1 月後才同時取得兩個產品的客戶。
+- <strong>已使用 Compass 的團隊不必重複建檔</strong>：兩個產品連線後，Software Registry 的服務會同步為 Compass 元件，但僅適用於 2024 年 1 月後才同時取得兩個產品的客戶。
 
 ## 六個開發階段，各能怎麼用
 
@@ -239,7 +237,7 @@ objectSchemaId = 72 AND "a_owner_team" IS EMPTY
 objectSchemaId = 72 AND object HAVING outboundReferences(Name = "服務名稱")
 ```
 
-其中 72 是測試站台的 Schema ID，請換成自己站台的編號。AQL 也可以和 JQL 搭配使用，語法說明見 <a href="https://support.atlassian.com/assets/docs/use-jira-and-assets-query-languages-with-assets/" target="_blank" rel="noopener">Use Jira Query Language (JQL) with Assets' AQL</a>。
+其中 72 是測試站台的 Schema ID，請換成自己站台的編號。AQL 也可以和 JQL 搭配使用。
 
 ## 導入步驟：從一個 Scrum Team 開始
 
@@ -259,7 +257,7 @@ objectSchemaId = 72 AND object HAVING outboundReferences(Name = "服務名稱")
 
 ### 步驟 3：連到日常工作
 
-在 Jira 新增 Assets 物件欄位，讓 Story、Bug 與變更單都能指向受影響的服務。設定方式見原廠的 <a href="https://support.atlassian.com/assets/docs/assets-object-fields/" target="_blank" rel="noopener">View Assets objects directly on work items and in Confluence</a>。這一步會讓資料持續被使用，也更容易發現錯誤。
+在 Jira 新增 Assets 物件欄位，讓 Story、Bug 與變更單都能指向受影響的服務。這一步會讓資料持續被使用，也更容易發現錯誤。
 
 ### 步驟 4：讓 AI 能查詢
 
@@ -293,10 +291,10 @@ objectSchemaId = 72 AND object HAVING outboundReferences(Name = "服務名稱")
 ![六種把資料放進 Assets 的方式](./data-sources.webp)
 
 - <strong>範本</strong>：從 IT 資產管理、人員、設施等現成的 schema 結構開始
-- <strong>CSV 與 JSON 匯入</strong>：把試算表與其他系統的資料帶進來（<a href="https://support.atlassian.com/assets/docs/import-objects-into-asset-in-jira-service-management/" target="_blank" rel="noopener">Import objects into Assets</a>）
-- <strong>Assets Discovery</strong>：找出網路上的資產，並依排程更新紀錄（<a href="https://support.atlassian.com/assets/docs/discover-objects-in-your-environment-with-asset-discovery/" target="_blank" rel="noopener">Assets Discovery 說明</a>）
+- <strong>CSV 與 JSON 匯入</strong>：把試算表與其他系統的資料帶進來
+- <strong>Assets Discovery</strong>：找出網路上的資產，並依排程更新紀錄
 - <strong>Assets Data Manager</strong>：彙整多個來源的資料，清理後再使用
-- <strong>自動化</strong>：依流程活動更新負責人、狀態、續約與生命週期事件（<a href="https://support.atlassian.com/assets/docs/automate-your-objects-in-assets/" target="_blank" rel="noopener">Automate your objects in Assets</a>）
+- <strong>自動化</strong>：依流程活動更新負責人、狀態、續約與生命週期事件
 - <strong>服務整合</strong>：把服務紀錄與支撐它的資產連成以服務為中心的模型
 
 ### Assets Data Manager
@@ -308,11 +306,9 @@ objectSchemaId = 72 AND object HAVING outboundReferences(Name = "服務名稱")
 - 在影響下游流程之前先完成比對
 - 提高報表、服務對應與營運決策的可信度
 
-設定與名詞說明見 <a href="https://support.atlassian.com/assets/docs/learn-about-assets-data-manager/" target="_blank" rel="noopener">Learn about Assets Data Manager</a>。
-
 ### Common Data Model
 
-Common Data Model 是原廠提供的資料結構起點，預先定義了物件類型、屬性與關聯。團隊不必從空白頁開始，可以先採用這套結構，再依自己的環境調整（<a href="https://support.atlassian.com/assets/docs/understand-the-assets-common-data-model/" target="_blank" rel="noopener">Understand the Assets common data model</a>）。Software Registry 與 Business Portfolio 兩個 schema 就是以它為基礎。
+Common Data Model 是原廠提供的資料結構起點，預先定義了物件類型、屬性與關聯。團隊不必從空白頁開始，可以先採用這套結構，再依自己的環境調整。Software Registry 與 Business Portfolio 兩個 schema 就是以它為基礎。
 
 ### 五個維護原則
 
@@ -328,7 +324,7 @@ Common Data Model 是原廠提供的資料結構起點，預先定義了物件�
 - <strong>不會自動理解架構</strong>：相依關係需要團隊維護，或從其他工具匯入
 - <strong>不取代程式碼層級的文件</strong>：函式、API 細節與編碼慣例仍應放在程式碼庫
 - <strong>依權限顯示</strong>：AI 只看得到使用者本人有權限查看的物件
-- <strong>物件數量有額度</strong>：符合資格的付費方案包含一定數量的物件，額度由整個組織共用，可在 Atlassian Administration 查看用量（<a href="https://support.atlassian.com/assets/docs/track-your-assets-feature-usage/" target="_blank" rel="noopener">Track your Assets usage</a>）
+- <strong>物件數量有額度</strong>：符合資格的付費方案包含一定數量的物件，額度由整個組織共用，可在 Atlassian Administration 查看用量
 - <strong>MCP 部分工具會消耗 Rovo credits</strong>：官方清單中標示 Enriched 的工具才會消耗，使用前請先確認
 
 AI 整理的影響範圍仍需人工審核，核心系統尤其如此。
@@ -368,12 +364,12 @@ AI 讓寫程式變快之後，瓶頸移到了理解系統。Assets 的價值，�
 
 ## 參考資料
 
-- <a href="https://www.atlassian.com/collections/service/guides/introduction-assets" target="_blank" rel="noopener">A guide to Service Collection Assets</a>（Atlassian）
-- <a href="https://support.atlassian.com/assets/docs/manage-objects/" target="_blank" rel="noopener">Manage objects in Assets</a>（Atlassian Support）
-- <a href="https://support.atlassian.com/assets/resources/" target="_blank" rel="noopener">Assets 說明文件總覽</a>（Atlassian Support）
-- <a href="https://www.atlassian.com/blog/company-news/assets-jira-teamwork-collection" target="_blank" rel="noopener">Assets is now available for Jira and the Teamwork Collection</a>（Atlassian，2026 年 11 月 23 日）
-- <a href="https://community.atlassian.com/forums/Jira-Service-Management-articles/Services-Assets-One-source-of-truth-with-two-new-purpose-built/ba-p/3255620" target="_blank" rel="noopener">Services + Assets：兩個新的資料結構</a>（Atlassian Community）
-- <a href="https://community.atlassian.com/forums/Atlassian-AI-Rovo-articles/Your-Assets-data-at-your-fingertips-with-Rovo/ba-p/3241671" target="_blank" rel="noopener">Your Assets data at your fingertips with Rovo</a>（Atlassian Community）
-- <a href="https://support.atlassian.com/jira-service-management-cloud/docs/how-services-work-across-jira-service-management-and-compass/" target="_blank" rel="noopener">How services work across Jira Service Management and Compass</a>（Atlassian Support）
-- <a href="https://support.atlassian.com/atlassian-rovo-mcp-server/docs/supported-tools/" target="_blank" rel="noopener">Atlassian MCP 支援的工具</a>（Atlassian Support）
-- <a href="https://www.atlassian.com/platform/platform-apps/assets" target="_blank" rel="noopener">Assets 產品頁</a>（Atlassian）
+- A guide to Service Collection Assets（Atlassian）
+- Manage objects in Assets（Atlassian Support）
+- Assets 說明文件總覽（Atlassian Support）
+- Assets is now available for Jira and the Teamwork Collection（Atlassian，2026 年 11 月 23 日）
+- Services + Assets：兩個新的資料結構（Atlassian Community）
+- Your Assets data at your fingertips with Rovo（Atlassian Community）
+- How services work across Jira Service Management and Compass（Atlassian Support）
+- Atlassian MCP 支援的工具（Atlassian Support）
+- Assets 產品頁（Atlassian）
