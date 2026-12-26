@@ -35,11 +35,23 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
-      - name: Fetch article views from GA4
-        # 沒有設定這兩個 secret 時會略過，頁面不顯示瀏覽人數
+      - name: Sign in to Google Cloud (keyless)
+        # 用 GitHub 的 OIDC 身分臨時換取唯讀權限，不存任何金鑰；只有本 repo 的 main 分支換得到
+        id: gcp
+        if: vars.GA4_PROPERTY_ID != ''
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/423564241802/locations/global/workloadIdentityPools/github/providers/go-jira-site
+          service_account: ga4-reader@go-jira-site-analytics.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly
+          create_credentials_file: false
+      - name: Fetch article popularity from GA4
+        # 沒有設定 GA4_PROPERTY_ID 時會略過，頁面不顯示人氣星等
         env:
-          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
-          GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
         run: node scripts/fetch-views.mjs
       - name: Build
         # site / base 由 Pages 設定自動帶入，之後換成自訂網域也不用改程式。
