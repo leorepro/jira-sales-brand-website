@@ -195,27 +195,65 @@ AI 開發工具常拿得到前兩層與程式碼，卻缺少第三層。
 
 ## 實際測試：AI 讀到了什麼
 
-測試方式是讓 AI 助理透過 Atlassian MCP，以唯讀方式查詢一個測試站台的 Software Registry。
+測試方式是讓 AI 助理透過 Atlassian MCP，以唯讀方式查詢一個測試站台的 Software Registry。測試分成兩輪：第一輪是剛啟用、幾乎沒有資料的狀態；第二輪先填入一組模擬的線上商店服務，再問同樣的問題。
 
-### 讀得到的部分
+### 第一輪：資料是空的
+
+AI 讀得到結構，但答不出問題。
 
 - <strong>資料結構</strong>：Technical Services 之下，有 Software Services、Applications、Capabilities 與 Deployed Services 四種類型
 - <strong>欄位定義</strong>：等級、狀態、負責團隊、應變人員、變更核准者、相依關係、程式碼庫與聊天頻道等
-- <strong>物件內容</strong>：站台上唯一一筆服務，名稱與等級（Tier 4）都正確取得
+- <strong>物件內容</strong>：站台上只有一筆服務，名稱與等級（Tier 4）都正確取得
 
-### 答不出來的部分
-
-同一筆服務的負責團隊、描述、狀態與相依關係都是空白。這時詢問「誰負責這個服務」，AI 沒有任何依據可以回答。
+這筆服務的負責團隊、描述、狀態與相依關係都是空白。這時詢問「誰負責這個服務」，AI 沒有任何依據可以回答。
 
 ![Software Registry 的服務物件，負責團隊與描述都是空白](./service-object.webp)
 
 畫面取自鈦坦科技的測試站台。
 
+### 第二輪：填入一組模擬服務
+
+接著在同一個 schema 建立七筆服務，模擬一個線上商店的結帳流程。以下服務名稱與內容都是為了測試而虛構的資料，負責團隊使用測試站台上既有的兩個團隊。
+
+| 服務 | 等級 | 負責團隊 | 依賴的服務 |
+| --- | --- | --- | --- |
+| payment-service | Tier&nbsp;1 | 後端與平台小組 | 無 |
+| order-service | Tier&nbsp;1 | 後端與平台小組 | payment-service、inventory-service、notification-service |
+| checkout-web | Tier&nbsp;2 | 前端小組 | order-service、payment-service |
+| inventory-service | Tier&nbsp;2 | 後端與平台小組 | 無 |
+| refund-worker | Tier&nbsp;3 | 後端與平台小組 | payment-service |
+| notification-service | Tier&nbsp;3 | 未填 | 無 |
+| report-exporter | Tier&nbsp;4 | 未填 | order-service |
+
+每筆服務只填了描述、等級、負責團隊與相依關係四個欄位。其中兩筆刻意不填負責團隊，用來測試 AI 能不能找出缺漏。
+
+![order-service 的物件頁，已填入描述、等級與負責團隊，右側顯示相依關係數量](./service-object-filled.webp)
+
+畫面取自鈦坦科技的測試站台，服務內容為模擬資料。
+
+Object graph 會把這些關聯畫出來。以 order-service 為中心，可以看到它依賴三個服務，同時被 checkout-web 與 report-exporter 依賴。
+
+![以 order-service 為中心的 Object graph，顯示五個相連的服務](./object-graph.webp)
+
+畫面取自鈦坦科技的測試站台，服務內容為模擬資料。
+
+### 同樣的問題，這次答得出來
+
+資料填好後，再透過 MCP 查詢，下面三個問題都得到明確結果。
+
+| 問題 | AI 查到的結果 |
+| --- | --- |
+| payment-service 由誰負責、多重要？ | 後端與平台小組，Tier 1 |
+| 修改 payment-service 會影響哪些服務？ | checkout-web、order-service、refund-worker 三筆 |
+| 哪些服務還沒有負責團隊？ | notification-service、report-exporter，以及第一輪原有的那筆服務 |
+
+第二題就是開發時最需要的資訊。AI 動手修改一個 Tier 1 服務之前，已經知道有三個服務會受影響，以及該找哪個團隊確認。
+
 這是整次測試最重要的發現：<strong>接上 AI 只要幾分鐘，決定成效的是資料有沒有填。</strong>
 
 ### 三個實測細節
 
-1. <strong>欄位有兩個名稱</strong>：畫面顯示 Owner Team，內部名稱是 `a_owner_team`。透過 MCP 查詢時，使用顯示名稱會出現錯誤。
+1. <strong>欄位有兩個名稱</strong>：畫面顯示 Owner Team，內部名稱是 `a_owner_team`。透過 MCP 查詢時，使用顯示名稱會得到「找不到對應欄位」的錯誤。
 2. <strong>Schema 名稱也不同</strong>：畫面顯示 Software Registry，MCP 看到的是 `a_software_registry`。建議先列出清單，再用 ID 查詢。
 3. <strong>程式碼庫不能當篩選條件</strong>：這類外部連結欄位不支援 AQL，無法直接查出「哪些服務沒有填程式碼庫」。
 
@@ -223,18 +261,18 @@ AI 開發工具常拿得到前兩層與程式碼，卻缺少第三層。
 
 畫面取自鈦坦科技的測試站台。Attributes 頁面的 Display name 與 Name 兩欄，可以對照顯示名稱與內部名稱。
 
-以下兩段 AQL 已實際執行成功。
+上表後兩個問題使用的 AQL 如下，都已在填入模擬資料後實際執行。
 
-找出還沒有負責團隊的服務：
+找出還沒有負責團隊的服務（回傳 3 筆）：
 
 ```
 objectSchemaId = 72 AND "a_owner_team" IS EMPTY
 ```
 
-找出依賴某個服務的其他服務：
+找出依賴 payment-service 的其他服務（回傳 3 筆）：
 
 ```
-objectSchemaId = 72 AND object HAVING outboundReferences(Name = "服務名稱")
+objectSchemaId = 72 AND object HAVING outboundReferences(Name = "payment-service")
 ```
 
 其中 72 是測試站台的 Schema ID，請換成自己站台的編號。AQL 也可以和 JQL 搭配使用。
@@ -320,7 +358,7 @@ Common Data Model 是原廠提供的資料結構起點，預先定義了物件�
 
 ## 使用前要知道的限制
 
-- <strong>目前以查詢為主</strong>：Rovo 的 Assets 技能與 MCP 工具只能讀取，新增與修改仍需在畫面、匯入或自動化中完成。原廠已預告由 Rovo 建立與更新資料的技能，目前開放報名搶先體驗
+- <strong>目前以查詢為主</strong>：Rovo 的 Assets 技能與 MCP 工具只能讀取，新增與修改仍需在畫面、匯入、自動化或 Assets API 中完成（本文的模擬資料即是透過 API 建立）。原廠已預告由 Rovo 建立與更新資料的技能，目前開放報名搶先體驗
 - <strong>不會自動理解架構</strong>：相依關係需要團隊維護，或從其他工具匯入
 - <strong>不取代程式碼層級的文件</strong>：函式、API 細節與編碼慣例仍應放在程式碼庫
 - <strong>依權限顯示</strong>：AI 只看得到使用者本人有權限查看的物件
