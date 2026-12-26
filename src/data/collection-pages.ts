@@ -11,6 +11,8 @@ export type CollectionPage = {
   benefitsTitle: string;
   benefits: { title: string; text: string }[];
   faq: { q: string; a: string }[];
+  // 選填：運作流程（步驟、配圖與原廠影片連結）。圖片放在 src/assets/collection-media/
+  flow?: { title: string; intro: string; steps: { title: string; text: string }[]; images?: { file: string; alt: string }[]; video?: { href: string; label: string; note: string } };
 };
 
 export const collectionPages: Record<string, CollectionPage> = {
@@ -112,7 +114,7 @@ export const collectionPages: Record<string, CollectionPage> = {
   },
   product: {
     official: 'https://www.atlassian.com/collections/product',
-    seoTitle: 'Product Collection：Jira Product Discovery 產品決策組合',
+    seoTitle: 'Product Collection：Feedback 與 Jira Product Discovery 產品決策組合',
     lede: '為 AI 時代更好的產品決策而生。把客戶洞察、產品優先排序與交付放進同一個地方，讓團隊有把握地打造產品。',
     note: 'Product Collection 目前透過搶先體驗計畫（Early Access Program）逐步開放。',
     highlightsTitle: 'Product Collection 可以做到的事',
@@ -127,6 +129,22 @@ export const collectionPages: Record<string, CollectionPage> = {
       { title: '加速創新', text: '優先排序有憑有據，回饋與產品訊號直接對應到想法與路線圖。' },
       { title: '串起策略與執行', text: '產品決策持續連著 Jira，脈絡流向工程團隊、進度保持可見，功能上線時客戶會收到通知。' },
     ],
+    flow: {
+      title: '從客戶回饋到功能上線的流程',
+      intro: 'AI 工具讓產品團隊交付得更快，但什麼都做得出來的時候，選對題目更重要。原廠的介紹影片用一條流程說明 Product Collection 怎麼把洞察、路線圖與交付連起來。',
+      steps: [
+        { title: '收集回饋', text: 'Feedback 收集並追蹤散落在各個工具裡的回饋，不必再靠試算表整理。' },
+        { title: '整理成洞察', text: 'AI 把大量回饋整理成可以採取行動、也能搜尋的洞察。' },
+        { title: '排序並做成路線圖', text: '在 Jira Product Discovery 用內建的框架排出優先順序，把洞察變成路線圖。目標改變時，Rovo 協助探索不同情境、驗證調整並重新排序。' },
+        { title: '用分析資料驗證', text: '可與 Pendo 等產品分析工具整合，用產品數據驗證想法。' },
+        { title: '交付並通知客戶', text: '因為與 Jira 相連，脈絡從路線圖流向交付，工程團隊知道要做什麼、為什麼做。工作上線後回饋狀態更新、客戶收到通知，發行說明也會自動起草。' },
+      ],
+      images: [
+        { file: 'product-insights.webp', alt: 'Feedback 把客戶回饋整理成洞察' },
+        { file: 'product-roadmap.webp', alt: 'Jira Product Discovery 的評分排序與路線圖' },
+      ],
+      video: { href: 'https://www.youtube.com/watch?v=2j5AuKzspPw', label: '在 YouTube 觀看原廠介紹影片（英文，約 2 分鐘）', note: '流程依原廠 2026 年 5 月發表的影片「Introducing Atlassian Product Collection」整理。' },
+    },
     faq: [
       { q: 'Product Collection 包含哪些產品？', a: '包含 Feedback、Jira Product Discovery，以及 AI 功能（含透過 Rovo 提供的功能）。' },
       { q: '如何申請 Product Collection？', a: '目前 Product Collection 透過搶先體驗計畫（Early Access Program）提供，需要先登記候補名單，Atlassian 會隨著開放範圍擴大，與符合條件的帳戶聯繫。' },

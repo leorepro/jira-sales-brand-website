@@ -9,6 +9,8 @@ import { collections, contact } from '../../data/site';
 import { collectionPages } from '../../data/collection-pages';
 import { products } from '../../data/products';
 import { url } from '../../data/util';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 export function getStaticPaths() {
   return collections.filter((c) => collectionPages[c.key]).map((c) => ({ params: { key: c.key } }));
@@ -20,6 +22,8 @@ const [first, ...rest] = c.name.split(' ');
 const productPath = (icon?: string) => (products.some((p: any) => p.key === icon) ? `products/${icon}/` : undefined);
 // 頁首右側面板：這組 Collection 包含的產品
 const heroItems = c.products.map((p) => ({ icon: p.icon, title: p.name, note: p.role, href: productPath(p.icon) ? url(productPath(p.icon)!) : undefined }));
+const flowImages = import.meta.glob<{ default: ImageMetadata }>('../../assets/collection-media/*.{png,jpg,webp}', { eager: true });
+const flowImg = (file: string) => flowImages[`../../assets/collection-media/${file}`]?.default;
 const others = collections.filter((x) => x.key !== c.key && collectionPages[x.key]);
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
@@ -71,7 +75,28 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
-  <section class={`section tone-${c.key}`} id="collection-benefits">
+  {page.flow && (
+    <section class={`section tone-${c.key}`} id="collection-flow">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>{page.flow.title}</h2>
+          <p>{page.flow.intro}</p>
+        </div>
+        <ol class="cp-flow">
+          {page.flow.steps.map((s, n) => <li class="reveal"><span class="cp-flow__n">{n + 1}</span><b>{s.title}</b><span>{s.text}</span></li>)}
+        </ol>
+        {page.flow.images && (
+          <div class="cp-flow__media">
+            {page.flow.images.map((m) => flowImg(m.file) && <figure class="reveal"><Image src={flowImg(m.file)!} alt={m.alt} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 600px" /></figure>)}
+          </div>
+        )}
+        {page.flow.video && <p class="footnote" style="text-align:left;margin-top:1.5rem">{page.flow.video.note}<a href={page.flow.video.href} target="_blank" rel="noopener" data-track={`${c.name} 原廠介紹影片`}>{page.flow.video.label}</a>　畫面取自原廠，實際可用功能依方案而異。</p>}
+      </div>
+    </section>
+  )}
+
+  <section class={`section ${page.flow ? 'section--sunken ' : ''}tone-${c.key}`} id="collection-benefits">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Why it matters</span>

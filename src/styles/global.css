@@ -755,6 +755,17 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .pp-row--text li svg circle { fill: #fff; }
 
 /* 使用範例 */
+/* Collection 頁的運作流程（目前 Product Collection 使用） */
+.cp-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.cp-flow li { position: relative; display: grid; gap: 0.5rem; align-content: start; background: var(--tint); border-radius: 20px; padding: 1.4rem 1.25rem 1.5rem; }
+.cp-flow__n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 700; margin-bottom: 0.35rem; }
+.cp-flow li b { font-size: 1.08rem; line-height: 1.4; }
+.cp-flow li > span:last-child { font-size: 0.94rem; line-height: 1.7; color: var(--ink-2); }
+.cp-flow__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.cp-flow__media figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.cp-flow__media img { display: block; width: 100%; height: auto; }
+@media (max-width: 1000px) { .cp-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cp-flow, .cp-flow__media { grid-template-columns: minmax(0, 1fr); } }
 /* 產品頁「功能一覽」：左邊點功能，右邊顯示該項的說明（目前 Assets 使用） */
 .pp-caps-band { background: var(--tint); }
 .pp-caps { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.25rem; align-items: start; }

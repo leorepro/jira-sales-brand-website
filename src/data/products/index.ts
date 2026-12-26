@@ -2,6 +2,7 @@
 // 要新增產品：在這個資料夾加一個 <key>.ts，再到這裡 import 並放進陣列。
 import jira from './jira';
 import jpd from './jpd';
+import feedback from './feedback';
 import confluence from './confluence';
 import loom from './loom';
 import trello from './trello';
@@ -11,4 +12,4 @@ import csm from './csm';
 import assets from './assets';
 import guard from './guard';
 
-export const products = [jira, jpd, confluence, loom, trello, bitbucket, jsm, csm, assets, guard];
+export const products = [jira, jpd, feedback, confluence, loom, trello, bitbucket, jsm, csm, assets, guard];
