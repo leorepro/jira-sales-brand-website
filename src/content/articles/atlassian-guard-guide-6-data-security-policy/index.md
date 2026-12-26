@@ -15,7 +15,7 @@ data security policy 是組織層的政策，專門管這些出口。
 
 閱讀前的前提：
 
-- 內容依 2026 年 12 月的原廠支援文件整理，本篇不含後台操作步驟。
+- 內容依 2026 年 12 月的原廠支援文件整理。畫面截自鈦坦科技的示範環境，本篇不含逐步操作教學。
 - 六個控制項全部可用需要 Guard Standard；依分類等級設定範圍需要 Guard Premium。
 - 政策由組織管理員在 Atlassian Administration 設定，套用到組織內的 Jira 與 Confluence。
 
@@ -54,6 +54,9 @@ data security policy 是組織層的政策，專門管這些出口。
 | 公開連結 | 建立與使用公開連結 | Confluence，範圍可另外指定 Jira Product Discovery |
 | Marketplace 與自訂 app 存取 | 指定的 app 讀取內容 | Jira 與 Confluence |
 | Atlassian MCP server | AI 工具透過 MCP 讀取內容 | Jira 與 Confluence |
+
+![Data security policy 頁面列出六個控制項：Export data、Attachment download、Public links、Anonymous access、Marketplace and custom app access、Atlassian MCP server。](./shot-policy.webp)
+<em>Security 下的 Data security policy 頁面：六個控制項的預設狀態、適用產品與例外數量（示範環境）。</em>
 
 ## 各方案可以用到哪裡
 

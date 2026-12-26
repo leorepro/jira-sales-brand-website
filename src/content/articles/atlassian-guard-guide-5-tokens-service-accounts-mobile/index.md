@@ -15,7 +15,7 @@ author: "Leo Chiang"
 
 閱讀前的前提：
 
-- 內容依 2026 年 12 月的原廠支援文件整理，本篇不含後台操作步驟。
+- 內容依 2026 年 12 月的原廠支援文件整理。畫面截自鈦坦科技的示範環境，本篇不含逐步操作教學。
 - 封鎖建立 API token 是平台內建功能；有效期上限、token 清單、外部使用者的 token 控制與行動裝置 app 政策需要 Guard Standard。
 - API token 的建立與使用方式，在 <a href="../atlassian-api-credentials-1-overview/" data-track="Guard 憑證與裝置篇：API 憑證系列總覽">API 憑證系列</a>有完整說明。
 
@@ -55,6 +55,9 @@ API token 讓腳本與整合工具以某個使用者的身分呼叫 API，權限
 
 沒有設定有效期上限時，新建立的 token 預設一年到期。上限設得越短，token 外流後能被利用的時間就越短，但負責人也要更常更換。
 
+![API token activity 頁面列出每組 token 的名稱、類型、建立者、最後使用時間與到期日，並有 Revoke 按鈕。](./shot-tokens.webp)
+<em>Insights 下的 API token activity 頁面：可以看到每組 token 最後使用的時間與到期日，並直接撤銷（建立者已遮蔽）。</em>
+
 搭配多組驗證政策，可以做到「只有需要寫腳本的人能建立 token」：把這些帳號放在允許建立的政策，其他帳號放在封鎖的政策。
 
 ## service account
@@ -68,6 +71,9 @@ service account 是給整合與自動化使用的非人類身分。它不綁定�
 | 沒有 Guard | 5 個 |
 | Guard Standard | 250 個 |
 | Guard Premium | 1,000 個 |
+
+![Service accounts 頁面列出 8 個 service account 與各自的憑證數量。](./shot-service.webp)
+<em>Directory 下的 Service accounts 頁面：每個帳號持有幾組憑證都看得到（示範環境）。</em>
 
 1,000 個的上限依原廠 Guard Premium 產品頁；支援文件把 1,000 個寫在 Enterprise 方案之下。數量會影響方案選擇時，建議向原廠確認。
 
@@ -88,6 +94,9 @@ service account 的建立方式、憑證類型與限制，見 <a href="../atlass
 | 裝置安全 | 要求資料加密；要求生物辨識或裝置密碼；封鎖已越獄或 root 的裝置 |
 | 作業系統 | 設定最低版本；封鎖 iOS 的測試版系統與第三方鍵盤 |
 | 通知 | 限制通知裡顯示的內容 |
+
+![Mobile app policies 頁面顯示行動 app 使用人數，以及一組套用到 Confluence、Jira、Rovo、Opsgenie 的預設政策。](./shot-mobile.webp)
+<em>Security 下的 Mobile app policies 頁面：行動 app 的使用人數與套用中的政策（示範環境）。</em>
 
 政策也可以和 Microsoft Intune 整合，沿用公司既有的 app 保護設定。這個做法需要已驗證的網域，而且只適用受管理帳號，外部使用者不適用。
 

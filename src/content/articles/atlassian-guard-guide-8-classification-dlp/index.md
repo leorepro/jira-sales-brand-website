@@ -15,7 +15,7 @@ Guard Premium 處理這個問題的方式分成三步：找出敏感資料、標
 
 閱讀前的前提：
 
-- 內容依 2026 年 12 月的原廠支援文件與官方社群公告整理，本篇不含後台操作步驟。
+- 內容依 2026 年 12 月的原廠支援文件與官方社群公告整理。畫面截自鈦坦科技的示範環境，本篇不含逐步操作教學。
 - 本篇的功能都需要 Guard Premium。
 - 這一塊更新很快，介面與功能範圍可能隨原廠改版調整。
 
@@ -88,6 +88,9 @@ Findings 是 Atlassian Administration 裡的檢視，位置在 Security 下的 D
 
 Findings 目前只有組織管理員可以使用，涵蓋 Jira 與 Confluence。
 
+![Findings 頁面顯示 557 筆結果，並依類別、信心程度與 app 統計，下方列出每一筆的偵測時間與偵測類型。](./shot-findings.webp)
+<em>Security 下 Data protection 的 Findings 頁面：上方是依類別與 app 的統計，下方是每一筆結果（示範環境）。</em>
+
 <strong>遮蔽</strong>
 
 遮蔽會把敏感文字換成黑色色塊，所有檢視者看到的都是色塊。
@@ -119,6 +122,9 @@ Findings 目前只有組織管理員可以使用，涵蓋 Jira 與 Confluence。
 | Confluence | 頁面、部落格文章、資料庫、白板 |
 | Jira | 工作項目 |
 | Jira Service Management | 請求 |
+
+![Data classification 頁面列出五個已發布的分類等級，由高到低為 Confidential、Highly restricted、Restricted、Internal、Public。](./shot-classification.webp)
+<em>Security 下 Data protection 的 Data classification 頁面：等級由組織自訂，另有 Classification rules 與 Settings 兩個分頁（示範環境）。</em>
 
 <strong>自動分類規則</strong>
 

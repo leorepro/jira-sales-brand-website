@@ -15,7 +15,7 @@ Guard Standard 的做法是把帳號分群，每一群套用不同的驗證政�
 
 閱讀前的前提：
 
-- 內容依 2026 年 12 月的原廠支援文件整理，本篇不含後台操作步驟。
+- 內容依 2026 年 12 月的原廠支援文件整理。畫面截自鈦坦科技的示範環境，本篇不含逐步操作教學。
 - 多組驗證政策與外部使用者安全政策需要 Guard Standard。
 - 驗證政策只對受管理帳號生效，組織要先驗證網域並認領帳號。
 
@@ -62,6 +62,9 @@ Guard Standard 的做法是把帳號分群，每一群套用不同的驗證政�
 
 沒有 Guard 的組織只有一組政策，所有受管理帳號套用同樣的規則。訂閱 Guard Standard 之後才能建立多組政策。
 
+![Authentication policies 頁面並排顯示兩組政策，各自列出單一登入、兩步驟驗證、密碼、工作階段與 API token 的設定。](./shot-policies.webp)
+<em>Security 下的 Authentication policies 頁面：每組政策的成員數與各項設定一目了然（示範環境）。</em>
+
 ## 多組政策怎麼分
 
 以下是鈦坦科技常見的分法，不是原廠的規定：
@@ -94,6 +97,9 @@ non-billable policy 內的帳號如果有 Jira 或 Confluence 的存取權，仍
 | API token | 封鎖外部使用者以 API token 存取 |
 | 內容與通知的可見範圍 | 控制 email 與通知裡顯示的內容 |
 | Atlassian MCP server | 外部使用者有獨立的設定 |
+
+![External users 頁面顯示 77 位外部使用者套用同一組政策，驗證方式為 None，API token 為 Allow。](./shot-external.webp)
+<em>Security 下的 External users 頁面：外部使用者人數、驗證方式與 API token 設定（示範環境）。</em>
 
 一次性驗證碼的做法是：外部使用者用自己的帳號登入之後，還要再輸入寄到信箱的驗證碼，才能進入組織的內容。
 

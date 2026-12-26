@@ -15,7 +15,7 @@ Guard Detect 做的是另一件事：持續監看使用者的活動，發現異�
 
 閱讀前的前提：
 
-- 內容依 2026 年 12 月的原廠支援文件整理，本篇不含後台操作步驟。
+- 內容依 2026 年 12 月的原廠支援文件整理。畫面截自鈦坦科技的示範環境，本篇不含逐步操作教學。
 - Guard Detect 需要 Guard Premium，由組織管理員或 Guard Detect 管理員使用。
 - 原廠正逐步把 Guard Detect 併入 Atlassian Administration，操作畫面在這段期間會變動。
 
@@ -58,6 +58,9 @@ Guard Detect 做的是另一件事：持續監看使用者的活動，發現異�
 
 整合變更這一類，目前只涵蓋 Forge app，以及第一次安裝到組織的 OAuth 2.0 app。
 
+![Guard Detect 的 User activity detections 頁面，列出 36 個偵測項目與各自的 app 及開關狀態。](./shot-detections.webp)
+<em>Guard Detect 的 User activity detections 頁面：每個偵測項目可以個別開關（示範環境）。</em>
+
 ## 內容掃描的警示
 
 除了使用者活動，Guard Detect 也會在偵測到敏感資料時產生警示。內容掃描的範圍與限制，見<a href="../atlassian-guard-guide-8-classification-dlp/" data-track="Guard 偵測篇：資料分類與 DLP 篇">資料分類與 DLP 篇</a>。
@@ -74,6 +77,9 @@ Guard Detect 做的是另一件事：持續監看使用者的活動，發現異�
 - 警示在清單中保留 180 天，清單最多顯示 5,000 筆。需要長期保存時，要送到外部工具。
 - 每一筆警示會附上行為人、時間與建議的處置步驟。
 - 清單可以依時間、產品、行為人與類型篩選。
+
+![Guard Detect 的 Alert dashboard，上方是依狀態與行為人統計的圖表，下方是警示清單。](./shot-alerts.webp)
+<em>Guard Detect 的 Alert dashboard：警示依狀態與行為人統計，清單可以篩選（行為人已遮蔽）。</em>
 
 實際的調查與停權流程，見 <a href="../atlassian-guard-premium-detect-respond/" data-track="Guard 偵測篇：Detect 與 Respond 實戰">Atlassian Guard (Premium) 的 Detect & Respond 實戰示範</a>。
 

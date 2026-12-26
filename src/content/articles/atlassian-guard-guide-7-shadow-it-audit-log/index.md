@@ -15,7 +15,7 @@ author: "Leo Chiang"
 
 閱讀前的前提：
 
-- 內容依 2026 年 12 月的原廠支援文件整理，本篇不含後台操作步驟。
+- 內容依 2026 年 12 月的原廠支援文件整理。畫面截自鈦坦科技的示範環境，本篇不含逐步操作教學。
 - shadow IT 探索與 365 天的稽核紀錄需要 Guard Standard；產品內的使用者活動紀錄需要 Guard Premium 或 Cloud Enterprise。
 - 原廠不同頁面對稽核紀錄的方案歸屬寫法有出入，本文採用較細的支援文件，並在文中標示。
 
@@ -58,6 +58,9 @@ author: "Leo Chiang"
 | Created on | 建立日期 |
 | Last active | 最近一次使用的時間 |
 
+![Shadow IT apps 頁面的空白狀態，說明受管理使用者在組織外建立的 app 會列在這裡。](./shot-shadow.webp)
+<em>Apps 下的 Shadow IT apps 頁面。示範環境沒有被發現的站台，所以是空白狀態。</em>
+
 管理員可以做的事：
 
 - 查看該站台的組織管理員姓名與 email。
@@ -85,6 +88,9 @@ Atlassian Administration 的 Insights 提供組織層的圖表，多數每 24 �
 
 原廠只說明部分圖表需要 Guard Standard 或產品的 Premium 方案，沒有逐一標示。
 
+![Analytics 的 User security 分頁，以長條圖顯示受管理帳號與外部使用者啟用兩步驟驗證的比例。](./shot-insights.webp)
+<em>Insights 下 Analytics 的 User security 分頁：受管理帳號與外部使用者各有多少人啟用兩步驟驗證（示範環境）。</em>
+
 「受管理帳號的驗證方式」這張圖適合在導入單一登入前後各看一次，確認還有多少帳號沒有受到保護。
 
 ## 稽核紀錄的保存期限
@@ -93,6 +99,9 @@ Atlassian Administration 的 Insights 提供組織層的圖表，多數每 24 �
 | --- | --- |
 | 沒有 Guard | 180 天 |
 | 訂閱 Guard | 365 天 |
+
+![Audit log 頁面，上方說明可查詢過去 365 天的活動，並有 Export log 按鈕與 webhook 提示，下方依日期、行為人與活動列出紀錄。](./shot-audit.webp)
+<em>Insights 下的 Audit log 頁面：可以依日期、活動、行為人與 app 篩選（行為人已遮蔽）。</em>
 
 365 天的規則自 2026 年 10 月 1 日起適用，原廠文件以 2026 年 10 月 1 日到 2027 年 10 月 1 日的紀錄為例。需要保存超過一年時，要定期匯出，或送到外部工具。
 

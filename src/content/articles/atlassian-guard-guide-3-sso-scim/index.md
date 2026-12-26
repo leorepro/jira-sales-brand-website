@@ -15,7 +15,7 @@ Guard Standard 的身分管理，就是把這些帳號收回組織，交給公�
 
 閱讀前的前提：
 
-- 內容依 2026 年 12 月的原廠支援文件整理，本篇不含後台操作步驟。
+- 內容依 2026 年 12 月的原廠支援文件整理。畫面截自鈦坦科技的示範環境，本篇不含逐步操作教學。
 - 網域驗證與認領帳號所有方案都能做；SAML 單一登入與 SCIM 自動佈建需要 Guard Standard。
 - 文中的 IdP 是指公司的身分識別提供者，例如 Okta、Microsoft Entra ID、Google Workspace。
 
@@ -60,6 +60,9 @@ Guard 的政策只對受管理帳號生效。要讓帳號成為受管理帳號�
 
 原廠建議同一個網域用一種以上的方法驗證，降低驗證失效的風險。公共信箱的網域不能驗證。
 
+![Domains 頁面列出三個已驗證的網域，以及各自的帳號數、受管理帳號數與認領設定。](./shot-domains.webp)
+<em>Directory 下的 Domains 頁面：每個網域的驗證方式、受管理帳號數與認領設定都列在這裡（示範環境）。</em>
+
 <strong>認領帳號</strong>
 
 網域驗證完成後，使用這個網域註冊的帳號還不是受管理帳號，要再認領一次。
@@ -96,6 +99,9 @@ Guard 的政策只對受管理帳號生效。要讓帳號成為受管理帳號�
 | Cloud Enterprise | 多個 |
 
 每個網域只能對應一個 SAML IdP。集團內不同子公司各用各的 IdP 時，要評估 Enterprise 方案。
+
+![Identity providers 頁面列出一個目錄，單一登入為 Google Workspace SSO，佈建狀態為 Disabled。](./shot-idp.webp)
+<em>Security 下的 Identity providers 頁面：每個目錄的單一登入與佈建狀態分開顯示（示範環境）。</em>
 
 ## 第三步：SCIM 自動佈建
 
