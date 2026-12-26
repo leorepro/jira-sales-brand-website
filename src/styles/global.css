@@ -1264,7 +1264,8 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
 
 /* ── 文章內的橫向時間軸（公告用）：手機上維持橫向，可左右捲動 ── */
 .prose .hz-timeline { margin: 1.6em 0 2em; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-.prose .hz-timeline ol { list-style: none; display: flex; margin: 0; padding: 0; min-width: 780px; }
+.prose .hz-timeline ol { list-style: none; display: flex; margin: 0; padding: 0; }
+@media (max-width: 640px) { .prose .hz-timeline ol { min-width: 680px; } }
 .prose .hz-timeline li { flex: 1 1 0; position: relative; margin: 0; padding: 34px 14px 0 0; font-size: 0.9rem; line-height: 1.6; }
 .prose .hz-timeline li::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 3px; background: #c9d3e3; }
 .prose .hz-timeline li.is-done::before { background: #1868db; }
