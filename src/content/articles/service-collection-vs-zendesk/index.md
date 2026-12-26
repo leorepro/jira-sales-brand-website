@@ -49,8 +49,8 @@ author: "Leo Chiang"
 
 <strong>Zendesk</strong> 依使用情境分成兩組方案，各自標價：
 
-- <strong>[客戶服務方案](https://www.zendesk.com/pricing/)</strong>：Support Team、Suite Team、Suite Professional、Suite Enterprise + Copilot。
-- <strong>[員工服務方案](https://www.zendesk.com/pricing/employee-service-pricing/)</strong>：Suite Team、Growth、Professional、Enterprise + Copilot，用於 IT、人資等內部支援。
+- <strong>客戶服務方案</strong>：Support Team、Suite Team、Suite Professional、Suite Enterprise + Copilot。
+- <strong>員工服務方案</strong>：Suite Team、Growth、Professional、Enterprise + Copilot，用於 IT、人資等內部支援。
 - <strong>附加元件</strong>：Copilot、Workforce Engagement Bundle、Contact Center 等，可依需求加購。
 
 ## 功能對照
@@ -63,7 +63,7 @@ author: "Leo Chiang"
 
 ![各客服管道在兩家產品中從哪個方案開始提供：支援網站、Email、AI 聊天、真人即時聊天、WhatsApp、LINE 與電話語音。](./channels.webp)
 
-- Zendesk Suite 各方案都包含 Email、即時聊天、電話與社群訊息，並支援[串接 LINE](https://support.zendesk.com/hc/en-us/articles/4408844138394)。
+- Zendesk Suite 各方案都包含 Email、即時聊天、電話與社群訊息，並支援串接 LINE。
 - CSM 支援[網站、Email、嵌入式聊天、語音與訊息應用程式](https://support.atlassian.com/customer-service-management/docs/about-channels/)。AI 聊天從 Standard 起提供，[真人即時聊天](https://support.atlassian.com/customer-service-management/docs/about-chat-in-customer-service-management/)與 WhatsApp 需要 Premium 以上。
 - CSM 的[語音功能](https://support.atlassian.com/customer-service-management/docs/get-started-with-voice-support/)目前為公開測試，開放美國、英國、澳洲與瑞士；另外也可以整合 Amazon Connect。官方管道文件未列出 LINE，台灣團隊若以電話或 LINE 進線為主，應先確認這一點。
 
@@ -77,7 +77,7 @@ author: "Leo Chiang"
 ### IT 服務與資產
 
 - Service Collection 依方案包含 5,000、50,000 或 500,000 個資產物件，變更管理與進階事件管理在 Premium 提供。
-- Zendesk 的 IT 資產管理從 Suite Growth 起[包含 500 筆紀錄](https://support.zendesk.com/hc/en-us/articles/10627195903258-Announcing-the-general-availability-of-IT-asset-management)，可以加購；員工服務的 Professional 方案包含變更管理。
+- Zendesk 的 IT 資產管理從 Suite Growth 起包含 500 筆紀錄，可以加購；員工服務的 Professional 方案包含變更管理。
 
 ### 客服中心管理
 
@@ -98,7 +98,7 @@ author: "Leo Chiang"
 ### 2. 只需要查看或協助的同事
 
 - Service Collection：已有 Jira 授權的同事不需要專員席位，就能在工單上新增內部留言。提出請求的客戶不計費，數量不限。
-- Zendesk：提供 [light agent](https://support.zendesk.com/hc/en-us/articles/6510562911770) 角色，可查看工單並新增內部留言。Suite Professional 含 100 位，Suite Enterprise 含 1,000 位，Suite Team 需要加購。
+- Zendesk：提供 light agent 角色，可查看工單並新增內部留言。Suite Professional 含 100 位，Suite Enterprise 含 1,000 位，Suite Team 需要加購。
 
 ### 3. 年繳的計算方式
 
@@ -141,7 +141,7 @@ Service Collection 的單價為 25 席的平均值，會隨人數改變。
 兩家都以「AI 成功解決且未轉真人」為計費基礎：
 
 - <strong>CSM AI 客服專員</strong>：[每次解決 US$1](https://www.atlassian.com/licensing/service-collection)，沒有內含額度，自 2026 年 12 月 3 日起計費。
-- <strong>Zendesk AI 專員</strong>：承諾用量每次 US$1.50，隨用隨付每次 US$2。Suite Team 每席每月含 5 次，Suite Professional 含 10 次。部分帳號改用[金額制額度](https://support.zendesk.com/hc/en-us/articles/10479587390106)，以合約為準。
+- <strong>Zendesk AI 專員</strong>：承諾用量每次 US$1.50，隨用隨付每次 US$2。Suite Team 每席每月含 5 次，Suite Professional 含 10 次。部分帳號改用金額制額度，以合約為準。
 
 以 25 席計算，每月解決次數低於 750 次時，Suite Professional 的 AI 用量費較低；高於 750 次時，CSM 較低。與 Suite Team 相比，分界點是每月 375 次。
 
@@ -221,9 +221,4 @@ Zendesk 與 Service Collection 解決的問題有重疊，但重心不同。以�
 - [About chat in Customer Service Management](https://support.atlassian.com/customer-service-management/docs/about-chat-in-customer-service-management/)
 - [Get started with voice support](https://support.atlassian.com/customer-service-management/docs/get-started-with-voice-support/)
 - [Customer Service Management product guide](https://www.atlassian.com/software/customer-service-management/product-guide)
-- [Zendesk pricing](https://www.zendesk.com/pricing/)
-- [Zendesk employee service pricing](https://www.zendesk.com/pricing/employee-service-pricing/)
-- [Zendesk：LINE 管道說明](https://support.zendesk.com/hc/en-us/articles/4408844138394)
-- [Zendesk：light agent 說明](https://support.zendesk.com/hc/en-us/articles/6510562911770)
-- [Zendesk：Announcing the general availability of IT asset management](https://support.zendesk.com/hc/en-us/articles/10627195903258-Announcing-the-general-availability-of-IT-asset-management)
-- [Zendesk：AI 專員金額制額度說明](https://support.zendesk.com/hc/en-us/articles/10479587390106)
+- Zendesk 官方資料（不附連結）：客戶服務與員工服務定價頁，以及 LINE 管道、light agent、IT 資產管理、AI 專員額度的說明文件
