@@ -46,6 +46,7 @@ const capIcon = (name: string) => capIcons[`../../assets/product-media/${p.key}/
 const isVideo = (file?: string) => !!file && file.endsWith('.mp4');
 const hero = img(p.media.hero);
 const stage = p.media.framed ? 'pp-stage pp-stage--bare' : 'pp-stage';
+const heroWide = !!(p.media as { heroWide?: boolean }).heroWide;
 const bare: string[] = (p.media as { bare?: string[] }).bare ?? [];
 // 結構化資料：產品所在位置（麵包屑）與鈦坦科技提供的服務
 const abs = (path: string) => new URL(path, Astro.site).href;
@@ -86,7 +87,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
   <section class={`pp-hero tone-${p.tone}`}>
     <div class="wrap">
       <nav class="breadcrumb" aria-label="麵包屑"><a href={url('')}>首頁</a><span>/</span><a href={url('products/')}>產品</a><span>/</span><span>{p.name}</span></nav>
-      <div class="pp-hero__grid">
+      <div class={`pp-hero__grid${heroWide ? ' pp-hero__grid--wide' : ''}`}>
         <div class="pp-hero__text">
           {lockup
             ? <div class="pp-hero__lockup" role="img" aria-label={p.name} set:html={lockup} />
@@ -105,7 +106,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
         </div>
         <figure class={`${stage} pp-stage--hero`}>
           {hero
-            ? <Image src={hero} alt={`${p.name} 產品畫面`} widths={[640, 960, 1400]} sizes="(max-width: 900px) 92vw, 640px" loading="eager" fetchpriority="high" />
+            ? <Image src={hero} alt={`${p.name} 產品畫面`} widths={heroWide ? [640, 960, 1400, 2336] : [640, 960, 1400]} sizes={heroWide ? '(max-width: 1240px) 96vw, 1180px' : '(max-width: 900px) 92vw, 640px'} loading="eager" fetchpriority="high" />
             : <div class="pp-stage__icon"><ProductIcon icon={p.icon} name={p.name} large /><span>{p.category}</span></div>}
         </figure>
       </div>
@@ -184,7 +185,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
           <ul>{fo.enterprise.items.map((t: string) => <li>{t}</li>)}</ul>
         </div>
       )}
-      <p class="footnote" style="text-align:left;margin-top:2rem">功能說明依{fo.sourceLabel}整理，實際可用功能依方案而異。<a href={fo.source} target="_blank" rel="noopener">{fo.sourceCta ?? '查看原廠頁面（英文）'}</a></p>
+      <p class="footnote" style="text-align:left;margin-top:2rem">功能說明依{fo.sourceLabel}整理，實際可用功能依方案而異。</p>
     </div>
   </section>
 
@@ -214,7 +215,6 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
                 </header>
                 <p class="pp-caps__lead">{c.lead}</p>
                 <ul>{c.points.map((t: string) => <li>{t}</li>)}</ul>
-                {c.source && <a class="arrow-link" href={c.source} target="_blank" rel="noopener" data-track={`${p.name} 功能原廠文件：${c.title}`}>查看原廠文件（英文）</a>}
               </article>
             ))}
           </div>
@@ -342,7 +342,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
           <ol>{p.tips.items.map((t: any) => <li><b>{t.title}</b><span>{t.text}</span></li>)}</ol>
         </div>
       )}
-      {p.examplesHead?.source && <p class="footnote" style="text-align:left;margin-top:1.5rem">{p.examplesHead.sourceNote}<a href={p.examplesHead.source} target="_blank" rel="noopener" data-track={`${p.name} 客戶故事原文`}>{p.examplesHead.sourceCta}</a></p>}
+      {p.examplesHead?.sourceNote && <p class="footnote" style="text-align:left;margin-top:1.5rem">{p.examplesHead.sourceNote}</p>}
     </div>
   </section>
 

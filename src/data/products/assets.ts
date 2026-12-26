@@ -20,6 +20,8 @@ export default {
     // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
     framed: true,
     hero: "hero.webp",
+    // heroWide: true 表示頁首大圖改放在文字下方、佔滿整個版面寬度（圖片為去背圖，不加外框與陰影）
+    heroWide: true,
     groups: {"context": "context.webp", "connected": "connected.webp", "templates": "templates.webp", "ai": "ai.webp"} as Record<string, string>,
   },
 
