@@ -514,9 +514,9 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 
 /* 最新公告 */
 .news { border-top: 2px solid var(--ink); }
-.news a { display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 1.5rem; align-items: center; padding: 1.4rem 0.25rem; border-bottom: 1px solid var(--line); color: var(--ink); transition: background 0.15s, padding 0.15s; }
+.news a { display: grid; grid-template-columns: 11rem 1fr auto; gap: 1.5rem; align-items: center; padding: 1.4rem 0.25rem; border-bottom: 1px solid var(--line); color: var(--ink); transition: background 0.15s, padding 0.15s; }
 .news a:hover { text-decoration: none; background: var(--sunken); padding-inline: 1rem; }
-.news time { font-family: var(--mono); font-size: 0.88rem; color: var(--muted); }
+.news time { font-family: var(--mono); font-size: 0.88rem; color: var(--muted); white-space: nowrap; }
 .news b { font-weight: 600; font-size: 1.12rem; line-height: 1.5; }
 .news span { color: var(--link); font-size: 1.3rem; }
 @media (max-width: 640px) { .news a { grid-template-columns: 1fr auto; } .news time { grid-column: 1 / -1; margin-bottom: -1rem; } }
