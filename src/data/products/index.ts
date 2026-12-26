@@ -12,4 +12,4 @@ import csm from './csm';
 import assets from './assets';
 import guard from './guard';
 
-export const products = [jira, jpd, feedback, confluence, loom, trello, bitbucket, jsm, csm, assets, guard];
+export const products = [jira, confluence, loom, trello, bitbucket, jsm, csm, assets, guard, jpd, feedback];
