@@ -1261,3 +1261,19 @@ a.cp-app:hover { border-color: var(--blue); text-decoration: none; }
   .prose .dc-ba { grid-template-columns: 1fr; } .prose .dc-arrow { transform: rotate(90deg); }
 }
 .prose .dc-plans3 .xp-stat b { font-size: clamp(1.3rem, 2.4vw, 1.75rem); word-break: keep-all; }
+
+/* ── 文章內的橫向時間軸（公告用）：手機上維持橫向，可左右捲動 ── */
+.prose .hz-timeline { margin: 1.6em 0 2em; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+.prose .hz-timeline ol { list-style: none; display: flex; margin: 0; padding: 0; min-width: 780px; }
+.prose .hz-timeline li { flex: 1 1 0; position: relative; margin: 0; padding: 34px 14px 0 0; font-size: 0.9rem; line-height: 1.6; }
+.prose .hz-timeline li::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 3px; background: #c9d3e3; }
+.prose .hz-timeline li.is-done::before { background: #1868db; }
+.prose .hz-timeline li:not(.is-done)::before { background: repeating-linear-gradient(90deg, #c9d3e3 0 8px, transparent 8px 14px); }
+.prose .hz-timeline li::after { content: ''; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid #9aa7bd; box-sizing: border-box; }
+.prose .hz-timeline li.is-done::after { background: #1868db; border-color: #1868db; }
+.prose .hz-timeline li.is-end::after { border-color: #e2483d; }
+.prose .hz-timeline__date { display: block; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; color: #1868db; font-weight: 700; margin-bottom: 4px; }
+.prose .hz-timeline li:not(.is-done) .hz-timeline__date { color: #6b778c; }
+.prose .hz-timeline li.is-end .hz-timeline__date { color: #c9372c; }
+.prose .hz-timeline li strong { display: block; color: var(--ink, #101214); font-size: 0.98rem; line-height: 1.45; margin-bottom: 4px; }
+.prose .hz-timeline__text { display: block; color: var(--ink-2, #44546f); }
