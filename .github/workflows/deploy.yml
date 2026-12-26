@@ -13,6 +13,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # 讓排程自己保持啟用（見 build 最後一步）
+  actions: write
 
 # 同一時間只跑一個部署；新的推送會排在進行中的部署之後。
 concurrency:
@@ -24,15 +26,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Install dependencies
         run: npm ci
       - name: Sign in to Google Cloud (keyless)
@@ -40,7 +42,7 @@ jobs:
         id: gcp
         if: vars.GA4_PROPERTY_ID != ''
         continue-on-error: true
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/423564241802/locations/global/workloadIdentityPools/github/providers/go-jira-site
           service_account: ga4-reader@go-jira-site-analytics.iam.gserviceaccount.com
@@ -57,9 +59,16 @@ jobs:
         # site / base 由 Pages 設定自動帶入，之後換成自訂網域也不用改程式。
         run: npx astro build --site "${{ steps.pages.outputs.origin }}" --base "${{ steps.pages.outputs.base_path }}/"
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - name: Keep the daily schedule enabled
+        # 公開 repo 連續 60 天沒有提交，GitHub 會自動停用排程。每次排程執行時重新啟用一次，計時就會歸零。
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/deploy.yml/enable"
 
   deploy:
     needs: build
@@ -70,4 +79,4 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
