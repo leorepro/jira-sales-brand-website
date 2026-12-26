@@ -41,6 +41,8 @@ const lockups = import.meta.glob<string>('../../assets/lockups/*.svg', { eager: 
 const lockup = lockups[`../../assets/lockups/${p.key}.svg`];
 const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/product-media/**/*.{png,jpg,jpeg,webp}', { eager: true });
 const img = (file?: string | null) => (file ? images[`../../assets/product-media/${p.key}/${file}`]?.default : undefined);
+const capIcons = import.meta.glob<string>('../../assets/product-media/*/caps/*.svg', { eager: true, query: '?raw', import: 'default' });
+const capIcon = (name: string) => capIcons[`../../assets/product-media/${p.key}/caps/${name}.svg`] ?? '';
 const isVideo = (file?: string) => !!file && file.endsWith('.mp4');
 const hero = img(p.media.hero);
 const stage = p.media.framed ? 'pp-stage pp-stage--bare' : 'pp-stage';
@@ -116,8 +118,9 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
     <div class="wrap">
       <span class="pp-tabs__name"><ProductIcon icon={p.icon} name={p.name} />{p.name}</span>
       <a href="#features">功能介紹</a>
+      {p.caps && <a href="#capabilities">{p.caps.tab}</a>}
       {plans && <a href="#plans">{plans.tab}</a>}
-      <a href="#examples">使用範例</a>
+      <a href="#examples">{p.examplesHead?.tab ?? '使用範例'}</a>
       {p.solutions && <a href="#solutions">依團隊與產業</a>}
       {p.guides && <a href="#guides">功能指南與範本</a>}
       {related.length > 0 && <a href="#related">案例與文章</a>}
@@ -186,6 +189,42 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
       <p class="footnote" style="text-align:left;margin-top:2rem">功能說明依{fo.sourceLabel}整理，實際可用功能依方案而異。<a href={fo.source} target="_blank" rel="noopener">{fo.sourceCta ?? '查看原廠頁面（英文）'}</a></p>
     </div>
   </section>
+
+  {p.caps && (
+    <section class={`section pp-caps-band tone-${p.tone}`} id="capabilities">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">{p.caps.eyebrow}</span>
+          <h2>{p.caps.title}</h2>
+          <p>{p.caps.intro}</p>
+        </div>
+        <div class="pp-caps reveal" data-caps>
+          <div class="pp-caps__list" role="tablist" aria-label={p.caps.title}>
+            {p.caps.items.map((c: any, i: number) => (
+              <button type="button" role="tab" id={`cap-tab-${c.key}`} aria-controls={`cap-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} data-track={`${p.name} 功能：${c.title}`}>
+                <span class="pp-caps__ico" aria-hidden="true" set:html={capIcon(c.key)} />
+                <span class="pp-caps__label"><b>{c.title}</b><small>{c.en}</small></span>
+              </button>
+            ))}
+          </div>
+          <div class="pp-caps__panels">
+            {p.caps.items.map((c: any) => (
+              <article class="pp-caps__panel" role="tabpanel" id={`cap-${c.key}`} aria-labelledby={`cap-tab-${c.key}`}>
+                <header>
+                  <span class="pp-caps__ico pp-caps__ico--lg" aria-hidden="true" set:html={capIcon(c.key)} />
+                  <div><h3>{c.title}</h3><small>{c.en}</small></div>
+                </header>
+                <p class="pp-caps__lead">{c.lead}</p>
+                <ul>{c.points.map((t: string) => <li>{t}</li>)}</ul>
+                {c.source && <a class="arrow-link" href={c.source} target="_blank" rel="noopener" data-track={`${p.name} 功能原廠文件：${c.title}`}>查看原廠文件（英文）</a>}
+              </article>
+            ))}
+          </div>
+        </div>
+        <p class="footnote" style="text-align:left;margin-top:1.5rem">{p.caps.footnote}</p>
+      </div>
+    </section>
+  )}
 
   {plans && (
     <section class={`section tone-${p.tone}`} id="plans">
@@ -277,9 +316,9 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
   <section class={`section section--sunken tone-${p.tone}`} id="examples">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">Examples</span>
-        <h2>{p.name} 可以這樣用</h2>
-        <p>以下是幾個常見的使用情境，實際導入時鈦坦科技會依你的團隊與流程調整。</p>
+        <span class="eyebrow">{p.examplesHead?.eyebrow ?? 'Examples'}</span>
+        <h2>{p.examplesHead?.title ?? `${p.name} 可以這樣用`}</h2>
+        <p>{p.examplesHead?.intro ?? '以下是幾個常見的使用情境，實際導入時鈦坦科技會依你的團隊與流程調整。'}</p>
       </div>
       <div class="pp-examples">
         {p.examples.map((e: any, n: number) => (
@@ -299,6 +338,13 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
           )
         ))}
       </div>
+      {p.tips && (
+        <div class="pp-tips reveal">
+          <h3>{p.tips.title}</h3>
+          <ol>{p.tips.items.map((t: any) => <li><b>{t.title}</b><span>{t.text}</span></li>)}</ol>
+        </div>
+      )}
+      {p.examplesHead?.source && <p class="footnote" style="text-align:left;margin-top:1.5rem">{p.examplesHead.sourceNote}<a href={p.examplesHead.source} target="_blank" rel="noopener" data-track={`${p.name} 客戶故事原文`}>{p.examplesHead.sourceCta}</a></p>}
     </div>
   </section>
 
@@ -407,3 +453,29 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
 
   <CtaBand title={`想了解 ${p.name} 怎麼導入？`} />
 </Base>
+
+<script>
+  document.querySelectorAll('[data-caps]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+    const show = (n: number, focus?: boolean) => {
+      tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n ? 'true' : 'false'); (t as HTMLElement).tabIndex = i === n ? 0 : -1; });
+      panels.forEach((x, i) => { (x as HTMLElement).hidden = i !== n; });
+      if (focus) (tabs[n] as HTMLElement).focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => {
+        show(i);
+        // 窄螢幕時說明在按鈕下方，點了之後捲到說明
+        if (window.matchMedia('(max-width: 900px)').matches) panels[i].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      t.addEventListener('keydown', (e) => {
+        const d = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[(e as KeyboardEvent).key];
+        if (!d) return;
+        e.preventDefault();
+        show((i + d + tabs.length) % tabs.length, true);
+      });
+    });
+    show(0);
+  });
+</script>

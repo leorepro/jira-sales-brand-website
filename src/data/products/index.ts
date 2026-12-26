@@ -8,6 +8,7 @@ import trello from './trello';
 import bitbucket from './bitbucket';
 import jsm from './jsm';
 import csm from './csm';
+import assets from './assets';
 import guard from './guard';
 
-export const products = [jira, jpd, confluence, loom, trello, bitbucket, jsm, csm, guard];
+export const products = [jira, jpd, confluence, loom, trello, bitbucket, jsm, csm, assets, guard];
