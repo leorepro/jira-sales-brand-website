@@ -3,7 +3,7 @@ title: "[實務指南] Rovo 說「這違反使用政策」？看懂 Atlassian �
 seoTitle: "Rovo 為什麼拒答？Atlassian 可接受使用政策白話導讀"
 description: "問 Rovo 卻被回「無法協助，可能違反 Atlassian 可接受使用政策」？本文以白話整理 2026 年 11 月 24 日生效的 Acceptable Use Policy：Rovo 等 AI 功能明文禁止的九件事、日常工作最常誤觸的問法，以及把問題改成 Rovo 能協助的版本。"
 category: blog
-date: 2026-12-19
+date: 2026-11-25
 cover: ./cover.webp
 tags: ["Rovo", "AI 治理", "使用政策", "Prompt"]
 author: "鈦坦科技｜你的 Jira 神隊友"

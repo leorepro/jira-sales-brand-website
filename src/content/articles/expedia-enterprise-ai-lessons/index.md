@@ -3,7 +3,7 @@ title: "[Atlassian原廠文章] Expedia 團隊運用 AI 的 4 個經驗教訓"
 seoTitle: "Expedia 團隊運用 AI 的 4 個經驗教訓｜Atlassian 原廠文章中譯"
 description: "Expedia Group 分享如何把 AI 帶進日常工作：以商業成效衡量而非只看採用率、從日常痛點著手、讓模型掌握情境脈絡並控管成本、讓安全的做法成為最輕鬆的選擇。本文為 Atlassian 原廠部落格文章的中文翻譯整理。"
 category: blog
-date: 2026-12-19
+date: 2026-12-17
 cover: ./cover.webp
 tags: ["AI", "企業 AI 導入", "Rovo", "原廠消息", "領導力"]
 author: "Atlassian 原廠文章｜鈦坦科技翻譯整理"

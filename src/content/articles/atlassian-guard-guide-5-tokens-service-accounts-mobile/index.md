@@ -3,7 +3,7 @@ title: "[Atlassian Guard 管理員指南] API token、service account 與行動�
 seoTitle: "Atlassian Guard：API token、service account 與行動裝置政策"
 description: "單一登入管不到 API token、整合帳號與手機 app。本文整理 Atlassian Guard Standard 在這三個入口的控制：token 有效期上限與清單、service account 的數量上限，以及行動裝置 app 政策的設定項目。"
 category: blog
-date: 2026-12-26
+date: 2026-12-22
 cover: ./cover.webp
 tags: ["Atlassian Guard", "Guard", "API token", "Service account", "Jira 管理員"]
 author: "Leo Chiang"

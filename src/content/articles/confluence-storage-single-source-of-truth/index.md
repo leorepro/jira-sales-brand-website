@@ -3,7 +3,7 @@ title: "[知識管理] Confluence 容量滿了，問題可能不在附件：用�
 seoTitle: "Confluence 儲存空間滿了怎麼辦？用單一事實來源整理知識的四個步驟"
 description: "Confluence Cloud Standard 方案的儲存空間是 250 GB。空間用滿通常只是結果，原因多半是同一份知識被寫了很多次，而且只增不減。本文以《Living Documentation》的單一事實來源觀念，整理出盤點、指定來源、嵌入取代複製、定期清理四個步驟。"
 category: blog
-date: 2026-12-25
+date: 2026-11-17
 cover: ./cover.webp
 tags: ["Confluence", "知識管理", "空間治理", "Jira"]
 author: "Leo Chiang"

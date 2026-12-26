@@ -3,7 +3,7 @@ title: "Atlassian Automation 計費新制解析：改以 step 計量後，管理
 seoTitle: "Automation 改用 step 計費：管理員該知道的事"
 description: "2026 年 12 月 3 日起，Atlassian Automation 改以 step 計量、整個組織共用額度，Enterprise 也不再無限量。整理計算方式、不計入用量的項目、額度用完的兩種結果，以及管理員的五個檢查步驟。"
 category: blog
-date: 2026-12-17
+date: 2026-12-05
 cover: ./cover.webp
 tags: ["Automation", "Jira 管理員", "授權與訂閱", "Atlassian Cloud"]
 author: "Leo Chiang"

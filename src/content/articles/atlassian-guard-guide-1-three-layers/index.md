@@ -3,7 +3,7 @@ title: "[Atlassian Guard 管理員指南] 三層防護：平台內建、Guard St
 seoTitle: "Atlassian Guard Standard 與 Premium 差異：三層防護一次看懂"
 description: "Atlassian Cloud 的安全功能分成平台內建、Guard Standard、Guard Premium 三層。本文依原廠支援文件整理每一層的功能、稽核紀錄的可見範圍、內容掃描與遮蔽的限制，協助管理員向主管說明 Guard 的定位。"
 category: blog
-date: 2026-12-26
+date: 2026-12-18
 cover: ./cover.webp
 tags: ["Atlassian Guard", "Guard", "資安", "Jira 管理員", "權限治理"]
 author: "Leo Chiang"

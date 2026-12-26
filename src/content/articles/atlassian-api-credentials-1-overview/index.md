@@ -3,7 +3,7 @@ title: "[API 憑證系列 1] Atlassian Cloud 三種 API 憑證怎麼選：個人
 seoTitle: "Atlassian Cloud API 憑證怎麼選：API token、服務帳號、API key"
 description: "Atlassian Cloud 的 API 憑證分成個人 API token、服務帳號憑證與組織 API key。本文整理三者各自代表誰、能呼叫哪些 API，以及依用途選擇的方式，並附三個情境示範。"
 category: blog
-date: 2026-12-25
+date: 2026-12-24
 cover: ./cover.webp
 tags: ["API token", "Service account", "Admin API", "Jira 管理員", "權限治理"]
 author: "Leo Chiang"

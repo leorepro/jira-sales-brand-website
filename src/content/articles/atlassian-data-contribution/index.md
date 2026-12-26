@@ -3,7 +3,7 @@ title: "[原廠政策說明] Atlassian Data contribution：你的資料會被拿
 seoTitle: "Atlassian Data contribution 是什麼？預設值、影響與後台關閉方式"
 description: "Atlassian 自 2026 年 8 月 17 日起，會用客戶的 metadata 與 in-app data 改善所有客戶的 App 與 AI 體驗。本文以圖表整理 Data contribution 原廠政策：兩種資料的差別、各方案預設值、哪些 App 與組織不在範圍內、資料怎麼被保護，以及管理員到 Atlassian Administration 開關的步驟。"
 category: blog
-date: 2026-12-19
+date: 2026-11-04
 cover: ./cover.webp
 tags: ["Rovo", "AI 治理", "資料隱私", "原廠消息"]
 author: "鈦坦科技｜你的 Jira 神隊友"

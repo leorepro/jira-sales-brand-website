@@ -3,7 +3,7 @@ title: "[技術傳教士]-Confluence 的 Slack 通知去哪了？改用 /conflue
 seoTitle: "Confluence Slack 通知：/confluence connect 設定與排錯"
 description: "Confluence 頁面的 Send notification to Slack 不見了、/confluence connect 又回 doesn’t have access to this space？Slack 通知改從 Slack 端訂閱的 5 個步驟、連不上的 2 個原因，附常見問題。"
 category: blog
-date: 2026-12-14
+date: 2026-11-27
 cover: ./cover.webp
 tags: ["技術傳教士", "Confluence", "Slack", "整合設定"]
 author: "鈦坦科技｜你的 Jira 神隊友"

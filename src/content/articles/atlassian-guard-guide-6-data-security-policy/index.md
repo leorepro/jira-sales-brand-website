@@ -3,7 +3,7 @@ title: "[Atlassian Guard 管理員指南] data security policy：六個資料出
 seoTitle: "Atlassian Guard data security policy：六個控制項怎麼用"
 description: "data security policy 在組織層控制匿名存取、資料匯出、附件下載、公開連結、app 存取與 Atlassian MCP server。本文整理六個控制項、各方案可用的範圍，以及設定前要先決定的事。"
 category: blog
-date: 2026-12-26
+date: 2026-12-23
 cover: ./cover.webp
 tags: ["Atlassian Guard", "Guard", "資安", "MCP", "Jira 管理員"]
 author: "Leo Chiang"

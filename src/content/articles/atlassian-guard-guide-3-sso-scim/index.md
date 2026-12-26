@@ -3,7 +3,7 @@ title: "[Atlassian Guard 管理員指南] 把帳號收回來：網域驗證、�
 seoTitle: "Atlassian Guard 單一登入與 SCIM：網域驗證到自動佈建"
 description: "Atlassian Guard Standard 的身分管理從網域驗證與認領帳號開始，再接上 SAML 單一登入與 SCIM 自動佈建。本文整理三者的前提、支援的 IdP、適用產品，以及避免管理員被鎖在外面的做法。"
 category: blog
-date: 2026-12-26
+date: 2026-12-20
 cover: ./cover.webp
 tags: ["Atlassian Guard", "Guard", "資安", "SSO", "Jira 管理員"]
 author: "Leo Chiang"

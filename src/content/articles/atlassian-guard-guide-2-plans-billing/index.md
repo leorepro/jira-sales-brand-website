@@ -3,7 +3,7 @@ title: "[Atlassian Guard 管理員指南] 選版與計費：Standard 與 Premium
 seoTitle: "Atlassian Guard 計費與選版：Standard、Premium 怎麼算人數"
 description: "Atlassian Guard Standard 與 Premium 的計費人數算法不同。本文整理單價與級距、誰會被計費、non-billable policy 的代價、Enterprise 與 Teamwork Collection 已內含的範圍，以及取消訂閱後的影響，並附選版對照表。"
 category: blog
-date: 2026-12-26
+date: 2026-12-19
 cover: ./cover.webp
 tags: ["Atlassian Guard", "Guard", "資安", "授權", "Jira 管理員"]
 author: "Leo Chiang"

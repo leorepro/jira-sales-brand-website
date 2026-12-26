@@ -3,7 +3,7 @@ title: "[Atlassian Guard 管理員指南] 驗證政策與外部使用者：不�
 seoTitle: "Atlassian Guard 驗證政策與外部使用者安全政策"
 description: "Atlassian Guard Standard 可以建立多組驗證政策，並用外部使用者安全政策管理非公司網域的協作者。本文整理各設定項目需要的方案、non-billable policy 的限制，以及外部使用者的計費方式。"
 category: blog
-date: 2026-12-26
+date: 2026-12-21
 cover: ./cover.webp
 tags: ["Atlassian Guard", "Guard", "資安", "權限治理", "Jira 管理員"]
 author: "Leo Chiang"
