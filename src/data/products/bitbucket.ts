@@ -109,17 +109,18 @@ export default {
     ],
   },
 
-  // ── 方案比較：單價讀 src/data/cloud-pricing.ts 的 Bitbucket 月繳起始單價（edition 0 = Standard、1 = Premium）──
+  // ── 方案比較（edition 0 = Standard、1 = Premium，只用來區分卡片樣式）──
   // compare 的每一列是 [功能, Standard, Premium]；true 顯示勾、false 顯示「—」，也可以填文字。
   plans: {
-    tab: '方案比較', priceKey: 'bb',
+    // hidePrice: true 表示方案卡片不顯示單價（費用請訪客用試算器查）
+    tab: '方案比較', priceKey: 'bb', hidePrice: true,
     eyebrow: 'Plans', title: 'Free、Standard、Premium 怎麼選',
     intro: '三個方案都有不限數量的私有儲存庫、Pull Request、Bitbucket Pipelines 與 Jira 整合。差別在建置分鐘數與儲存空間、AI 功能，以及 Premium 才有的強制性管控。',
     tiers: [
       {
-        role: '個人與小型團隊', name: 'Free', priceText: '免費', priceNote: '最多 5 位使用者',
+        role: '個人與小型團隊', name: 'Free',
         text: '先熟悉 Bitbucket 的程式碼託管、審查與 CI/CD。',
-        points: ['不限數量的私有儲存庫', '每月 50 分鐘建置時間', '工作區儲存空間 1 GB', '合併檢查與 Jira 整合'],
+        points: ['最多 5 位使用者', '不限數量的私有儲存庫', '每月 50 分鐘建置時間', '工作區儲存空間 1 GB', '合併檢查與 Jira 整合'],
         stat: { label: '每月建置分鐘', value: '50' },
       },
       {

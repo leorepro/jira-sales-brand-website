@@ -238,9 +238,9 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
               <header>
                 <span class="pp-tier__role">{t.role}</span>
                 <h3>{t.name}</h3>
-                <p class="pp-tier__price">{t.edition != null && unitPrice(t.edition)
+                {!plans.hidePrice && <p class="pp-tier__price">{t.edition != null && unitPrice(t.edition)
                   ? <Fragment><b>{unitPrice(t.edition)}</b><span>每人每月起（月繳，{pricingUpdated}）</span></Fragment>
-                  : <Fragment><b>{t.priceText}</b><span>{t.priceNote}</span></Fragment>}</p>
+                  : <Fragment><b>{t.priceText}</b><span>{t.priceNote}</span></Fragment>}</p>}
               </header>
               <p>{t.text}</p>
               <ul>{t.points.map((x: string) => <li>{x}</li>)}</ul>
