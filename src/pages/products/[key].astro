@@ -62,7 +62,7 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: `${p.name} 導入、授權與教育訓練`,
+    name: p.cta?.serviceName ?? `${p.name} 導入、授權與教育訓練`,
     serviceType: p.category,
     description: p.description,
     areaServed: 'TW',
@@ -94,15 +94,13 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
           <h1>{p.headline}</h1>
           <p>{p.description}</p>
           <div class="pp-hero__actions">
-            <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">洽詢 {p.name}</a>
+            <a class="btn btn--primary" href={contact.formUrl} target="_blank" rel="noopener">{p.cta?.hero ?? `洽詢 ${p.name}`}</a>
             <a class="btn btn--ghost" href="#features">看功能介紹</a>
             {calcHref && <a class="arrow-link pp-hero__calc" href={calcHref} data-track={`費用試算（產品頁：${p.name}）`}>試算 {p.key === 'loom' ? 'Teamwork Collection' : p.key === 'jsm' || p.key === 'csm' ? 'Service Collection' : p.name} 費用</a>}
             {trainingHref && <a class="arrow-link pp-hero__calc" href={trainingHref} data-track={`教育訓練課程（產品頁：${p.name}）`}>免費 {p.name} 教育訓練簡報</a>}
           </div>
           <ul class="pp-hero__trust">
-            <li>Atlassian Gold Solution Partner</li>
-            <li>繁體中文在地顧問</li>
-            <li>授權、導入、教育訓練一次到位</li>
+            {(p.cta?.trust ?? ['Atlassian Gold Solution Partner', '繁體中文在地顧問', '授權、導入、教育訓練一次到位']).map((t: string) => <li>{t}</li>)}
           </ul>
         </div>
         <figure class={`${stage} pp-stage--hero`}>
@@ -124,7 +122,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
       {p.solutions && <a href="#solutions">依團隊與產業</a>}
       {p.guides && <a href="#guides">功能指南與範本</a>}
       {related.length > 0 && <a href="#related">案例與文章</a>}
-      <a href="#demo">預約 Demo</a>
+      <a href="#demo">{p.cta?.tab ?? '預約 Demo'}</a>
     </div>
   </nav>
 
@@ -431,10 +429,10 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
     <div class="wrap">
       <div class="pp-demo reveal">
         <div>
-          <h2>想看 {p.name} 實際操作？</h2>
-          <p>填寫表單告訴我們你的情境，鈦坦科技顧問會為你安排一場中文的實機 Demo。</p>
+          <h2>{p.cta?.demoTitle ?? `想看 ${p.name} 實際操作？`}</h2>
+          <p>{p.cta?.demoText ?? '填寫表單告訴我們你的情境，鈦坦科技顧問會為你安排一場中文的實機 Demo。'}</p>
         </div>
-        <a class="btn btn--dark" href={contact.formUrl} target="_blank" rel="noopener">預約 Demo →</a>
+        <a class="btn btn--dark" href={contact.formUrl} target="_blank" rel="noopener">{p.cta?.demoBtn ?? '預約 Demo →'}</a>
       </div>
     </div>
   </section>
@@ -451,7 +449,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
     </div>
   </section>
 
-  <CtaBand title={`想了解 ${p.name} 怎麼導入？`} />
+  <CtaBand title={p.cta?.band ?? `想了解 ${p.name} 怎麼導入？`} />
 </Base>
 
 <script>

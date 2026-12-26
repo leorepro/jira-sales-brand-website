@@ -54,7 +54,7 @@ export default {
         key: 'templates', label: '現成範本', en: 'Ready to use templates',
         summary: '從預先建好的 schema 開始，再依團隊的做法調整。',
         items: [
-          { title: 'Assets Common Data Model', text: '原廠提供一組彼此相連、依最佳實務設計的資料結構，開箱即可使用。' },
+          { title: 'Assets Common Data Model', text: '原廠提供一組彼此相連、依最佳實務設計的資料結構。依原廠文件，目前只開放給參加 Beta 計畫的客戶。' },
           { title: '保留調整的彈性', text: '範本只是起點，物件類型、屬性與關聯都可以依組織的需要擴充。' },
         ],
       },

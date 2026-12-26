@@ -15,6 +15,18 @@ export default {
     ],
     link: { label: '專人諮詢，了解 Feedback 與 Product Collection', href: 'https://gotica.io/jira_contact' },
 
+  // ── 搶先體驗階段的產品：頁面上的按鈕與說明改為「評估諮詢」，不寫實機 Demo 與授權 ──
+  cta: {
+    hero: '洽詢 Product Collection 評估',
+    trust: ['Atlassian Gold Solution Partner', '繁體中文在地顧問', '協助評估 Product Collection 的導入條件'],
+    tab: '評估諮詢',
+    demoTitle: '想評估 Feedback 適不適合你的團隊？',
+    demoText: 'Feedback 目前透過候補名單逐步開放。填寫表單告訴我們你的情境，鈦坦科技顧問會協助你了解申請條件與 Jira Product Discovery 的搭配方式。',
+    demoBtn: '預約諮詢 →',
+    serviceName: 'Feedback 與 Product Collection 評估諮詢',
+    band: '想了解 Product Collection 怎麼評估？',
+  },
+
   // ── 圖片：hero 是頁首大圖；groups 的 key 對應下方 overview.groups 的 key ──
   media: {
     // framed: true 表示圖片本身已有背景設計，版面不再加色塊底
@@ -68,6 +80,7 @@ export default {
   },
 
   // ── 使用範例：who 是對象、title 是情境、text 是怎麼用 ──
+  examplesHead: { title: 'Feedback 可以這樣用', intro: '以下是依原廠說明整理的幾個使用情境。Feedback 仍在搶先體驗階段，實際功能以開放時的內容為準。' },
   examples: [
     { who: "產品經理", title: "排下一季優先順序前先看回饋", text: "把各通路的回饋集中後，由 AI 歸納出主題，排序時看得到每個想法背後有哪些客戶的聲音。", link: { path: 'collections/product/', label: '看 Product Collection 介紹' } },
     { who: "客服與業務團隊", title: "客戶意見不再只留在對話裡", text: "客服工單與業務通話裡的回饋自動收集，不必另外整理試算表再轉交給產品團隊。" },
