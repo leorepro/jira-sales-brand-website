@@ -136,7 +136,7 @@ Rovo 從一台設備，查到接在上面的系統，再整理出使用這些系
 2. 寫出要查哪些類別，以及用哪個欄位比對。
 3. 指定輸出的欄位，方便直接核對。
 
-建議先挑一件最常發生的事開始，把需要的資料放進 Assets，再拿一個知道答案的問題試問。範例資料可以從 <a href="https://github.com/leorepro/mis-asset-lab" target="_blank" rel="noopener" data-track="Assets ITSM 實測：範例資料 GitHub">GitHub</a> 下載。
+建議先挑一件最常發生的事開始，把需要的資料放進 Assets，再拿一個知道答案的問題試問。
 
 如果明天有同事離職，貴公司要花多久，才能列出他名下所有的設備、權限與授權？
 
