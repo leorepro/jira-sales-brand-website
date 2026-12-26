@@ -225,9 +225,9 @@ AI 讀得到結構，但答不出問題。
 | notification-service | Tier&nbsp;3 | 未填 | 無 |
 | report-exporter | Tier&nbsp;4 | 未填 | order-service |
 
-每筆服務只填了描述、等級、負責團隊與相依關係四個欄位。其中兩筆刻意不填負責團隊，用來測試 AI 能不能找出缺漏。
+每筆服務填了描述、等級、狀態、負責團隊、相依關係與程式碼庫六個欄位，程式碼庫使用虛構的網址。其中兩筆刻意不填負責團隊，用來測試 AI 能不能找出缺漏。
 
-![order-service 的物件頁，已填入描述、等級與負責團隊，右側顯示相依關係數量](./service-object-filled.webp)
+![order-service 的物件頁，已填入描述、等級、狀態與負責團隊，右側顯示相依關係數量與程式碼庫連結](./service-object-filled.webp)
 
 畫面取自鈦坦科技的測試站台，服務內容為模擬資料。
 
@@ -358,7 +358,7 @@ Common Data Model 是原廠提供的資料結構起點，預先定義了物件�
 
 ## 使用前要知道的限制
 
-- <strong>目前以查詢為主</strong>：Rovo 的 Assets 技能與 MCP 工具只能讀取，新增與修改仍需在畫面、匯入、自動化或 Assets API 中完成（本文的模擬資料即是透過 API 建立）。原廠已預告由 Rovo 建立與更新資料的技能，目前開放報名搶先體驗
+- <strong>目前以查詢為主</strong>：Rovo 的 Assets 技能與 MCP 工具只能讀取，新增與修改仍需在畫面、匯入、自動化或 Assets API 中完成（本文的模擬資料即是透過 API 建立，程式碼庫連結則在畫面上加入）。原廠已預告由 Rovo 建立與更新資料的技能，目前開放報名搶先體驗
 - <strong>不會自動理解架構</strong>：相依關係需要團隊維護，或從其他工具匯入
 - <strong>不取代程式碼層級的文件</strong>：函式、API 細節與編碼慣例仍應放在程式碼庫
 - <strong>依權限顯示</strong>：AI 只看得到使用者本人有權限查看的物件
