@@ -34,7 +34,8 @@ export default {
     tab: '方案功能差異', eyebrow: 'Editions', title: 'Free、Standard、Premium、Enterprise 的功能差異',
     intro: 'Jira Cloud 有四個方案。專案管理的基本功能四個方案都有，差別在人數與用量額度、AI、跨團隊規劃，以及管理與安全控管。',
     compareTitle: '四個方案的差異對照',
-    common: ['不限數量的目標、工作項目、空間與表單', '自訂工作流程與自訂欄位', '範本', 'Backlog、清單、看板、時間軸、行事曆與摘要檢視', '報表與洞察', 'Apps 與整合', 'iOS 與 Android App', '網域驗證與帳號認領', '密碼政策', '傳輸中與靜態資料加密'],
+    commonCols: 4,
+    common: ['不限數量的目標與工作項目', '不限數量的空間與表單', '自訂工作流程與自訂欄位', '範本', 'Backlog、清單與看板檢視', '時間軸、行事曆與摘要檢視', '報表與洞察', 'Apps 與整合', 'iOS 與 Android App', '網域驗證與帳號認領', '密碼政策', '傳輸中與靜態資料加密'],
     note: '下表只列出四個方案不同的項目。Automation 與 Rovo credits 超過內含額度時的計算方式，請以原廠最新說明為準；Assets 物件額度在原廠頁面標有附註。',
     footnote: '內容依 Atlassian 原廠 Jira 方案頁整理（2026 年 12 月），實際可用功能與額度以原廠最新公告為準。',
     groups: [

@@ -198,9 +198,9 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
           <h2>{p.editions.title}</h2>
           <p>{p.editions.intro}</p>
         </div>
-        <div class="pp-editions-common reveal">
+        <div class={`pp-editions-common pp-editions-common--c${p.editions.commonCols ?? 5} reveal`}>
           <h3>四個方案都有的功能</h3>
-          <ul>{p.editions.common.map((x: string) => <li>{x}</li>)}</ul>
+          <ul>{p.editions.common.map((x: string) => <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M5.8 10.4l2.8 2.8 5.6-6" /></svg><span>{x}</span></li>)}</ul>
         </div>
         <div class="pp-compare pp-compare--4 reveal">
           <h3>{p.editions.compareTitle}</h3>
@@ -209,7 +209,7 @@ const related = [...all.filter((a) => a.id === linkedId), ...tagged.filter((a) =
               <thead><tr><th scope="col">功能</th><th scope="col">Free</th><th scope="col">Standard</th><th scope="col">Premium</th><th scope="col">Enterprise</th></tr></thead>
               {p.editions.groups.map((g: any) => (
                 <tbody>
-                  <tr class="pp-compare__group"><th scope="colgroup">{g.label}</th>{['Free', 'Standard', 'Premium', 'Enterprise'].map((n) => <td aria-hidden="true">{n}</td>)}</tr>
+                  <tr class="pp-compare__group"><th colspan="5" scope="colgroup">{g.label}</th></tr>
                   {g.rows.map((r: any[]) => (
                     <tr>
                       <th scope="row">{r[0]}</th>
