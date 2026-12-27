@@ -1,5 +1,5 @@
 ---
-title: "軟體續約要續幾席？用 Assets 和 Rovo 算出席位與年度 IT 預算"
+title: "Assets + Rovo 實作：從授權指派資料算出續約席位，再用 Rovo agent 編年度 IT 預算"
 seoTitle: "Assets 實測：用 Rovo 計算軟體續約席位與年度 IT 預算"
 description: "軟體續約時，席位要照舊還是調整？這篇以虛構公司的資料示範在 Assets 記錄合約到期日、最晚通知日與每個授權的使用人，用 Rovo 算出每套軟體的建議席位與可以少付的金額，再把筆電汰換、補買與續約整理成兩個年度預算方案。"
 category: blog
