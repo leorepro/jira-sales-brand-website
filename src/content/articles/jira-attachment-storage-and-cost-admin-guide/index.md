@@ -188,19 +188,25 @@ Smart Link 會即時向檔案來源取得標題、預覽圖與最後更新時間
 
 Atlassian 更新了連線用的 Microsoft app，要求在 2026 年 11 月 15 日前完成管理員同意，沒有使用 Rovo 的組織也適用。未完成時，Smart Link 與預覽可能無法顯示，但既有的連結與檔案不會被刪除。
 
-**確認是否已完成：**
+<details class="steps">
+<summary>確認 Microsoft 授權是否已完成</summary>
 
 1. 進入 Microsoft Entra admin center，選擇 **Enterprise applications**。
 2. 搜尋並開啟 Atlassian 的應用程式，選擇 **Permissions**。
 3. 確認權限顯示已由管理員同意。找不到應用程式或未顯示同意，就代表尚未完成。
 
-**尚未完成時：**
+</details>
+
+<details class="steps">
+<summary>尚未完成時的處理步驟</summary>
 
 1. 找到 Atlassian 寄給管理員的升級通知信，開啟信中的站台專屬同意連結。找不到信件時，向 Atlassian 支援或代理商索取。
 2. 先登入 Atlassian 帳號，再登入 Microsoft 365 管理員帳號。該帳號需要 Global Administrator、Application Administrator 或 Cloud Application Administrator 角色。
 3. 確認畫面上的應用程式名稱與發行者都是 Atlassian，檢查權限後選擇 **Accept**。
 4. 回到 Entra 依上述步驟確認結果。同意後出現空白頁，不代表已經成功。
 5. 通知使用者依提示重新連線 Microsoft 帳號。
+
+</details>
 
 這項授權只提供讀取權限，不能建立、修改或刪除檔案。使用者原本看不到的檔案，授權後仍然看不到。
 
@@ -222,12 +228,15 @@ AI 仍可透過 MCP 讀取單張 work item 取得連結，這類單一產品查�
 - 範圍：Google 文件、試算表、簡報、圖檔，以及 10 MB 以內的 PDF。
 - 限制：影片只索引 metadata，不包含影片內容。
 
-設定步驟：
+<details class="steps">
+<summary>Google Drive connector 設定步驟</summary>
 
 1. 在 Atlassian Administration 選擇 **Connectors > All connectors > Add connector > Google Drive**，選擇 **Next**，並保留這個畫面。
 2. 在 Google Admin console 進入 **Security > Access and data control > API controls > Manage Domain Wide Delegation**，選擇 **Add new**。
 3. 貼上 Atlassian 畫面提供的 Client ID 與 OAuth scopes，選擇 **Authorize**。
 4. 回到 Atlassian，輸入連線名稱與 Google Workspace 管理員 Email，設定要納入的共用雲端硬碟，再選擇 **Confirm**。
+
+</details>
 
 #### SharePoint connector
 
@@ -235,12 +244,15 @@ AI 仍可透過 MCP 讀取單張 work item 取得連結，這類單一產品查�
 - 範圍：Word、Excel、PowerPoint、網頁，以及 10 MB 以內的 PDF。
 - 限制：加密文件不會納入，官方清單也沒有列出圖檔與影片。
 
-設定步驟：
+<details class="steps">
+<summary>SharePoint connector 設定步驟</summary>
 
 1. 在 Atlassian Administration 的 **Connectors** 新增 connector，選擇 **Microsoft SharePoint and OneDrive**，再選擇 **Next**。
 2. 依畫面指示，由 Microsoft 管理員登入 Entra 完成授權。
 3. 用 allow list 填入要納入的 SharePoint 網站網址。
 4. 不需要個人檔案時，關閉 **Include personal sites**。
+
+</details>
 
 兩者都要留意額度與範圍：
 
@@ -267,13 +279,18 @@ AI 仍可透過 MCP 讀取單張 work item 取得連結，這類單一產品查�
 
 ### 用 Automation 定期清理附件
 
-管理員可以建立排程規則，自動刪除舊附件：
+管理員可以建立排程規則，自動刪除舊附件。
+
+<details class="steps">
+<summary>建立排程清理規則的步驟</summary>
 
 1. 進入 **Settings > System > Global Automation**，選擇 **Create rule**。
 2. 觸發條件選擇 **Scheduled**，設定執行頻率與時區。
 3. 輸入 JQL，限定要清理的範圍。
 4. 動作選擇 **Delete Attachments**，再選擇 **All attachments**。
 5. 為規則命名，選擇 **Turn on rule**。需要立即執行時，選擇 **Run Rule**。
+
+</details>
 
 範例 JQL 如下，標籤名稱請換成團隊自己的設定：
 
@@ -295,10 +312,15 @@ labels = temp-files AND labels != keep-files AND statusCategory = Done AND attac
 
 **設定二：費用上限**
 
+<details class="steps">
+<summary>確認與設定 pay as you go 的步驟</summary>
+
 1. 在 Atlassian Administration 選擇 **Usage > Meters > Rovo credits**。
 2. 開啟右上角的 **•••** 選單，查看 **Pay as you go**。顯示 **Enable** 代表目前沒有啟用，超過額度後不會產生這項費用。
 3. 已經啟用時，選擇 **Update limit** 輸入每月上限，再選擇 **Save**。
 4. 不希望產生任何超額費用時，從 **Update limit** 旁的選單選擇 **Disable pay as you go**。
+
+</details>
 
 ![Rovo credits 用量頁截圖：顯示預估用量、預估超額用量與每月重設日](./fig-14-rovo-credits-meter.webp)
 

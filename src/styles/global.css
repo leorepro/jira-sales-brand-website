@@ -547,6 +547,17 @@ a.event:hover .event__cta, a.event:focus-visible .event__cta { opacity: 1; trans
 .toc ol, .toc ul { margin: 0; padding-left: 1.3em; display: grid; gap: 0.55rem; }
 .toc li { margin: 0; font-size: 1rem; line-height: 1.65; color: var(--ink); }
 .toc ol li::marker { font-family: var(--mono); color: var(--muted); font-size: 0.9em; }
+/* 文章內的收合區塊：細部操作步驟預設收起（點擊由 Base.astro 的 summary 追蹤送出 faq_open） */
+.prose details.steps { border: 1px solid var(--line); border-radius: 14px; margin: 0 0 1.4em; background: #fff; }
+.prose details.steps > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.2rem; font-weight: 700; font-size: 1.02rem; line-height: 1.5; color: var(--ink); }
+.prose details.steps > summary::-webkit-details-marker { display: none; }
+.prose details.steps > summary::after { content: '+'; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 500; font-size: 1.1rem; line-height: 1; }
+.prose details.steps[open] > summary::after { content: '−'; }
+.prose details.steps[open] > summary { border-bottom: 1px solid var(--line); }
+.prose details.steps > summary:hover { color: var(--link); }
+.prose details.steps > :not(summary) { margin-left: 1.2rem; margin-right: 1.2rem; }
+.prose details.steps > summary + * { margin-top: 1rem; }
+.prose details.steps > :last-child { margin-bottom: 1.1rem; }
 .prose strong { color: var(--ink); font-weight: 700; }
 
 /* 產品頁 */
