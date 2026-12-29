@@ -18,7 +18,7 @@ author: "新加坡商鈦坦科技"
 <div class="toc"><p class="toc__title">目錄</p><ol>
 <li><a href="#問題正式環境全部有監控ai-用量卻完全看不到">問題：正式環境全部有監控，AI 用量卻完全看不到</a></li>
 <li><a href="#做法claude-code-內建的-opentelemetry">做法：Claude Code 內建的 OpenTelemetry</a></li>
-<li><a href="#第一個發現atlassian-mcp-占了-82-的-mcp-成本">第一個發現：Atlassian MCP 占了 82% 的 MCP 成本</a></li>
+<li><a href="#第一個發現用量集中在-jira-與-confluence-的長時間操作">第一個發現：用量集中在 Jira 與 Confluence 的長時間操作</a></li>
 <li><a href="#換完之後成本還是很高input-與-output-分開看">換完之後成本還是很高：input 與 output 分開看</a></li>
 <li><a href="#input-面讓-agent-不必讀整個檔案">input 面：讓 agent 不必讀整個檔案</a></li>
 <li><a href="#output-面少說一點少寫一點">output 面：少說一點、少寫一點</a></li>
@@ -83,28 +83,28 @@ author: "新加坡商鈦坦科技"
 
 ![部門儀表板：session 數、使用者數、總成本、token 用量、rate limit 額度，以及依使用者區分的成本與 token](./fig-03-department-dashboard.webp)
 
-## 第一個發現：Atlassian MCP 占了 82% 的 MCP 成本
+## 第一個發現：用量集中在 Jira 與 Confluence 的長時間操作
 
-儀表板上線沒多久，某天下午又快碰到 rate limit。這次不再一無所知：從儀表板可以看到，成本最高的 session 來自一位透過 Atlassian MCP 操作 Jira 與 Confluence 的成員，而 MCP 工具的成本有 82% 來自 Atlassian 的工具，其中 Jira 占 67%（建立、轉換狀態、讀取、編輯），Confluence 占 15%（讀取與更新頁面）。
+儀表板上線沒多久，某天下午又快碰到 rate limit。這次不再一無所知：從儀表板可以看到，成本最高的 session 來自一位在同一個 session 裡長時間操作 Jira 與 Confluence 的成員。團隊的 MCP 工具用量中，有 82% 用在 Jira 與 Confluence 的操作，其中 Jira 占 67%（建立、轉換狀態、讀取、編輯），Confluence 占 15%（讀取與更新頁面），可見這是團隊最常交給 AI 處理的工作。
 
-![儀表板上的第一個發現：成本最高的 session 與各 MCP 工具的成本占比](./fig-04-atlassian-mcp-finding.webp)
+![儀表板上的第一個發現：成本最高的 session 與各 MCP 工具的用量占比](./fig-04-atlassian-mcp-finding.webp)
 
-這位成員做的事情並不複雜，就是編輯文件、讀取資料做分析。為什麼用量會這麼高？
+這位成員做的事情並不複雜，就是編輯文件、讀取資料做分析。用量高的原因不在工具本身，而在長對話的計費方式。
 
 ### 原因：每一輪都要把整段對話重送一次
 
 模型本身不會記住任何東西，所以每一輪都要把到目前為止的整段對話重新送出。以「先改 A 段落的一行，再改 B 段落的一行」為例：
 
-- **透過 Atlassian MCP：** 先把整頁內容讀下來，改 A 段落時把整頁寫回去；要改 B 段落時，再讀一次整頁、再寫一次整頁。幾輪之後，對話裡已經留著好幾份完整的頁面，之後即使只改一小段，每一輪都要帶著它們一起送出。
-- **透過 TWG CLI（Teamwork Graph CLI）：** 頁面內容存成本機檔案，要編輯哪個區塊，就只讀取那個區塊。
+- **整頁內容放進對話：** 透過 Atlassian MCP 讀寫頁面時，內容是整頁進入對話。改 A 段落讀一次、寫一次，改 B 段落再讀一次、再寫一次，幾輪之後對話裡會留著好幾份完整的頁面。這種方式適合單次的查詢與更新；在同一個 session 反覆編輯同一頁時，累積的內容就會變多。
+- **頁面存成本機檔案：** TWG CLI（Teamwork Graph CLI）把頁面內容存成本機檔案，要編輯哪個區塊，就只讀取那個區塊，適合長時間、反覆編輯的工作。
 
 進入對話的內容，之後每一輪都會再計費一次。快取可以讓重送的 input 便宜許多（約為原價的 10%），但每一輪還是會算，成本會一直累積。
 
-![同一個任務的五輪對話：Atlassian MCP 每次帶入整頁，TWG CLI 只讀需要的區塊](./fig-05-mcp-vs-twg-turns.webp)
+![同一個任務的五輪對話：整頁內容進入對話，與只讀取需要的區塊，兩種方式的差異](./fig-05-mcp-vs-twg-turns.webp)
 
-### 工具一：用 TWG CLI 取代 Atlassian MCP（推薦）
+### 工具一：長時間編輯改用 TWG CLI（推薦）
 
-換成 TWG CLI 不會少掉原本用得到的功能：Jira 的搜尋、讀取、建立、編輯、轉換狀態與留言，Confluence 的搜尋、讀取、建立與更新頁面都有。它多了兩件事：把頁面內容存成本機檔案而不是放進對話，以及只編輯單一區塊而不是重寫整頁。
+Atlassian MCP 與 TWG CLI 都是 Atlassian 提供的工具，兩者都能做 Jira 的搜尋、讀取、建立、編輯、轉換狀態與留言，以及 Confluence 的搜尋、讀取、建立與更新頁面。TWG CLI 另外提供兩個做法：把頁面內容存成本機檔案，以及只編輯單一區塊。
 
 講者做了一個長 session 的實驗：在同一個頁面編輯五次，再問三個 Jira 問題。
 
@@ -114,7 +114,7 @@ author: "新加坡商鈦坦科技"
 
 ![Atlassian MCP 與 TWG CLI 的功能對照，以及長 session 實驗的結果](./fig-06-twg-experiment.webp)
 
-依據這個實驗，部門現在改用 TWG CLI，並列入團隊的標準設定。使用時建議把常用指令先寫進 `CLAUDE.md`，讓 agent 一開始就知道怎麼用。
+依據這個實驗，部門在這類長時間編輯的工作上改用 TWG CLI，並列入團隊的標準設定。使用時建議把常用指令先寫進 `CLAUDE.md`，讓 agent 一開始就知道怎麼用。
 
 TWG CLI 的安裝與指令用法，可以參考鈦坦整理的教學網站：[twgcli.com](https://twgcli.com/)。
 
@@ -250,7 +250,7 @@ ponytail 的數字來自工具作者自己的 benchmark，不是鈦坦的實測�
 
 | 工具 | 解決的問題 | 減少的 token | 實測數據 | 結論 |
 |---|---|---|---|---|
-| TWG CLI | 每次 MCP 往返都重送整頁 | output 與 input（長 session） | 長 session：output −91%、input −22%，3.41 → 0.76 美元 | 推薦 |
+| TWG CLI | 長 session 中整頁內容反覆進入對話 | output 與 input（長 session） | 長 session：output −91%、input −22%，3.41 → 0.76 美元 | 推薦 |
 | claude-context | grep 加讀整個檔案 | input | token −40.9%、成本 −31.2%；第二個 repo 為 −8.4%（負擔重、不穩定） | 不推薦 |
 | graphify | grep 加讀整個檔案 | input | 成本 −36%；執行負擔輕 | 持續觀察 |
 | caveman | 回覆太囉嗦 | output（skill）、input（proxy） | 只裝 skill +9%（誤差範圍）、proxy 0.1%、其他 skill −18%（原因未證實） | 個人喜好 |
