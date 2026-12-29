@@ -191,9 +191,8 @@ Atlassian 更新了連線用的 Microsoft app，要求在 2026 年 11 月 15 日
 **確認是否已完成：**
 
 1. 進入 Microsoft Entra admin center，選擇 **Enterprise applications**。
-2. 搜尋應用程式 ID：`0c8611af-925f-491b-86f4-32fad2901689`。
-3. 開啟 Atlassian 應用程式，選擇 **Permissions**。
-4. 確認權限顯示已由管理員同意。找不到應用程式或未顯示同意，就代表尚未完成。
+2. 搜尋並開啟 Atlassian 的應用程式，選擇 **Permissions**。
+3. 確認權限顯示已由管理員同意。找不到應用程式或未顯示同意，就代表尚未完成。
 
 **尚未完成時：**
 
