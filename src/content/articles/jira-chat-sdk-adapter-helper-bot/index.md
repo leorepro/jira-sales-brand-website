@@ -386,6 +386,19 @@ Jira 與 Slack 都接通之後，同一支 bot 可以這樣用：
 
 除了 Jira 與 Slack，Chat SDK 也有 Microsoft Teams、Google Chat、Discord、Telegram、WhatsApp 等平台的 adapter，可以依團隊實際使用的工具來選擇。做法和這次接 Slack 相同：多掛一個 adapter、多一條路由，handler 與 `answer()` 不用動。
 
+### 不放在 Vercel，也可以架在自己的伺服器
+
+這個範例部署在 Vercel，是因為推上去就有 HTTPS 網址，設定最少。開發與測試階段可以先用 Vercel 的免費方案，把 bot 做出來、在示範專案與測試頻道裡確認效果。
+
+Chat SDK 與 adapter 本身只是 npm 套件，沒有綁定 Vercel 平台。等做法確定、要放進正式環境時，如果公司規定資料與金鑰要留在自己的環境，可以改放在自己的雲端伺服器。需要準備的有四樣：
+
+- **對外的 HTTPS 網址**：Jira 的 WebHook 與 Slack 的 Request URL 都要能從外部連進來，所以要有網域、憑證，防火牆也要放行。
+- **Node.js 執行環境**：範例是 Next.js，可以用 `next build` 加 `next start` 執行，或包成容器。
+- **Redis**：用來記住訂閱了哪些工單與討論串，自己架或用代管服務都可以。
+- **環境變數**：Jira 的四個、Slack 的兩個與模型的金鑰，改放在自己的主機或密鑰管理服務。
+
+要留意的是路由裡的 `after()`：它讓路由先回應平台，再在背景把回答做完。自架的 Next.js 伺服器支援這個寫法；如果改用其他框架，要自己確保回應送出之後，背景工作會執行完。
+
 另外，串流、受限留言、編輯留言觸發這三個 adapter 功能，這個範例還沒有實測，之後有機會再補上。
 
 ## 總結
