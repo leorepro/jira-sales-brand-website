@@ -116,7 +116,7 @@ main > section.section--sunken { background: linear-gradient(180deg, transparent
 .brand__name { padding-left: 0.8rem; border-left: 1px solid #c7cad1; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; color: var(--blue); white-space: nowrap; }
 @media (max-width: 520px) { .brand .tslogo { height: 15px; } .brand__name { font-size: 0.9rem; padding-left: 0.6rem; } }
 .nav { display: flex; align-items: center; gap: 0.15rem; margin-left: auto; }
-.nav__link, .nav__toggle { padding: 0.5rem 0.9rem; border-radius: 999px; color: var(--ink-2); font-weight: 500; font-size: 0.98rem; background: none; border: 0; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 0.35rem; }
+.nav__link, .nav__toggle { padding: 0.5rem 0.9rem; border-radius: 999px; color: var(--ink-2); font-weight: 500; font-size: 0.98rem; background: none; border: 0; cursor: pointer; font-family: inherit; line-height: 1.5; display: inline-flex; align-items: center; gap: 0.35rem; }
 .nav__link:hover, .nav__toggle:hover { background: var(--pill); text-decoration: none; }
 /* 桌機版選單：文字一律不換行；1081–1360px 之間逐步收窄間距與字級，避免「產品」「解決方案」被擠成兩行 */
 @media (min-width: 1081px) {
