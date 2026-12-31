@@ -3,7 +3,7 @@ title: "【操作指南】Rovo credits 超額使用設定：關閉超額使用�
 seoTitle: "Rovo credits 超額使用設定：關閉 pay as you go 與設定上限"
 description: "Atlassian 的用量計費已經生效。這份操作指南帶管理員到 Usage > Meters 確認 pay as you go 的狀態，說明如何關閉超額使用、設定每月上限，以及每個月要看哪些數字。"
 category: blog
-date: 2027-01-01
+date: 2026-12-31
 cover: ./cover.webp
 tags: ["Rovo", "Automation", "用量計費", "Jira 管理員", "操作指南"]
 author: "Leo Chiang"
