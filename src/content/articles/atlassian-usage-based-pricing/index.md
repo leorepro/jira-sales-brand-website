@@ -51,7 +51,7 @@ Rovo credits 以組織為單位共用，組織內各產品的額度與產品席�
 
 > ⚠️ 注意：使用 JSM 或 Service Collection 的組織，額度用完（或達到超額上限）後，Request Resolver、Self-service Agent 等功能也會一併暫停，可能影響 Help Center 的自動回覆與工單分派，選擇做法前請一併評估。
 
-📎 操作步驟：做法 A、B 的詳細設定步驟、如何確認超額使用已關閉，以及設定完成後如何定期查看用量，請參閱〈【操作指南】Rovo credits 超額使用設定：關閉超額使用、設定每月上限與查看用量〉。如需這份指南，歡迎與我們聯繫。
+📎 操作步驟：做法 A、B 的詳細設定步驟、如何確認超額使用已關閉，以及設定完成後如何定期查看用量，請參閱〈<a href="/blog/rovo-credits-pay-as-you-go-settings/" data-track="UBP 公告：操作指南連結">【操作指南】Rovo credits 超額使用設定：關閉超額使用、設定每月上限與查看用量</a>〉。
 
 ## 五、用量套件（Usage packs）
 
