@@ -1,6 +1,6 @@
 ---
 title: "【搶先體驗】Jira Automation 草稿（Draft flows）：規則改到一半先存著，按下 Enable 才上線"
-seoTitle: "Jira Automation Draft flows 實測：草稿、自動儲存與 Changes not enabled"
+seoTitle: "Jira Automation Draft flows 搶先體驗：草稿、自動儲存與 Changes not enabled"
 description: "Atlassian Automation 新增草稿狀態：編輯規則時自動儲存，按下 Enable 或 Update flow 才會上線。這篇用實際畫面示範新建規則、修改已上線規則、捨棄草稿，以及使用前要知道的限制。"
 category: blog
 date: 2027-01-01
